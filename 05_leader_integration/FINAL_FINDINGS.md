@@ -135,7 +135,7 @@ preprocessing** (both arms `log1p`) and a single RandomForest configuration.
 | Task | Δ | sd(Δ) | Seeds positive | Verdict |
 | --- | ---: | ---: | :---: | --- |
 | **Half-Life** | **+0.029** | 0.013 | **5/5** | **gain above noise** |
-| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | marginal |
+| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | gain above noise (marginal) |
 | CYP2C9 Substrate | +0.022 | 0.031 | 3/5 | no |
 | CYP2D6 Substrate | +0.005 | 0.010 | 4/5 | no |
 | CYP3A4 Substrate | +0.005 | 0.012 | 4/5 | no |

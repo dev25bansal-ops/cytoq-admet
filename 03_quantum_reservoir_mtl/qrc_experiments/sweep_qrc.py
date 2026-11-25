@@ -249,7 +249,12 @@ def build_floquet_block(cfg: Dict[str, Any], seed: int, X, targets, splits) -> n
             raise ValueError(f"Unknown selection rule: {selection}")
         out = enc.transform(X)
 
-    return _subset_observables(out, cfg.get("observables", "all"), n_qubits=params["n_qubits"])
+    return out  # FULL observable set; observable subsetting happens once, on retrieval
+
+
+def reservoir_id(cfg: Dict[str, Any]) -> str:
+    """Cache id for the underlying reservoir (observable-subset configs share one)."""
+    return cfg["id"].replace("_global_obs", "_global").replace("_obs", "")
 
 
 def build_rydberg_block(cfg: Dict[str, Any], seed: int, X, targets, splits) -> np.ndarray:
@@ -430,11 +435,9 @@ def run_sweep(
                 targets = ds.targets_by_seed[seed]
 
                 t0 = time.time()
-                cache_key = (cid.replace("_global_obs", "_global").replace("_obs", ""), seed)
                 # Cache key is the underlying reservoir id: observable-subset configs share
-                # the full block and subset on retrieval. IDs: flq_K8_global_obsZ -> flq_K8_global.
-                # (A bare split("_obs")[0] is wrong here: it maps to "flq_K8", which never
-                # matches the base config id "flq_K8_global".)
+                # the full block and subset once on retrieval (build_* returns FULL blocks).
+                cache_key = (reservoir_id(cfg), seed)
                 _obs = cfg.get("observables")
                 if cfg["kind"] == "precomputed":
                     ryd, flq, mi = precomp
@@ -444,9 +447,6 @@ def run_sweep(
                     else:
                         flq = build_floquet_block(cfg, seed, X_all, targets, splits)
                         block_cache[cache_key] = flq
-                    # The cache holds the FULL block. Observable subsetting must be
-                    # applied on every retrieval, not only on first construction --
-                    # otherwise _obsZ/_obsZZ/_obsCZZ all silently reuse 'all'.
                     if _obs:
                         flq = _subset_observables(flq, _obs, n_qubits=cfg["params"]["n_qubits"])
                     ryd, mi = None, None

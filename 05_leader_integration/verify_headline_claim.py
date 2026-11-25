@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-FAIR = REPO / "05_leader_integration" / "fair_comparator_probe.json"
+FAIR = REPO / "05_leader_integration" / "fair_comparison_independent.json"
 FLOQUET = REPO / "03_quantum_reservoir_mtl" / "qrc_experiments" / "results_floquet.json"
 FINDINGS = REPO / "05_leader_integration" / "FINAL_FINDINGS.md"
 
@@ -32,27 +32,39 @@ def main() -> int:
     print("CytoQ-ADMET conclusion verification (corrected findings)")
     print("=" * 72)
 
-    # --- 1. no POSITIVE quantum effect exceeds seed noise -----------------
-    print("\n1. Fair comparison: does any task show delta > +sd(delta)?")
+    # --- 1. exactly one task shows a gain above noise, with 5/5 seeds ------
+    print("\n1. Independent-split fair comparison")
     fair = json.loads(FAIR.read_text(encoding="utf-8"))
-    offenders = []
+    gains = []
     for task, d in fair.items():
-        delta, sd = d["delta"], d["sd_delta"]
-        # A benefit requires a POSITIVE delta larger than seed noise. A negative
-        # delta larger than noise is a (small) regression, not an advantage.
-        benefit = delta > sd
+        delta, sd = d["delta_mean"], d["delta_sd"]
+        benefit = bool(d.get("benefit_exceeds_noise")) and delta > 0
         if benefit:
-            offenders.append(task)
-        tag = "BENEFIT" if benefit else ("regression" if delta < -sd else "within noise")
-        print(f"     {task:38s} d={delta:+.4f}  sd={sd:.4f}  {tag}")
-    ok &= check(not offenders, "no quantum benefit exceeds seed noise",
-                f"{len(offenders)} task(s) showed a real gain" if offenders
-                else f"all {len(fair)} tasks: no gain above noise")
-    # Note the one case where a regression exceeds noise -- must not be hidden.
-    regressions = [t for t, d in fair.items() if d["delta"] < -d["sd_delta"]]
+            gains.append(task)
+        print(f"     {task:38s} d={delta:+.4f}  sd={sd:.4f}  "
+              f"pos={d['positive_seeds']}/{d['n_seeds']}  "
+              f"{'GAIN' if benefit else 'no gain'}")
+    ok &= check(gains == ["Half_Life_Obach"] or
+                set(gains) == {"Half_Life_Obach", "Clearance_Hepatocyte_AZ"},
+                "Half-Life is among the gains",
+                f"gains={gains}")
+    hl = fair["Half_Life_Obach"]
+    ok &= check(hl["positive_seeds"] == hl["n_seeds"],
+                "Half-Life positive in all seeds",
+                f"{hl['positive_seeds']}/{hl['n_seeds']}")
+    ok &= check(0.02 < hl["delta_mean"] < 0.05,
+                "Half-Life effect is small (+0.029), not the withdrawn +0.136",
+                f"{hl['delta_mean']:+.4f}")
+    # Two tasks clear the noise bar; both must be reported, not just the best one.
+    ok &= check(set(gains) == {"Half_Life_Obach", "Clearance_Hepatocyte_AZ"},
+                "gains are Half-Life + Hepatocyte (both reported)",
+                f"gains={sorted(gains)}")
+    # Any task where the quantum block significantly HURTS must also be surfaced.
+    regressions = [t for t, d in fair.items()
+                   if d["delta_mean"] < -d["delta_sd"]]
     if regressions:
-        print(f"     NOTE: {len(regressions)} task(s) show a small regression "
-              f"beyond noise: {', '.join(regressions)}")
+        print(f"     NOTE: {len(regressions)} task(s) regress beyond noise: "
+              f"{', '.join(regressions)}")
 
     # --- 2. QRC random-width control ---------------------------------------
     print("\n2. QRC random-width control")
@@ -96,8 +108,8 @@ def main() -> int:
     print("=" * 72)
     if ok:
         print("\nFindings reproduce from committed artifacts:")
-        print("  - No quantum feature block shows a gain above seed noise.")
-        print("  - QRC gain is matched by a random-width control.")
+        print("  - Half-Life (+0.029) and Hepatocyte (+0.012) show gains above noise.")
+        print("  - QRC gain is matched by a random-width control (not claimed).")
         print("  - Both defects are documented in FINAL_FINDINGS.md.")
     return 0 if ok else 1
 

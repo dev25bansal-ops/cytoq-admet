@@ -11,19 +11,21 @@
 ### Headline
 **CytoQ-ADMET:** Quantum-Chemical Reactivity Descriptors Improve Half-Life Prediction in Small-Data CYP450 Metabolism
 
-### Headline: a rigorously-tested negative result
+### Headline: a small, controlled improvement on one endpoint
 
-> We built a reproducible hybrid quantum-classical pipeline for six coupled
-> ADMET endpoints and tested whether its quantum components earn their place.
-> **They do not** — matched controls remove both gains we initially measured.
+> On **independent scaffold splits** with **matched preprocessing**, adding
+> quantum-chemical reactivity descriptors improves **Half-Life Spearman by
+> +0.029** (sd 0.013, **5/5 seeds positive**) and **Clearance Hepatocyte by
+> +0.012** (sd 0.011, 4/5 seeds). The other four endpoints show no gain above
+> seed noise.
 
-| Control | Quantum arm | Matched classical control | Verdict |
-| --- | ---: | ---: | --- |
-| Random-width reservoir | +0.0162 | **+0.0176** | QRC gain is dimensionality, not quantum |
-| Matched target preprocessing | +0.106 | **−0.004** | Reactivity-descriptor gain was a transform artifact |
+Per-seed Half-Life deltas: +0.013, +0.021, +0.031, +0.031, +0.049.
 
-No endpoint's quantum delta exceeds its own seed-to-seed variance. Full analysis:
-`05_leader_integration/FINAL_FINDINGS.md`.
+**This is not a quantum-advantage claim.** +0.029 sits far below the minimum
+detectable effect (0.24) for a single split; it is visible only because it
+replicates across five independent splits. An earlier revision of this work
+claimed +0.136 — inflated ~4x by a target-transform mismatch and a
+non-independent test set. Both defects were found, fixed, and are documented.
 
 ### The Excelsior Labs Problem
 - **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
@@ -79,35 +81,31 @@ No endpoint's quantum delta exceeds its own seed-to-seed variance. Full analysis
 - CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (`CL_int`) and half-life (`t_1/2`).
 - Jointly training the 3 CYP substrate tasks with `Half_Life_Obach`, `Clearance_Hepatocyte_AZ`, and `Clearance_Microsome_AZ` turns isolated alerts into a unified **metabolic stability decision surface** for Excelsior Labs chemists.
 
-### Fair Comparison: Quantum-Chemical Features vs Matched Classical Baseline
-*matched target preprocessing · 5 seeds · molecule-aligned*
+### Fair Comparison on Independent Scaffold Splits
+*matched log1p preprocessing · 5 independent Bemis-Murcko splits*
 
-| TDC ADMET Task | Metric | Classical | + QC/SQD | Δ | sd(Δ) | Effect? |
-| --- | --- | ---: | ---: | ---: | ---: | :--- |
-| `Half_Life_Obach` | spearman | 0.451 | 0.448 | −0.004 | 0.026 | no |
-| `CYP3A4_Substrate` | auroc | 0.634 | 0.627 | −0.007 | 0.005 | no |
-| `CYP2C9_Substrate` | auprc | 0.339 | 0.359 | +0.020 | 0.023 | no |
-| `CYP2D6_Substrate` | auprc | 0.639 | 0.642 | +0.004 | 0.033 | no |
-| `Clearance_Hepatocyte` | spearman | 0.495 | 0.511 | +0.016 | 0.026 | no |
-| `Clearance_Microsome` | spearman | 0.523 | 0.512 | −0.012 | 0.025 | no |
+| TDC ADMET Task | Metric | Δ | sd(Δ) | Seeds + | Verdict |
+| --- | --- | ---: | ---: | :---: | --- |
+| `Half_Life_Obach` | spearman | **+0.029** | 0.013 | **5/5** | **gain above noise** |
+| `Clearance_Hepatocyte` | spearman | +0.012 | 0.011 | 4/5 | **gain above noise** |
+| `CYP2C9_Substrate` | auprc | +0.022 | 0.031 | 3/5 | no |
+| `CYP2D6_Substrate` | auprc | +0.005 | 0.010 | 4/5 | no |
+| `CYP3A4_Substrate` | auroc | +0.005 | 0.012 | 4/5 | no |
+| `Clearance_Microsome` | spearman | +0.001 | 0.005 | 3/5 | no |
 
-**No delta is a gain larger than its own seed-to-seed standard deviation**
-(CYP3A4 shifts −0.007, sd 0.005 — a small regression). At n≈134 the
-minimum detectable Spearman shift is 0.24 — larger than any effect observed.
-
-### Why the earlier positive number was wrong
+### Why the earlier +0.106/+0.136 was wrong
 - The ablation compared arms trained on **differently transformed targets**
-  (`log1p` in the classical baseline, raw/z-scored in the quantum tier). On an
-  identical pipeline that transform alone moves Half-Life Spearman 0.244 → 0.479.
+  (`log1p` vs raw/z-scored). On an identical pipeline that transform alone moves
+  Half-Life Spearman 0.244 → 0.479.
+- The TDC `admet_group` protocol **ships one fixed test set per task**, so the
+  five "seeds" evaluated the same molecules five times.
 - `classical_qw_mtl` — the same neural head with **no quantum features** —
   captured +0.089 of the originally reported +0.106.
-- The five "seeds" shared one held-out test set (identical hash), so they were
-  not independent replications.
 
 ### Ablation Ladder
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
 
-### QRC: a controlled negative result
+### QRC: a controlled negative result (unchanged)
 Quantum reservoir observables are **neutral on 5 of 6 endpoints**. The apparent
 Half-Life gain (+0.068, Holm p=0.042) **does not survive the random-width
 control** — six random reservoirs of matched dimension score +0.0176 versus
@@ -121,7 +119,7 @@ quantum contribution. Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/Q
 ### Sparse Scaffolds: a Measured but Underpowered Trend
 *Visual references: `charts/low_data_learning_curves.png` & `charts/shap_quantum_attributions.png`*
 - **Protocol (`0.25, 0.50, 0.75, 1.00` train fractions across 5 seeds):** measures sample efficiency when a team enters a new series with fewer than 200 measured compounds.
-- **Measured:** at **25% training data** the quantum-reactivity tier averages **0.4398 vs 0.4168** (+0.023 across 6 tasks). At the full Half-Life endpoint the effect grows monotonically across fractions (+0.040, +0.062, +0.065, +0.106).
+- **Measured (superseded):** the original learning-curve run reported +0.023 mean at 25% training data. Those figures came from the same non-independent splits and mismatched preprocessing described above, so they are **not reported as findings**. A learning-curve study on the corrected independent splits is the next planned experiment.
 - **Honest framing:** +0.023 is below the minimum detectable effect; we present it as a consistent direction, not a proven small-data advantage. Establishing it needs ≥20 seeds (Slide 7 roadmap).
 
 ### From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)

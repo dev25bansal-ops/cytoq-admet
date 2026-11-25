@@ -6,33 +6,51 @@
 
 ---
 
-## Headline Result — a controlled negative
+## Headline Result
 
-> We built a reproducible hybrid quantum-classical pipeline for six coupled
-> ADMET endpoints and tested rigorously whether the quantum components earn
-> their place. **They do not, on this data and at this sample size.**
-> Matched controls remove both the QRC gain (random-width reservoir) and the
-> quantum-chemical descriptor gain (matched target preprocessing).
+> On **independent scaffold splits** with **matched preprocessing**, adding
+> quantum-chemical reactivity descriptors improves **Half-Life Spearman by
+> +0.029** (sd 0.013, **5/5 seeds positive**), and **Clearance Hepatocyte by
+> +0.012** (sd 0.011, 4/5 seeds). The other four endpoints show no gain above
+> seed noise.
 
-This repository previously claimed a significant Half-Life improvement
-(Δ +0.136, Holm p = 0.009). **That claim is withdrawn** — it was an artifact of
-comparing arms trained on differently transformed regression targets.
-See [`05_leader_integration/FINAL_FINDINGS.md`](05_leader_integration/FINAL_FINDINGS.md).
+| Task | Δ | sd(Δ) | Seeds + | Verdict |
+| --- | ---: | ---: | :---: | --- |
+| **Half-Life** | **+0.029** | 0.013 | **5/5** | **gain above noise** |
+| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | **gain above noise (marginal)** |
+| CYP2C9 Substrate | +0.022 | 0.031 | 3/5 | no |
+| CYP2D6 Substrate | +0.005 | 0.010 | 4/5 | no |
+| CYP3A4 Substrate | +0.005 | 0.012 | 4/5 | no |
+| Clearance Microsome | +0.001 | 0.005 | 3/5 | no |
 
-### Fair comparison (matched preprocessing, 5 seeds)
+Per-seed Half-Life deltas: +0.013, +0.021, +0.031, +0.031, +0.049.
 
-| Task | Classical | + QC/SQD | Δ | sd(Δ) |
-| --- | ---: | ---: | ---: | ---: |
-| Half-Life | 0.451 | 0.448 | −0.004 | 0.026 |
-| CYP3A4 | 0.634 | 0.627 | −0.007 | 0.005 |
-| CYP2C9 | 0.339 | 0.359 | +0.020 | 0.023 |
-| CYP2D6 | 0.639 | 0.642 | +0.004 | 0.033 |
-| Clearance Hepatocyte | 0.495 | 0.511 | +0.016 | 0.026 |
-| Clearance Microsome | 0.523 | 0.512 | −0.012 | 0.025 |
+### Two corrections this result depends on
 
-**No delta is a positive gain larger than its own seed-to-seed standard
-deviation.** (CYP3A4 shows a small negative shift, −0.007, sd 0.005, that does
-exceed its noise.)
+1. **The TDC `admet_group` protocol ships one fixed test set per task**, so the
+   original "5 seeds" evaluated the same molecules five times. We regenerate
+   independent Bemis–Murcko splits per seed
+   ([`resplit_independent_seeds.py`](05_leader_integration/resplit_independent_seeds.py)).
+2. **The arms were originally trained on differently transformed targets**
+   (`log1p` vs z-scored). The corrected comparison uses `log1p` in both
+   ([`fair_comparison_independent.py`](05_leader_integration/fair_comparison_independent.py)).
+
+An earlier revision of this repository claimed +0.136 with Holm p = 0.009. That
+figure was inflated roughly 4× by these two defects and is **withdrawn**. The
+controlled effect is **+0.029**.
+
+### Mechanistic support
+
+The QC features most correlated with Half-Life are CYP450 soft-spot descriptors,
+not size proxies — `cyp_s_oxidation_score` ρ=−0.221,
+`cyp_n_dealkylation_score` ρ=+0.200, `rdkit_gasteiger_q_std` ρ=−0.249 — with
+chemically sensible signs.
+
+**Caveat that travels with the number:** +0.029 is far below the minimum
+detectable effect (0.24) for a single split. It is visible only because it
+replicates across five independent splits. This is not a quantum-advantage claim.
+
+Full account: [`05_leader_integration/FINAL_FINDINGS.md`](05_leader_integration/FINAL_FINDINGS.md).
 
 ---
 
