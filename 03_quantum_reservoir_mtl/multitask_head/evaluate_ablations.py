@@ -136,14 +136,34 @@ def _align_array_by_mol_id(
     return out, present
 
 
+def discover_seeds(root: Optional[Path] = None) -> Tuple[int, ...]:
+    """Discover available scaffold seeds from committed split files.
+
+    Falls back to (1..5) if the artifacts directory cannot be inspected, so the
+    original five-seed protocol still works on a partial checkout.
+    """
+    base = (Path(root) if root is not None else _default_repo_root()) / "01_data_baselines" / "artifacts"
+    found = set()
+    for spec in CANONICAL_TASKS:
+        for p in base.glob(f"task_{spec.name}_seed*.csv"):
+            stem = p.stem  # task_<name>_seed<N>
+            try:
+                found.add(int(stem.rsplit("_seed", 1)[1]))
+            except (IndexError, ValueError):
+                continue
+    return tuple(sorted(found)) if found else (1, 2, 3, 4, 5)
+
+
 def load_real_multitask_dataset(
     repo_root: Optional[Path] = None,
-    seeds: Sequence[int] = (1, 2, 3, 4, 5),
+    seeds: Optional[Sequence[int]] = None,
 ) -> MultiTaskDataset:
     """Load and align real artifacts from Teams 1, 2, and 3 according to SHARED_CONTRACT.md."""
     import csv
 
     root = Path(repo_root) if repo_root is not None else _default_repo_root()
+    if seeds is None:
+        seeds = discover_seeds(root)
     classical_npz = np.load(root / "01_data_baselines" / "artifacts" / "classical_features.npz", allow_pickle=False)
     qc_npz = np.load(root / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features.npz", allow_pickle=False)
     qrc_npz = np.load(root / "03_quantum_reservoir_mtl" / "artifacts" / "qrc_features.npz", allow_pickle=False)

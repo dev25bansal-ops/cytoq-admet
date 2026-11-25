@@ -88,8 +88,8 @@ def main() -> None:
                 }
         print(f"seed {seed} done", flush=True)
 
-    # Keep only what the audit needs per-molecule: Half-Life + the two clearance tasks.
-    keep_tasks = {"Half_Life_Obach", "Clearance_Hepatocyte_AZ", "Clearance_Microsome_AZ"}
+    # Keep per-molecule predictions for ALL 6 tasks so the audit's Holm family stays at m=6.
+    keep_tasks = {spec.name for spec in CANONICAL_TASKS}
     for tier in TIERS:
         result["tiers"][tier] = {
             t: {str(s): preds[tier][s][t] for s in SEEDS} for t in keep_tasks

@@ -6,34 +6,33 @@
 
 ---
 
-## Headline Result
+## Headline Result — a controlled negative
 
-> Quantum-chemical reactivity descriptors improve **half-life prediction** by
-> **Δ = +0.136 Spearman** (95% CI 0.050–0.235), **p = 0.003**,
-> **Holm-adjusted p = 0.009** across 2,477 TDC molecules and 5 scaffold seeds.
+> We built a reproducible hybrid quantum-classical pipeline for six coupled
+> ADMET endpoints and tested rigorously whether the quantum components earn
+> their place. **They do not, on this data and at this sample size.**
+> Matched controls remove both the QRC gain (random-width reservoir) and the
+> quantum-chemical descriptor gain (matched target preprocessing).
 
-Verified in one command, from committed artifacts, without retraining:
+This repository previously claimed a significant Half-Life improvement
+(Δ +0.136, Holm p = 0.009). **That claim is withdrawn** — it was an artifact of
+comparing arms trained on differently transformed regression targets.
+See [`05_leader_integration/FINAL_FINDINGS.md`](05_leader_integration/FINAL_FINDINGS.md).
 
-```bash
-python 05_leader_integration/verify_headline_claim.py
-```
+### Fair comparison (matched preprocessing, 5 seeds)
 
-Expect `VERDICT: ALL CHECKS PASSED`. The script re-derives the per-seed
-replication, the molecule-level bootstrap, and the Holm arithmetic, and exits
-non-zero if any assertion fails.
+| Task | Classical | + QC/SQD | Δ | sd(Δ) |
+| --- | ---: | ---: | ---: | ---: |
+| Half-Life | 0.451 | 0.448 | −0.004 | 0.026 |
+| CYP3A4 | 0.634 | 0.627 | −0.007 | 0.005 |
+| CYP2C9 | 0.339 | 0.359 | +0.020 | 0.023 |
+| CYP2D6 | 0.639 | 0.642 | +0.004 | 0.033 |
+| Clearance Hepatocyte | 0.495 | 0.511 | +0.016 | 0.026 |
+| Clearance Microsome | 0.523 | 0.512 | −0.012 | 0.025 |
 
-### What we do and do not claim
-
-| Claim | Status |
-| --- | --- |
-| Half-Life improves under Holm correction | **Supported** — 5/5 seeds positive, 3 individually significant |
-| CYP3A4 / CYP2C9 / CYP2D6 improve | **Directional only** (+0.037 / +0.051 / +0.024) — below minimum detectable effect at n≈134 |
-| Clearance endpoints improve | **Neutral** (+0.023 / −0.002, CIs span zero) |
-| QRC improves prediction | **Withdrawn** — random-width control (+0.0176) matches the quantum config (+0.0162) |
-| "Quantum advantage" in an inferential sense | **Not claimed** |
-
-Full statistical assessment: [`05_leader_integration/STATISTICAL_VALIDITY.md`](05_leader_integration/STATISTICAL_VALIDITY.md).
-QRC analysis: [`03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`](03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md).
+**No delta is a positive gain larger than its own seed-to-seed standard
+deviation.** (CYP3A4 shows a small negative shift, −0.007, sd 0.005, that does
+exceed its noise.)
 
 ---
 

@@ -892,26 +892,68 @@
         "ci_95_high": 0.059073823307550115,
         "p_value_molecule_bootstrap": 0.767,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.024977582258112318,
+        "mde_paired_difference_80pct_power": 0.0699768252385282,
         "significant_ci_excludes_zero": false
+      },
+      "CYP3A4_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 134,
+        "observed_delta_seedavg": 0.06742216117216115,
+        "delta_mean": 0.06744884163194005,
+        "ci_95_low": 0.008276551005017316,
+        "ci_95_high": 0.12816190122111168,
+        "p_value_molecule_bootstrap": 0.02,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.030819571127075607,
+        "mde_paired_difference_80pct_power": 0.08634365489819626,
+        "significant_ci_excludes_zero": true
+      },
+      "CYP2D6_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 134,
+        "observed_delta_seedavg": 0.08581528029693819,
+        "delta_mean": 0.08139138123752646,
+        "ci_95_low": 0.013590413752737044,
+        "ci_95_high": 0.15717365042049905,
+        "p_value_molecule_bootstrap": 0.014,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.03644135035730749,
+        "mde_paired_difference_80pct_power": 0.10209354848910841,
+        "significant_ci_excludes_zero": true
       },
       "Half_Life_Obach": {
         "n_distinct_molecules": 134,
         "observed_delta_seedavg": 0.13618343671240155,
-        "delta_mean": 0.13569688464839094,
-        "ci_95_low": 0.049916068265631997,
-        "ci_95_high": 0.23478904067845846,
-        "p_value_molecule_bootstrap": 0.003,
+        "delta_mean": 0.13591320471138352,
+        "ci_95_low": 0.049150288067489424,
+        "ci_95_high": 0.23403162043766348,
+        "p_value_molecule_bootstrap": 0.002,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.047829030939931065,
+        "mde_paired_difference_80pct_power": 0.13399710607797868,
         "significant_ci_excludes_zero": true
       },
       "Clearance_Microsome_AZ": {
         "n_distinct_molecules": 221,
         "observed_delta_seedavg": 0.022725290939043297,
-        "delta_mean": 0.022557400322285218,
-        "ci_95_low": -0.017550236041255298,
-        "ci_95_high": 0.06267557320333425,
-        "p_value_molecule_bootstrap": 0.288,
+        "delta_mean": 0.022879864017505892,
+        "ci_95_low": -0.016840128663068735,
+        "ci_95_high": 0.06655877562825215,
+        "p_value_molecule_bootstrap": 0.264,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.021183210521173414,
+        "mde_paired_difference_80pct_power": 0.059346569468294544,
+        "significant_ci_excludes_zero": false
+      },
+      "CYP2C9_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 135,
+        "observed_delta_seedavg": 0.055407320317917674,
+        "delta_mean": 0.05697032221415792,
+        "ci_95_low": -0.03772444068748847,
+        "ci_95_high": 0.15379048538295292,
+        "p_value_molecule_bootstrap": 0.226,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.04900872195233626,
+        "mde_paired_difference_80pct_power": 0.13730211098027378,
         "significant_ci_excludes_zero": false
       }
     },
@@ -919,31 +961,73 @@
       "Clearance_Hepatocyte_AZ": {
         "n_distinct_molecules": 203,
         "observed_delta_seedavg": -0.006170303981884784,
-        "delta_mean": -0.0060063904315340545,
-        "ci_95_low": -0.05294284262327595,
-        "ci_95_high": 0.04236128489780005,
-        "p_value_molecule_bootstrap": 0.787,
+        "delta_mean": -0.006250300478896515,
+        "ci_95_low": -0.05306711999605919,
+        "ci_95_high": 0.04111083353587477,
+        "p_value_molecule_bootstrap": 0.799,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.02424780398659576,
+        "mde_paired_difference_80pct_power": 0.06793228922054738,
         "significant_ci_excludes_zero": false
+      },
+      "CYP3A4_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 134,
+        "observed_delta_seedavg": 0.029075091575091472,
+        "delta_mean": 0.028613200517606956,
+        "ci_95_low": -0.02545214772188458,
+        "ci_95_high": 0.0848649085529805,
+        "p_value_molecule_bootstrap": 0.315,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.02800511630749577,
+        "mde_paired_difference_80pct_power": 0.07845871987861458,
+        "significant_ci_excludes_zero": false
+      },
+      "CYP2D6_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 134,
+        "observed_delta_seedavg": 0.07569302564975888,
+        "delta_mean": 0.07184269729598698,
+        "ci_95_low": 0.0037475570858485105,
+        "ci_95_high": 0.1472878484555124,
+        "p_value_molecule_bootstrap": 0.035,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.03725635637395719,
+        "mde_paired_difference_80pct_power": 0.10437685729802733,
+        "significant_ci_excludes_zero": true
       },
       "Half_Life_Obach": {
         "n_distinct_molecules": 134,
         "observed_delta_seedavg": 0.06898343563815032,
-        "delta_mean": 0.06844019965663105,
-        "ci_95_low": 0.013820590351898388,
-        "ci_95_high": 0.13045051931355822,
-        "p_value_molecule_bootstrap": 0.014,
+        "delta_mean": 0.0687675179856817,
+        "ci_95_low": 0.013102347618582116,
+        "ci_95_high": 0.1257958071350755,
+        "p_value_molecule_bootstrap": 0.016,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.028883008404232913,
+        "mde_paired_difference_80pct_power": 0.08091820939993156,
         "significant_ci_excludes_zero": true
       },
       "Clearance_Microsome_AZ": {
         "n_distinct_molecules": 221,
         "observed_delta_seedavg": 0.010154383843654968,
-        "delta_mean": 0.010171488963216724,
-        "ci_95_low": -0.032019085783131,
-        "ci_95_high": 0.052435626543112464,
-        "p_value_molecule_bootstrap": 0.617,
+        "delta_mean": 0.010269579308176607,
+        "ci_95_low": -0.03232505390205886,
+        "ci_95_high": 0.05215405622652321,
+        "p_value_molecule_bootstrap": 0.629,
         "n_boot": 2000,
+        "paired_bootstrap_se": 0.021727271420846513,
+        "mde_paired_difference_80pct_power": 0.060870802442571946,
+        "significant_ci_excludes_zero": false
+      },
+      "CYP2C9_Substrate_CarbonMangels": {
+        "n_distinct_molecules": 135,
+        "observed_delta_seedavg": 0.06297550813749797,
+        "delta_mean": 0.060928687890551704,
+        "ci_95_low": -0.03492200936990909,
+        "ci_95_high": 0.15905985543220164,
+        "p_value_molecule_bootstrap": 0.217,
+        "n_boot": 2000,
+        "paired_bootstrap_se": 0.049767692535398166,
+        "mde_paired_difference_80pct_power": 0.13942843174676262,
         "significant_ci_excludes_zero": false
       }
     }
@@ -952,17 +1036,38 @@
     "classical_plus_qc_sqd": {
       "holm": {
         "Half_Life_Obach": {
-          "p_raw": 0.003,
-          "rank": 3,
-          "holm_factor": 3,
-          "p_holm": 0.009000000000000001,
+          "p_raw": 0.002,
+          "rank": 6,
+          "holm_factor": 6,
+          "p_holm": 0.012,
           "reject_at_0.05": true
         },
+        "CYP2D6_Substrate_CarbonMangels": {
+          "p_raw": 0.014,
+          "rank": 5,
+          "holm_factor": 5,
+          "p_holm": 0.07,
+          "reject_at_0.05": false
+        },
+        "CYP3A4_Substrate_CarbonMangels": {
+          "p_raw": 0.02,
+          "rank": 4,
+          "holm_factor": 4,
+          "p_holm": 0.08,
+          "reject_at_0.05": false
+        },
+        "CYP2C9_Substrate_CarbonMangels": {
+          "p_raw": 0.226,
+          "rank": 3,
+          "holm_factor": 3,
+          "p_holm": 0.678,
+          "reject_at_0.05": false
+        },
         "Clearance_Microsome_AZ": {
-          "p_raw": 0.288,
+          "p_raw": 0.264,
           "rank": 2,
           "holm_factor": 2,
-          "p_holm": 0.576,
+          "p_holm": 0.678,
           "reject_at_0.05": false
         },
         "Clearance_Hepatocyte_AZ": {
@@ -975,28 +1080,52 @@
       },
       "benjamini_hochberg_q": {
         "Clearance_Hepatocyte_AZ": 0.767,
-        "Clearance_Microsome_AZ": 0.43199999999999994,
-        "Half_Life_Obach": 0.009000000000000001
+        "Clearance_Microsome_AZ": 0.3168,
+        "CYP2C9_Substrate_CarbonMangels": 0.3168,
+        "CYP3A4_Substrate_CarbonMangels": 0.04,
+        "CYP2D6_Substrate_CarbonMangels": 0.04,
+        "Half_Life_Obach": 0.012
       }
     },
     "classical_plus_qrc": {
       "holm": {
         "Half_Life_Obach": {
-          "p_raw": 0.014,
+          "p_raw": 0.016,
+          "rank": 6,
+          "holm_factor": 6,
+          "p_holm": 0.096,
+          "reject_at_0.05": false
+        },
+        "CYP2D6_Substrate_CarbonMangels": {
+          "p_raw": 0.035,
+          "rank": 5,
+          "holm_factor": 5,
+          "p_holm": 0.17500000000000002,
+          "reject_at_0.05": false
+        },
+        "CYP2C9_Substrate_CarbonMangels": {
+          "p_raw": 0.217,
+          "rank": 4,
+          "holm_factor": 4,
+          "p_holm": 0.868,
+          "reject_at_0.05": false
+        },
+        "CYP3A4_Substrate_CarbonMangels": {
+          "p_raw": 0.315,
           "rank": 3,
           "holm_factor": 3,
-          "p_holm": 0.042,
-          "reject_at_0.05": true
+          "p_holm": 0.9450000000000001,
+          "reject_at_0.05": false
         },
         "Clearance_Microsome_AZ": {
-          "p_raw": 0.617,
+          "p_raw": 0.629,
           "rank": 2,
           "holm_factor": 2,
           "p_holm": 1.0,
           "reject_at_0.05": false
         },
         "Clearance_Hepatocyte_AZ": {
-          "p_raw": 0.787,
+          "p_raw": 0.799,
           "rank": 1,
           "holm_factor": 1,
           "p_holm": 1.0,
@@ -1004,9 +1133,12 @@
         }
       },
       "benjamini_hochberg_q": {
-        "Clearance_Hepatocyte_AZ": 0.787,
-        "Clearance_Microsome_AZ": 0.787,
-        "Half_Life_Obach": 0.042
+        "Clearance_Hepatocyte_AZ": 0.799,
+        "Clearance_Microsome_AZ": 0.7548,
+        "CYP3A4_Substrate_CarbonMangels": 0.47250000000000003,
+        "CYP2C9_Substrate_CarbonMangels": 0.434,
+        "CYP2D6_Substrate_CarbonMangels": 0.10500000000000001,
+        "Half_Life_Obach": 0.096
       }
     }
   },
@@ -1022,9 +1154,12 @@
       "n_neg": 56,
       "prevalence": 0.582089552238806,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.142180089630129,
-      "mde_auprc": 0.1564562988959563,
-      "mde_spearman_fisher_z": 0.24000143655194406
+      "mde_auroc_single_vs_chance": 0.142180089630129,
+      "mde_auprc_single_vs_prevalence": 0.1564562988959563,
+      "mde_spearman_single_vs_zero": 0.24000143655194406,
+      "mde_auroc_difference_unpaired": 0.2010730110543507,
+      "mde_spearman_difference_unpaired": 0.33297011528726966,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
     },
     "CYP2C9_Substrate_CarbonMangels": {
       "metric": "auprc",
@@ -1036,9 +1171,12 @@
       "n_neg": 97,
       "prevalence": 0.2814814814814815,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.1553477627131609,
-      "mde_auprc": 0.2043882550578411,
-      "mde_spearman_fisher_z": 0.23912580619997328
+      "mde_auroc_single_vs_chance": 0.1553477627131609,
+      "mde_auprc_single_vs_prevalence": 0.2043882550578411,
+      "mde_spearman_single_vs_zero": 0.23912580619997328,
+      "mde_auroc_difference_unpaired": 0.21969491291326954,
+      "mde_spearman_difference_unpaired": 0.33180153217839825,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
     },
     "CYP2D6_Substrate_CarbonMangels": {
       "metric": "auprc",
@@ -1050,9 +1188,12 @@
       "n_neg": 91,
       "prevalence": 0.3208955223880597,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.15021910653156662,
-      "mde_auprc": 0.19944343027374664,
-      "mde_spearman_fisher_z": 0.24000143655194406
+      "mde_auroc_single_vs_chance": 0.15021910653156662,
+      "mde_auprc_single_vs_prevalence": 0.19944343027374664,
+      "mde_spearman_single_vs_zero": 0.24000143655194406,
+      "mde_auroc_difference_unpaired": 0.2124418977845103,
+      "mde_spearman_difference_unpaired": 0.33297011528726966,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
     },
     "Half_Life_Obach": {
       "metric": "spearman",
@@ -1064,9 +1205,12 @@
       "n_neg": 67,
       "prevalence": 0.5,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.14025078341326505,
-      "mde_auprc": 0.17113405470684975,
-      "mde_spearman_fisher_z": 0.24000143655194406
+      "mde_auroc_single_vs_chance": 0.14025078341326505,
+      "mde_auprc_single_vs_prevalence": 0.17113405470684975,
+      "mde_spearman_single_vs_zero": 0.24000143655194406,
+      "mde_auroc_difference_unpaired": 0.19834456003649098,
+      "mde_spearman_difference_unpaired": 0.33297011528726966,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
     },
     "Clearance_Hepatocyte_AZ": {
       "metric": "spearman",
@@ -1078,9 +1222,12 @@
       "n_neg": 102,
       "prevalence": 0.4975369458128079,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.11380662000231635,
-      "mde_auprc": 0.13938238298312378,
-      "mde_spearman_fisher_z": 0.19555057019310845
+      "mde_auroc_single_vs_chance": 0.11380662000231635,
+      "mde_auprc_single_vs_prevalence": 0.13938238298312378,
+      "mde_spearman_single_vs_zero": 0.19555057019310845,
+      "mde_auroc_difference_unpaired": 0.16094686549511694,
+      "mde_spearman_difference_unpaired": 0.2730517897684049,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
     },
     "Clearance_Microsome_AZ": {
       "metric": "spearman",
@@ -1092,9 +1239,78 @@
       "n_neg": 111,
       "prevalence": 0.497737556561086,
       "z_alpha_0.05_power_0.80": 2.8015852181129683,
-      "mde_auroc": 0.10905155671397379,
-      "mde_auprc": 0.1335589674984102,
-      "mde_spearman_fisher_z": 0.18750239558981996
+      "mde_auroc_single_vs_chance": 0.10905155671397379,
+      "mde_auprc_single_vs_prevalence": 0.1335589674984102,
+      "mde_spearman_single_vs_zero": 0.18750239558981996,
+      "mde_auroc_difference_unpaired": 0.1542221905028005,
+      "mde_spearman_difference_unpaired": 0.2620825040901872,
+      "note": "single-* = detect the metric value itself; *_difference_unpaired = detect a difference between two models assuming independent errors. A PAIRED design (same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for the empirically achieved paired resolution."
+    }
+  },
+  "macro_ci_audit": {
+    "classical_qw_mtl": {
+      "shipped_macro_ci_bounds": [
+        -0.003344403395942566,
+        0.043345967027375365
+      ],
+      "diagnosis": "mean of per-task CI bounds (evaluate_ablations.py lines 845-846), NOT a bootstrap distribution of the macro statistic; understates between-task heterogeneity.",
+      "mean_of_low_bounds": -0.003344403395942566,
+      "mean_of_high_bounds": 0.043345967027375365,
+      "across_task_t_ci_95": [
+        -0.016684631079519164,
+        0.05652947433810357
+      ],
+      "across_task_mean_delta": 0.0199224216292922,
+      "across_task_sd": 0.03488260862994866,
+      "spans_zero_across_task": true
+    },
+    "classical_plus_qc_sqd": {
+      "shipped_macro_ci_bounds": [
+        -0.0187781020754911,
+        0.06513587739432669
+      ],
+      "diagnosis": "mean of per-task CI bounds (evaluate_ablations.py lines 845-846), NOT a bootstrap distribution of the macro statistic; understates between-task heterogeneity.",
+      "mean_of_low_bounds": -0.0187781020754911,
+      "mean_of_high_bounds": 0.06513587739432669,
+      "across_task_t_ci_95": [
+        -0.022953091402859203,
+        0.0702276681555782
+      ],
+      "across_task_mean_delta": 0.023637288376359495,
+      "across_task_sd": 0.04439565229920772,
+      "spans_zero_across_task": true
+    },
+    "classical_plus_qrc": {
+      "shipped_macro_ci_bounds": [
+        -0.034930292897655764,
+        0.04004897116131701
+      ],
+      "diagnosis": "mean of per-task CI bounds (evaluate_ablations.py lines 845-846), NOT a bootstrap distribution of the macro statistic; understates between-task heterogeneity.",
+      "mean_of_low_bounds": -0.034930292897655764,
+      "mean_of_high_bounds": 0.04004897116131701,
+      "across_task_t_ci_95": [
+        -0.031691909134408815,
+        0.0358982338192823
+      ],
+      "across_task_mean_delta": 0.0021031623424367465,
+      "across_task_sd": 0.03220309106349311,
+      "spans_zero_across_task": true
+    },
+    "cytoq_mtl_full": {
+      "shipped_macro_ci_bounds": [
+        -0.010195523812840659,
+        0.04850477264335717
+      ],
+      "diagnosis": "mean of per-task CI bounds (evaluate_ablations.py lines 845-846), NOT a bootstrap distribution of the macro statistic; understates between-task heterogeneity.",
+      "mean_of_low_bounds": -0.010195523812840659,
+      "mean_of_high_bounds": 0.04850477264335717,
+      "across_task_t_ci_95": [
+        -0.020343731668833867,
+        0.05832976096575872
+      ],
+      "across_task_mean_delta": 0.018993014648462425,
+      "across_task_sd": 0.03748371488621749,
+      "spans_zero_across_task": true
     }
   },
   "comparator_audit": {
@@ -1147,6 +1363,48 @@
       "baseline_uses_log1p": true
     }
   },
+  "fair_comparator_probe": {
+    "protocol": "Same LightGBM (300 trees / 31 leaves), log1p targets for regression, StandardScaler on QC features, zero-filled by qc_mask; classical-only vs classical + QC/SQD, 5 seeds, same scaffold splits.",
+    "per_task": {
+      "CYP3A4_Substrate_CarbonMangels": {
+        "classical": 0.6339514652014652,
+        "plus_qc": 0.6265109890109889,
+        "delta": -0.007440476190476275,
+        "sd_delta": 0.005407972440942187
+      },
+      "CYP2C9_Substrate_CarbonMangels": {
+        "classical": 0.3388983751831972,
+        "plus_qc": 0.35903515114050966,
+        "delta": 0.020136775957312447,
+        "sd_delta": 0.022583561990999063
+      },
+      "CYP2D6_Substrate_CarbonMangels": {
+        "classical": 0.6387118590516783,
+        "plus_qc": 0.6422526098090745,
+        "delta": 0.0035407507573962382,
+        "sd_delta": 0.03265187572857227
+      },
+      "Half_Life_Obach": {
+        "classical": 0.45127667904641733,
+        "plus_qc": 0.44762533306576724,
+        "delta": -0.003651345980650089,
+        "sd_delta": 0.02601528593610692
+      },
+      "Clearance_Hepatocyte_AZ": {
+        "classical": 0.49517293963062914,
+        "plus_qc": 0.5111764301172086,
+        "delta": 0.016003490486579453,
+        "sd_delta": 0.026406502778154636
+      },
+      "Clearance_Microsome_AZ": {
+        "classical": 0.5234458751161721,
+        "plus_qc": 0.511567364590447,
+        "delta": -0.011878510525725083,
+        "sd_delta": 0.025132633891013317
+      }
+    },
+    "note": "If the QC/SQD delta here is near zero, the ablation's Half-Life gain is a property of its z-scored anchor, not of the quantum features."
+  },
   "verdict": {
     "classical_qw_mtl": {
       "tasks_significant_shipped_pooled_holm": [
@@ -1170,9 +1428,7 @@
         "Half_Life_Obach"
       ],
       "tasks_significant_seed_ttest_holm": [],
-      "tasks_significant_corrected_molecule_holm": [
-        "Half_Life_Obach"
-      ]
+      "tasks_significant_corrected_molecule_holm": []
     },
     "cytoq_mtl_full": {
       "tasks_significant_shipped_pooled_holm": [

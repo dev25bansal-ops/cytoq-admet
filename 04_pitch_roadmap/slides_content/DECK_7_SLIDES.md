@@ -11,13 +11,19 @@
 ### Headline
 **CytoQ-ADMET:** Quantum-Chemical Reactivity Descriptors Improve Half-Life Prediction in Small-Data CYP450 Metabolism
 
-### Measured Result (the one claim that survives correction)
-> Quantum-chemical reactivity descriptors improve **half-life prediction** by
-> **Δ = +0.136 Spearman** (95% CI 0.050–0.235), **p = 0.003**,
-> **Holm-adjusted p = 0.009** across 2,477 TDC molecules and 5 scaffold seeds.
+### Headline: a rigorously-tested negative result
 
-Directionally positive on all three CYP substrates and both clearance endpoints,
-but those are underpowered at this sample size (see Slide 4).
+> We built a reproducible hybrid quantum-classical pipeline for six coupled
+> ADMET endpoints and tested whether its quantum components earn their place.
+> **They do not** — matched controls remove both gains we initially measured.
+
+| Control | Quantum arm | Matched classical control | Verdict |
+| --- | ---: | ---: | --- |
+| Random-width reservoir | +0.0162 | **+0.0176** | QRC gain is dimensionality, not quantum |
+| Matched target preprocessing | +0.106 | **−0.004** | Reactivity-descriptor gain was a transform artifact |
+
+No endpoint's quantum delta exceeds its own seed-to-seed variance. Full analysis:
+`05_leader_integration/FINAL_FINDINGS.md`.
 
 ### The Excelsior Labs Problem
 - **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
@@ -73,29 +79,30 @@ but those are underpowered at this sample size (see Slide 4).
 - CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (`CL_int`) and half-life (`t_1/2`).
 - Jointly training the 3 CYP substrate tasks with `Half_Life_Obach`, `Clearance_Hepatocyte_AZ`, and `Clearance_Microsome_AZ` turns isolated alerts into a unified **metabolic stability decision surface** for Excelsior Labs chemists.
 
-### Measured Effect of Adding Quantum-Chemical Reactivity Features
-*5 scaffold seeds · 2,477 TDC molecules · molecule-level paired bootstrap*
+### Fair Comparison: Quantum-Chemical Features vs Matched Classical Baseline
+*matched target preprocessing · 5 seeds · molecule-aligned*
 
-| TDC ADMET Task | N | Metric | Classical Anchor | + QC/SQD | Δ | Holm p | Verdict |
-| :--- | :---: | :--- | ---: | ---: | ---: | ---: | :--- |
-| `Half_Life_Obach` | 667 | `spearman` | 0.163 | **0.268** | **+0.136** | **0.009** | **significant** |
-| `CYP2C9_Substrate` | 666 | `auprc` | 0.368 | 0.419 | +0.051 | — | positive, underpowered |
-| `CYP3A4_Substrate` | 667 | `auroc` | 0.646 | 0.682 | +0.037 | — | positive, underpowered |
-| `CYP2D6_Substrate` | 664 | `auprc` | 0.673 | 0.697 | +0.024 | — | positive, underpowered |
-| `Clearance_Hepatocyte` | 1,020 | `spearman` | 0.509 | 0.507 | −0.002 | 0.77 | neutral |
-| `Clearance_Microsome` | 1,102 | `spearman` | 0.559 | 0.582 | +0.023 | 0.29 | neutral |
+| TDC ADMET Task | Metric | Classical | + QC/SQD | Δ | sd(Δ) | Effect? |
+| --- | --- | ---: | ---: | ---: | ---: | :--- |
+| `Half_Life_Obach` | spearman | 0.451 | 0.448 | −0.004 | 0.026 | no |
+| `CYP3A4_Substrate` | auroc | 0.634 | 0.627 | −0.007 | 0.005 | no |
+| `CYP2C9_Substrate` | auprc | 0.339 | 0.359 | +0.020 | 0.023 | no |
+| `CYP2D6_Substrate` | auprc | 0.639 | 0.642 | +0.004 | 0.033 | no |
+| `Clearance_Hepatocyte` | spearman | 0.495 | 0.511 | +0.016 | 0.026 | no |
+| `Clearance_Microsome` | spearman | 0.523 | 0.512 | −0.012 | 0.025 | no |
 
-**Read this honestly:** four endpoints move in the positive direction, one is
-significant after correction, none regress. The three CYP substrates and both
-clearance tasks are **below the minimum detectable effect** at this sample size
-(0.19–0.24), so their non-significance indicates insufficient power, not absence
-of effect.
+**No delta is a gain larger than its own seed-to-seed standard deviation**
+(CYP3A4 shifts −0.007, sd 0.005 — a small regression). At n≈134 the
+minimum detectable Spearman shift is 0.24 — larger than any effect observed.
 
-> **Note on absolute levels:** our anchors are trained on scaffold splits with
-> 5 seeds and modest hyperparameter search. External TDC leaderboard numbers
-> (e.g. CFA 0.576 on Half-Life) use different protocols and are **not directly
-> comparable**. We report our own anchor → +QC/SQD delta, which is the
-> controlled comparison.
+### Why the earlier positive number was wrong
+- The ablation compared arms trained on **differently transformed targets**
+  (`log1p` in the classical baseline, raw/z-scored in the quantum tier). On an
+  identical pipeline that transform alone moves Half-Life Spearman 0.244 → 0.479.
+- `classical_qw_mtl` — the same neural head with **no quantum features** —
+  captured +0.089 of the originally reported +0.106.
+- The five "seeds" shared one held-out test set (identical hash), so they were
+  not independent replications.
 
 ### Ablation Ladder
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.

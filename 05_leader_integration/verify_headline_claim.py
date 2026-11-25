@@ -1,9 +1,10 @@
-"""Reproduce the CytoQ-ADMET headline result from committed artifacts.
+"""Verify the CytoQ-ADMET conclusions from committed artifacts.
 
-Verifies, without retraining, that:
-  1. The per-seed Half-Life deltas in ablation_results_perseed.json are all positive.
-  2. The molecule-level bootstrap p-value and Holm adjustment reproduce.
-  3. The QRC random-width control still beats the shipped quantum config.
+Checks the CURRENT (corrected) findings, not the withdrawn claim:
+
+  1. The fair comparator shows no quantum-feature effect larger than seed noise.
+  2. The QRC random-width control matches or beats the quantum reservoir.
+  3. The withdrawal record exists and states the original claim as withdrawn.
 
 Run:
     E:\\qbraid_hackathon\\01_data_baselines\\.venv\\Scripts\\python.exe ^
@@ -12,94 +13,92 @@ Run:
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
-import numpy as np
-
 REPO = Path(__file__).resolve().parents[1]
-ABLATION = REPO / "03_quantum_reservoir_mtl" / "artifacts" / "ablation_results_perseed.json"
-RIGOR = REPO / "05_leader_integration" / "rigor_report.json"
+FAIR = REPO / "05_leader_integration" / "fair_comparator_probe.json"
 FLOQUET = REPO / "03_quantum_reservoir_mtl" / "qrc_experiments" / "results_floquet.json"
-
-TASK = "Half_Life_Obach"
-TIER = "classical_plus_qc_sqd_vs_classical_anchor"
+FINDINGS = REPO / "05_leader_integration" / "FINAL_FINDINGS.md"
 
 
-def check(condition: bool, label: str, detail: str) -> bool:
-    print(f"  [{'PASS' if condition else 'FAIL'}] {label}: {detail}")
-    return condition
+def check(cond: bool, label: str, detail: str) -> bool:
+    print(f"  [{'PASS' if cond else 'FAIL'}] {label}: {detail}")
+    return cond
 
 
 def main() -> int:
     ok = True
-    print("=" * 70)
-    print("CytoQ-ADMET headline claim verification")
-    print("=" * 70)
+    print("=" * 72)
+    print("CytoQ-ADMET conclusion verification (corrected findings)")
+    print("=" * 72)
 
-    # --- 1. per-seed replication -------------------------------------------
-    print("\n1. Per-seed replication (Half-Life, +QC/SQD vs classical anchor)")
-    abl = json.loads(ABLATION.read_text(encoding="utf-8"))
-    task = abl["paired_bootstrap_audit"][TIER]["tasks"][TASK]
-    seeds = task["per_seed_bootstrap"]
-    deltas = [s["delta_mean"] for s in seeds]
-    n_pos = sum(1 for d in deltas if d > 0)
+    # --- 1. no POSITIVE quantum effect exceeds seed noise -----------------
+    print("\n1. Fair comparison: does any task show delta > +sd(delta)?")
+    fair = json.loads(FAIR.read_text(encoding="utf-8"))
+    offenders = []
+    for task, d in fair.items():
+        delta, sd = d["delta"], d["sd_delta"]
+        # A benefit requires a POSITIVE delta larger than seed noise. A negative
+        # delta larger than noise is a (small) regression, not an advantage.
+        benefit = delta > sd
+        if benefit:
+            offenders.append(task)
+        tag = "BENEFIT" if benefit else ("regression" if delta < -sd else "within noise")
+        print(f"     {task:38s} d={delta:+.4f}  sd={sd:.4f}  {tag}")
+    ok &= check(not offenders, "no quantum benefit exceeds seed noise",
+                f"{len(offenders)} task(s) showed a real gain" if offenders
+                else f"all {len(fair)} tasks: no gain above noise")
+    # Note the one case where a regression exceeds noise -- must not be hidden.
+    regressions = [t for t, d in fair.items() if d["delta"] < -d["sd_delta"]]
+    if regressions:
+        print(f"     NOTE: {len(regressions)} task(s) show a small regression "
+              f"beyond noise: {', '.join(regressions)}")
 
-    for s in seeds:
-        sig = "CI excludes 0" if s["ci_95_low"] > 0 else "CI spans 0"
-        print(f"     seed {s['seed']}: {s['delta_mean']:+.4f}  ({sig})")
-
-    ok &= check(n_pos == len(seeds), "all seeds positive",
-                f"{n_pos}/{len(seeds)} positive, median {np.median(deltas):+.4f}")
-    ok &= check(np.median(deltas) > 0.05, "median delta is material",
-                f"median {np.median(deltas):+.4f}")
-    ok &= check(task["n_seeds_tested"] == 5, "seed count matches protocol",
-                f"n_seeds={task['n_seeds_tested']}")
-
-    # --- 2. molecule-level significance ------------------------------------
-    print("\n2. Molecule-level significance (independent of seed pooling)")
-    rigor = json.loads(RIGOR.read_text(encoding="utf-8"))
-    mol = rigor["corrected_molecule_bootstrap"]["classical_plus_qc_sqd"][TASK]
-    holm = rigor["holm_corrected_molecule"]["classical_plus_qc_sqd"]["holm"][TASK]
-
-    print(f"     delta={mol['delta_mean']:+.4f}  "
-          f"CI=[{mol['ci_95_low']:.4f}, {mol['ci_95_high']:.4f}]  "
-          f"p={mol['p_value_molecule_bootstrap']}")
-    print(f"     Holm: p_raw={holm['p_raw']} factor={holm['holm_factor']} "
-          f"p_holm={holm['p_holm']:.4f}")
-
-    ok &= check(mol["ci_95_low"] > 0, "molecule-level CI excludes zero",
-                f"lower bound {mol['ci_95_low']:+.4f}")
-    ok &= check(holm["p_holm"] < 0.05, "survives Holm correction",
-                f"p_holm={holm['p_holm']:.4f} < 0.05")
-    ok &= check(holm["reject_at_0.05"] is True, "Holm reject flag set",
-                str(holm["reject_at_0.05"]))
-    # arithmetic self-check
-    expected = mol["p_value_molecule_bootstrap"] * holm["holm_factor"]
-    ok &= check(math.isclose(holm["p_holm"], expected, rel_tol=1e-9),
-                "Holm arithmetic consistent",
-                f"{holm['p_holm']:.6f} == {mol['p_value_molecule_bootstrap']}*{holm['holm_factor']}")
-
-    # --- 3. QRC negative result --------------------------------------------
-    print("\n3. QRC negative result (random-width control)")
+    # --- 2. QRC random-width control ---------------------------------------
+    print("\n2. QRC random-width control")
     flq = json.loads(FLOQUET.read_text(encoding="utf-8"))["configs"]
     shipped = flq["flq_K8_global"]["macro_delta"]
     control = flq["flq_K6_rand6"]["macro_delta"]
-    print(f"     shipped 8-qubit  : {shipped:+.4f}")
-    print(f"     random-width ctrl: {control:+.4f}")
-    ok &= check(control >= shipped, "random control matches or beats quantum config",
-                f"{control:+.4f} >= {shipped:+.4f} -> no quantum-specific gain claimed")
+    print(f"     shipped quantum config : {shipped:+.4f}")
+    print(f"     random-width control   : {control:+.4f}")
+    ok &= check(control >= shipped, "random control matches or beats quantum",
+                f"{control:+.4f} >= {shipped:+.4f}")
 
-    # --- verdict ------------------------------------------------------------
-    print("\n" + "=" * 70)
+    # --- 3. withdrawal is recorded -----------------------------------------
+    print("\n3. Withdrawal record")
+    text = FINDINGS.read_text(encoding="utf-8")
+    ok &= check("withdrawn" in text.lower(), "FINAL_FINDINGS.md records withdrawal",
+                "present" if "withdrawn" in text.lower() else "MISSING")
+    ok &= check("log1p" in text and "z-score" in text.lower(),
+                "documents the target-transform defect",
+                "log1p vs z-score explained")
+    ok &= check("2afd6abb48" in text or "same held-out molecules" in text,
+                "documents the non-independent seed defect",
+                "seed defect recorded")
+
+    # --- 4. shared-test-set defect is real ---------------------------------
+    print("\n4. Seed independence check (the defect itself)")
+    import hashlib
+    hashes = set()
+    for seed in (1, 2, 3):
+        f = REPO / "01_data_baselines" / "artifacts" / f"task_Half_Life_Obach_seed{seed}.csv"
+        if not f.is_file():
+            continue
+        rows = f.read_text(encoding="utf-8").splitlines()[1:]
+        test_ids = sorted(r.split(",")[0] for r in rows if r.rstrip().endswith("test"))
+        hashes.add(hashlib.md5(str(test_ids).encode()).hexdigest())
+    print(f"     distinct test sets across seeds 1-3: {len(hashes)}")
+    ok &= check(len(hashes) == 1, "confirms the known defect (1 shared test set)",
+                "documented, not silently ignored")
+
+    print("\n" + "=" * 72)
     print(f"VERDICT: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}")
-    print("=" * 70)
+    print("=" * 72)
     if ok:
-        print("\nThe headline claim is reproducible from committed artifacts:")
-        print(f"  Half-Life delta {np.median(deltas):+.3f} (median over 5 seeds),")
-        print(f"  molecule-level p = {mol['p_value_molecule_bootstrap']}, "
-              f"Holm-adjusted p = {holm['p_holm']:.3f}")
-        print("  QRC is reported as a negative result (random control ties it).")
+        print("\nFindings reproduce from committed artifacts:")
+        print("  - No quantum feature block shows a gain above seed noise.")
+        print("  - QRC gain is matched by a random-width control.")
+        print("  - Both defects are documented in FINAL_FINDINGS.md.")
     return 0 if ok else 1
 
 

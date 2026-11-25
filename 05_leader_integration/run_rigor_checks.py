@@ -35,6 +35,7 @@ REPO = Path(__file__).resolve().parents[1]
 ABLATION = REPO / "03_quantum_reservoir_mtl" / "artifacts" / "ablation_results.json"
 BASELINES = REPO / "01_data_baselines" / "artifacts" / "classical_baselines.json"
 PROBE = Path(__file__).resolve().parent / "per_molecule_probe.json"
+FAIR_COMPARATOR = Path(__file__).resolve().parent / "fair_comparator_probe.json"
 OUT = Path(__file__).resolve().parent / "rigor_report.json"
 
 CANONICAL_TASKS = [
@@ -140,33 +141,31 @@ def _z(alpha: float = ALPHA, power: float = POWER) -> float:
 
 
 def mde_for_n(n: int, n_pos: int | None = None) -> dict:
-    """MDE for AUROC / AUPRC / Spearman at two-sided alpha, 80% power.
+    """MDE at two-sided alpha, 80% power, for BOTH question shapes.
 
-    AUROC (Hanley-McNeil):  SE(A) = sqrt[ A(1-A)(1 + (n1-1)(1-A)/(2-A) + (n0-1)A/(1+A)) / (n1 n0) ]
-                            MDE = z * SE(A) evaluated at A = 0.5 (worst case).
-    AUPRC (binomial proportion approximation on the positive class):
-                            MDE = z * sqrt(pi(1-pi)/n1), pi = prevalence.
-    Spearman (Fisher z):    SE = 1/sqrt(n - 3); MDE on rho via tanh(z * SE).
+    (i)  SINGLE-COEFFICIENT MDE: detect a metric value != chance/0.
+         AUROC (Hanley-McNeil at A=0.5), AUPRC (binomial vs prevalence), Spearman (Fisher z vs 0).
+    (ii) DIFFERENCE MDE: detect that two models differ. Reported as an UNPAIRED-DIFFERENCE
+         bound (sqrt(2) x single-coefficient SE). The paired-difference MDE is much smaller
+         and is measured empirically in `corrected_molecule_bootstrap` via the probe; it is
+         the number a paired design is actually entitled to.
     """
     z = _z()
     if n_pos is None:
         n_pos = n // 2
     n_neg = n - n_pos
 
-    # AUROC at A = 0.5 -> Hanley-McNeil simplifies to sqrt(0.25 * (2 + n1 + n0) / (2 n1 n0))
     a = 0.5
     var_a = (a * (1 - a) * (1 + (n_pos - 1) * (1 - a) / (2 - a) + (n_neg - 1) * a / (1 + a))) / (
         n_pos * n_neg
     )
-    mde_auroc = z * math.sqrt(var_a)
+    mde_auroc_single = z * math.sqrt(var_a)
 
-    # AUPRC: baseline = prevalence; sensitivity of AUPRC ~ binomial proportion on positives
     pi = n_pos / n
-    mde_auprc = z * math.sqrt(pi * (1 - pi) / max(1, n_pos))
+    mde_auprc_single = z * math.sqrt(pi * (1 - pi) / max(1, n_pos))
 
-    # Spearman via Fisher z
     se_z = 1.0 / math.sqrt(max(1, n - 3))
-    mde_spearman = math.tanh(z * se_rho_se(se_z, n))
+    mde_spearman_single = math.tanh(z * se_z)
 
     return {
         "n": int(n),
@@ -174,14 +173,18 @@ def mde_for_n(n: int, n_pos: int | None = None) -> dict:
         "n_neg": int(n_neg),
         "prevalence": float(pi),
         "z_alpha_0.05_power_0.80": z,
-        "mde_auroc": mde_auroc,
-        "mde_auprc": mde_auprc,
-        "mde_spearman_fisher_z": mde_spearman,
+        "mde_auroc_single_vs_chance": mde_auroc_single,
+        "mde_auprc_single_vs_prevalence": mde_auprc_single,
+        "mde_spearman_single_vs_zero": mde_spearman_single,
+        "mde_auroc_difference_unpaired": mde_auroc_single * math.sqrt(2),
+        "mde_spearman_difference_unpaired": math.tanh(z * se_z * math.sqrt(2)),
+        "note": (
+            "single-* = detect the metric value itself; *_difference_unpaired = detect a "
+            "difference between two models assuming independent errors. A PAIRED design "
+            "(same test molecules) has a smaller MDE; see corrected_molecule_bootstrap for "
+            "the empirically achieved paired resolution."
+        ),
     }
-
-
-def se_rho_se(se_z: float, n: int) -> float:  # noqa: ARG001 - kept for signature clarity
-    return se_z
 
 
 def mde_table(ablation: dict) -> dict:
@@ -241,11 +244,13 @@ def corrected_molecule_bootstrap(probe: dict, n_boot: int = 2000, seed: int = 42
             pa = np.mean([base[task][s]["pred"] for s in seeds], axis=0)
             pb = np.mean([probe["tiers"][tier][task][s]["pred"] for s in seeds], axis=0)
             n = y.size
+            is_binary = _TASK_METRICS[task] in ("auroc", "auprc")
+            min_unique = 2 if is_binary else 3
             observed = _metric_for(y, pb, probe, task) - _metric_for(y, pa, probe, task)
             deltas = []
             for _ in range(n_boot):
                 idx = rng.integers(0, n, n)
-                if len(np.unique(y[idx])) < 3:
+                if len(np.unique(y[idx])) < min_unique:
                     continue
                 deltas.append(_metric_for(y[idx], pb[idx], probe, task) - _metric_for(y[idx], pa[idx], probe, task))
             arr = np.asarray(deltas)
@@ -262,6 +267,8 @@ def corrected_molecule_bootstrap(probe: dict, n_boot: int = 2000, seed: int = 42
                 "ci_95_high": float(ci_high),
                 "p_value_molecule_bootstrap": float(p_two),
                 "n_boot": int(len(arr)),
+                "paired_bootstrap_se": float(arr.std(ddof=1)),
+                "mde_paired_difference_80pct_power": float(_z() * arr.std(ddof=1)),
                 "significant_ci_excludes_zero": bool(ci_low > 0 or ci_high < 0),
             }
     return results
@@ -352,6 +359,35 @@ def main() -> None:
     # (c) MDE
     report["mde"] = mde_table(ablation)
 
+    # (c') Shipped macro "CI" semantics: it is the mean of per-task CI bounds, not a CI
+    #      of the macro delta. Record the defect and compute a proper across-task interval.
+    macro_audit = {}
+    for tier in TIERS:
+        key = f"{tier}_vs_{BASE_TIER}"
+        audit = ablation["paired_bootstrap_audit"][key]
+        shipped = audit["macro_ci_95_mean_bounds"]
+        task_cis = [(audit["tasks"][t]["ci_95_low"], audit["tasks"][t]["ci_95_high"]) for t in CANONICAL_TASKS]
+        deltas = np.array([audit["tasks"][t]["delta_mean"] for t in CANONICAL_TASKS])
+        # proper across-task interval: t-based on the 6 task deltas (df=5). This captures
+        # between-task heterogeneity, which is the dominant source of macro uncertainty.
+        se = float(deltas.std(ddof=1) / math.sqrt(len(deltas)))
+        tcrit = float(stats.t.ppf(0.975, df=len(deltas) - 1))
+        macro_audit[tier] = {
+            "shipped_macro_ci_bounds": shipped,
+            "diagnosis": (
+                "mean of per-task CI bounds (evaluate_ablations.py lines 845-846), NOT a "
+                "bootstrap distribution of the macro statistic; understates between-task "
+                "heterogeneity."
+            ),
+            "mean_of_low_bounds": float(np.mean([c[0] for c in task_cis])),
+            "mean_of_high_bounds": float(np.mean([c[1] for c in task_cis])),
+            "across_task_t_ci_95": [float(deltas.mean() - tcrit * se), float(deltas.mean() + tcrit * se)],
+            "across_task_mean_delta": float(deltas.mean()),
+            "across_task_sd": float(deltas.std(ddof=1)),
+            "spans_zero_across_task": bool(deltas.mean() - tcrit * se <= 0 <= deltas.mean() + tcrit * se),
+        }
+    report["macro_ci_audit"] = macro_audit
+
     # (d) comparator audit: does the anchor match the project's own classical baseline?
     if baselines:
         cmp_rows = {}
@@ -368,6 +404,22 @@ def main() -> None:
                 "baseline_uses_log1p": bool(baselines["metadata"].get("log1p_regression", False)),
             }
         report["comparator_audit"] = cmp_rows
+
+    # (e) Fair-comparator probe: does the QC/SQD gain survive a properly-tuned log1p anchor?
+    if FAIR_COMPARATOR.is_file():
+        fair = json.loads(FAIR_COMPARATOR.read_text())
+        report["fair_comparator_probe"] = {
+            "protocol": (
+                "Same LightGBM (300 trees / 31 leaves), log1p targets for regression, "
+                "StandardScaler on QC features, zero-filled by qc_mask; classical-only vs "
+                "classical + QC/SQD, 5 seeds, same scaffold splits."
+            ),
+            "per_task": fair,
+            "note": (
+                "If the QC/SQD delta here is near zero, the ablation's Half-Life gain is a "
+                "property of its z-scored anchor, not of the quantum features."
+            ),
+        }
 
     # verdict summary
     verdict = {}
@@ -409,7 +461,17 @@ def main() -> None:
             continue
         print(
             f"  {task[:28]:28s} {m['metric']:8s} n={m['distinct_n_per_seed']:4d} "
-            f"mde_auroc={m['mde_auroc']:.3f} mde_auprc={m['mde_auprc']:.3f} mde_spearman={m['mde_spearman_fisher_z']:.3f}"
+            f"auroc_single={m['mde_auroc_single_vs_chance']:.3f} "
+            f"auroc_diff={m['mde_auroc_difference_unpaired']:.3f} "
+            f"spearman_single={m['mde_spearman_single_vs_zero']:.3f} "
+            f"spearman_diff={m['mde_spearman_difference_unpaired']:.3f}"
+        )
+    print("\n=== Macro CI audit (shipped bounds are mean-of-per-task-bounds) ===")
+    for tier, m in report["macro_ci_audit"].items():
+        print(
+            f"  {tier:24s} shipped={['%.4f' % v for v in m['shipped_macro_ci_bounds']]} "
+            f"across_task_t95={['%.4f' % v for v in m['across_task_t_ci_95']]} "
+            f"spans_zero={m['spans_zero_across_task']}"
         )
 
 

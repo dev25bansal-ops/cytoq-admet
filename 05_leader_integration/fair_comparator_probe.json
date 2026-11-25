@@ -1,0 +1,38 @@
+{
+ "CYP3A4_Substrate_CarbonMangels": {
+  "classical": 0.6339514652014652,
+  "plus_qc": 0.6265109890109889,
+  "delta": -0.007440476190476275,
+  "sd_delta": 0.005407972440942187
+ },
+ "CYP2C9_Substrate_CarbonMangels": {
+  "classical": 0.3388983751831972,
+  "plus_qc": 0.35903515114050966,
+  "delta": 0.020136775957312447,
+  "sd_delta": 0.022583561990999063
+ },
+ "CYP2D6_Substrate_CarbonMangels": {
+  "classical": 0.6387118590516783,
+  "plus_qc": 0.6422526098090745,
+  "delta": 0.0035407507573962382,
+  "sd_delta": 0.03265187572857227
+ },
+ "Half_Life_Obach": {
+  "classical": 0.45127667904641733,
+  "plus_qc": 0.44762533306576724,
+  "delta": -0.003651345980650089,
+  "sd_delta": 0.02601528593610692
+ },
+ "Clearance_Hepatocyte_AZ": {
+  "classical": 0.49517293963062914,
+  "plus_qc": 0.5111764301172086,
+  "delta": 0.016003490486579453,
+  "sd_delta": 0.026406502778154636
+ },
+ "Clearance_Microsome_AZ": {
+  "classical": 0.5234458751161721,
+  "plus_qc": 0.511567364590447,
+  "delta": -0.011878510525725083,
+  "sd_delta": 0.025132633891013317
+ }
+}
