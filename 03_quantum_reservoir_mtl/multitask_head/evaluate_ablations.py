@@ -796,6 +796,47 @@ def run_ablation_suite(
                 if np.isfinite(tier_seed_scores[tier][s][spec.name]) and np.isfinite(tier_seed_scores[base_tier][s][spec.name])
             ]
             pooled["seed_mean_delta"] = float(np.mean(seed_deltas)) if seed_deltas else 0.0
+
+            # Per-seed bootstrap. Pooling the 5 scaffold splits into one resample
+            # treats 5 correlated splits as one independent sample of 670 and
+            # makes CIs too narrow; run the bootstrap inside each seed, then
+            # report the distribution of per-seed effects.
+            per_seed = []
+            for s in seeds:
+                y_s = heldout_preds[base_tier][s][spec.name][0]
+                pb_s = heldout_preds[base_tier][s][spec.name][1]
+                pc_s = heldout_preds[tier][s][spec.name][1]
+                boot_s = paired_bootstrap_comparison(
+                    y_true=y_s, pred_base=pb_s, pred_cand=pc_s,
+                    task_spec=spec, n_bootstrap=n_bootstrap,
+                    seed=700 + TASK_INDEX[spec.name] + 1000 * int(s),
+                )
+                per_seed.append({
+                    "seed": int(s),
+                    "n_test": boot_s["n_test"],
+                    "delta_mean": boot_s["delta_mean"],
+                    "ci_95_low": boot_s["ci_95_low"],
+                    "ci_95_high": boot_s["ci_95_high"],
+                    "p_value": boot_s["p_value"],
+                    "significant_p05": bool(boot_s["ci_95_low"] > 0 or boot_s["ci_95_high"] < 0),
+                })
+            seed_delta_arr = np.asarray([d["delta_mean"] for d in per_seed], dtype=np.float64)
+            pooled["per_seed_bootstrap"] = per_seed
+            pooled["per_seed_delta_median"] = float(np.median(seed_delta_arr)) if seed_delta_arr.size else 0.0
+            pooled["per_seed_delta_spread"] = (
+                float(np.percentile(seed_delta_arr, 2.5)),
+                float(np.percentile(seed_delta_arr, 97.5)),
+            ) if seed_delta_arr.size >= 2 else (0.0, 0.0)
+            pooled["n_seeds_with_positive_delta"] = int(np.sum(seed_delta_arr > 0))
+            pooled["n_seeds_tested"] = int(seed_delta_arr.size)
+            # A claim is robust only if most seeds individually show the effect.
+            pooled["robust_across_seeds"] = bool(
+                seed_delta_arr.size >= 3 and np.sum(seed_delta_arr > 0) >= int(np.ceil(0.8 * seed_delta_arr.size))
+            )
+            pooled["pooling_note"] = (
+                "delta_mean/ci/p_value above POOL the 5 scaffold splits. "
+                "Use per_seed_bootstrap / robust_across_seeds for defensible inference."
+            )
             per_task_boot[spec.name] = pooled
             task_deltas_for_macro.append(pooled["delta_mean"])
 
