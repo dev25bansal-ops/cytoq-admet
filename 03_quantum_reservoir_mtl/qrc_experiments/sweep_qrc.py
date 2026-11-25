@@ -432,6 +432,7 @@ def run_sweep(
                 t0 = time.time()
                 cache_key = (cid.split("_obs")[0] if cfg.get("observables") else cid, seed)
                 # Precomputed blocks are shared; encoded blocks are per config id.
+                _obs = cfg.get("observables")
                 if cfg["kind"] == "precomputed":
                     ryd, flq, mi = precomp
                 elif cfg["family"] == "floquet":
@@ -440,6 +441,11 @@ def run_sweep(
                     else:
                         flq = build_floquet_block(cfg, seed, X_all, targets, splits)
                         block_cache[cache_key] = flq
+                    # The cache holds the FULL block. Observable subsetting must be
+                    # applied on every retrieval, not only on first construction --
+                    # otherwise _obsZ/_obsZZ/_obsCZZ all silently reuse 'all'.
+                    if _obs:
+                        flq = _subset_observables(flq, _obs, n_qubits=cfg["params"]["n_qubits"])
                     ryd, mi = None, None
                 else:
                     if cache_key in block_cache:
@@ -447,6 +453,8 @@ def run_sweep(
                     else:
                         ryd = build_rydberg_block(cfg, seed, X_all, targets, splits)
                         block_cache[cache_key] = ryd
+                    if _obs:
+                        ryd = _subset_observables(ryd, _obs, n_qubits=cfg["params"]["n_qubits"])
                     flq, mi = None, None
                 encode_s.append(time.time() - t0)
 

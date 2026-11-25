@@ -47,7 +47,7 @@ def main() -> None:
     )
     result: dict = {"seeds": list(SEEDS), "tiers": {}, "reported": {}, "per_seed_check": {}}
 
-    anchor_bundle = None
+    anchor_bundles: dict = {}
     for tier in TIERS:
         result["tiers"][tier] = {}
     preds: dict = {tier: {} for tier in TIERS}
@@ -63,10 +63,10 @@ def main() -> None:
                 targets,
                 train_mask=splits == "train",
                 valid_mask=splits == "valid",
-                precomputed_anchor=anchor_bundle,
+                precomputed_anchor=anchor_bundles.get(seed),
             )
-            if anchor_bundle is None:
-                anchor_bundle = model.get_anchor_bundle()
+            if seed not in anchor_bundles:
+                anchor_bundles[seed] = model.get_anchor_bundle()
             p_all = model.predict(ds.features)
             preds[tier][seed] = {}
             for t_idx, spec in enumerate(CANONICAL_TASKS):
