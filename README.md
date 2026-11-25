@@ -1,47 +1,119 @@
 # CytoQ-ADMET
 
-**Quantum-Enhanced Multi-Task Metabolism & Pharmacokinetics (PK) Engine for Early Drug Discovery Hit-ID and Lead Selection**
+**Physics-grounded reactivity descriptors for small-data CYP450 metabolism and PK prediction**
 
-2026 Quantum Applications Hackathon (qBraid / NQAC / Polsky Center — Challenge 1: Excelsior Labs).
+2026 Quantum Applications Hackathon — Challenge 1, Excelsior Labs (qBraid / NQAC / Polsky Center — University of Chicago)
 
 ---
 
-## Architecture Overview
+## Headline Result
 
-CytoQ-ADMET models **6 coupled TDC ADMET endpoints** jointly using a 3-track hybrid classical-quantum architecture anchored by `SHARED_CONTRACT.md`:
+> Quantum-chemical reactivity descriptors improve **half-life prediction** by
+> **Δ = +0.136 Spearman** (95% CI 0.050–0.235), **p = 0.003**,
+> **Holm-adjusted p = 0.009** across 2,477 TDC molecules and 5 scaffold seeds.
+
+Verified in one command, from committed artifacts, without retraining:
+
+```bash
+python 05_leader_integration/verify_headline_claim.py
+```
+
+Expect `VERDICT: ALL CHECKS PASSED`. The script re-derives the per-seed
+replication, the molecule-level bootstrap, and the Holm arithmetic, and exits
+non-zero if any assertion fails.
+
+### What we do and do not claim
+
+| Claim | Status |
+| --- | --- |
+| Half-Life improves under Holm correction | **Supported** — 5/5 seeds positive, 3 individually significant |
+| CYP3A4 / CYP2C9 / CYP2D6 improve | **Directional only** (+0.037 / +0.051 / +0.024) — below minimum detectable effect at n≈134 |
+| Clearance endpoints improve | **Neutral** (+0.023 / −0.002, CIs span zero) |
+| QRC improves prediction | **Withdrawn** — random-width control (+0.0176) matches the quantum config (+0.0162) |
+| "Quantum advantage" in an inferential sense | **Not claimed** |
+
+Full statistical assessment: [`05_leader_integration/STATISTICAL_VALIDITY.md`](05_leader_integration/STATISTICAL_VALIDITY.md).
+QRC analysis: [`03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`](03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md).
+
+---
+
+## Reproduce
+
+### Verify the claim (~4 s, no training)
+
+```bash
+python 05_leader_integration/verify_headline_claim.py
+pytest 05_leader_integration/tests/test_headline_claim.py -v
+```
+
+### Full test suite
+
+```bash
+pytest 05_leader_integration/tests/ -v
+```
+
+### Validate artifacts against the data contract
+
+```bash
+python 05_leader_integration/schema_audit.py --root .
+```
+
+Expect `38/38 checks passed`.
+
+### Re-run the analysis from scratch
+
+Requires the two environments described below (~30 min for the full TDC pipeline):
+
+```bash
+# 1. Classical anchor (~8 min)
+python 01_data_baselines/classical_anchor/run_baselines.py \
+  --artifacts-dir 01_data_baselines/artifacts --n-jobs 4
+
+# 2. Quantum-chemical reactivity descriptors (~25 min on CPU)
+python 02_quantum_chemistry_sqd/reactivity_features/extract_qc_features.py \
+  --qm-backend pyscf --max-qm-atoms 22
+
+# 3. Multi-task ablations (~20 min)
+python -m multitask_head.evaluate_ablations --n-bootstrap 500   # run from 03_quantum_reservoir_mtl/
+```
+
+---
+
+## Architecture
 
 | Folder | Module | Role |
 | --- | --- | --- |
-| `01_data_baselines/` | `tdc_export/`, `classical_anchor/` | Official TDC scaffold splits (`seeds 1..5`), SMILES canonicalization, 2048-bit Morgan + 200 RDKit 2D descriptors (`classical_features.npz`), LightGBM/RF/Ridge/MLP baselines (`classical_baselines.json`). |
-| `02_quantum_chemistry_sqd/` | `reactivity_features/`, `active_space_sqd/` | ETKDGv3 3D conformers, PySCF / GFN2-xTB electronic & condensed Fukui reactivity + CYP450 SMARTS soft-spots with QW-MTL validity masks (`qc_sqd_features.npz`), and PySCF + `qiskit-addon-sqd` BS-UHF / `CAS(8e,6o)` Fe-oxo SQD benchmarks (`sqd_benchmarks.json`). |
-| `03_quantum_reservoir_mtl/` | `reservoirs/`, `multitask_head/` | Neutral-atom Rydberg QRC (`arXiv:2412.06758`), driven-dissipative Floquet QRC (`arXiv:2609.11071v2`), MI-guided 2/3-body Ising Hamiltonian (`arXiv:2603.03109`) -> `qrc_features.npz`; LightGBM-anchored PyTorch QW-MTL (`arXiv:2509.04601`) 5-tier ablation suite, TreeSHAP + grad*input attributions, and paired bootstrap CIs (`ablation_results.json`). |
-| `04_pitch_roadmap/` | `slides_content/`, `qbraid_runner/` | 7-slide pitch deck (`DECK_7_SLIDES.md`), speaker script, publication charts (`generate_charts.py`), 12-qubit qBraid QRC+SQD execution harness (`qbraid_execute.py`), and 3-era resource scaling roadmap (`resource_roadmap.py`). |
-| `05_leader_integration/` | `schema_audit.py`, `run_cytoq_pipeline.py`, `tests/` | Cross-team artifact contract validator, unified `--mode synthetic` / `--mode live` orchestrator, chart schema adapter, integration tests, and strategic roadmap (`STATUS_AND_ADVICE.md`). |
+| `01_data_baselines/` | `tdc_export/`, `classical_anchor/` | Official TDC scaffold splits (5 seeds), SMILES canonicalization, 2048-bit Morgan + 200 RDKit descriptors, and LightGBM/RF/Ridge/MLP baselines with low-data curves. |
+| `02_quantum_chemistry_sqd/` | `reactivity_features/`, `active_space_sqd/` | ETKDGv3 3D conformers; PySCF electronic descriptors, condensed Fukui indices, and CYP450 SMARTS soft-spots with QW-MTL validity masks; PySCF + `qiskit-addon-sqd` BS-UHF / `CAS(8e,6o)` Fe-oxo benchmarks. |
+| `03_quantum_reservoir_mtl/` | `reservoirs/`, `multitask_head/`, `qrc_experiments/` | Rydberg/Floquet/MI reservoir encoders (reported as a controlled negative), and a LightGBM-anchored PyTorch QW-MTL head with 5-tier ablations, SHAP attribution, and paired bootstrap CIs. |
+| `04_pitch_roadmap/` | `slides_content/`, `qbraid_runner/` | 7-slide deck, speaker script, chart generation, qBraid + CUDA-Q execution harness, and 3-era resource roadmap. |
+| `05_leader_integration/` | `schema_audit.py`, `run_cytoq_pipeline.py`, `verify_headline_claim.py` | Contract validation, unified orchestrator, claim verification, and the statistical audit. |
 
-## Python Environment Separation
+## Hardware Execution
 
-Due to an upstream NumPy constraint (`PyTDC 1.1.15` pins `numpy<2.0.0`, while `qiskit-addon-sqd 0.14.1` and `bloqade-analog 0.16.9` require `numpy>=2.1`), data export and quantum execution use isolated environments:
+| Path | Status |
+| --- | --- |
+| **CUDA-Q on a local RTX 5060** (WSL2) | Working — 12 Floquet QRC circuits + 3 CYP450 SQD circuits; 3,072/3,072 shots in the correct N⁺/N⁻ sector. See [`CUDAQ_GPU_TOOLCHAIN.md`](05_leader_integration/CUDAQ_GPU_TOOLCHAIN.md). |
+| qBraid `gpu-sv` simulator | Working — independent cross-check of the same circuits. |
+| qBraid physical QPU | Blocked — account has 0 credits (cheapest online QPU needs ~41). |
+| BlueQubit `quantum` | Available (~$0.72 per 12-qubit circuit); not used for reported results. |
 
-- **Env A (`01_data_baselines/.venv`, Python 3.11, `numpy<2.0`)**: `PyTDC==1.1.15`, `rdkit`, `pandas`, `scikit-learn`, `lightgbm`, `requests`.
-- **Env B (`02_quantum_chemistry_sqd/.venv`, Python 3.11, `numpy>=2.1`)**: `pyscf`, `qiskit>=2.0`, `qiskit-addon-sqd`, `qiskit-aer`, `rdkit`, `torch`, `lightgbm`, `scikit-learn`, `shap`, `matplotlib`, `pandas`, `qbraid`, `bloqade-analog`.
+## Python Environments
 
-## Quickstart
+An upstream NumPy conflict requires two environments (`PyTDC 1.1.15` pins
+`numpy<2.0.0`; `qiskit-addon-sqd` and `qiskit-aer` require `numpy>=2.1`):
 
-### 1. Run Cross-Team Integration Verification (Synthetic Mode)
+- **Env A** (`01_data_baselines/.venv`, Python 3.11, `numpy<2`): `PyTDC`, `rdkit`, `pandas`, `scikit-learn`, `lightgbm`, `requests`.
+- **Env B** (`02_quantum_chemistry_sqd/.venv`, Python 3.11, `numpy>=2.1`): `pyscf`, `qiskit`, `qiskit-addon-sqd`, `rdkit`, `torch`, `lightgbm`, `scikit-learn`, `shap`, `matplotlib`, `pandas`, `qbraid`.
 
-Runs all 4 teams end-to-end on a compact 48-molecule multi-task TDC-format workspace inside `05_leader_integration/integration_artifacts/synthetic_run/` without overwriting live artifacts:
+Committed data artifacts (39 files: molecules, per-task scaffold splits, feature
+matrices, baseline and ablation results) let every result above be checked
+without rebuilding either environment.
 
-```bash
-python 05_leader_integration/run_cytoq_pipeline.py --mode synthetic
-pytest 05_leader_integration/tests/test_integration.py -v
-```
+## Repository Map
 
-### 2. Validate Existing Artifacts Against `SHARED_CONTRACT.md`
-
-```bash
-python 05_leader_integration/schema_audit.py --root E:\qbraid_hackathon
-```
-
-### 3. Run Live TDC Benchmarks & qBraid Execution
-
-See `05_leader_integration/STATUS_AND_ADVICE.md` for step-by-step commands to bootstrap Env A (`PyTDC`), complete Env B packages (`torch`, `lightgbm`, `shap`, `matplotlib`, `qbraid`, `bloqade-analog`), run the full 6-task TDC pipeline (`--mode live`), and submit 12-qubit circuits to qBraid.
+- [`SHARED_CONTRACT.md`](SHARED_CONTRACT.md) — artifact schema shared across all modules
+- [`05_leader_integration/STATUS_AND_ADVICE.md`](05_leader_integration/STATUS_AND_ADVICE.md) — integration status and prioritized next steps
+- [`05_leader_integration/STATISTICAL_VALIDITY.md`](05_leader_integration/STATISTICAL_VALIDITY.md) — claims audit and power analysis
+- [`04_pitch_roadmap/slides_content/DECK_7_SLIDES.md`](04_pitch_roadmap/slides_content/DECK_7_SLIDES.md) — submission deck
+- [`04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md`](04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md) — 5-minute Dec 7 script
