@@ -184,30 +184,34 @@ only because it replicates across five splits.
 
 ---
 
-## 7. Open item: the QRC layer was never re-tested on independent splits
+## 7. RESOLVED: QRC re-tested on independent splits — the gain disappears
 
-The independent splits (§6) were applied to the **quantum-chemical descriptor**
-arm via `fair_comparison_independent.py`. They have **not** been applied to the
-QRC reservoir layer, and the sweep tooling cannot currently do so:
+The QRC layer had never been evaluated on independent splits, because
+`sweep_qrc.py` derived `repo_root` from `--splits-dir` yet loaded features from a
+hardcoded path, so the flag was decorative. That is now fixed: the dataset
+loader takes an explicit `splits_dir` argument, and the sweep passes it through.
+Verified by confirming the loaded test set changes (134 molecules / hash
+`be39ac4e` on original splits vs 132 / `355ce63b` on independent ones).
 
-- `sweep_qrc.py` derives `repo_root` from `--splits-dir` (line 592:
-  `splits_dir.parent.parent`) but then loads features from a hardcoded
-  `<repo_root>/01_data_baselines/artifacts` path (line 608). Passing the
-  independent-split directory therefore does **not** redirect the run.
-- Attempting it reproduces the *original* split results to four decimal places,
-  which is the signature of the override not taking effect.
+### Result
 
-So every QRC number in this repository — including the `+0.117` and `+0.086`
-Half-Life figures in `QRC_DIAGNOSIS.md` — was computed on the original
-non-independent splits. Those numbers carry the same replication defect as the
-withdrawn `+0.136` and must not be quoted as findings.
+| Config | Original splits | Independent splits |
+| --- | ---: | --- |
+| `flq_K8_global` macro Δ | +0.0162 | **+0.0025** |
+| helped | Half-Life | Hepatocyte |
+| harmed | none | **CYP3A4** |
 
-**What remains sound about the QRC analysis:** the random-width control
-(`flq_K6_rand6` +0.0176 vs `flq_K8_global` +0.0162) is a within-split comparison,
-so the conclusion that QRC's apparent gain is a dimensionality effect does not
-depend on split independence.
+**The Half-Life QRC gain vanishes on independent splits**, and the same config
+now *harms* CYP3A4. The previously reported QRC figures — `+0.117` and `+0.086`
+for Half-Life, `+0.037` for CYP3A4 in `flq_union6` — were computed on the
+original non-independent splits and are **withdrawn**.
 
-**To close this properly:** patch `sweep_qrc.py` so `repo_root` is an explicit
-argument independent of `--splits-dir`, then re-run the ~6 cheapest configs plus
-the random control on `artifacts_independent`. Until that exists, no QRC effect
-should appear in the deck.
+### Interpretation
+
+This is consistent with the random-width control, which had already shown that a
+random reservoir of matched dimension scores as well as the quantum one. Both
+lines of evidence now agree: the QRC block carries no task-relevant signal that
+survives proper controls.
+
+The claim that QRC "significantly harms clearance" was also a harness artifact
+(anchor-cache RNG reuse across tiers) and remains withdrawn.

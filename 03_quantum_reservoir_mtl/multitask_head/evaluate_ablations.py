@@ -157,8 +157,16 @@ def discover_seeds(root: Optional[Path] = None) -> Tuple[int, ...]:
 def load_real_multitask_dataset(
     repo_root: Optional[Path] = None,
     seeds: Optional[Sequence[int]] = None,
+    splits_dir: Optional[Path] = None,
 ) -> MultiTaskDataset:
-    """Load and align real artifacts from Teams 1, 2, and 3 according to SHARED_CONTRACT.md."""
+    """Load and align real artifacts from Teams 1, 2, and 3 according to SHARED_CONTRACT.md.
+
+    `splits_dir` overrides where the per-task `task_<name>_seed<N>.csv` files are
+    read from. Without it, splits come from `<repo_root>/01_data_baselines/artifacts`,
+    which is the original TDC `admet_group` protocol whose test set is identical
+    across seeds. Point it at `artifacts_independent` to evaluate on genuinely
+    independent scaffold splits.
+    """
     import csv
 
     root = Path(repo_root) if repo_root is not None else _default_repo_root()
@@ -193,7 +201,8 @@ def load_real_multitask_dataset(
         y_mat = np.full((n_mol, n_tasks), np.nan, dtype=np.float32)
         s_mat = np.full((n_mol, n_tasks), "", dtype=object)
         for t_idx, spec in enumerate(CANONICAL_TASKS):
-            csv_path = root / "01_data_baselines" / "artifacts" / f"task_{spec.name}_seed{seed}.csv"
+            csv_path = (Path(splits_dir) if splits_dir is not None
+                        else root / "01_data_baselines" / "artifacts") / f"task_{spec.name}_seed{seed}.csv"
             if not csv_path.is_file():
                 raise FileNotFoundError(f"Missing task split file: {csv_path}")
             with csv_path.open("r", newline="", encoding="utf-8") as fh:

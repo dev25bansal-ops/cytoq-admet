@@ -603,8 +603,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             raise SystemExit(f"unknown config ids for family {args.family}: {sorted(unknown)}")
         configs = [c for c in configs if c["id"] in wanted]
 
-    print(f"[load] real artifacts under {repo_root}, seeds {args.seeds}", flush=True)
-    ds = load_real_multitask_dataset(repo_root=repo_root, seeds=args.seeds)
+    print(f"[load] splits from {splits_dir}, repo_root {repo_root}, seeds {args.seeds}", flush=True)
+    ds = load_real_multitask_dataset(repo_root=repo_root, seeds=args.seeds, splits_dir=splits_dir)
     classical = np.load(repo_root / "01_data_baselines" / "artifacts" / "classical_features.npz", allow_pickle=False)
     X_all = np.hstack([classical["morgan_fp"], classical["rdkit_desc"]]).astype(np.float64)
     print(f"[load] X {X_all.shape}, {ds.n_molecules} molecules", flush=True)
