@@ -6,49 +6,44 @@
 
 ---
 
-## Headline Result
+## Headline Result — no effect survives matched controls
 
-> On **independent scaffold splits** with **matched preprocessing**, adding
-> quantum-chemical reactivity descriptors improves **Half-Life Spearman by
-> +0.029** (sd 0.013, **5/5 seeds positive**), and **Clearance Hepatocyte by
-> +0.012** (sd 0.011, 4/5 seeds). The other four endpoints show no gain above
-> seed noise.
+> Across **20 independent scaffold splits** with matched preprocessing, **no
+> quantum-derived feature block produces an improvement exceeding seed-to-seed
+> variation on any of the six ADMET endpoints.**
 
-| Task | Δ | sd(Δ) | Seeds + | Verdict |
+| Task | Δ | sd(Δ) | Seeds + | Gain above noise? |
 | --- | ---: | ---: | :---: | --- |
-| **Half-Life** | **+0.029** | 0.013 | **5/5** | **gain above noise** |
-| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | **gain above noise (marginal)** |
-| CYP2C9 Substrate | +0.022 | 0.031 | 3/5 | no |
-| CYP2D6 Substrate | +0.005 | 0.010 | 4/5 | no |
-| CYP3A4 Substrate | +0.005 | 0.012 | 4/5 | no |
-| Clearance Microsome | +0.001 | 0.005 | 3/5 | no |
+| Half-Life | +0.017 | 0.019 | 17/20 | no |
+| CYP3A4 Substrate | +0.003 | 0.010 | 14/20 | no |
+| CYP2C9 Substrate | +0.006 | 0.032 | 11/20 | no |
+| CYP2D6 Substrate | −0.009 | 0.025 | 6/20 | no |
+| Clearance Hepatocyte | +0.006 | 0.014 | 11/20 | no |
+| Clearance Microsome | −0.002 | 0.008 | 9/20 | no |
 
-Per-seed Half-Life deltas: +0.013, +0.021, +0.031, +0.031, +0.049.
+Half-Life keeps a positive sign in 17 of 20 splits — consistent with a small real
+effect — but at +0.017 against sd 0.019 the magnitude is indistinguishable from
+noise at this sample size.
 
-### Two corrections this result depends on
+### How this number was reached
 
-1. **The TDC `admet_group` protocol ships one fixed test set per task**, so the
-   original "5 seeds" evaluated the same molecules five times. We regenerate
-   independent Bemis–Murcko splits per seed
-   ([`resplit_independent_seeds.py`](05_leader_integration/resplit_independent_seeds.py)).
-2. **The arms were originally trained on differently transformed targets**
-   (`log1p` vs z-scored). The corrected comparison uses `log1p` in both
-   ([`fair_comparison_independent.py`](05_leader_integration/fair_comparison_independent.py)).
+Every intermediate result in this repository was tested against a matched control
+and failed:
 
-An earlier revision of this repository claimed +0.136 with Holm p = 0.009. That
-figure was inflated roughly 4× by these two defects and is **withdrawn**. The
-controlled effect is **+0.029**.
+| Claim | Peak | Outcome | Killed by |
+| --- | ---: | --- | --- |
+| QC/SQD → Half-Life | +0.136 | withdrawn → +0.029 → **+0.017 (null)** | target-transform mismatch, then non-independent splits, then a larger split sample |
+| QRC → Half-Life | +0.117 | **withdrawn** | random-width control (+0.0176 random vs +0.0162 quantum) and independent splits (+0.0025) |
+| QRC harms clearance | −0.030 | **withdrawn** | anchor-cache RNG reuse across tiers |
 
-### Mechanistic support
+### What the project does contribute
 
-The QC features most correlated with Half-Life are CYP450 soft-spot descriptors,
-not size proxies — `cyp_s_oxidation_score` ρ=−0.221,
-`cyp_n_dealkylation_score` ρ=+0.200, `rdkit_gasteiger_q_std` ρ=−0.249 — with
-chemically sensible signs.
-
-**Caveat that travels with the number:** +0.029 is far below the minimum
-detectable effect (0.24) for a single split. It is visible only because it
-replicates across five independent splits. This is not a quantum-advantage claim.
+- A reproducible hybrid pipeline for six coupled ADMET endpoints (38/38 schema
+  checks, 47 tests).
+- Real hardware execution: CUDA-Q on an RTX 5060 — 12 QRC circuits plus 3 CYP450
+  SQD circuits, 3,072/3,072 shots in the correct particle-number sector.
+- A documented methodology for why three plausible-looking quantum-ADMET results
+  were artifacts, with a control for each failure mode.
 
 Full account: [`05_leader_integration/FINAL_FINDINGS.md`](05_leader_integration/FINAL_FINDINGS.md).
 

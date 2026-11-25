@@ -11,21 +11,20 @@
 ### Headline
 **CytoQ-ADMET:** Quantum-Chemical Reactivity Descriptors Improve Half-Life Prediction in Small-Data CYP450 Metabolism
 
-### Headline: a small, controlled improvement on one endpoint
+### Headline: every candidate result was tested and none survived
 
-> On **independent scaffold splits** with **matched preprocessing**, adding
-> quantum-chemical reactivity descriptors improves **Half-Life Spearman by
-> +0.029** (sd 0.013, **5/5 seeds positive**) and **Clearance Hepatocyte by
-> +0.012** (sd 0.011, 4/5 seeds). The other four endpoints show no gain above
-> seed noise.
+> Across **20 independent scaffold splits** with matched preprocessing, **no
+> quantum-derived feature block beats seed-to-seed variation on any of the six
+> ADMET endpoints.**
 
-Per-seed Half-Life deltas: +0.013, +0.021, +0.031, +0.031, +0.049.
+| Claim | Peak | Outcome | Killed by |
+| --- | ---: | --- | --- |
+| QC/SQD → Half-Life | +0.136 | +0.017 (null) | transform mismatch → non-independent splits → larger sample |
+| QRC → Half-Life | +0.117 | withdrawn | random-width control; independent splits |
+| QRC harms clearance | −0.030 | withdrawn | anchor-cache RNG reuse |
 
-**This is not a quantum-advantage claim.** +0.029 sits far below the minimum
-detectable effect (0.24) for a single split; it is visible only because it
-replicates across five independent splits. An earlier revision of this work
-claimed +0.136 — inflated ~4x by a target-transform mismatch and a
-non-independent test set. Both defects were found, fixed, and are documented.
+Half-Life keeps a positive sign in **17 of 20** splits (+0.017, sd 0.019) —
+consistent with a small real effect, but not distinguishable from noise here.
 
 ### The Excelsior Labs Problem
 - **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
@@ -81,26 +80,25 @@ non-independent test set. Both defects were found, fixed, and are documented.
 - CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (`CL_int`) and half-life (`t_1/2`).
 - Jointly training the 3 CYP substrate tasks with `Half_Life_Obach`, `Clearance_Hepatocyte_AZ`, and `Clearance_Microsome_AZ` turns isolated alerts into a unified **metabolic stability decision surface** for Excelsior Labs chemists.
 
-### Fair Comparison on Independent Scaffold Splits
-*matched log1p preprocessing · 5 independent Bemis-Murcko splits*
+### Final Comparison: 20 Independent Scaffold Splits
+*matched log1p preprocessing across arms*
 
-| TDC ADMET Task | Metric | Δ | sd(Δ) | Seeds + | Verdict |
+| TDC ADMET Task | Metric | Δ | sd(Δ) | Seeds + | Gain? |
 | --- | --- | ---: | ---: | :---: | --- |
-| `Half_Life_Obach` | spearman | **+0.029** | 0.013 | **5/5** | **gain above noise** |
-| `Clearance_Hepatocyte` | spearman | +0.012 | 0.011 | 4/5 | **gain above noise** |
-| `CYP2C9_Substrate` | auprc | +0.022 | 0.031 | 3/5 | no |
-| `CYP2D6_Substrate` | auprc | +0.005 | 0.010 | 4/5 | no |
-| `CYP3A4_Substrate` | auroc | +0.005 | 0.012 | 4/5 | no |
-| `Clearance_Microsome` | spearman | +0.001 | 0.005 | 3/5 | no |
+| `Half_Life_Obach` | spearman | +0.017 | 0.019 | 17/20 | no |
+| `CYP3A4_Substrate` | auroc | +0.003 | 0.010 | 14/20 | no |
+| `CYP2C9_Substrate` | auprc | +0.006 | 0.032 | 11/20 | no |
+| `CYP2D6_Substrate` | auprc | −0.009 | 0.025 | 6/20 | no |
+| `Clearance_Hepatocyte` | spearman | +0.006 | 0.014 | 11/20 | no |
+| `Clearance_Microsome` | spearman | −0.002 | 0.008 | 9/20 | no |
 
-### Why the earlier +0.106/+0.136 was wrong
-- The ablation compared arms trained on **differently transformed targets**
-  (`log1p` vs raw/z-scored). On an identical pipeline that transform alone moves
-  Half-Life Spearman 0.244 → 0.479.
-- The TDC `admet_group` protocol **ships one fixed test set per task**, so the
-  five "seeds" evaluated the same molecules five times.
-- `classical_qw_mtl` — the same neural head with **no quantum features** —
-  captured +0.089 of the originally reported +0.106.
+### Why three earlier numbers were wrong
+- **+0.136** — arms trained on differently transformed targets (`log1p` vs
+  z-scored); the transform alone moves Half-Life 0.244 → 0.479.
+- **+0.029 / +0.012** — computed on 5 splits that were not as independent as they
+  appeared; extending to 20 splits halved the effect while sd held.
+- **+0.117 (QRC)** — the TDC `admet_group` protocol ships one fixed test set, and
+  `--splits-dir` did not redirect the feature load.
 
 ### Ablation Ladder
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
