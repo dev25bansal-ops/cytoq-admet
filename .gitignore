@@ -1,0 +1,32 @@
+# Python virtual environments & caches
+.venv/
+*/.venv/
+venv/
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Large downloaded datasets & TDC caches
+01_data_baselines/tdc_export/tdc_cache/
+*.tab
+*.sdf
+*.sdf.gz
+
+# Integration scratch outputs
+05_leader_integration/integration_artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.benchmarks/

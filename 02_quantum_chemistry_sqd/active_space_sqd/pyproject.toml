@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "active-space-sqd"
+version = "0.1.0"
+description = "Active-space Sample-based Quantum Diagonalization (SQD) for CYP450 Fe-oxo spin states and ADMET substrate motifs"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.1",
+    "qiskit>=2.0",
+    "qiskit-addon-sqd>=0.14.1",
+    "pyscf>=2.9",
+    "scipy>=1.14.1",
+    "qiskit-aer",
+]
+
+[project.optional-dependencies]
+qbraid = ["qbraid"]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

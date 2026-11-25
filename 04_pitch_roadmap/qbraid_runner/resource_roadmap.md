@@ -1,0 +1,33 @@
+# CytoQ-ADMET 3-Era Quantum Resource & Scaling Roadmap
+
+## Cross-Era Resource Scaling Summary
+
+| Era | Qubits | Spatial Orbitals | Gate Complexity | Shot / Toffoli Budget | Wall-Clock (hrs) |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Era 1: 12-Qubit NISQ (2026, qBraid) | 12 | 6 | 104 CX/CZ (SQD); 136 CX (QRC) | 32,768 | 0.0025 |
+| Era 2: 50-70Q GQE-SQD / BS-UHF (2027) | 70 | 35 | 673-992 2Q gates (LUCJ) | 2,000,000 | 0.0778 |
+| Era 3: FTQC CYP450 CAS(63,58) (IQMP) | 4,280 | 58 | 3.1e+10 Toffoli (1.2e+11 T) | 31,000,000,000 | 271.25 |
+
+## Era 1 -- 12-Qubit NISQ (Today, 2026 on qBraid)
+- **Floquet QRC (12Q):** 136 CX gates (T=4), 2,048 shots/circuit, 9,027,584 total shots across 1102 TDC molecules (~0.31 hrs at 10 kHz).
+- **CYP450 CAS(8e,6o) SQD (12Q):** 104 2Q gates, sector dim = 225, 32,768 shots (23,593 retained at 72%), ~9.18 s.
+
+## Era 2 -- 50-70 Qubit GQE-SQD / BS-UHF SQD (2027)
+- **CAS(24e,24o) [48Q]:** 673 2Q gates, 600,000 shots, ~84.0 s.
+- **CAS(35e,35o) [70Q, Kumar et al. 2026]:** 992 2Q gates, 2,000,000 shots across 8 GQE-SQD batches, ~280.0 s.
+
+## Era 3 -- Fault-Tolerant CYP450 Compound I CAS(63,58) (IQMP / FTQC)
+- **Target System:** CYP450 Compound I `CAS(63,58)` (116 system spin-orbitals, 1.6 mHa target).
+- **Sparse Qubitization (Blunt et al. 2022):** 4,280 logical qubits, 31,000,000,000 Toffoli gates (124,000,000,000 T-gates catalytic).
+- **THC Alternative:** 1,360 logical qubits, 11,000,000,000 Toffoli gates.
+- **Surface-Code Footprint (p=1e-4, d=21):** 5,831,784 physical qubits, ~271.25 hrs.
+- **Surface-Code Footprint (p=1e-3, d=25):** 8,265,000 physical qubits, ~322.92 hrs.
+
+## References
+- **Maekawa et al. (2026)** -- CYP450 Fe-porphyrin CAS(8e,6o) active-space SQD benchmark (12 spin-orbital qubits).
+- **Kanasugi et al., arXiv:2603.22778 (2026)** -- Sample complexity and shot-count scaling bottlenecks in SQD configuration recovery.
+- **Schroeder et al., arXiv:2610.16379 (2026)** -- Hardware noise sector leakage, shot budgets, and wall-clock QPU scaling for SQD.
+- **QuEra + Merck (Beaulieu et al.), arXiv:2412.06758 (2024)** -- Neutral-atom Rydberg quantum reservoir computing baselines for molecular/ADMET tasks.
+- **Benson et al., arXiv:2603.03109 (2026)** -- Quantum reservoir expressivity, Floquet dynamics, and finite-shot readout scaling.
+- **Kumar et al. (2026)** -- 50-70 qubit Generative Quantum Eigensolver (GQE-SQD) and BS-UHF SQD regime.
+- **Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)** -- Fault-tolerant sparse/THC qubitization resource estimates for CYP450 Compound I CAS(63,58).

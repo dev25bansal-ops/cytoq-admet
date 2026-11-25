@@ -1,0 +1,641 @@
+{
+  "root_dir": "E:\\qbraid_hackathon",
+  "passed": true,
+  "num_checks": 38,
+  "num_passed": 38,
+  "num_failed": 0,
+  "errors": [],
+  "warnings": [
+    "[molecules_master.csv] Duplicate inchikey entries detected in molecules_master.csv",
+    "[task_Half_Life_Obach_seed1.csv] Detected 1 shared non-empty Murcko scaffolds across splits (train-valid=1, train-test=0, valid-test=0)"
+  ],
+  "checks": [
+    {
+      "name": "molecules_master.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\molecules_master.csv",
+        "num_molecules": 2477
+      },
+      "errors": [],
+      "warnings": [
+        "Duplicate inchikey entries detected in molecules_master.csv"
+      ]
+    },
+    {
+      "name": "task_CYP3A4_Substrate_CarbonMangels_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP3A4_Substrate_CarbonMangels_seed1.csv",
+        "task": "CYP3A4_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 466,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 667
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP3A4_Substrate_CarbonMangels_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP3A4_Substrate_CarbonMangels_seed2.csv",
+        "task": "CYP3A4_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 467,
+          "valid": 66,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 667
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP3A4_Substrate_CarbonMangels_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP3A4_Substrate_CarbonMangels_seed3.csv",
+        "task": "CYP3A4_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 466,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 667
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP3A4_Substrate_CarbonMangels_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP3A4_Substrate_CarbonMangels_seed4.csv",
+        "task": "CYP3A4_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 466,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 667
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP3A4_Substrate_CarbonMangels_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP3A4_Substrate_CarbonMangels_seed5.csv",
+        "task": "CYP3A4_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 466,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 667
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2C9_Substrate_CarbonMangels_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2C9_Substrate_CarbonMangels_seed1.csv",
+        "task": "CYP2C9_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 466,
+          "valid": 65,
+          "test": 135
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 666
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2C9_Substrate_CarbonMangels_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2C9_Substrate_CarbonMangels_seed2.csv",
+        "task": "CYP2C9_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 135
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 666
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2C9_Substrate_CarbonMangels_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2C9_Substrate_CarbonMangels_seed3.csv",
+        "task": "CYP2C9_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 465,
+          "valid": 66,
+          "test": 135
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 666
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2C9_Substrate_CarbonMangels_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2C9_Substrate_CarbonMangels_seed4.csv",
+        "task": "CYP2C9_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 135
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 666
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2C9_Substrate_CarbonMangels_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2C9_Substrate_CarbonMangels_seed5.csv",
+        "task": "CYP2C9_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 135
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 666
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2D6_Substrate_CarbonMangels_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2D6_Substrate_CarbonMangels_seed1.csv",
+        "task": "CYP2D6_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 464,
+          "valid": 66,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 664
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2D6_Substrate_CarbonMangels_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2D6_Substrate_CarbonMangels_seed2.csv",
+        "task": "CYP2D6_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 463,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 664
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2D6_Substrate_CarbonMangels_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2D6_Substrate_CarbonMangels_seed3.csv",
+        "task": "CYP2D6_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 463,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 664
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2D6_Substrate_CarbonMangels_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2D6_Substrate_CarbonMangels_seed4.csv",
+        "task": "CYP2D6_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 463,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 664
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_CYP2D6_Substrate_CarbonMangels_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_CYP2D6_Substrate_CarbonMangels_seed5.csv",
+        "task": "CYP2D6_Substrate_CarbonMangels",
+        "split_counts": {
+          "train": 463,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 664
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Half_Life_Obach_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Half_Life_Obach_seed1.csv",
+        "task": "Half_Life_Obach",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 1,
+        "num_rows": 665
+      },
+      "errors": [],
+      "warnings": [
+        "Detected 1 shared non-empty Murcko scaffolds across splits (train-valid=1, train-test=0, valid-test=0)"
+      ]
+    },
+    {
+      "name": "task_Half_Life_Obach_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Half_Life_Obach_seed2.csv",
+        "task": "Half_Life_Obach",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 665
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Half_Life_Obach_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Half_Life_Obach_seed3.csv",
+        "task": "Half_Life_Obach",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 665
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Half_Life_Obach_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Half_Life_Obach_seed4.csv",
+        "task": "Half_Life_Obach",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 665
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Half_Life_Obach_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Half_Life_Obach_seed5.csv",
+        "task": "Half_Life_Obach",
+        "split_counts": {
+          "train": 464,
+          "valid": 67,
+          "test": 134
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 665
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Hepatocyte_AZ_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Hepatocyte_AZ_seed1.csv",
+        "task": "Clearance_Hepatocyte_AZ",
+        "split_counts": {
+          "train": 710,
+          "valid": 107,
+          "test": 203
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1020
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Hepatocyte_AZ_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Hepatocyte_AZ_seed2.csv",
+        "task": "Clearance_Hepatocyte_AZ",
+        "split_counts": {
+          "train": 712,
+          "valid": 105,
+          "test": 203
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1020
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Hepatocyte_AZ_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Hepatocyte_AZ_seed3.csv",
+        "task": "Clearance_Hepatocyte_AZ",
+        "split_counts": {
+          "train": 717,
+          "valid": 100,
+          "test": 203
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1020
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Hepatocyte_AZ_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Hepatocyte_AZ_seed4.csv",
+        "task": "Clearance_Hepatocyte_AZ",
+        "split_counts": {
+          "train": 718,
+          "valid": 99,
+          "test": 203
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1020
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Hepatocyte_AZ_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Hepatocyte_AZ_seed5.csv",
+        "task": "Clearance_Hepatocyte_AZ",
+        "split_counts": {
+          "train": 718,
+          "valid": 99,
+          "test": 203
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1020
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Microsome_AZ_seed1.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Microsome_AZ_seed1.csv",
+        "task": "Clearance_Microsome_AZ",
+        "split_counts": {
+          "train": 770,
+          "valid": 111,
+          "test": 221
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1102
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Microsome_AZ_seed2.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Microsome_AZ_seed2.csv",
+        "task": "Clearance_Microsome_AZ",
+        "split_counts": {
+          "train": 770,
+          "valid": 111,
+          "test": 221
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1102
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Microsome_AZ_seed3.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Microsome_AZ_seed3.csv",
+        "task": "Clearance_Microsome_AZ",
+        "split_counts": {
+          "train": 770,
+          "valid": 111,
+          "test": 221
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1102
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Microsome_AZ_seed4.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Microsome_AZ_seed4.csv",
+        "task": "Clearance_Microsome_AZ",
+        "split_counts": {
+          "train": 770,
+          "valid": 111,
+          "test": 221
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1102
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "task_Clearance_Microsome_AZ_seed5.csv",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\task_Clearance_Microsome_AZ_seed5.csv",
+        "task": "Clearance_Microsome_AZ",
+        "split_counts": {
+          "train": 770,
+          "valid": 111,
+          "test": 221
+        },
+        "nonempty_scaffold_overlap": 0,
+        "num_rows": 1102
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "classical_features.npz",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\classical_features.npz",
+        "num_molecules": 2477,
+        "morgan_shape": [
+          2477,
+          2048
+        ],
+        "rdkit_shape": [
+          2477,
+          200
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "classical_baselines.json",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\01_data_baselines\\artifacts\\classical_baselines.json",
+        "num_tasks": 6
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "qc_sqd_features.npz",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\02_quantum_chemistry_sqd\\artifacts\\qc_sqd_features.npz",
+        "shape": [
+          2477,
+          54
+        ],
+        "mask_valid_fraction": 0.6694851896708982
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "sqd_benchmarks.json",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\02_quantum_chemistry_sqd\\artifacts\\sqd_benchmarks.json",
+        "num_benchmarks": 13,
+        "num_spin_gaps": 4
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "qrc_features.npz",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\03_quantum_reservoir_mtl\\artifacts\\qrc_features.npz",
+        "qrc_rydberg_shape": [
+          2477,
+          55
+        ],
+        "qrc_floquet_shape": [
+          2477,
+          64
+        ],
+        "mi_hamiltonian_shape": [
+          2477,
+          44
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "ablation_results.json",
+      "passed": true,
+      "details": {
+        "path": "E:\\qbraid_hackathon\\03_quantum_reservoir_mtl\\artifacts\\ablation_results.json",
+        "dataset_source": "real_artifacts",
+        "n_molecules": 2477,
+        "tiers": [
+          "classical_anchor",
+          "classical_qw_mtl",
+          "classical_plus_qc_sqd",
+          "classical_plus_qrc",
+          "cytoq_mtl_full"
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "team4_pitch_outputs",
+      "passed": true,
+      "details": {
+        "charts_dir": "E:\\qbraid_hackathon\\04_pitch_roadmap\\slides_content\\charts",
+        "qbraid_execution_mode": "aer_fallback",
+        "roadmap_eras": 3
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

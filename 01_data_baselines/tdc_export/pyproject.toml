@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cytoq-tdc-export"
+version = "0.1.0"
+description = "CytoQ-ADMET TDC dataset export, SMILES canonicalization, and scaffold splitting (Env A)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy>=1.26,<2.0.0",
+    "PyTDC==1.1.15",
+    "rdkit>=2023.9.1",
+    "pandas>=2.0.0,<3.0.0",
+    "pyarrow>=14.0.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+cytoq-export-tdc = "export_tdc:main"
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

@@ -1,0 +1,71 @@
+# CytoQ-ADMET — 5-Minute Speaker Script (Dec 7 Quantum Developer Day)
+
+**Target Spoken Length:** ~710 words (~142 WPM for 5:00 total)  
+**Note on Live Results:** Replace `[TBD: ...]` brackets with verified numbers from `classical_baselines.json` and `ablation_results.json` prior to delivery.
+
+---
+
+## Slide 1 — Title & Executive Hook (`0:00 – 0:35` | 35s)
+
+Good morning. I am presenting CytoQ-ADMET, our hybrid quantum-classical metabolism and pharmacokinetics engine built for Excelsior Labs. In early drug discovery, promising hits fail in the clinic because of Cytochrome P450 metabolism, rapid clearance, and short half-life. Classical ML treats these endpoints as 2D graph matching, missing the open-shell electronic physics that actually governs heme catalysis. Today we show how 12-qubit NISQ descriptors and quantum reservoir embeddings improve low-data ADMET prediction—without quantum hype.
+
+> *Transition:* Let us start with why this problem genuinely needs quantum mechanics, and where today's hardware actually helps.
+
+---
+
+## Slide 2 — Quantum Advantage Thesis (`0:35 – 1:25` | 50s)
+
+CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. A 12-qubit NISQ device cannot simulate Compound I directly, and we do not pretend otherwise. Instead, we use quantum physics as an inductive bias where classical fingerprints fail. Specifically, we pair compact active-space Sample-based Quantum Diagonalization motifs—following Maekawa and colleagues' `CAS(8e,6o)` trapped-ion work—with analog Quantum Reservoir Computing. When Excelsior Labs screens a novel scaffold with only a few hundred assay points, physics-informed electronic priors prevent overfitting.
+
+> *Transition:* Here is how we turn that physical thesis into a reproducible engineering pipeline.
+
+---
+
+## Slide 3 — CytoQ-ADMET Architecture (`1:25 – 2:10` | 45s)
+
+We built a strict dual-environment pipeline separating classical TDC exports from our quantum stack. Three complementary feature channels feed a single coupled multi-task PyTorch head. First, our classical anchor combines 2048-bit Morgan fingerprints with 200 RDKit descriptors. Second, our quantum chemistry channel computes substrate reactivity descriptors alongside broken-symmetry UHF SQD benchmarks. Third, inspired by QuEra and Merck and by Benson and colleagues, we encode molecular structure into neutral-atom Rydberg and Floquet Hamiltonian reservoirs using Bloqade. Because reservoirs evolve under fixed analog dynamics, we extract rich many-body correlations from projective bitstrings with zero variational training loops and zero barren plateaus.
+
+> *Transition:* Let us look at what this delivers across Excelsior Labs' six coupled ADMET endpoints.
+
+---
+
+## Slide 4 — Real-World Impact & 6 Coupled TDC Endpoints (`2:10 – 2:55` | 45s)
+
+In medicinal chemistry, CYP3A4, CYP2C9, and CYP2D6 substrate liabilities directly drive hepatocyte clearance, microsome clearance, and systemic half-life. Training all six TDC scaffold-split tasks jointly lets shared metabolic representations transfer across endpoints. On TDC leaderboards, classical SOTA remains challenging—`0.667` AUROC on CYP3A4, `0.474` AUPRC on CYP2C9, `0.536` Spearman on hepatocyte clearance, and `0.576` on half-life. Across five scaffold-split seeds, our classical anchor scores `[TBD: from classical_baselines.json]`, while CytoQ-ADMET achieves `[TBD: from ablation_results.json]` with paired bootstrap verification across our five-step ablation ladder.
+
+> *Transition:* Even more important for hit identification is how the model behaves when training data is scarce, and whether chemists can trust it.
+
+---
+
+## Slide 5 — Low-Data Learning Curves & SHAP Interpretability (`2:55 – 3:40` | 45s)
+
+In hit-to-lead campaigns, chemists rarely have full datasets. We benchmarked learning curves at 25%, 50%, 75%, and 100% training fractions. In the low-data regime, adding quantum reactivity and QRC embeddings yields `[TBD: from ablation_results.json]` over the classical anchor alone. Equally critical, our SHAP attribution analysis breaks down predictions by feature family and highlights actionable drivers—such as radical Fukui indices, HOMO-LUMO gaps, and reservoir correlation modes—so Excelsior Labs chemists see *why* a molecule is flagged for CYP clearance and which substituent to modify next.
+
+> *Transition:* Of course, any quantum drug-discovery proposal has to survive a hardware cost audit.
+
+---
+
+## Slide 6 — Hardware Reality Check: qBraid & Shot Scaling (`3:40 – 4:20` | 40s)
+
+We execute our 12-qubit SQD and reservoir circuits directly through qBraid. At the same time, recent analyses by Kanasugi and colleagues and Schroeder and colleagues demonstrate that naive variational quantum chemistry suffers prohibitive shot-count scaling. We engineered around that bottleneck intentionally. Our QRC channel avoids iterative gradient loops entirely, and we tier SQD computation selectively to scaffold centroids and prioritized lead series—distilling precomputed quantum features into a sub-millisecond multi-task surrogate for high-throughput triage.
+
+> *Transition:* That pragmatic architecture anchors our three-phase roadmap for Excelsior Labs.
+
+---
+
+## Slide 7 — Realistic 3-Phase Roadmap (`4:20 – 5:00` | 40s)
+
+In Phase 1 today, we deploy our 12-qubit qBraid workflow—combining `CAS(8e,6o)` motifs and Rydberg/Floquet QRC—for Excelsior Labs' low-data hit-ID pilot. In Phase 2 in 2027, as 50-to-70 qubit processors mature, we scale active spaces using Kumar and colleagues' 70-qubit Generative Quantum Eigensolver and broken-symmetry SQD under strict shot-budget orchestration. Finally, in Phase 3 during the fault-tolerant IQMP era, sparse qubitization unlocks full CYP450 Compound I `CAS(63,58)` transition-state energetics—giving Excelsior Labs a true first-principles metabolic digital twin. Thank you, and I welcome your questions.
+
+---
+
+## Q&A Backup Notes (Do Not Read During 5-Minute Pitch)
+
+- **Q: Why not just use DFT descriptors without a QPU?**  
+  - *A:* Standard single-reference DFT struggles with open-shell multi-reference heme complexes (`BS-UHF` / `CAS` regimes), and QRC provides high-dimensional non-linear many-body interaction features complementary to ground-state DFT observables. Our ablation ladder isolates the exact marginal contribution of `qc_features` (Ablation 2) vs. `QRC` (Ablation 3) vs. multi-task coupling (Ablation 4/5).
+- **Q: How do you handle missing `qc_features` when quantum chemistry fails to converge?**  
+  - *A:* `qc_sqd_features.npz` stores an explicit binary `qc_mask` (`uint8`) alongside imputed values, so the MTL head and SHAP pipeline never silently confuse missingness with physical signal.
+- **Q: What happens to shot counts at 50–70 qubits in 2027?**  
+  - *A:* Per Kanasugi et al. (`arXiv:2603.22778`) and Schroeder et al. (`arXiv:2610.16379`), brute-force screening is shot-prohibitive. We use GQE-SQD (Kumar et al., 2026) only on high-value scaffold centroids / lead series and distill representations into the classical MTL head.
+- **Q: Why these 6 TDC tasks?**  
+  - *A:* `CYP3A4`, `CYP2C9`, and `CYP2D6` cover the dominant human hepatic CYP isoforms, while `Clearance_Hepatocyte_AZ`, `Clearance_Microsome_AZ`, and `Half_Life_Obach` capture the downstream whole-cell, microsomal, and in-vivo pharmacokinetic consequences.

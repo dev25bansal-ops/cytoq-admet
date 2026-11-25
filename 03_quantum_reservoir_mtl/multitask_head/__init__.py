@@ -1,0 +1,51 @@
+"""Public exports for CytoQ-ADMET Team 3 multi-task head and ablation suite."""
+
+from .cytoq_mtl import (
+    CANONICAL_TASKS,
+    HAS_LIGHTGBM,
+    TASK_INDEX,
+    TASK_NAMES,
+    CytoQAnchoredMTL,
+    CytoQMTLModel,
+    MatchedRegularizationConfig,
+    MultiTrackBatch,
+    TaskSpec,
+    compute_task_metric,
+    differentiable_rank_loss,
+)
+from .evaluate_ablations import (
+    DEFAULT_LEARNING_CURVE_FRACTIONS,
+    FEATURE_GROUPS,
+    HAS_SHAP,
+    MultiTaskDataset,
+    compute_group_shap_attribution,
+    generate_synthetic_multitask_dataset,
+    load_real_multitask_dataset,
+    paired_bootstrap_comparison,
+    real_artifacts_available,
+    run_ablation_suite,
+)
+
+__all__ = [
+    "CANONICAL_TASKS",
+    "CytoQAnchoredMTL",
+    "CytoQMTLModel",
+    "DEFAULT_LEARNING_CURVE_FRACTIONS",
+    "FEATURE_GROUPS",
+    "HAS_LIGHTGBM",
+    "HAS_SHAP",
+    "MatchedRegularizationConfig",
+    "MultiTaskDataset",
+    "MultiTrackBatch",
+    "TASK_INDEX",
+    "TASK_NAMES",
+    "TaskSpec",
+    "compute_group_shap_attribution",
+    "compute_task_metric",
+    "differentiable_rank_loss",
+    "generate_synthetic_multitask_dataset",
+    "load_real_multitask_dataset",
+    "paired_bootstrap_comparison",
+    "real_artifacts_available",
+    "run_ablation_suite",
+]

@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "project": "CytoQ-ADMET",
+  "timestamp_utc": "2026-11-25T10:50:11.598010+00:00",
+  "mode": "sqd",
+  "requested_backend": "cudaq",
+  "resolved_device": {
+    "qbraid_device_id": "cudaq",
+    "provider": "qBraid",
+    "vendor": "Custom",
+    "technology": "qBraid Target Device",
+    "max_qubits": 30,
+    "basis_gates": [
+      "cx",
+      "rz",
+      "sx",
+      "x"
+    ],
+    "supports_gate_model": true,
+    "notes": "Direct qBraid device ID supplied via --backend."
+  },
+  "execution_mode": "cudaq_gpu",
+  "fallback_reason": null,
+  "shots": 512,
+  "ecosystem": {
+    "qbraid_available": true,
+    "qiskit_addon_sqd_available": true,
+    "bloqade_analog_available": false
+  },
+  "sqd_batch": {
+    "n_qubits": 12,
+    "active_space": {
+      "name": "CYP450 Fe-porphyrin CAS(8e,6o)",
+      "n_spatial_orbitals": 6,
+      "n_spin_orbitals": 12,
+      "n_electrons": 8,
+      "target_n_alpha": 4,
+      "target_n_beta": 4,
+      "target_sz": 0,
+      "sector_dimension": 225,
+      "orbital_labels": [
+        "Fe_3d_xy",
+        "Fe_3d_xz",
+        "Fe_3d_yz",
+        "Fe_3d_z2",
+        "Fe_3d_x2-y2",
+        "O_2p_axial_porphyrin_a2u"
+      ],
+      "reference_inspiration": "Maekawa et al. (2026) CAS(8e,6o) Fe-porphyrin SQD benchmark"
+    },
+    "n_circuits": 3,
+    "circuits": [
+      {
+        "state_id": "CYP450_FeIV_O_CompI",
+        "description": "Compound I ferryl-oxo radical cation proxy",
+        "n_layers": 2,
+        "metrics": {
+          "circuit_name": "sqd_cas8e6o_CYP450_FeIV_O_CompI",
+          "n_qubits": 12,
+          "raw_depth": 14,
+          "transpiled_depth": 54,
+          "raw_two_qubit_gates": 52,
+          "transpiled_two_qubit_gates": 104,
+          "transpiled_gate_counts": {
+            "rz": 184,
+            "sx": 104,
+            "cx": 104,
+            "measure": 12
+          },
+          "basis_gates": [
+            "cx",
+            "rz",
+            "sx",
+            "x"
+          ]
+        },
+        "postselection": {
+          "total_shots": 512,
+          "valid_sector_shots": 512,
+          "rejected_shots": 0,
+          "retention_rate": 1.0,
+          "unique_valid_bitstrings": 21,
+          "sector_max_determinants": 225,
+          "target_n_alpha": 4,
+          "target_n_beta": 4,
+          "target_sz": 0.0,
+          "top_bitstrings": [
+            {
+              "bitstring": "111010111010",
+              "counts": 207
+            },
+            {
+              "bitstring": "111100111010",
+              "counts": 93
+            },
+            {
+              "bitstring": "111010111100",
+              "counts": 84
+            },
+            {
+              "bitstring": "111100111100",
+              "counts": 56
+            },
+            {
+              "bitstring": "111010110110",
+              "counts": 23
+            },
+            {
+              "bitstring": "111100110110",
+              "counts": 17
+            },
+            {
+              "bitstring": "110110111010",
+              "counts": 6
+            },
+            {
+              "bitstring": "111001111010",
+              "counts": 4
+            },
+            {
+              "bitstring": "101110111010",
+              "counts": 3
+            },
+            {
+              "bitstring": "111010111001",
+              "counts": 3
+            }
+          ],
+          "subspace_proxy_energy_ha": -2.482403,
+          "used_qiskit_addon_sqd": true
+        }
+      },
+      {
+        "state_id": "CYP450_FeIII_Resting",
+        "description": "Resting ferric heme active-space proxy",
+        "n_layers": 2,
+        "metrics": {
+          "circuit_name": "sqd_cas8e6o_CYP450_FeIII_Resting",
+          "n_qubits": 12,
+          "raw_depth": 14,
+          "transpiled_depth": 54,
+          "raw_two_qubit_gates": 52,
+          "transpiled_two_qubit_gates": 104,
+          "transpiled_gate_counts": {
+            "rz": 184,
+            "sx": 104,
+            "cx": 104,
+            "measure": 12
+          },
+          "basis_gates": [
+            "cx",
+            "rz",
+            "sx",
+            "x"
+          ]
+        },
+        "postselection": {
+          "total_shots": 512,
+          "valid_sector_shots": 512,
+          "rejected_shots": 0,
+          "retention_rate": 1.0,
+          "unique_valid_bitstrings": 23,
+          "sector_max_determinants": 225,
+          "target_n_alpha": 4,
+          "target_n_beta": 4,
+          "target_sz": 0.0,
+          "top_bitstrings": [
+            {
+              "bitstring": "111010111010",
+              "counts": 286
+            },
+            {
+              "bitstring": "111100111100",
+              "counts": 66
+            },
+            {
+              "bitstring": "111100111010",
+              "counts": 33
+            },
+            {
+              "bitstring": "110110111010",
+              "counts": 27
+            },
+            {
+              "bitstring": "101110111010",
+              "counts": 19
+            },
+            {
+              "bitstring": "111010111100",
+              "counts": 14
+            },
+            {
+              "bitstring": "111010101110",
+              "counts": 12
+            },
+            {
+              "bitstring": "111001111010",
+              "counts": 10
+            },
+            {
+              "bitstring": "111010111001",
+              "counts": 10
+            },
+            {
+              "bitstring": "110110111100",
+              "counts": 7
+            }
+          ],
+          "subspace_proxy_energy_ha": -2.522804,
+          "used_qiskit_addon_sqd": true
+        }
+      },
+      {
+        "state_id": "CYP450_Substrate_Bound",
+        "description": "Substrate-perturbed active-space proxy",
+        "n_layers": 3,
+        "metrics": {
+          "circuit_name": "sqd_cas8e6o_CYP450_Substrate_Bound",
+          "n_qubits": 12,
+          "raw_depth": 20,
+          "transpiled_depth": 80,
+          "raw_two_qubit_gates": 78,
+          "transpiled_two_qubit_gates": 156,
+          "transpiled_gate_counts": {
+            "rz": 270,
+            "sx": 156,
+            "cx": 156,
+            "measure": 12
+          },
+          "basis_gates": [
+            "cx",
+            "rz",
+            "sx",
+            "x"
+          ]
+        },
+        "postselection": {
+          "total_shots": 512,
+          "valid_sector_shots": 512,
+          "rejected_shots": 0,
+          "retention_rate": 1.0,
+          "unique_valid_bitstrings": 46,
+          "sector_max_determinants": 225,
+          "target_n_alpha": 4,
+          "target_n_beta": 4,
+          "target_sz": 0.0,
+          "top_bitstrings": [
+            {
+              "bitstring": "111100111010",
+              "counts": 94
+            },
+            {
+              "bitstring": "111100111100",
+              "counts": 78
+            },
+            {
+              "bitstring": "111001111010",
+              "counts": 62
+            },
+            {
+              "bitstring": "111010111010",
+              "counts": 55
+            },
+            {
+              "bitstring": "111001111100",
+              "counts": 34
+            },
+            {
+              "bitstring": "111001110110",
+              "counts": 21
+            },
+            {
+              "bitstring": "111100110110",
+              "counts": 18
+            },
+            {
+              "bitstring": "110101111010",
+              "counts": 18
+            },
+            {
+              "bitstring": "111001111001",
+              "counts": 13
+            },
+            {
+              "bitstring": "111100111001",
+              "counts": 10
+            }
+          ],
+          "subspace_proxy_energy_ha": -2.619724,
+          "used_qiskit_addon_sqd": true
+        }
+      }
+    ],
+    "postselection_summary": {
+      "total_shots": 1536,
+      "valid_sector_shots": 1536,
+      "overall_retention_rate": 1.0,
+      "qiskit_addon_sqd_available": true
+    }
+  }
+}

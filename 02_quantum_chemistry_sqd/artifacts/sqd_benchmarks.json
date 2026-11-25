@@ -1,0 +1,1185 @@
+{
+  "metadata": {
+    "pipeline": "CytoQ-ADMET Active-Space SQD",
+    "literature_references": [
+      "arXiv:2202.01244",
+      "arXiv:2607.05786",
+      "arXiv:2611.04496",
+      "arXiv:2611.19049",
+      "arXiv:2509.04601"
+    ],
+    "backend_mode": "aer",
+    "seed": 42,
+    "hartree_to_kcal_mol": 627.5094740631,
+    "total_runtime_seconds": 72.28406330000143
+  },
+  "benchmarks": [
+    {
+      "name": "H2_eq",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 2,
+      "nelec": [
+        1,
+        1
+      ],
+      "e_hf_scf": -1.116998996754004,
+      "e_hf_active": -1.116998996754004,
+      "e_casci": -1.1373060357534004,
+      "e_fci": -1.1373060357534004,
+      "e_sqd": -1.1373060357534004,
+      "e_corr": -0.020307038999396454,
+      "e_corr_vs_scf": -0.020307038999396454,
+      "error_vs_casci": 0.0,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 3.14073434046733e-33,
+      "orbital_occupancies_alpha": [
+        0.9875597343674859,
+        0.012440265632514212
+      ],
+      "orbital_occupancies_beta": [
+        0.9875597343674859,
+        0.012440265632514212
+      ],
+      "subspace_dim_alpha": 2,
+      "subspace_dim_beta": 2,
+      "subspace_dim_total": 4,
+      "num_unique_sampled_bitstrings": 4,
+      "num_valid_sector_bitstrings": 4,
+      "num_iterations": 2,
+      "converged": true,
+      "iteration_energies_total": [
+        -1.1373060357534004,
+        -1.1373060357534004
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 1.0,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 1.0,
+        "num_batches": 1,
+        "samples_per_batch": 32,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 2048,
+        "reps": 2,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.5692679999992833,
+      "uno_occupancies": []
+    },
+    {
+      "name": "H2_stretched_2.0A",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 2,
+      "nelec": [
+        1,
+        1
+      ],
+      "e_hf_scf": -0.7837926542773528,
+      "e_hf_active": -0.7837926542773531,
+      "e_casci": -0.9486411121761853,
+      "e_fci": -0.9486411121761853,
+      "e_sqd": -0.9486411121761857,
+      "e_corr": -0.16484845789883262,
+      "e_corr_vs_scf": -0.16484845789883296,
+      "error_vs_casci": -4.440892098500626e-16,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 4.1315580840534047e-32,
+      "orbital_occupancies_alpha": [
+        0.7119086349600561,
+        0.2880913650399438
+      ],
+      "orbital_occupancies_beta": [
+        0.7119086349600561,
+        0.2880913650399438
+      ],
+      "subspace_dim_alpha": 2,
+      "subspace_dim_beta": 2,
+      "subspace_dim_total": 4,
+      "num_unique_sampled_bitstrings": 4,
+      "num_valid_sector_bitstrings": 4,
+      "num_iterations": 2,
+      "converged": true,
+      "iteration_energies_total": [
+        -0.9486411121761857,
+        -0.9486411121761857
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 1.0,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 1.0,
+        "num_batches": 1,
+        "samples_per_batch": 32,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 2048,
+        "reps": 2,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.449205199998687,
+      "uno_occupancies": []
+    },
+    {
+      "name": "H2_stretched_2.0A",
+      "spin_label": "singlet",
+      "reference_method": "BS-UHF",
+      "norb": 2,
+      "nelec": [
+        1,
+        1
+      ],
+      "e_hf_scf": -0.9372128327034142,
+      "e_hf_active": -0.7837926542773526,
+      "e_casci": -0.9486411121761849,
+      "e_fci": -0.9486411121761849,
+      "e_sqd": -0.9486411121761849,
+      "e_corr": -0.1648484578988323,
+      "e_corr_vs_scf": -0.011428279472770697,
+      "error_vs_casci": 0.0,
+      "s2_scf": 0.9458804604557975,
+      "spin_contamination": 0.9458804604557975,
+      "s2_sqd": 9.671410479614824e-32,
+      "orbital_occupancies_alpha": [
+        0.7119086349600555,
+        0.2880913650399443
+      ],
+      "orbital_occupancies_beta": [
+        0.7119086349600555,
+        0.2880913650399443
+      ],
+      "subspace_dim_alpha": 2,
+      "subspace_dim_beta": 2,
+      "subspace_dim_total": 4,
+      "num_unique_sampled_bitstrings": 4,
+      "num_valid_sector_bitstrings": 4,
+      "num_iterations": 2,
+      "converged": true,
+      "iteration_energies_total": [
+        -0.9486411121761849,
+        -0.9486411121761849
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 1.0,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 1.0,
+        "num_batches": 1,
+        "samples_per_batch": 32,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 2048,
+        "reps": 2,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.5809271000034641,
+      "uno_occupancies": [
+        1.2326360667312835,
+        0.7673639332687155
+      ]
+    },
+    {
+      "name": "LiH",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 4,
+      "nelec": [
+        2,
+        2
+      ],
+      "e_hf_scf": -7.862023860102858,
+      "e_hf_active": -7.862023860102863,
+      "e_casci": -7.863219469694376,
+      "e_fci": null,
+      "e_sqd": -7.863219281571635,
+      "e_corr": -0.00119542146877194,
+      "e_corr_vs_scf": -0.001195421468777269,
+      "error_vs_casci": 1.8812274049651023e-07,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 1.4412996502063781e-09,
+      "orbital_occupancies_alpha": [
+        0.9999719862230405,
+        0.9983698182228344,
+        0.0004565095508606804,
+        0.0012016860032643033
+      ],
+      "orbital_occupancies_beta": [
+        0.9999719995681833,
+        0.9983697425182777,
+        0.00045657191027480986,
+        0.0012016860032643033
+      ],
+      "subspace_dim_alpha": 5,
+      "subspace_dim_beta": 6,
+      "subspace_dim_total": 30,
+      "num_unique_sampled_bitstrings": 35,
+      "num_valid_sector_bitstrings": 35,
+      "num_iterations": 2,
+      "converged": true,
+      "iteration_energies_total": [
+        -7.863219281571635,
+        -7.863219273770926
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.8,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 2,
+        "samples_per_batch": 16,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 3,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.6053571999946143,
+      "uno_occupancies": []
+    },
+    {
+      "name": "LiH_full",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 6,
+      "nelec": [
+        2,
+        2
+      ],
+      "e_hf_scf": -7.862023860102858,
+      "e_hf_active": -7.862023860102863,
+      "e_casci": -7.882401932290228,
+      "e_fci": -7.882401932290224,
+      "e_sqd": -7.882398146683372,
+      "e_corr": -0.020374286580508993,
+      "e_corr_vs_scf": -0.020374286580514323,
+      "error_vs_casci": 3.785606855544188e-06,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 6.88639748032602e-07,
+      "orbital_occupancies_alpha": [
+        0.9999548065217245,
+        0.9758957322095683,
+        0.006193312201770185,
+        0.0007620972022323939,
+        0.0007592289442103751,
+        0.016434822920494193
+      ],
+      "orbital_occupancies_beta": [
+        0.9999557188742775,
+        0.9758939664459506,
+        0.006196842260014933,
+        0.0007620972022323939,
+        0.0007592289442103751,
+        0.016432146273314057
+      ],
+      "subspace_dim_alpha": 12,
+      "subspace_dim_beta": 11,
+      "subspace_dim_total": 132,
+      "num_unique_sampled_bitstrings": 121,
+      "num_valid_sector_bitstrings": 121,
+      "num_iterations": 9,
+      "converged": true,
+      "iteration_energies_total": [
+        -7.882398146683372,
+        -7.8823961633834285,
+        -7.882398146683372,
+        -7.88239575167876,
+        -7.8823961633834285,
+        -7.88239575167876,
+        -7.8823961633834285,
+        -7.882398146683372,
+        -7.882398146683372
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 1.6270845999970334,
+      "uno_occupancies": []
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 6,
+      "nelec": [
+        4,
+        4
+      ],
+      "e_hf_scf": -1335.7022060824422,
+      "e_hf_active": -1335.7022060824413,
+      "e_casci": -1336.0180147893925,
+      "e_fci": null,
+      "e_sqd": -1336.0178489003372,
+      "e_corr": -0.31564281789587767,
+      "e_corr_vs_scf": -0.3156428178949682,
+      "error_vs_casci": 0.00016588905532444187,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 1.9997717279690232,
+      "orbital_occupancies_alpha": [
+        0.500490768213842,
+        0.9979166795705318,
+        0.9723768738332047,
+        0.7892275418539744,
+        0.5257744323803576,
+        0.21421370414809
+      ],
+      "orbital_occupancies_beta": [
+        0.5000071200549779,
+        0.9981104836729039,
+        0.9724883186628511,
+        0.7889658257290415,
+        0.5261860298717218,
+        0.21424222200850354
+      ],
+      "subspace_dim_alpha": 15,
+      "subspace_dim_beta": 13,
+      "subspace_dim_total": 195,
+      "num_unique_sampled_bitstrings": 112,
+      "num_valid_sector_bitstrings": 112,
+      "num_iterations": 10,
+      "converged": true,
+      "iteration_energies_total": [
+        -1336.0178489003372,
+        -1336.017582231866,
+        -1336.0173440900223,
+        -1336.0173909060968,
+        -1336.017446115006,
+        -1336.0173909059454,
+        -1336.017447935117,
+        -1336.017446115006,
+        -1336.017343736482,
+        -1336.017343736482
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 4.415584199996374,
+      "uno_occupancies": []
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "singlet",
+      "reference_method": "BS-UHF",
+      "norb": 6,
+      "nelec": [
+        4,
+        4
+      ],
+      "e_hf_scf": -1336.0018602211883,
+      "e_hf_active": -1335.68450815812,
+      "e_casci": -1336.037907857899,
+      "e_fci": null,
+      "e_sqd": -1336.0377610430764,
+      "e_corr": -0.3532528849564187,
+      "e_corr_vs_scf": -0.03590082188816268,
+      "error_vs_casci": 0.0001468148225285404,
+      "s2_scf": 1.8409491506143887,
+      "spin_contamination": 1.8409491506143887,
+      "s2_sqd": 2.8322533444379473e-05,
+      "orbital_occupancies_alpha": [
+        0.9988282839475632,
+        0.999880438802238,
+        0.7990533630515623,
+        0.766284224287474,
+        0.2333992385013363,
+        0.20255445140982722
+      ],
+      "orbital_occupancies_beta": [
+        0.9988285222797434,
+        0.9998804825873268,
+        0.7990952091851901,
+        0.7662591966726973,
+        0.2334217451340146,
+        0.20251484414102852
+      ],
+      "subspace_dim_alpha": 12,
+      "subspace_dim_beta": 11,
+      "subspace_dim_total": 132,
+      "num_unique_sampled_bitstrings": 112,
+      "num_valid_sector_bitstrings": 112,
+      "num_iterations": 12,
+      "converged": false,
+      "iteration_energies_total": [
+        -1336.037654396426,
+        -1336.0376211276282,
+        -1336.037654396426,
+        -1336.0376126869983,
+        -1336.0377167915758,
+        -1336.037696389591,
+        -1336.0376126869983,
+        -1336.0377610430764,
+        -1336.037654396426,
+        -1336.0374211014814,
+        -1336.0376543960754,
+        -1336.0376126869983
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 5.73296819999814,
+      "uno_occupancies": [
+        1.9986222376510567,
+        1.9935302297758843,
+        1.3351495550036934,
+        1.2522861782216808,
+        0.7477138217783174,
+        0.6648504449963104
+      ]
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "triplet",
+      "reference_method": "ROHF",
+      "norb": 6,
+      "nelec": [
+        5,
+        3
+      ],
+      "e_hf_scf": -1336.0555666129248,
+      "e_hf_active": -1336.0555666129235,
+      "e_casci": -1336.0559350321748,
+      "e_fci": null,
+      "e_sqd": -1336.0559350313058,
+      "e_corr": -0.00036841838232248847,
+      "e_corr_vs_scf": -0.0003684183809582464,
+      "error_vs_casci": 8.690221875440329e-10,
+      "s2_scf": 2.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 2.0000000010804913,
+      "orbital_occupancies_alpha": [
+        0.999922584457896,
+        0.9997993332601655,
+        0.9998833306859662,
+        0.9999951272357003,
+        0.9999962695647737,
+        0.0004033547954987607
+      ],
+      "orbital_occupancies_beta": [
+        0.9996885378547843,
+        0.9997972477518008,
+        0.9998590023492446,
+        3.476590105328108e-05,
+        0.00020720787857419318,
+        0.00041323826454321374
+      ],
+      "subspace_dim_alpha": 6,
+      "subspace_dim_beta": 17,
+      "subspace_dim_total": 102,
+      "num_unique_sampled_bitstrings": 87,
+      "num_valid_sector_bitstrings": 87,
+      "num_iterations": 3,
+      "converged": true,
+      "iteration_energies_total": [
+        -1336.0559350313058,
+        -1336.0559326897558,
+        -1336.0559326897558
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 48,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.8392916999946465,
+      "uno_occupancies": []
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "quintet",
+      "reference_method": "ROHF",
+      "norb": 6,
+      "nelec": [
+        6,
+        2
+      ],
+      "e_hf_scf": -1335.932441354918,
+      "e_hf_active": -1335.932441354919,
+      "e_casci": -1336.0103038497991,
+      "e_fci": null,
+      "e_sqd": -1336.01030384905,
+      "e_corr": -0.07786249413084079,
+      "e_corr_vs_scf": -0.07786249413197766,
+      "error_vs_casci": 7.491962605854496e-10,
+      "s2_scf": 6.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 6.0,
+      "orbital_occupancies_alpha": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "orbital_occupancies_beta": [
+        0.8479002733878376,
+        0.7407640990396233,
+        1.1049832933141625e-06,
+        0.2592347960089461,
+        0.1520986486205023,
+        1.0779597972733037e-06
+      ],
+      "subspace_dim_alpha": 1,
+      "subspace_dim_beta": 12,
+      "subspace_dim_total": 12,
+      "num_unique_sampled_bitstrings": 15,
+      "num_valid_sector_bitstrings": 15,
+      "num_iterations": 2,
+      "converged": true,
+      "iteration_energies_total": [
+        -1336.0103038490452,
+        -1336.01030384905
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.8,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 2,
+        "samples_per_batch": 16,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.5029001000002609,
+      "uno_occupancies": []
+    },
+    {
+      "name": "[Fe(SH)(O)]2+",
+      "spin_label": "doublet",
+      "reference_method": "UHF",
+      "norb": 6,
+      "nelec": [
+        4,
+        3
+      ],
+      "e_hf_scf": -1715.0972688990482,
+      "e_hf_active": -1715.0773013674964,
+      "e_casci": -1715.3339144387983,
+      "e_fci": null,
+      "e_sqd": -1715.3338446362925,
+      "e_corr": -0.256543268796122,
+      "e_corr_vs_scf": -0.23657573724426584,
+      "error_vs_casci": 6.98025057772611e-05,
+      "s2_scf": 1.3174927959466594,
+      "spin_contamination": 0.5674927959466594,
+      "s2_sqd": 0.7500993960916008,
+      "orbital_occupancies_alpha": [
+        0.9897662734908842,
+        0.7904543134640142,
+        0.6983288761451566,
+        0.993008756072425,
+        0.4597193358308268,
+        0.0687224449966917
+      ],
+      "orbital_occupancies_beta": [
+        0.5421705054444954,
+        0.7990709913546847,
+        0.7548361666340178,
+        0.47440287829165245,
+        0.36173723122940143,
+        0.0677822270457467
+      ],
+      "subspace_dim_alpha": 14,
+      "subspace_dim_beta": 17,
+      "subspace_dim_total": 238,
+      "num_unique_sampled_bitstrings": 190,
+      "num_valid_sector_bitstrings": 190,
+      "num_iterations": 12,
+      "converged": false,
+      "iteration_energies_total": [
+        -1715.333529874021,
+        -1715.3332252130938,
+        -1715.3333726204407,
+        -1715.3333480899066,
+        -1715.3332284511475,
+        -1715.333529874021,
+        -1715.3332284511475,
+        -1715.333529874021,
+        -1715.3333480899066,
+        -1715.3338446362925,
+        -1715.3333480899066,
+        -1715.3332284511475
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 20.788837300002342,
+      "uno_occupancies": [
+        1.9907254004966652,
+        1.9233857726307977,
+        1.779222014589104,
+        0.9999999999999989,
+        0.22077798541088314,
+        0.07661422736919427
+      ]
+    },
+    {
+      "name": "[Fe(SH)(O)]2+",
+      "spin_label": "quartet",
+      "reference_method": "UHF",
+      "norb": 6,
+      "nelec": [
+        5,
+        2
+      ],
+      "e_hf_scf": -1715.7029693783875,
+      "e_hf_active": -1715.3424231175857,
+      "e_casci": -1715.5793139139796,
+      "e_fci": null,
+      "e_sqd": -1715.5785648859885,
+      "e_corr": -0.23614176840283108,
+      "e_corr_vs_scf": 0.12440449239898044,
+      "error_vs_casci": 0.0007490279911053221,
+      "s2_scf": 5.8287488036418615,
+      "spin_contamination": 2.0787488036418615,
+      "s2_sqd": 3.8337308871962406,
+      "orbital_occupancies_alpha": [
+        1.0000000000000002,
+        0.9260276233371204,
+        0.9742113475451843,
+        0.20283017828309205,
+        0.9729750290569118,
+        0.9239558217776921
+      ],
+      "orbital_occupancies_beta": [
+        0.9609261848107575,
+        0.04650180160431767,
+        0.0504221930765444,
+        0.8550092547302163,
+        0.0414694246307392,
+        0.04567114114742536
+      ],
+      "subspace_dim_alpha": 5,
+      "subspace_dim_beta": 11,
+      "subspace_dim_total": 55,
+      "num_unique_sampled_bitstrings": 65,
+      "num_valid_sector_bitstrings": 65,
+      "num_iterations": 4,
+      "converged": true,
+      "iteration_energies_total": [
+        -1715.5785552107693,
+        -1715.5783457796897,
+        -1715.5785648859885,
+        -1715.5785648859885
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 48,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.2528729000041494,
+      "uno_occupancies": [
+        1.1863860816414833,
+        1.0148019557404757,
+        1.0000000000000104,
+        0.9999999999999962,
+        0.9999999999999859,
+        0.9851980442595167
+      ]
+    },
+    {
+      "name": "Imidazole_CYP_ligand",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 6,
+      "nelec": [
+        3,
+        3
+      ],
+      "e_hf_scf": -221.97783606593399,
+      "e_hf_active": -221.9778360659339,
+      "e_casci": -222.03114811114278,
+      "e_fci": null,
+      "e_sqd": -222.03112418029806,
+      "e_corr": -0.053288114364164585,
+      "e_corr_vs_scf": -0.05328811436407932,
+      "error_vs_casci": 2.3930844719188826e-05,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 5.386607488560072e-06,
+      "orbital_occupancies_alpha": [
+        0.9984357722240258,
+        0.9746926868384281,
+        0.9614329267686385,
+        0.03944293871714179,
+        0.02539131658373728,
+        0.000604358868027957
+      ],
+      "orbital_occupancies_beta": [
+        0.9984357722240258,
+        0.9746926868384279,
+        0.9614329267686383,
+        0.039442938717141766,
+        0.025391316583737316,
+        0.0006043588680279583
+      ],
+      "subspace_dim_alpha": 17,
+      "subspace_dim_beta": 17,
+      "subspace_dim_total": 289,
+      "num_unique_sampled_bitstrings": 246,
+      "num_valid_sector_bitstrings": 246,
+      "num_iterations": 6,
+      "converged": true,
+      "iteration_energies_total": [
+        -222.0311120620008,
+        -222.03112418029806,
+        -222.0310934620635,
+        -222.0311027275378,
+        -222.0310934620635,
+        -222.0310934620635
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.22072719999414403,
+      "uno_occupancies": []
+    },
+    {
+      "name": "Phenol_CYP_substrate",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "norb": 6,
+      "nelec": [
+        3,
+        3
+      ],
+      "e_hf_scf": -301.72904339846235,
+      "e_hf_active": -301.7290433984629,
+      "e_casci": -301.7800278368713,
+      "e_fci": null,
+      "e_sqd": -301.7800270042911,
+      "e_corr": -0.0509836058282076,
+      "e_corr_vs_scf": -0.050983605828776035,
+      "error_vs_casci": 8.325801559294632e-07,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 3.101660954796239e-08,
+      "orbital_occupancies_alpha": [
+        0.9999760952731183,
+        0.9613793556899629,
+        0.9660796438864321,
+        0.03800808694783004,
+        0.03148495645326944,
+        0.003071861749388762
+      ],
+      "orbital_occupancies_beta": [
+        0.9999760952731183,
+        0.9613793556899629,
+        0.9660796438864321,
+        0.03800808694783006,
+        0.03148495645326949,
+        0.003071861749388762
+      ],
+      "subspace_dim_alpha": 16,
+      "subspace_dim_beta": 16,
+      "subspace_dim_total": 256,
+      "num_unique_sampled_bitstrings": 246,
+      "num_valid_sector_bitstrings": 246,
+      "num_iterations": 4,
+      "converged": true,
+      "iteration_energies_total": [
+        -301.7800270042911,
+        -301.78002684537546,
+        -301.7800264247626,
+        -301.7800264247626
+      ],
+      "trim_policy_config": {
+        "trim_ratio": 0.75,
+        "carryover_threshold": 0.0001,
+        "carryover_ratio": 0.8,
+        "num_batches": 4,
+        "samples_per_batch": 64,
+        "max_strings_per_trim": null,
+        "max_carryover": null
+      },
+      "backend_metadata": {
+        "requested_backend": "aer",
+        "shots": 4096,
+        "reps": 4,
+        "depolarizing_noise": 0.0,
+        "seed": 42,
+        "executed_backend": "aer_sampler_v2",
+        "fallback_used": false
+      },
+      "runtime_seconds": 0.16031120000116061,
+      "uno_occupancies": []
+    }
+  ],
+  "spin_gaps": [
+    {
+      "system": "[FeO]2+",
+      "transition": "triplet (ROHF) - singlet (BS-UHF)",
+      "delta_e_sqd_ha": -0.018173988229364113,
+      "delta_e_sqd_kcal_mol": -11.404349795437245,
+      "delta_e_casci_ha": -0.01802717427585776,
+      "delta_e_casci_kcal_mol": -11.31222264868735,
+      "delta_e_hf_ha": -0.05370639173656855,
+      "delta_e_hf_kcal_mol": -33.70126963244095,
+      "sqd_gap_error_kcal_mol": -0.09212714674989589
+    },
+    {
+      "system": "[FeO]2+",
+      "transition": "quintet (ROHF) - singlet (BS-UHF)",
+      "delta_e_sqd_ha": 0.02745719402651048,
+      "delta_e_sqd_kcal_mol": 17.229649382824082,
+      "delta_e_casci_ha": 0.02760400809984276,
+      "delta_e_casci_kcal_mol": 17.321776604765883,
+      "delta_e_hf_ha": 0.06941886627032545,
+      "delta_e_hf_kcal_mol": 43.5609962633486,
+      "sqd_gap_error_kcal_mol": -0.0921272219418003
+    },
+    {
+      "system": "[FeO]2+",
+      "transition": "quintet (ROHF) - triplet (ROHF)",
+      "delta_e_sqd_ha": 0.04563118225587459,
+      "delta_e_sqd_kcal_mol": 28.633999178261327,
+      "delta_e_casci_ha": 0.04563118237570052,
+      "delta_e_casci_kcal_mol": 28.633999253453233,
+      "delta_e_hf_ha": 0.123125258006894,
+      "delta_e_hf_kcal_mol": 77.26226589578955,
+      "sqd_gap_error_kcal_mol": -7.519190440490403e-08
+    },
+    {
+      "system": "[Fe(SH)(O)]2+",
+      "transition": "quartet (UHF) - doublet (UHF)",
+      "delta_e_sqd_ha": -0.2447202496960017,
+      "delta_e_sqd_kcal_mol": -153.56427517932855,
+      "delta_e_casci_ha": -0.24539947518132976,
+      "delta_e_casci_kcal_mol": -153.990495606397,
+      "delta_e_hf_ha": -0.605700479339248,
+      "delta_e_hf_kcal_mol": -380.08278922993907,
+      "sqd_gap_error_kcal_mol": 0.4262204270684654
+    }
+  ],
+  "descriptors": [
+    {
+      "name": "H2_eq",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(2e,2o)",
+      "e_hf_ha": -1.116998996754004,
+      "e_sqd_ha": -1.1373060357534004,
+      "e_corr_ha": -0.020307038999396454,
+      "e_corr_kcal_mol": -12.74285936229013,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 3.14073434046733e-33,
+      "sqd_radical_index": 0.09828404338805316,
+      "subspace_dim_total": 4
+    },
+    {
+      "name": "H2_stretched_2.0A",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(2e,2o)",
+      "e_hf_ha": -0.7837926542773531,
+      "e_sqd_ha": -0.9486411121761857,
+      "e_corr_ha": -0.16484845789883262,
+      "e_corr_kcal_mol": -103.44396911620954,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 4.1315580840534047e-32,
+      "sqd_radical_index": 1.6407578434349255,
+      "subspace_dim_total": 4
+    },
+    {
+      "name": "H2_stretched_2.0A",
+      "spin_label": "singlet",
+      "reference_method": "BS-UHF",
+      "active_space": "CAS(2e,2o)",
+      "e_hf_ha": -0.7837926542773526,
+      "e_sqd_ha": -0.9486411121761849,
+      "e_corr_ha": -0.1648484578988323,
+      "e_corr_kcal_mol": -103.44396911620933,
+      "s2_scf": 0.9458804604557975,
+      "spin_contamination": 0.9458804604557975,
+      "s2_sqd": 9.671410479614824e-32,
+      "sqd_radical_index": 1.640757843434927,
+      "subspace_dim_total": 4
+    },
+    {
+      "name": "LiH",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(4e,4o)",
+      "e_hf_ha": -7.862023860102863,
+      "e_sqd_ha": -7.863219281571635,
+      "e_corr_ha": -0.00119542146877194,
+      "e_corr_kcal_mol": -0.7501382971528187,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 1.4412996502063781e-09,
+      "sqd_radical_index": 0.01324857035414764,
+      "subspace_dim_total": 30
+    },
+    {
+      "name": "LiH_full",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(4e,6o)",
+      "e_hf_ha": -7.862023860102863,
+      "e_sqd_ha": -7.882398146683372,
+      "e_corr_ha": -0.020374286580508993,
+      "e_corr_kcal_mol": -12.785057856546075,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 6.88639748032602e-07,
+      "sqd_radical_index": 0.18963648015797002,
+      "subspace_dim_total": 132
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(8e,6o)",
+      "e_hf_ha": -1335.7022060824413,
+      "e_sqd_ha": -1336.0178489003372,
+      "e_corr_ha": -0.31564281789587767,
+      "e_corr_kcal_mol": -198.06885864963704,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 1.9997717279690232,
+      "sqd_radical_index": 3.451489321897942,
+      "subspace_dim_total": 195
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "singlet",
+      "reference_method": "BS-UHF",
+      "active_space": "CAS(8e,6o)",
+      "e_hf_ha": -1335.68450815812,
+      "e_sqd_ha": -1336.0377610430764,
+      "e_corr_ha": -0.3532528849564187,
+      "e_corr_kcal_mol": -221.66953205027508,
+      "s2_scf": 1.8409491506143887,
+      "spin_contamination": 1.8409491506143887,
+      "s2_sqd": 2.8322533444379473e-05,
+      "sqd_radical_index": 2.7255523807858615,
+      "subspace_dim_total": 132
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "triplet",
+      "reference_method": "ROHF",
+      "active_space": "CAS(8e,6o)",
+      "e_hf_ha": -1336.0555666129235,
+      "e_sqd_ha": -1336.0559350313058,
+      "e_corr_ha": -0.00036841838232248847,
+      "e_corr_kcal_mol": -0.23118602532636284,
+      "s2_scf": 2.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 2.0000000010804913,
+      "sqd_radical_index": 2.0037320239144734,
+      "subspace_dim_total": 102
+    },
+    {
+      "name": "[FeO]2+",
+      "spin_label": "quintet",
+      "reference_method": "ROHF",
+      "active_space": "CAS(8e,6o)",
+      "e_hf_ha": -1335.932441354919,
+      "e_sqd_ha": -1336.01030384905,
+      "e_corr_ha": -0.07786249413084079,
+      "e_corr_kcal_mol": -48.85945274128511,
+      "s2_scf": 6.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 6.0,
+      "sqd_radical_index": 4.64199699758648,
+      "subspace_dim_total": 12
+    },
+    {
+      "name": "[Fe(SH)(O)]2+",
+      "spin_label": "doublet",
+      "reference_method": "UHF",
+      "active_space": "CAS(7e,6o)",
+      "e_hf_ha": -1715.0773013674964,
+      "e_sqd_ha": -1715.3338446362925,
+      "e_corr_ha": -0.256543268796122,
+      "e_corr_kcal_mol": -160.983331676683,
+      "s2_scf": 1.3174927959466594,
+      "spin_contamination": 0.5674927959466594,
+      "s2_sqd": 0.7500993960916008,
+      "sqd_radical_index": 4.1681690474078685,
+      "subspace_dim_total": 238
+    },
+    {
+      "name": "[Fe(SH)(O)]2+",
+      "spin_label": "quartet",
+      "reference_method": "UHF",
+      "active_space": "CAS(7e,6o)",
+      "e_hf_ha": -1715.3424231175857,
+      "e_sqd_ha": -1715.5785648859885,
+      "e_corr_ha": -0.23614176840283108,
+      "e_corr_kcal_mol": -148.1811968947909,
+      "s2_scf": 5.8287488036418615,
+      "spin_contamination": 2.0787488036418615,
+      "s2_sqd": 3.8337308871962406,
+      "sqd_radical_index": 5.070782859892644,
+      "subspace_dim_total": 55
+    },
+    {
+      "name": "Imidazole_CYP_ligand",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(6e,6o)",
+      "e_hf_ha": -221.9778360659339,
+      "e_sqd_ha": -222.03112418029806,
+      "e_corr_ha": -0.053288114364164585,
+      "e_corr_kcal_mol": -33.438796618471244,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 5.386607488560072e-06,
+      "sqd_radical_index": 0.50618429068019,
+      "subspace_dim_total": 289
+    },
+    {
+      "name": "Phenol_CYP_substrate",
+      "spin_label": "singlet",
+      "reference_method": "RHF",
+      "active_space": "CAS(6e,6o)",
+      "e_hf_ha": -301.7290433984629,
+      "e_sqd_ha": -301.7800270042911,
+      "e_corr_ha": -0.0509836058282076,
+      "e_corr_kcal_mol": -31.99269567909895,
+      "s2_scf": 0.0,
+      "spin_contamination": 0.0,
+      "s2_sqd": 3.101660954796239e-08,
+      "sqd_radical_index": 0.5601692460513598,
+      "subspace_dim_total": 256
+    }
+  ]
+}

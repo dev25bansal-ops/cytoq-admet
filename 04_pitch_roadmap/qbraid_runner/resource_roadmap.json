@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "project": "CytoQ-ADMET",
+  "title": "CytoQ-ADMET 3-Era Quantum Resource & Scaling Roadmap",
+  "references": {
+    "maekawa_2026": {
+      "citation": "Maekawa et al. (2026)",
+      "topic": "CYP450 Fe-porphyrin CAS(8e,6o) active-space SQD benchmark (12 spin-orbital qubits)."
+    },
+    "kanasugi_2603_22778": {
+      "citation": "Kanasugi et al., arXiv:2603.22778 (2026)",
+      "topic": "Sample complexity and shot-count scaling bottlenecks in SQD configuration recovery."
+    },
+    "schroeder_2610_16379": {
+      "citation": "Schroeder et al., arXiv:2610.16379 (2026)",
+      "topic": "Hardware noise sector leakage, shot budgets, and wall-clock QPU scaling for SQD."
+    },
+    "quera_merck_2412_06758": {
+      "citation": "QuEra + Merck (Beaulieu et al.), arXiv:2412.06758 (2024)",
+      "topic": "Neutral-atom Rydberg quantum reservoir computing baselines for molecular/ADMET tasks."
+    },
+    "benson_2603_03109": {
+      "citation": "Benson et al., arXiv:2603.03109 (2026)",
+      "topic": "Quantum reservoir expressivity, Floquet dynamics, and finite-shot readout scaling."
+    },
+    "kumar_2026": {
+      "citation": "Kumar et al. (2026)",
+      "topic": "50-70 qubit Generative Quantum Eigensolver (GQE-SQD) and BS-UHF SQD regime."
+    },
+    "blunt_2022": {
+      "citation": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",
+      "topic": "Fault-tolerant sparse/THC qubitization resource estimates for CYP450 Compound I CAS(63,58)."
+    }
+  },
+  "era_1_nisq_2026": {
+    "era_name": "Era 1 -- 12-Qubit NISQ (Today, 2026 on qBraid)",
+    "target_platforms": [
+      "qBraid gpu-sv",
+      "qBraid / IonQ",
+      "IBM Heron",
+      "QuEra Aquila (analog QRC)"
+    ],
+    "floquet_qrc": {
+      "workload": "Floquet QRC Feature Extraction",
+      "qubits": 12,
+      "lattice_edges": 17,
+      "t_steps": 4,
+      "feature_dim_per_molecule": 116,
+      "two_qubit_gates_per_circuit_max_t": 136,
+      "circuit_depth_max_t": 57,
+      "shots_per_circuit": 2048,
+      "readout_sigma_bound": 0.0221,
+      "benchmark_dataset_molecules": 1102,
+      "total_circuits_full_dataset": 4408,
+      "total_shots_full_dataset": 9027584,
+      "assumed_shot_rate_hz": 10000.0,
+      "wall_clock_hours_full_dataset": 0.31,
+      "wall_clock_seconds_single_molecule": 1.024,
+      "literature_anchors": [
+        "arXiv:2412.06758 (QuEra+Merck)",
+        "arXiv:2603.03109 (Benson et al.)"
+      ]
+    },
+    "cyp450_sqd": {
+      "active_space": "CAS(8e,6o)",
+      "label": "CYP450 Fe-porphyrin baseline (Maekawa et al. 2026)",
+      "warm_start": "HF |111100>_a |111100>_b",
+      "qubits": 12,
+      "n_spatial_orbitals": 6,
+      "n_electrons": 8,
+      "lucj_layers": 2,
+      "two_qubit_gates": 104,
+      "circuit_depth": 36,
+      "sector_dimension": 225,
+      "shots_per_batch": 8192,
+      "n_recovery_batches": 4,
+      "total_shots": 32768,
+      "assumed_sector_retention_rate": 0.72,
+      "expected_valid_shots": 23593,
+      "assumed_shot_rate_hz": 5000.0,
+      "wall_clock_seconds": 9.18,
+      "wall_clock_hours": 0.0025
+    },
+    "honest_bottleneck_notes": [
+      "Kanasugi et al. (arXiv:2603.22778): sampling variance grows sharply when target determinant weights become diffuse; 12-qubit CAS(8e,6o) remains tractable (sector dim = 225) within 32,768 shots.",
+      "Schroeder et al. (arXiv:2610.16379): realistic hardware depolarizing/readout noise causes (N_alpha, N_beta) sector leakage (~28% rejected at 12Q), requiring explicit symmetry post-selection and configuration recovery.",
+      "QRC baselines (QuEra+Merck arXiv:2412.06758; Benson et al. arXiv:2603.03109): 12-qubit Floquet/Rydberg reservoirs produce fixed-cost molecular embeddings independent of CYP450 active-space diagonalization."
+    ]
+  },
+  "era_2_gqe_sqd_2027": {
+    "era_name": "Era 2 -- 50-70 Qubit GQE-SQD / BS-UHF SQD (2027)",
+    "target_platforms": [
+      "Rigetti Cepheus-1-108Q",
+      "IBM Heron ibm_fez (156Q)",
+      "QuEra Aquila 64-100 atoms"
+    ],
+    "cas_24e_24o": {
+      "active_space": "CAS(24e,24o)",
+      "label": "Extended Fe-porphyrin + axial Cys (Era 2 entry)",
+      "warm_start": "BS-UHF / GQE-SQD",
+      "qubits": 48,
+      "n_spatial_orbitals": 24,
+      "n_electrons": 24,
+      "lucj_layers": 2,
+      "two_qubit_gates": 673,
+      "circuit_depth": 47,
+      "sector_dimension": 7312459672336,
+      "shots_per_batch": 100000,
+      "n_recovery_batches": 6,
+      "total_shots": 600000,
+      "assumed_sector_retention_rate": 0.45,
+      "expected_valid_shots": 270000,
+      "assumed_shot_rate_hz": 10000.0,
+      "wall_clock_seconds": 84.0,
+      "wall_clock_hours": 0.0233
+    },
+    "cas_35e_35o_70q": {
+      "active_space": "CAS(35e,35o)",
+      "label": "70-Qubit GQE-SQD / BS-UHF SQD regime (Kumar et al. 2026)",
+      "warm_start": "GQE-SQD + BS-UHF warm start",
+      "qubits": 70,
+      "n_spatial_orbitals": 35,
+      "n_electrons": 35,
+      "lucj_layers": 2,
+      "two_qubit_gates": 992,
+      "circuit_depth": 47,
+      "sector_dimension": 20589520178326522500,
+      "shots_per_batch": 250000,
+      "n_recovery_batches": 8,
+      "total_shots": 2000000,
+      "assumed_sector_retention_rate": 0.35,
+      "expected_valid_shots": 700000,
+      "assumed_shot_rate_hz": 10000.0,
+      "wall_clock_seconds": 280.0,
+      "wall_clock_hours": 0.0778
+    },
+    "honest_bottleneck_notes": [
+      "Kumar et al. (2026): 70-qubit GQE-SQD / BS-UHF warm starts compress sampling support onto chemically relevant spin-broken determinants in CAS(35e,35o).",
+      "Per Kanasugi et al. (arXiv:2603.22778) and Schroeder et al. (arXiv:2610.16379), naive random/HF sampling fails at 50-70Q; multi-round configuration recovery requires 600,000-2,000,000 shots per active-space evaluation (84.0-280.0 s QPU+recovery wall-clock at 10 kHz)."
+    ]
+  },
+  "era_3_ftqc_compound_i": {
+    "era_name": "Era 3 -- Fault-Tolerant CYP450 Compound I CAS(63,58) (IQMP / FTQC)",
+    "target_platforms": [
+      "Fault-Tolerant Surface-Code Architecture (IQMP)"
+    ],
+    "compound_i_cas63_58": {
+      "active_space": "CAS(63,58)",
+      "n_electrons": 63,
+      "n_spatial_orbitals": 58,
+      "system_spin_orbitals": 116,
+      "target_precision_mha": 1.6,
+      "method": "Sparse Qubitization + QPE (Blunt et al. 2022)",
+      "sparse_qubitization": {
+        "logical_qubits": 4280,
+        "toffoli_count": 31000000000,
+        "t_count_catalytic_4x": 124000000000,
+        "t_count_raw_7x": 217000000000
+      },
+      "thc_qubitization_alternative": {
+        "logical_qubits": 1360,
+        "toffoli_count": 11000000000,
+        "t_count_catalytic_4x": 44000000000
+      },
+      "representative_ftqc_footprint": {
+        "physical_error_rate": 0.0001,
+        "code_distance": 21,
+        "logical_error_per_round": 1e-23,
+        "physical_qubits_per_logical_tile": 1323,
+        "total_physical_qubits": 5831784,
+        "wall_clock_hours": 271.25,
+        "wall_clock_days": 11.3,
+        "fault_tolerant_viable": true
+      },
+      "conservative_p1e3_footprint": {
+        "physical_error_rate": 0.001,
+        "code_distance": 25,
+        "logical_error_per_round": 1e-14,
+        "physical_qubits_per_logical_tile": 1875,
+        "total_physical_qubits": 8265000,
+        "wall_clock_hours": 322.92,
+        "wall_clock_days": 13.45,
+        "fault_tolerant_viable": false
+      },
+      "surface_code_sweep": [
+        {
+          "physical_error_rate": 0.001,
+          "code_distance": 17,
+          "logical_error_per_round": 1e-10,
+          "physical_qubits_per_logical_tile": 867,
+          "total_physical_qubits": 3821736,
+          "wall_clock_hours": 219.58,
+          "wall_clock_days": 9.15,
+          "fault_tolerant_viable": false
+        },
+        {
+          "physical_error_rate": 0.001,
+          "code_distance": 21,
+          "logical_error_per_round": 1e-12,
+          "physical_qubits_per_logical_tile": 1323,
+          "total_physical_qubits": 5831784,
+          "wall_clock_hours": 271.25,
+          "wall_clock_days": 11.3,
+          "fault_tolerant_viable": false
+        },
+        {
+          "physical_error_rate": 0.001,
+          "code_distance": 25,
+          "logical_error_per_round": 1e-14,
+          "physical_qubits_per_logical_tile": 1875,
+          "total_physical_qubits": 8265000,
+          "wall_clock_hours": 322.92,
+          "wall_clock_days": 13.45,
+          "fault_tolerant_viable": false
+        },
+        {
+          "physical_error_rate": 0.001,
+          "code_distance": 29,
+          "logical_error_per_round": 1e-16,
+          "physical_qubits_per_logical_tile": 2523,
+          "total_physical_qubits": 11121384,
+          "wall_clock_hours": 374.58,
+          "wall_clock_days": 15.61,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0005,
+          "code_distance": 17,
+          "logical_error_per_round": 1.953e-13,
+          "physical_qubits_per_logical_tile": 867,
+          "total_physical_qubits": 3821736,
+          "wall_clock_hours": 219.58,
+          "wall_clock_days": 9.15,
+          "fault_tolerant_viable": false
+        },
+        {
+          "physical_error_rate": 0.0005,
+          "code_distance": 21,
+          "logical_error_per_round": 4.883e-16,
+          "physical_qubits_per_logical_tile": 1323,
+          "total_physical_qubits": 5831784,
+          "wall_clock_hours": 271.25,
+          "wall_clock_days": 11.3,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0005,
+          "code_distance": 25,
+          "logical_error_per_round": 1.221e-18,
+          "physical_qubits_per_logical_tile": 1875,
+          "total_physical_qubits": 8265000,
+          "wall_clock_hours": 322.92,
+          "wall_clock_days": 13.45,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0005,
+          "code_distance": 29,
+          "logical_error_per_round": 3.052e-21,
+          "physical_qubits_per_logical_tile": 2523,
+          "total_physical_qubits": 11121384,
+          "wall_clock_hours": 374.58,
+          "wall_clock_days": 15.61,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0001,
+          "code_distance": 17,
+          "logical_error_per_round": 1e-19,
+          "physical_qubits_per_logical_tile": 867,
+          "total_physical_qubits": 3821736,
+          "wall_clock_hours": 219.58,
+          "wall_clock_days": 9.15,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0001,
+          "code_distance": 21,
+          "logical_error_per_round": 1e-23,
+          "physical_qubits_per_logical_tile": 1323,
+          "total_physical_qubits": 5831784,
+          "wall_clock_hours": 271.25,
+          "wall_clock_days": 11.3,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0001,
+          "code_distance": 25,
+          "logical_error_per_round": 1e-27,
+          "physical_qubits_per_logical_tile": 1875,
+          "total_physical_qubits": 8265000,
+          "wall_clock_hours": 322.92,
+          "wall_clock_days": 13.45,
+          "fault_tolerant_viable": true
+        },
+        {
+          "physical_error_rate": 0.0001,
+          "code_distance": 29,
+          "logical_error_per_round": 1e-31,
+          "physical_qubits_per_logical_tile": 2523,
+          "total_physical_qubits": 11121384,
+          "wall_clock_hours": 374.58,
+          "wall_clock_days": 15.61,
+          "fault_tolerant_viable": true
+        }
+      ],
+      "literature_anchors": [
+        "Blunt et al., J. Chem. Theory Comput. 18, 7001 (2022)"
+      ]
+    },
+    "honest_bottleneck_notes": [
+      "Blunt et al. (2022) establish CYP450 Compound I CAS(63,58) (116 spin-orbitals) as the canonical industrial FTQC benchmark requiring ~1.1e10 (THC) to ~3.1e10 (sparse) Toffoli gates.",
+      "With 4,280 logical qubits at p_phys=0.0001 and distance d=21, total footprint is 5,831,784 physical qubits (~271.25 hrs per QPE run); at p_phys=0.001 (d=25), footprint rises to 8,265,000 physical qubits (~322.92 hrs)."
+    ]
+  },
+  "monotonic_scaling_summary": [
+    {
+      "era": "Era 1: 12-Qubit NISQ (2026, qBraid)",
+      "qubits": 12,
+      "spatial_orbitals": 6,
+      "gate_complexity_metric": 104,
+      "gate_complexity_label": "104 CX/CZ (SQD); 136 CX (QRC)",
+      "shot_or_toffoli_budget": 32768,
+      "wall_clock_hours": 0.0025
+    },
+    {
+      "era": "Era 2: 50-70Q GQE-SQD / BS-UHF (2027)",
+      "qubits": 70,
+      "spatial_orbitals": 35,
+      "gate_complexity_metric": 992,
+      "gate_complexity_label": "673-992 2Q gates (LUCJ)",
+      "shot_or_toffoli_budget": 2000000,
+      "wall_clock_hours": 0.0778
+    },
+    {
+      "era": "Era 3: FTQC CYP450 CAS(63,58) (IQMP)",
+      "qubits": 4280,
+      "spatial_orbitals": 58,
+      "gate_complexity_metric": 31000000000,
+      "gate_complexity_label": "3.1e+10 Toffoli (1.2e+11 T)",
+      "shot_or_toffoli_budget": 31000000000,
+      "wall_clock_hours": 271.25
+    }
+  ]
+}

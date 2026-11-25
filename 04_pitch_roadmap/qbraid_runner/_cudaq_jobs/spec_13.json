@@ -1,0 +1,1 @@
+{"target": "nvidia", "option": null, "shots": 1024, "n_circuits": 1, "kernel_path": "/mnt/e/qbraid_hackathon/04_pitch_roadmap/qbraid_runner/_cudaq_jobs/cytoq_kernel_13.py"}
