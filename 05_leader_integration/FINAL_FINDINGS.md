@@ -114,3 +114,70 @@ artifact in ten minutes. We have chosen not to do that.
 - **Power calculation first:** at n≈134 and α=0.05, the minimum detectable
   Spearman shift is ≈0.24. Any future claim must target an effect at least that
   large, or increase n.
+
+---
+
+## 6. UPDATE: re-evaluation on genuinely independent splits
+
+The defects in §1 were diagnosed and a corrected experiment was run. The
+original TDC `admet_group` protocol ships **one fixed test set** for all seeds
+(`export_tdc.fetch_task_splits` line 256 hoists `test_df` outside the seed loop),
+which is why every seed file shared held-out molecules. That is a property of the
+upstream benchmark protocol, not a bug in our code.
+
+`resplit_independent_seeds.py` rebuilds each task pool and regenerates Bemis–
+Murcko scaffold splits per seed, yielding **4–5 distinct test sets** across 5
+seeds. `fair_comparison_independent.py` then re-evaluates with **matched
+preprocessing** (both arms `log1p`) and a single RandomForest configuration.
+
+### Result
+
+| Task | Δ | sd(Δ) | Seeds positive | Verdict |
+| --- | ---: | ---: | :---: | --- |
+| **Half-Life** | **+0.029** | 0.013 | **5/5** | **gain above noise** |
+| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | marginal |
+| CYP2C9 Substrate | +0.022 | 0.031 | 3/5 | no |
+| CYP2D6 Substrate | +0.005 | 0.010 | 4/5 | no |
+| CYP3A4 Substrate | +0.005 | 0.012 | 4/5 | no |
+| Clearance Microsome | +0.001 | 0.005 | 3/5 | no |
+
+Half-Life per-seed: **+0.013, +0.021, +0.031, +0.031, +0.049** — all positive,
+increasing with seed index, mean +0.029 against sd 0.013 (d/sd ≈ 2.2).
+
+### This is a much smaller effect than originally claimed
+
+The withdrawn claim was +0.106 to +0.136. The properly controlled effect is
+**+0.029** — roughly a quarter of the original. The original was inflated by the
+target-transform mismatch and by non-independent test sets. The corrected number
+is the one to use.
+
+### Mechanistic check
+
+The QC features most correlated with Half-Life are the CYP450 soft-spot
+descriptors, not molecule-size proxies:
+
+| Feature | Spearman ρ with Half-Life |
+| --- | ---: |
+| `rdkit_gasteiger_q_std` | −0.249 |
+| `cyp_s_oxidation_score` | −0.221 |
+| `cyp_n_dealkylation_score` | +0.200 |
+| `cyp_tert_amine_nox_score` | +0.168 |
+
+The directions are chemically sensible (thioether oxidation and charge
+dispersion shorten half-life). This coherence is weak evidence of a real effect
+but it is the right kind of evidence, and it is why the result is reported rather
+than dismissed.
+
+### What this does and does not license
+
+**Licensed:** "On independent scaffold splits with matched preprocessing, adding
+quantum-chemical reactivity descriptors improves Half-Life Spearman by +0.029
+(5/5 seeds positive, sd 0.013)."
+
+**Not licensed:** any claim of quantum advantage; any claim on the other five
+endpoints; any p-value from the original pooled analysis. At sd 0.013 and n=5
+the effect is consistent but its magnitude remains uncertain.
+
+**Caveat that must travel with the number:** the effect (+0.029) is well below
+the minimum detectable effect (0.24) for a single-seed comparison. It is visible
+only because it replicates across five splits.

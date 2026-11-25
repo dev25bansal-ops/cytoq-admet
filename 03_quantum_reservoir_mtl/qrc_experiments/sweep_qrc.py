@@ -430,8 +430,11 @@ def run_sweep(
                 targets = ds.targets_by_seed[seed]
 
                 t0 = time.time()
-                cache_key = (cid.split("_obs")[0] if cfg.get("observables") else cid, seed)
-                # Precomputed blocks are shared; encoded blocks are per config id.
+                cache_key = (cid.replace("_global_obs", "_global").replace("_obs", ""), seed)
+                # Cache key is the underlying reservoir id: observable-subset configs share
+                # the full block and subset on retrieval. IDs: flq_K8_global_obsZ -> flq_K8_global.
+                # (A bare split("_obs")[0] is wrong here: it maps to "flq_K8", which never
+                # matches the base config id "flq_K8_global".)
                 _obs = cfg.get("observables")
                 if cfg["kind"] == "precomputed":
                     ryd, flq, mi = precomp

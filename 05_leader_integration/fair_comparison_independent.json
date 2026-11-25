@@ -1,0 +1,92 @@
+{
+  "CYP3A4_Substrate_CarbonMangels": {
+    "metric": "auroc",
+    "n_seeds": 5,
+    "delta_mean": 0.004704159252881923,
+    "delta_sd": 0.012287040462595105,
+    "per_seed": [
+      0.007352941176470451,
+      -0.015199999999999991,
+      0.007741347905282248,
+      0.005090497737556543,
+      0.018536009445100365
+    ],
+    "positive_seeds": 4,
+    "benefit_exceeds_noise": false
+  },
+  "CYP2C9_Substrate_CarbonMangels": {
+    "metric": "auprc",
+    "n_seeds": 5,
+    "delta_mean": 0.021785338295608116,
+    "delta_sd": 0.03140148392785346,
+    "per_seed": [
+      0.06592706298596973,
+      -0.013300393404185762,
+      0.02102188564906532,
+      -0.0014625858795686009,
+      0.036740722126759884
+    ],
+    "positive_seeds": 3,
+    "benefit_exceeds_noise": false
+  },
+  "CYP2D6_Substrate_CarbonMangels": {
+    "metric": "auprc",
+    "n_seeds": 5,
+    "delta_mean": 0.005117638507808375,
+    "delta_sd": 0.009597973154206369,
+    "per_seed": [
+      -0.009235106555903538,
+      0.013483007435065808,
+      0.004804513384028319,
+      0.014291071897654217,
+      0.00224470637819707
+    ],
+    "positive_seeds": 4,
+    "benefit_exceeds_noise": false
+  },
+  "Half_Life_Obach": {
+    "metric": "spearman",
+    "n_seeds": 5,
+    "delta_mean": 0.028854282400481667,
+    "delta_sd": 0.013298318414362709,
+    "per_seed": [
+      0.013242873281655021,
+      0.0205855920352227,
+      0.031230039565695145,
+      0.03070613996500654,
+      0.048506767154828934
+    ],
+    "positive_seeds": 5,
+    "benefit_exceeds_noise": true
+  },
+  "Clearance_Hepatocyte_AZ": {
+    "metric": "spearman",
+    "n_seeds": 5,
+    "delta_mean": 0.011892773685327962,
+    "delta_sd": 0.011151107835612389,
+    "per_seed": [
+      0.002274958285656159,
+      -0.0013803240362075808,
+      0.014511223823008401,
+      0.02488983275189166,
+      0.01916817760229117
+    ],
+    "positive_seeds": 4,
+    "benefit_exceeds_noise": true
+  },
+  "Clearance_Microsome_AZ": {
+    "metric": "spearman",
+    "n_seeds": 5,
+    "delta_mean": 0.0004590078874646686,
+    "delta_sd": 0.005369513271744766,
+    "per_seed": [
+      0.0034208462719318433,
+      0.006808791735921194,
+      0.002040355053989251,
+      -0.006471626321947865,
+      -0.00350332730257108
+    ],
+    "positive_seeds": 3,
+    "benefit_exceeds_noise": false
+  }
+}
