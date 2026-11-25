@@ -54,6 +54,87 @@ TASKS: dict[str, dict[str, str]] = {
         "metric": "spearman",
         "dataverse_names": "clearance_microsome_az,Clearance_Microsome_AZ",
     },
+    # --- Remaining ADMET Benchmark Group endpoints (extension study) ---
+    "Caco2_Wang": {
+        "task_type": "regression",
+        "metric": "mae",
+        "dataverse_names": "caco2_wang,Caco2_Wang",
+    },
+    "HIA_Hou": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "hia_hou,HIA_Hou",
+    },
+    "Pgp_Broccatelli": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "pgp_broccatelli,Pgp_Broccatelli",
+    },
+    "Bioavailability_Ma": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "bioavailability_ma,Bioavailability_Ma",
+    },
+    "Lipophilicity_AstraZeneca": {
+        "task_type": "regression",
+        "metric": "mae",
+        "dataverse_names": "lipophilicity_astrazeneca,Lipophilicity_AstraZeneca",
+    },
+    "Solubility_AqSolDB": {
+        "task_type": "regression",
+        "metric": "mae",
+        "dataverse_names": "solubility_aqsoldb,Solubility_AqSolDB",
+    },
+    "BBB_Martins": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "bbb_martins,BBB_Martins",
+    },
+    "PPBR_AZ": {
+        "task_type": "regression",
+        "metric": "mae",
+        "dataverse_names": "ppbr_az,PPBR_AZ",
+    },
+    "VDss_Lombardo": {
+        "task_type": "regression",
+        "metric": "spearman",
+        "dataverse_names": "vdss_lombardo,VDss_Lombardo",
+    },
+    "CYP2C9_Veith": {
+        "task_type": "binary",
+        "metric": "auprc",
+        "dataverse_names": "cyp2c9_veith,CYP2C9_Veith",
+    },
+    "CYP2D6_Veith": {
+        "task_type": "binary",
+        "metric": "auprc",
+        "dataverse_names": "cyp2d6_veith,CYP2D6_Veith",
+    },
+    "CYP3A4_Veith": {
+        "task_type": "binary",
+        "metric": "auprc",
+        "dataverse_names": "cyp3a4_veith,CYP3A4_Veith",
+    },
+    "LD50_Zhu": {
+        "task_type": "regression",
+        "metric": "mae",
+        "dataverse_names": "ld50_zhu,LD50_Zhu",
+    },
+    "hERG": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "herg,hERG",
+    },
+    "AMES": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "ames,AMES",
+    },
+    "DILI": {
+        "task_type": "binary",
+        "metric": "auroc",
+        "dataverse_names": "dili,DILI",
+    },
 }
 
 DEFAULT_SEEDS: list[int] = [1, 2, 3, 4, 5]
