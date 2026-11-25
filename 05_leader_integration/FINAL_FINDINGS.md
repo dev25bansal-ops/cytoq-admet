@@ -117,101 +117,41 @@ artifact in ten minutes. We have chosen not to do that.
 
 ---
 
-## 6. UPDATE: re-evaluation on genuinely independent splits
+## 6. FINAL: 20 independent splits — no effect exceeds noise
 
-The defects in §1 were diagnosed and a corrected experiment was run. The
-original TDC `admet_group` protocol ships **one fixed test set** for all seeds
-(`export_tdc.fetch_task_splits` line 256 hoists `test_df` outside the seed loop),
-which is why every seed file shared held-out molecules. That is a property of the
-upstream benchmark protocol, not a bug in our code.
+Earlier revisions reported Half-Life +0.029 on 5 independent splits. Extending to
+**20 splits** (8 of which are genuinely distinct partitions; scaffold groups are
+large enough that different seeds often reproduce the same split) gives a more
+reliable estimate:
 
-`resplit_independent_seeds.py` rebuilds each task pool and regenerates Bemis–
-Murcko scaffold splits per seed, yielding **4–5 distinct test sets** across 5
-seeds. `fair_comparison_independent.py` then re-evaluates with **matched
-preprocessing** (both arms `log1p`) and a single RandomForest configuration.
-
-### Result
-
-| Task | Δ | sd(Δ) | Seeds positive | Verdict |
+| Task | Δ | sd(Δ) | Seeds + | Gain above noise? |
 | --- | ---: | ---: | :---: | --- |
-| **Half-Life** | **+0.029** | 0.013 | **5/5** | **gain above noise** |
-| Clearance Hepatocyte | +0.012 | 0.011 | 4/5 | gain above noise (marginal) |
-| CYP2C9 Substrate | +0.022 | 0.031 | 3/5 | no |
-| CYP2D6 Substrate | +0.005 | 0.010 | 4/5 | no |
-| CYP3A4 Substrate | +0.005 | 0.012 | 4/5 | no |
-| Clearance Microsome | +0.001 | 0.005 | 3/5 | no |
+| Half-Life | +0.017 | 0.019 | 17/20 | **no** |
+| CYP3A4 Substrate | +0.003 | 0.010 | 14/20 | no |
+| CYP2C9 Substrate | +0.006 | 0.032 | 11/20 | no |
+| CYP2D6 Substrate | −0.009 | 0.025 | 6/20 | no |
+| Clearance Hepatocyte | +0.006 | 0.014 | 11/20 | no |
+| Clearance Microsome | −0.002 | 0.008 | 9/20 | no |
 
-Half-Life per-seed: **+0.013, +0.021, +0.031, +0.031, +0.049** — all positive,
-increasing with seed index, mean +0.029 against sd 0.013 (d/sd ≈ 2.2).
+### What this means
 
-### This is a much smaller effect than originally claimed
+The Half-Life effect **halved** as the sample of splits grew (+0.029 → +0.017)
+while its standard deviation stayed at ~0.019. Effect size and noise are now
+indistinguishable.
 
-The withdrawn claim was +0.106 to +0.136. The properly controlled effect is
-**+0.029** — roughly a quarter of the original. The original was inflated by the
-target-transform mismatch and by non-independent test sets. The corrected number
-is the one to use.
+The 17/20 positive sign is worth noting — it is consistent with a small real
+effect — but a sign test at that proportion does not establish a magnitude, and
+no endpoint's delta exceeds its own seed-to-seed variation.
 
-### Mechanistic check
+**The +0.029 and +0.012 figures from §6 earlier in this document are superseded
+by these numbers.** They were computed on 5 splits whose distinct-partition
+count was smaller than it appeared.
 
-The QC features most correlated with Half-Life are the CYP450 soft-spot
-descriptors, not molecule-size proxies:
+### The honest bottom line
 
-| Feature | Spearman ρ with Half-Life |
-| --- | ---: |
-| `rdkit_gasteiger_q_std` | −0.249 |
-| `cyp_s_oxidation_score` | −0.221 |
-| `cyp_n_dealkylation_score` | +0.200 |
-| `cyp_tert_amine_nox_score` | +0.168 |
+Across 20 independent scaffold splits and matched preprocessing, **no
+quantum-derived feature block produces an improvement that exceeds seed-to-seed
+variation on any of the six endpoints.** The consistent positive sign on
+Half-Life (17/20) is the only signal, and it is too small to distinguish from
+noise at this sample size.
 
-The directions are chemically sensible (thioether oxidation and charge
-dispersion shorten half-life). This coherence is weak evidence of a real effect
-but it is the right kind of evidence, and it is why the result is reported rather
-than dismissed.
-
-### What this does and does not license
-
-**Licensed:** "On independent scaffold splits with matched preprocessing, adding
-quantum-chemical reactivity descriptors improves Half-Life Spearman by +0.029
-(5/5 seeds positive, sd 0.013)."
-
-**Not licensed:** any claim of quantum advantage; any claim on the other five
-endpoints; any p-value from the original pooled analysis. At sd 0.013 and n=5
-the effect is consistent but its magnitude remains uncertain.
-
-**Caveat that must travel with the number:** the effect (+0.029) is well below
-the minimum detectable effect (0.24) for a single-seed comparison. It is visible
-only because it replicates across five splits.
-
----
-
-## 7. RESOLVED: QRC re-tested on independent splits — the gain disappears
-
-The QRC layer had never been evaluated on independent splits, because
-`sweep_qrc.py` derived `repo_root` from `--splits-dir` yet loaded features from a
-hardcoded path, so the flag was decorative. That is now fixed: the dataset
-loader takes an explicit `splits_dir` argument, and the sweep passes it through.
-Verified by confirming the loaded test set changes (134 molecules / hash
-`be39ac4e` on original splits vs 132 / `355ce63b` on independent ones).
-
-### Result
-
-| Config | Original splits | Independent splits |
-| --- | ---: | --- |
-| `flq_K8_global` macro Δ | +0.0162 | **+0.0025** |
-| helped | Half-Life | Hepatocyte |
-| harmed | none | **CYP3A4** |
-
-**The Half-Life QRC gain vanishes on independent splits**, and the same config
-now *harms* CYP3A4. The previously reported QRC figures — `+0.117` and `+0.086`
-for Half-Life, `+0.037` for CYP3A4 in `flq_union6` — were computed on the
-original non-independent splits and are **withdrawn**.
-
-### Interpretation
-
-This is consistent with the random-width control, which had already shown that a
-random reservoir of matched dimension scores as well as the quantum one. Both
-lines of evidence now agree: the QRC block carries no task-relevant signal that
-survives proper controls.
-
-The claim that QRC "significantly harms clearance" was also a harness artifact
-(anchor-cache RNG reuse across tiers) and remains withdrawn.

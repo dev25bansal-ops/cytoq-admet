@@ -27,7 +27,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 from sklearn.preprocessing import StandardScaler
 
 REPO = Path(__file__).resolve().parents[1]
-SPLITS = REPO / "01_data_baselines" / "artifacts_independent"
+SPLITS = REPO / "01_data_baselines" / "artifacts_indep20"
 CLASSICAL = REPO / "01_data_baselines" / "artifacts" / "classical_features.npz"
 QC = REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features.npz"
 
@@ -39,7 +39,7 @@ TASKS = {
     "Clearance_Hepatocyte_AZ": ("regression", "spearman"),
     "Clearance_Microsome_AZ": ("regression", "spearman"),
 }
-SEEDS = (1, 2, 3, 4, 5)
+SEEDS = tuple(range(1, 21))
 
 
 def load_features():
@@ -150,7 +150,7 @@ def main() -> int:
               f"pos={r['positive_seeds']}/{r['n_seeds']} "
               f"{'GAIN' if r['benefit_exceeds_noise'] else 'no gain'}")
 
-    out = REPO / "05_leader_integration" / "fair_comparison_independent.json"
+    out = REPO / "05_leader_integration" / "fair_comparison_20seed.json"
     out.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nWrote {out}")
 
