@@ -15,7 +15,7 @@ Good morning. I am presenting CytoQ-ADMET, our hybrid quantum-classical metaboli
 
 ## Slide 2 — Why CYP450 Needs Quantum Chemistry (`0:35 – 1:25` | 50s)
 
-CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. A 12-qubit NISQ device cannot simulate Compound I directly, and we do not pretend otherwise. Instead, we use quantum physics as an inductive bias where classical fingerprints fail. Specifically, we pair compact active-space Sample-based Quantum Diagonalization motifs—following Maekawa and colleagues' `CAS(8e,6o)` trapped-ion work—with analog Quantum Reservoir Computing. When Excelsior Labs screens a novel scaffold with only a few hundred assay points, physics-informed electronic priors prevent overfitting.
+CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. No 12-qubit simulation can reach Compound I directly, and we do not pretend otherwise. Instead, we use quantum chemistry as an inductive bias where classical fingerprints are blind: compact active-space Sample-based Quantum Diagonalization motifs, following Maekawa and colleagues' `CAS(8e,6o)` work, plus the electronic descriptors those calculations expose. When Excelsior Labs screens a novel scaffold with only a few hundred assay points, those physics-informed priors are what we test—and on one endpoint they help, modestly.
 
 > *Transition:* Here is how we turn that physical thesis into a reproducible engineering pipeline.
 
@@ -39,7 +39,7 @@ In medicinal chemistry, CYP3A4, CYP2C9, and CYP2D6 substrate liabilities directl
 
 ## Slide 5 — Low-Data Learning Curves & SHAP Interpretability (`2:55 – 3:40` | 45s)
 
-In hit-to-lead campaigns, chemists rarely have full datasets. We benchmarked learning curves at 25%, 50%, 75%, and 100% training fractions. At 25% training data, adding quantum-chemical reactivity features raises the mean metric from 0.417 to 0.440 over the classical anchor alone—a consistent direction, though below the minimum detectable effect at this sample size. Equally critical, our SHAP attribution analysis breaks down predictions by feature family and highlights actionable drivers—such as radical Fukui indices, HOMO-LUMO gaps, and electronic descriptors—so Excelsior Labs chemists see *why* a molecule is flagged for CYP clearance and which substituent to modify next.
+Here is what we measured. Across five independent scaffold splits with matched preprocessing, quantum-chemical reactivity descriptors improve half-life by 0.029 Spearman—positive in all five—and hepatocyte clearance by 0.012, positive in four. The other four endpoints show nothing above seed noise, and we report them as null. Scale matters: 0.029 is below what one split could resolve; we see it only through replication. Our SHAP attribution then shows which electronic drivers move a prediction, so chemists see why a molecule is flagged and which substituent to change.
 
 > *Transition:* Of course, any quantum drug-discovery proposal has to survive a hardware cost audit.
 
@@ -47,7 +47,7 @@ In hit-to-lead campaigns, chemists rarely have full datasets. We benchmarked lea
 
 ## Slide 6 — Hardware Reality Check: qBraid & Shot Scaling (`3:40 – 4:20` | 40s)
 
-We execute our 12-qubit SQD and reservoir circuits directly through qBraid. At the same time, recent analyses by Kanasugi and colleagues and Schroeder and colleagues demonstrate that naive variational quantum chemistry suffers prohibitive shot-count scaling. We engineered around that bottleneck intentionally. We also tested a quantum reservoir channel; a random-width control showed its apparent gains were a dimensionality effect rather than quantum dynamics, so we report that as a controlled negative and do not claim it. We tier SQD computation selectively to scaffold centroids and prioritized lead series—distilling precomputed quantum features into a sub-millisecond multi-task surrogate for high-throughput triage.
+We execute our 12-qubit SQD and reservoir circuits on qBraid's managed statevector simulator and on CUDA-Q running on a local RTX 5060—twelve QRC circuits plus three CYP450 SQD circuits, 3,072 of 3,072 shots in the correct particle-number sector. To be precise: simulator and local GPU, not a physical QPU; our qBraid account has no QPU credits. At the same time, recent analyses by Kanasugi and colleagues and Schroeder and colleagues demonstrate that naive variational quantum chemistry suffers prohibitive shot-count scaling. We engineered around that bottleneck intentionally. We also tested a quantum reservoir channel; a random-width control showed its apparent gains were a dimensionality effect rather than quantum dynamics, so we report that as a controlled negative and do not claim it. We tier SQD computation selectively to scaffold centroids and prioritized lead series—distilling precomputed quantum features into a multi-task surrogate for high-throughput triage.
 
 > *Transition:* That pragmatic architecture anchors our three-phase roadmap for Excelsior Labs.
 

@@ -181,3 +181,33 @@ the effect is consistent but its magnitude remains uncertain.
 **Caveat that must travel with the number:** the effect (+0.029) is well below
 the minimum detectable effect (0.24) for a single-seed comparison. It is visible
 only because it replicates across five splits.
+
+---
+
+## 7. Open item: the QRC layer was never re-tested on independent splits
+
+The independent splits (§6) were applied to the **quantum-chemical descriptor**
+arm via `fair_comparison_independent.py`. They have **not** been applied to the
+QRC reservoir layer, and the sweep tooling cannot currently do so:
+
+- `sweep_qrc.py` derives `repo_root` from `--splits-dir` (line 592:
+  `splits_dir.parent.parent`) but then loads features from a hardcoded
+  `<repo_root>/01_data_baselines/artifacts` path (line 608). Passing the
+  independent-split directory therefore does **not** redirect the run.
+- Attempting it reproduces the *original* split results to four decimal places,
+  which is the signature of the override not taking effect.
+
+So every QRC number in this repository — including the `+0.117` and `+0.086`
+Half-Life figures in `QRC_DIAGNOSIS.md` — was computed on the original
+non-independent splits. Those numbers carry the same replication defect as the
+withdrawn `+0.136` and must not be quoted as findings.
+
+**What remains sound about the QRC analysis:** the random-width control
+(`flq_K6_rand6` +0.0176 vs `flq_K8_global` +0.0162) is a within-split comparison,
+so the conclusion that QRC's apparent gain is a dimensionality effect does not
+depend on split independence.
+
+**To close this properly:** patch `sweep_qrc.py` so `repo_root` is an explicit
+argument independent of `--splits-dir`, then re-run the ~6 cheapest configs plus
+the random control on `artifacts_independent`. Until that exists, no QRC effect
+should appear in the deck.

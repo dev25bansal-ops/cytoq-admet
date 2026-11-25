@@ -4,6 +4,7 @@ Inputs (written by sweep_qrc.py):
   results_floquet.json   -- Floquet family, all configs except observable subsets
   results_obs_fix.json   -- Floquet observable-subset configs (corrected cache key)
   results_rydberg.json   -- Rydberg family
+  results_union.json     -- flq_union6 union-ensemble config
 
 Output: results.json, with configs deduplicated by id (obs_fix wins over floquet
 for the three observable-subset ids) and a `best` summary block.
@@ -34,7 +35,12 @@ def main() -> None:
         "skipped": [],
         "signal_probe": {},
     }
-    sources = ["results_floquet.json", "results_obs_fix.json", "results_rydberg.json"]
+    sources = [
+        "results_floquet.json",
+        "results_obs_fix.json",
+        "results_rydberg.json",
+        "results_union.json",
+    ]
     for name in sources:
         p = HERE / name
         if not p.is_file():

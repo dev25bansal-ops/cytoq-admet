@@ -132,6 +132,16 @@ FLOQUET_CONFIGS: List[Dict[str, Any]] = [
     dict(id="flq_K6_rand6", family="floquet", kind="encode", selection=SEL_GLOBAL,
          params=_flq(n_qubits=6), rand_ensemble=6,
          note="width control: 6 global-selection reservoirs with seeds 42..47, concatenated"),
+    dict(id="flq_union6", family="floquet", kind="encode", selection=SEL_GLOBAL,
+         params_union=[
+             _flq(n_qubits=8, simulation_mode="trajectories", n_shots=64),
+             _flq(n_qubits=8, g=1.00, simulation_mode="trajectories", n_shots=64),
+             _flq(n_qubits=8, reset_prob=0.0, simulation_mode="statevector"),
+             _flq(n_qubits=8, w_disorder=0.25, simulation_mode="trajectories", n_shots=64),
+             _flq(n_qubits=8, n_cycles=5, simulation_mode="trajectories", n_shots=64),
+             _flq(n_qubits=4),
+         ],
+         note="union of the 6 non-harmful Floquet configs, blocks concatenated (336 dims)"),
 ]
 
 RYDBERG_CONFIGS: List[Dict[str, Any]] = [
@@ -217,15 +227,26 @@ def _fit_one_encoder(encoder_cls, params: Dict[str, Any], X, y, rows) -> Any:
 
 
 def build_floquet_block(cfg: Dict[str, Any], seed: int, X, targets, splits) -> np.ndarray:
-    params = dict(cfg["params"])
+    params = dict(cfg.get("params", {}))
     selection = cfg["selection"]
     rand_ensemble = int(cfg.get("rand_ensemble", 1))
+    union_params = cfg.get("params_union")
 
     if selection == SEL_PER_TASK:
         blocks = []
         for t_idx, _spec in enumerate(CANONICAL_TASKS):
             rows = np.where((splits[:, t_idx] == "train") & np.isfinite(targets[:, t_idx]))[0]
             enc = _fit_one_encoder(FloquetQRCEncoder, params, X, targets[:, t_idx], rows)
+            blocks.append(enc.transform(X))
+        out = np.hstack(blocks)
+    elif union_params:
+        # Union ensemble: one reservoir per parameter set, all sharing the global
+        # (CYP2C9) selection rule; blocks concatenated.
+        blocks = []
+        rows = np.where(_strict_train_mask(splits))[0]
+        t_sel = TASK_INDEX["CYP2C9_Substrate_CarbonMangels"]
+        for p in union_params:
+            enc = _fit_one_encoder(FloquetQRCEncoder, p, X, targets[:, t_sel], rows)
             blocks.append(enc.transform(X))
         out = np.hstack(blocks)
     elif rand_ensemble > 1:
