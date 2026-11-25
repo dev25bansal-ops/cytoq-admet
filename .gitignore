@@ -30,3 +30,6 @@ Thumbs.db
 .idea/
 *.log
 .benchmarks/
+
+# Sharded featurization scratch
+02_quantum_chemistry_sqd/artifacts/qc_shards/
