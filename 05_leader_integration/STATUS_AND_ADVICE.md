@@ -1,8 +1,52 @@
 # CytoQ-ADMET Integration Status & Leader Advice
 
-**Date:** 2026-11-25  
-**Deadline:** Dec 2, 2026 (11:59 PM CT)  
+**Date:** 2026-11-25
+**Deadline:** Dec 2, 2026 (11:59 PM CT)
 **Integration Root:** `E:\qbraid_hackathon\05_leader_integration\`
+
+---
+
+## 0. Live Run Completed (2026-11-25)
+
+The full pipeline has now been executed on **real TDC data**, not synthetic
+fixtures. Current state:
+
+| Item | Result |
+| --- | --- |
+| TDC export | 6 tasks × 5 scaffold seeds, **2,477 unique molecules** |
+| Classical features | Morgan-2048 + RDKit-200, shape `(2477, 2248)` |
+| QC/SQD reactivity | 54 descriptors per molecule (PySCF HF/STO-3G, ≤22 heavy atoms) |
+| QRC observables | Rydberg 55 + Floquet 64 + MI 44 per molecule |
+| Ablations | 5 tiers × 6 tasks × 5 seeds complete |
+| Schema audit | **38/38 checks passed** |
+| Test suite | **46/46 passing** |
+| Git | committed as `a8f0e78` (142 files) |
+
+### Live ablation deltas vs. classical anchor (scaffold splits, 5 seeds)
+
+| Task | Metric | Anchor | +QC/SQD | Δ |
+| --- | --- | ---: | ---: | ---: |
+| CYP3A4 Substrate | AUROC | 0.6459 | **0.6821** | **+0.036** |
+| CYP2C9 Substrate | AUPRC | 0.3677 | **0.4193** | **+0.052** |
+| CYP2D6 Substrate | AUPRC | 0.6727 | **0.6965** | **+0.024** |
+| Half-Life | Spearman | 0.1626 | **0.2683** | **+0.106** |
+| Clearance Hepatocyte | Spearman | **0.5091** | 0.4982 | −0.011 |
+| Clearance Microsome | Spearman | **0.5594** | 0.5452 | −0.014 |
+
+**Honest reading:** quantum-chemical reactivity features help on the CYP
+substrate and half-life endpoints (the small-*n*, mechanism-driven tasks the
+challenge targets) and are neutral-to-slightly-negative on the two clearance
+regressions. The pitch must say this — claiming uniform gains would not survive
+review.
+
+### Hardware execution
+
+| Path | Status |
+| --- | --- |
+| **CUDA-Q, local RTX 5060** | **Working.** 12 Floquet QRC circuits + 3 CYP450 SQD circuits at 1,024 shots; **3,072/3,072** shots landed in the N_α=N_β=4 sector. See `CUDAQ_GPU_TOOLCHAIN.md`. |
+| qBraid `gpu-sv` simulator | Working (`qbraid_gpu_sv_live.json`) — independent cross-check |
+| qBraid real QPU | **Blocked:** account has 0 credits; cheapest online QPU needs ~41, IonQ ~2,078 |
+| BlueQubit `quantum` | Available at ~$0.72 per 12-qubit circuit; not used |
 
 ---
 
