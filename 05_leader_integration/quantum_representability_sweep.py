@@ -88,11 +88,6 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.svm import SVC
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "05_leader_integration"))
-
-from quantum_nonlinearity_dose_response import (  # noqa: E402
-    k_way_target, product_kernel,
-)
 
 OUT = REPO / "05_leader_integration" / "quantum_representability_results.json"
 
@@ -106,6 +101,7 @@ CV_SEEDS = (0, 1, 2)
 N_FOLDS = 5
 C_SVC = 1.0
 FIXED_ZZ_ANGLE = 0.3
+sys.path.insert(0, str(REPO / "05_leader_integration"))
 
 
 # ------------------------------------------------------------------ IQP kernel
@@ -240,6 +236,50 @@ def selfcheck() -> int:
     ok = max_err < 1e-10
     print("selfcheck:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
+
+
+def product_amplitudes(X: np.ndarray, nq: int = N_QUBITS) -> np.ndarray:
+    """(n, nq, 2) amplitudes of the non-entangling re-uploading map.
+
+    This is the shipped ADMET product-state kernel, kept here so the sweep can
+    compare against it. Exact product state (verified against Qiskit to 1e-16).
+    """
+    n = X.shape[0]
+    A = np.ones((n, nq, 2), dtype=np.complex128) / np.sqrt(2.0)
+    for layer in range(3):
+        for q in range(nq):
+            t = 2.0 * X[:, q] + 0.4 * layer
+            A[:, q, :] *= np.stack([np.exp(-0.5j * t), np.exp(0.5j * t)], axis=1)
+            a = 1.1 * X[:, (q + 1) % nq]
+            c, s = np.cos(a / 2), np.sin(a / 2)
+            u0 = c * A[:, q, 0] - s * A[:, q, 1]
+            u1 = s * A[:, q, 0] + c * A[:, q, 1]
+            A[:, q, 0], A[:, q, 1] = u0, u1
+    return A
+
+
+def product_kernel(Xa: np.ndarray, Xb: np.ndarray) -> np.ndarray:
+    Aa, Ab = product_amplitudes(Xa), product_amplitudes(Xb)
+    ov = np.einsum("iqk,jqk->ijq", Aa.conj(), Ab)
+    return np.prod(np.abs(ov) ** 2, axis=2)
+
+
+def k_way_target(rng: np.random.Generator, X: np.ndarray, k: int,
+                 return_support: bool = False):
+    """Exact k-th order interaction over a fixed random subset of features."""
+    from itertools import combinations
+    d = X.shape[1]
+    feat = rng.choice(d, size=min(k, d), replace=False)
+    score = np.zeros(X.shape[0])
+    for combo in combinations(feat, min(k, d)):
+        term = np.ones(X.shape[0])
+        for j in combo:
+            term = term * X[:, j]
+        score += rng.choice([-1.0, 1.0]) * term
+    if return_support:
+        return score, np.sort(feat)
+    return score
+
 
 
 def main() -> int:
