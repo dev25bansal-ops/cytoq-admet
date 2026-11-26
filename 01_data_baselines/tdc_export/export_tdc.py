@@ -372,6 +372,20 @@ def fetch_from_admet_group(
     data_dir.mkdir(parents=True, exist_ok=True)
     group = admet_group(path=str(data_dir))
 
+    # TDC's admet_group contains only 22 datasets and silently resolves an
+    # unknown name to a fuzzy match. Asking for "CYP2C19_Veith" therefore returns
+    # CYP2C9_Veith's rows, which produced byte-identical duplicate task files.
+    # Verify the group actually has this benchmark before trusting what it hands
+    # back, and fail loudly so the caller falls through to another backend.
+    available = {str(n).lower() for n in getattr(group, "dataset_names", [])}
+    lowered = task_name.lower()
+    if lowered not in available:
+        raise ValueError(
+            f"{task_name!r} is not a member of the TDC admet_group benchmark "
+            f"({len(available)} datasets). TDC would fuzzy-match it to a "
+            f"different endpoint, so this backend is refused."
+        )
+
     benchmark_name = task_name
     try:
         benchmark = group.get(benchmark_name)
