@@ -421,7 +421,10 @@ for t_idx, task_name in enumerate(task_defs):
     task_type = export_tdc.TASKS[task_name]["task_type"]
     noise = rng.normal(0.0, 0.25, size=len(rows))
     if task_type == "binary":
-        threshold = np.percentile(scores, 40 + 5 * t_idx)
+        # spread thresholds across percentiles that stay inside [0, 100]; an
+        # unclamped 40 + 5*t_idx exceeded 100 once the registry grew past 12
+        # endpoints, and numpy rejects out-of-range percentiles outright
+        threshold = np.percentile(scores, min(40 + 5 * t_idx, 90))
         y_vals = ((scores + noise) >= threshold).astype(int)
     else:
         sign = -0.45 if "Half_Life" in task_name else 0.55

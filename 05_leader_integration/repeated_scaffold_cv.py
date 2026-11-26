@@ -37,7 +37,9 @@ from sklearn.preprocessing import StandardScaler
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "01_data_baselines" / "tdc_export"))
+sys.path.insert(0, str(REPO / "05_leader_integration"))
 import export_tdc  # noqa: E402
+from preflight_gate import signed_log  # noqa: E402,F401  single source of truth
 
 
 def murcko(smiles: str) -> str:
@@ -78,17 +80,6 @@ def score(metric: str, y: np.ndarray, p: np.ndarray) -> float:
     if metric == "mae":
         return -float(mean_absolute_error(y, p))  # sign: higher is better
     return float("nan")
-
-
-def signed_log(y: np.ndarray) -> np.ndarray:
-    """Log-like transform that is defined for negative values.
-
-    Several ADMET endpoints are already logarithmic and can be negative
-    (Caco2 log-permeability, Solubility log-molar, Lipophilicity logD). Plain
-    log1p produces NaN there. Applying the identical transform to both arms
-    keeps the comparison fair regardless of which one is used.
-    """
-    return np.sign(y) * np.log1p(np.abs(y))
 
 
 def fit_predict(Xtr, ytr, Xte, task_type: str, seed: int):
