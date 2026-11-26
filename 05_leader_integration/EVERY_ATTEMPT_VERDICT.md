@@ -276,8 +276,53 @@ So the entangling case is tested, not deferred — and it does not reverse the
 conclusion. What remains untested is only whether a different *problem* (not a
 different encoding of this one) would behave differently.
 
+### The mechanism, measured
+
+A sceptic can ask whether the IQP map simply failed to *see* the target — a
+representation limit that deeper entanglement might fix. Kernel-target alignment
+answers that without CV noise, and it distinguishes the two stories cleanly:
+
+| Map | KTA | AUC |
+| --- | ---: | ---: |
+| poly d=24 (classical) | 0.0304 | 0.673 |
+| IQP L1 | 0.0291 | 0.565 |
+| IQP L2–L16 | 0.0288–0.0289 | 0.47–0.52 |
+| poly on true support | 0.0260 | **0.767** |
+| RBF | 0.0136 | 0.641 |
+
+**IQP's alignment is flat to four decimal places across depth 1–16 (range
+0.00026) while its AUC falls by 0.001 per layer.** So added entanglement buys no
+label signal and costs generalisation. And because IQP and deep polynomials have
+*higher* alignment than poly-on-support yet far lower AUC, the failure is not
+"the kernel cannot see the label" — it is that the geometry it sees does not
+generalise from this many samples. That is a **sample-complexity wall**, which is
+precisely the regime where quantum kernels are theoretically predicted to need
+exponentially many samples.
+
+Reproduce: `quantum_alignment_diagnosis.py`.
+
+### The all-in test that settled it
+
+`quantum_nonlinear_allin.py` removed every limitation of the earlier sweep: n up
+to 4800, 20th-percentile labels instead of a median split, IQP depth to 8, and a
+classical baseline that includes a polynomial kernel given **exactly the true
+support features**. Result: **21 counted cells, all negative, 0 of 630
+fold-level deltas positive.**
+
+| n | poly-on-support | best IQP | Δ |
+| ---: | ---: | ---: | ---: |
+| 1200 | 0.759 | 0.612 | −0.148 |
+| 2400 | 0.827 | 0.618 | −0.208 |
+| 4800 | 0.881 | 0.645 | −0.236 |
+
+The gap **widens** as the target becomes more learnable, and depth makes it
+worse. Degree-10 parity never reached the 0.75 learnability gate at any
+affordable n, so those cells were gated out rather than reported as wins — which
+is the honest disposition: unmeasurable here, not a quantum success.
+
 Full results: `quantum_kernel_results.json`,
-`quantum_representability_results.json`.
+`quantum_representability_results.json`, `quantum_nonlinear_allin_results.json`,
+`quantum_alignment_diagnosis.json`.
 
 ---
 

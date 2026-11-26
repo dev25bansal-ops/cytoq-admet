@@ -1,0 +1,153 @@
+{
+  "config": {
+    "n": 1200,
+    "target_degree": 5,
+    "pos_percentile": 20,
+    "data_seed": 11,
+    "target_seed": 110,
+    "support": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "iqp_depths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "poly_degrees": [
+      5,
+      10,
+      16,
+      24
+    ]
+  },
+  "rows": [
+    {
+      "map": "rbf",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.013624367691620884,
+      "auc": 0.6412760416666667
+    },
+    {
+      "map": "poly_on_true_support",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.026024791530961232,
+      "auc": 0.7665798611111112
+    },
+    {
+      "map": "poly_d5",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.018815743336594144,
+      "auc": 0.6522352430555556
+    },
+    {
+      "map": "poly_d10",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.026402348181913695,
+      "auc": 0.6807291666666668
+    },
+    {
+      "map": "poly_d16",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.030271050614047352,
+      "auc": 0.6817491319444444
+    },
+    {
+      "map": "poly_d24",
+      "family": "classical",
+      "depth": null,
+      "kta": 0.030413137852128232,
+      "auc": 0.6729817708333334
+    },
+    {
+      "map": "iqp_L1",
+      "family": "quantum",
+      "depth": 1,
+      "kta": 0.029092817734473763,
+      "auc": 0.5652777777777778
+    },
+    {
+      "map": "iqp_L2",
+      "family": "quantum",
+      "depth": 2,
+      "kta": 0.02886670410134986,
+      "auc": 0.5201605902777778
+    },
+    {
+      "map": "iqp_L3",
+      "family": "quantum",
+      "depth": 3,
+      "kta": 0.02884006178833478,
+      "auc": 0.46629774305555555
+    },
+    {
+      "map": "iqp_L4",
+      "family": "quantum",
+      "depth": 4,
+      "kta": 0.028860608918156824,
+      "auc": 0.502712673611111
+    },
+    {
+      "map": "iqp_L5",
+      "family": "quantum",
+      "depth": 5,
+      "kta": 0.02891538279850048,
+      "auc": 0.5250000000000001
+    },
+    {
+      "map": "iqp_L6",
+      "family": "quantum",
+      "depth": 6,
+      "kta": 0.028886304752763787,
+      "auc": 0.4944661458333333
+    },
+    {
+      "map": "iqp_L8",
+      "family": "quantum",
+      "depth": 8,
+      "kta": 0.028828080437469324,
+      "auc": 0.4824001736111111
+    },
+    {
+      "map": "iqp_L10",
+      "family": "quantum",
+      "depth": 10,
+      "kta": 0.028890345797732763,
+      "auc": 0.5241319444444446
+    },
+    {
+      "map": "iqp_L12",
+      "family": "quantum",
+      "depth": 12,
+      "kta": 0.028887602250581047,
+      "auc": 0.4886284722222222
+    },
+    {
+      "map": "iqp_L16",
+      "family": "quantum",
+      "depth": 16,
+      "kta": 0.02888003413787353,
+      "auc": 0.5189670138888889
+    }
+  ],
+  "iqp_kta_range": 0.0002647372970044394,
+  "iqp_auc_slope_per_depth": -0.001044204286619212,
+  "best_iqp_auc": 0.5652777777777778,
+  "best_classical_auc": 0.7665798611111112,
+  "verdict": "sample_complexity_wall: alignment is flat in depth while AUC degrades, so added entanglement buys no label signal and costs generalisation"
+}
