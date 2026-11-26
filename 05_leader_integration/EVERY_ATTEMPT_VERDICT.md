@@ -33,7 +33,8 @@ because the process of killing them is the most useful thing in this repository.
 | 8 | M2: real PySCF QM values | Subgroup with genuine HF/STO-3G values (qc_mask=1), not RDKit proxies | 6 endpoints | negative: −0.018, 33% cells positive (see §6) |
 | 9 | Quantum kernel (fidelity) | SVC on an exact quantum state-fidelity kernel × classical RBF | 17 binary endpoints | **0/17 positive**, mean −0.061 (see §7) |
 
-**Total pre-registered cells across all attempts: > 400.**
+**Total pre-registered cells across all attempts: 315** (H1 116, pursuit2 132,
+kernel 17, representability 20, all-in 21, quantum prior 9).
 Holm-significant positive cells after correction across each battery: **0.**
 The final pursuit2 artifact contains 132 cells across 30 endpoints with zero
 survivors and zero quarantines.

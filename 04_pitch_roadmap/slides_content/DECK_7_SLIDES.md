@@ -212,7 +212,7 @@ Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 ## Slide 7 — The Experiment That Would Settle It (Criterion 3: Realistic Roadmap)
 
 ### What we already know, so the roadmap starts where the evidence is
-Nine avenues tested, 153 cells, zero survivors. The mechanism is measured, not
+Ten avenues tested, **315 pre-registered cells**, zero survivors. The mechanism is measured, not
 assumed: IQP kernel-target alignment is flat to **0.00026 across depth 1 to 16**
 while AUC falls — a **sample-complexity wall**, not a missing encoding.
 Descriptor-level quantum features are exhausted. A roadmap that proposes more of
