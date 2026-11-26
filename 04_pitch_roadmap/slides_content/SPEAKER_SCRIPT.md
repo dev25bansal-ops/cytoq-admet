@@ -39,7 +39,7 @@ In medicinal chemistry, CYP3A4, CYP2C9, and CYP2D6 substrate liabilities directl
 
 ## Slide 5 — Low-Data Learning Curves & SHAP Interpretability (`2:55 – 3:40` | 45s)
 
-Here is what we measured. Across five independent scaffold splits with matched preprocessing, quantum-chemical reactivity descriptors improve half-life by 0.029 Spearman—positive in all five—and hepatocyte clearance by 0.012, positive in four. The other four endpoints show nothing above seed noise, and we report them as null. Scale matters: 0.029 is below what one split could resolve; we see it only through replication. Our SHAP attribution then shows which electronic drivers move a prediction, so chemists see why a molecule is flagged and which substituent to change.
+Here is what we measured, and what we had to withdraw. An early run suggested reactivity descriptors improved half-life by 0.029 across five splits. When we raised that to twenty repeats the effect fell to 0.017 and the sign count dropped to eleven of twenty—a coin flip. We report that as a null. Across thirty endpoints under a controlled design, no quantum-derived feature block beat its matched classical baseline. What we kept is the apparatus: a gate that refuses to run unless coverage, endpoint distinctness, and preprocessing are verified first.
 
 > *Transition:* Of course, any quantum drug-discovery proposal has to survive a hardware cost audit.
 

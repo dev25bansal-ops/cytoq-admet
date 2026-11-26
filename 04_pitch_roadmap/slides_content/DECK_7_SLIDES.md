@@ -9,7 +9,8 @@
 ## Slide 1 — Title & Executive Hook
 
 ### Headline
-**CytoQ-ADMET:** Quantum-Chemical Reactivity Descriptors Improve Half-Life Prediction in Small-Data CYP450 Metabolism
+**CytoQ-ADMET:** a gate-verified pipeline for 30 ADMET endpoints, and the four
+results it tested and refuted
 
 ### Headline: every candidate result was tested and none survived
 

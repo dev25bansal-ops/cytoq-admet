@@ -1,5 +1,25 @@
 # Large-Scale Study: 22 TDC ADMET Endpoints
 
+> ## ⚠️ SUPERSEDED — RESULTS WITHDRAWN
+>
+> **The findings in this document are withdrawn.** The study ran at **64.9% QC
+> descriptor coverage**, and the comparison silently zero-filled the missing
+> third of each Veith dataset. When coverage was completed to 96.8%, all three
+> "surviving" endpoints reversed sign:
+>
+> | Endpoint | This document (64.9%) | Corrected (96.8%) |
+> | --- | ---: | ---: |
+> | CYP2C9_Veith | +0.0058 (10/10) | **−0.0011** (3/10) |
+> | CYP2D6_Veith | +0.0074 (10/10) | **−0.0027** (0/10) |
+> | CYP3A4_Veith | +0.0016 (10/10) | **−0.0014** (2/10) |
+>
+> **Read instead:** [`COVERAGE_CORRECTION.md`](COVERAGE_CORRECTION.md) for the
+> defect and reversal, and [`CONTROLLED_STUDY_RESULTS.md`](CONTROLLED_STUDY_RESULTS.md)
+> for the current gate-verified findings.
+>
+> This file is retained unmodified below as the audit trail of what was believed
+> at the time and why it was wrong.
+
 **Date:** 2026-11-26
 **Design:** repeated Bemis–Murcko scaffold k-fold CV (10 repeats × 5 folds), matched
 preprocessing across arms, 45,567 molecules across all 22 ADMET Benchmark Group
