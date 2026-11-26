@@ -96,11 +96,11 @@ def fit_predict(Xtr, ytr, Xte, task_type: str, seed: int):
     a, b = scaler.transform(Xtr), scaler.transform(Xte)
     if task_type == "binary":
         m = RandomForestClassifier(n_estimators=200, min_samples_leaf=3,
-                                   random_state=seed, n_jobs=-1)
+                                   random_state=seed, n_jobs=4)
         m.fit(a, ytr)
         return m.predict_proba(b)[:, 1]
     m = RandomForestRegressor(n_estimators=200, min_samples_leaf=3,
-                              random_state=seed, n_jobs=-1)
+                              random_state=seed, n_jobs=4)
     m.fit(a, signed_log(ytr))        # identical transform in both arms
     return m.predict(b)
 
@@ -150,10 +150,23 @@ def main() -> int:
         cnpz = np.load(REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz",
                        allow_pickle=False)
         rid = cnpz["mol_ids"].astype(str)
+        matched = 0
         for k, (i, _, _smi) in enumerate(rows):
             j = qrow.get(rid[i])
             if j is not None:
                 Xqc[k] = Xq[j]
+                matched += 1
+
+        # A molecule absent from the QC matrix silently becomes an all-zero
+        # feature block. With enough of those, the two arms are no longer
+        # comparable and any delta measures coverage, not chemistry. This exact
+        # failure produced a spurious "+0.0074, 10/10 repeats" CYP2D6 result at
+        # 64.9% coverage that reversed to -0.0027 at 96.8%.
+        coverage = matched / len(rows) if rows else 0.0
+        if coverage < 0.95:
+            print(f"  skip {task}: QC coverage {coverage:.1%} below 95% "
+                  f"({matched}/{len(rows)} molecules)")
+            continue
 
         if Xqc.std() == 0:
             print(f"  skip {task}: QC features did not align")

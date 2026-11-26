@@ -1,0 +1,30 @@
+{
+  "CYP3A4_Substrate_CarbonMangels": {
+    "metric": "auroc",
+    "n_molecules": 667,
+    "n_repeats": 3,
+    "delta_mean": -0.00024504418824907354,
+    "delta_sd": 0.004941946263796332,
+    "positive_repeats": 2,
+    "per_repeat": [
+      -0.0059504957860676555,
+      0.0025144109134259685,
+      0.0027009523078944664
+    ],
+    "benefit_exceeds_noise": false
+  },
+  "Half_Life_Obach": {
+    "metric": "spearman",
+    "n_molecules": 665,
+    "n_repeats": 3,
+    "delta_mean": -0.005060398866285139,
+    "delta_sd": 0.0018555049111644523,
+    "positive_repeats": 0,
+    "per_repeat": [
+      -0.00391759179482154,
+      -0.007201322224578921,
+      -0.004062282579454957
+    ],
+    "benefit_exceeds_noise": false
+  }
+}

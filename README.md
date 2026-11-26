@@ -6,53 +6,59 @@
 
 ---
 
-## Headline Result
+## Headline Result — no quantum advantage demonstrated
 
-> Adding quantum-chemical reactivity descriptors to a matched classical baseline
-> improves **CYP450 inhibition** prediction on all three Veith endpoints,
-> positive in **10 of 10 independent scaffold partitions**, surviving
-> **Holm correction across 22 tests (p = 0.0215)**.
+> After correcting a feature-coverage defect, **no quantum-derived feature block
+> shows a gain that survives matched controls** on any of the 30 TDC ADMET
+> endpoints tested.
 
-| Endpoint | n | Δ AUPRC | Repeats + | Holm p |
-| --- | ---: | ---: | :---: | ---: |
-| CYP2C9_Veith | 12,053 | **+0.0058** | **10/10** | **0.0215** |
-| CYP2D6_Veith | 13,093 | **+0.0074** | **10/10** | **0.0215** |
-| CYP3A4_Veith | 12,300 | **+0.0016** | **10/10** | **0.0215** |
+### What was withdrawn
 
-Design: repeated Bemis–Murcko scaffold k-fold CV (10 repeats × 5 folds) over all
-22 ADMET endpoints and 45,567 molecules, with matched preprocessing across arms.
-Full report: [`05_leader_integration/LARGE_STUDY_22_ENDPOINTS.md`](05_leader_integration/LARGE_STUDY_22_ENDPOINTS.md).
+An earlier revision reported three CYP450 inhibition endpoints surviving Holm
+correction (CYP2C9 +0.0058, CYP2D6 +0.0074, CYP3A4 +0.0016, all 10/10 repeats).
+Those results **reversed sign** when the QC descriptor coverage was completed:
 
-### Why the CYP450 pattern is the right signal
+| Endpoint | Δ at 64.9% coverage | Δ at 96.8% coverage |
+| --- | ---: | ---: |
+| CYP2C9_Veith | +0.0058 (10/10) | **−0.0011** (3/10) |
+| CYP2D6_Veith | +0.0074 (10/10) | **−0.0027** (0/10) |
+| CYP3A4_Veith | +0.0016 (10/10) | **−0.0014** (2/10) |
 
-The three survivors are exactly the endpoints where the descriptors measure the
-biology being predicted — CYP450 inhibition depends on the electronic character
-and soft-spot reactivity of the inhibitor. On solubility, lipophilicity, and
-half-life the same features add nothing.
+The cause: the CV aligns QC features by molecule ID and **silently zero-fills**
+any molecule absent from the feature matrix. At 64.9% coverage, roughly a third
+of each Veith dataset entered the quantum arm with an all-zero reactivity block,
+so the reported "gain" measured coverage asymmetry, not chemistry.
 
-The effect **does not track sample size** (Solubility at 9,582 molecules shows
-+0.0003), which argues against a large-*n* artifact.
+Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integration/COVERAGE_CORRECTION.md).
 
-### The effect is small
+### What the project actually contributes
 
-0.0016–0.0074 AUPRC, roughly **1.1% relative** on CYP2D6. This is a statistically
-consistent signal, not a practical breakthrough — and it comes from
-quantum-chemical *descriptors*, not quantum computation on a QPU.
-
-### What remains withdrawn
-
-| Claim | Status |
+| Contribution | Status |
 | --- | --- |
-| Half-Life +0.136 (earlier headline) | **withdrawn** — transform mismatch + non-independent splits |
-| QRC improves prediction | **withdrawn** — random-width control and independent splits both remove it |
-| QRC harms clearance | **withdrawn** — anchor-cache RNG artifact |
-| "Quantum advantage" | **not claimed** — QRC is a documented negative |
+| TDC export, descriptor extraction, SQD benchmarks | Working — 30 endpoints, 70,319 molecules |
+| CUDA-Q GPU execution | Working — 3,072/3,072 SQD shots in-sector on an RTX 5060 |
+| Schema validation | 38/38 checks pass |
+| QRC as a controlled negative | **Holds** — random-width control (+0.0176) matches the quantum config (+0.0162) |
+| Quantum-chemical descriptors improve CYP450 | **Withdrawn** — coverage artifact |
+| "Quantum advantage" | **Not claimed** |
 
-### What the project contributes
+### Four methodological failures found and documented
 
-- A reproducible hybrid pipeline for 22 ADMET endpoints (38/38 schema checks, 47 tests)
-- Real GPU execution: CUDA-Q on an RTX 5060 — 3,072/3,072 SQD shots in-sector
-- A methodology for catching three separate artifact classes, each with its control
+Each was caught by a specific control, and each would have produced a false
+positive if left unchecked:
+
+1. **Silent endpoint substitution** — TDC's `admet_group` returns CYP2C9 data for
+   CYP2C19, and CYP2D6 for CYP1A2, without raising. Detected by suspiciously
+   equal row counts.
+2. **Pooled-seed bootstrap** — five correlated scaffold splits treated as one
+   independent sample, narrowing every CI.
+3. **Target-transform mismatch** — one arm trained on `log1p`, the other on raw
+   targets; the transform alone moved Half-Life Spearman 0.244 → 0.479.
+4. **Feature-coverage asymmetry** — zero-filled missing descriptors made one arm
+   half-empty.
+
+`repeated_scaffold_cv.py` now refuses any task whose QC coverage is below 95%,
+so failure 4 cannot recur silently.
 
 ---
 
