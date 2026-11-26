@@ -22,9 +22,10 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "02_quantum_chemistry_sqd" / "reactivity_features" / "extract_qc_features.py"
 PY = REPO / "02_quantum_chemistry_sqd" / ".venv" / "Scripts" / "python.exe"
-MASTER = REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv"
-OUT_DIR = REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_shards"
-FINAL = REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_full.npz"
+import os
+MASTER = Path(os.environ.get("QC_MASTER", REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv"))
+OUT_DIR = Path(os.environ.get("QC_OUT_DIR", REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_shards"))
+FINAL = Path(os.environ.get("QC_FINAL", REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_full.npz"))
 
 
 def main() -> int:
