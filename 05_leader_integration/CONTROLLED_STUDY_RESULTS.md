@@ -96,3 +96,29 @@ project to look consistent at small n and dissolve under more sampling:
 classical baseline on any TDC ADMET endpoint in this project.**
 
 The controlled design is sound and reproducible. It simply found nothing.
+
+---
+
+## Known limitation: 5 endpoints remain below the coverage target
+
+`preflight_gate.py` admits 25 endpoints at >=95% QC coverage. Five sit between
+93.5% and 94.9% and are flagged `borderline` in `preflight_report.json` with
+their exact shortfall:
+
+| Endpoint | QC coverage |
+| --- | ---: |
+| AMES | 94.4% |
+| Lipophilicity_AstraZeneca | 94.9% |
+| PPBR_AZ | 94.9% |
+| VDss_Lombardo | 94.9% |
+| hERG_Karim | 93.5% |
+
+Completing them needs 1,526 additional molecules. Individual molecules from that
+set process cleanly at ~80 ms each (sampled first 120 and last 200, no outlier
+above 0.2 s), but the full sequential run stalls before emitting its first
+progress marker even though import and CSV load complete in 0.9 s. The cause is
+not in the descriptor code and was not isolated.
+
+**Consequence:** results for those five carry 4-5% of molecules with an all-zero
+reactivity block. They are reported with coverage attached and should be
+discounted accordingly. This is a documented limitation, not a silent one.

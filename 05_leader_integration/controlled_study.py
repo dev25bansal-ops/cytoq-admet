@@ -37,7 +37,7 @@ sys.path.insert(0, str(REPO / "05_leader_integration"))
 sys.path.insert(0, str(REPO / "01_data_baselines" / "tdc_export"))
 
 import export_tdc  # noqa: E402
-from preflight_gate import TARGET_TRANSFORM, signed_log  # noqa: E402
+from preflight_gate import TARGET_TRANSFORM, align_qc_features, signed_log  # noqa: E402
 
 SPLITS = REPO / "01_data_baselines" / "artifacts_full"
 CLASSICAL = SPLITS / "classical_features.npz"
@@ -147,16 +147,12 @@ def main() -> int:
         idx = np.array([r[0] for r in rows])
         y = np.array([r[1] for r in rows], dtype=np.float64)
         Xcls = Xc[idx]
-        Xqc = np.zeros((len(rows), Xq.shape[1]), dtype=np.float32)
-        for k, (i, _, _s) in enumerate(rows):
-            j = qrow.get(rid[i])
-            if j is not None:
-                Xqc[k] = Xq[j]
-
         cov = cov_rows.get(task, {}).get("qc_coverage", 0.0)
         if cov < 0.93:
             print(f"  skip {task}: coverage {cov:.1%} below floor", flush=True)
             continue
+        # shared alignment: raises below the floor instead of silently zero-filling
+        Xqc = align_qc_features([rid[i] for i, _, _ in rows], qrow, Xq, task, cov)
 
         scaff = np.array([export_tdc.compute_murcko_scaffold(r[2]) for r in rows], dtype=object)
         groups = defaultdict(list)

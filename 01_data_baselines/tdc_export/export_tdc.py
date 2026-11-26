@@ -136,14 +136,13 @@ TASKS: dict[str, dict[str, str]] = {
         "dataverse_names": "dili,DILI",
     },
     # --- Extended study: remaining ADME + toxicity endpoints ---
-    "CYP2C19_Veith": {
-        "task_type": "binary", "metric": "auprc",
-        "dataverse_names": "cyp2c19_veith,CYP2C19_Veith",
-    },
-    "CYP1A2_Veith": {
-        "task_type": "binary", "metric": "auprc",
-        "dataverse_names": "cyp1a2_veith,CYP1A2_Veith",
-    },
+    # NOT registered: CYP2C19_Veith and CYP1A2_Veith. Neither is a member of the
+    # TDC admet_group benchmark (22 datasets only), and TDC fuzzy-matches an
+    # unknown name instead of failing -- asking for CYP2C19_Veith returns
+    # CYP2C9_Veith rows, and CYP1A2_Veith returns CYP2D6_Veith. Registering them
+    # produced byte-identical duplicate endpoints that inflated a CYP450 claim
+    # from three assays to five. fetch_from_admet_group now refuses non-members,
+    # and these stay out of the registry entirely.
     "PAMPA_NCATS": {
         "task_type": "binary", "metric": "auroc",
         "dataverse_names": "pampa_ncats,PAMPA_NCATS",
@@ -160,10 +159,11 @@ TASKS: dict[str, dict[str, str]] = {
         "task_type": "binary", "metric": "auroc",
         "dataverse_names": "herg_karim,hERG_Karim",
     },
-    "hERG_Central": {
-        "task_type": "binary", "metric": "auroc",
-        "dataverse_names": "herg_central,hERG_Central",
-    },
+    # NOT registered: hERG_Central. It exposes three label columns
+    # (hERG_at_1uM, hERG_at_10uM, hERG_inhib); TDC requires an explicit label
+    # name, the Dataverse fallback cannot find a SMILES column, and its presence
+    # aborted an entire export before skipping was added. Omit it rather than
+    # register an endpoint that can never resolve.
     "Skin_Reaction": {
         "task_type": "binary", "metric": "auroc",
         "dataverse_names": "skin_reaction,Skin_Reaction",

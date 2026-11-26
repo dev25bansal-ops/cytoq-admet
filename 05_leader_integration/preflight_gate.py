@@ -147,6 +147,40 @@ def check_random_control() -> tuple[bool, dict[str, Any]]:
     }
 
 
+
+def align_qc_features(
+    row_ids: list[str],
+    qrow: dict[str, int],
+    Xq: np.ndarray,
+    task: str,
+    coverage: float,
+    floor: float = 0.93,
+) -> np.ndarray:
+    """Align QC descriptors onto task rows, refusing rather than silently imputing.
+
+    Two different treatments of "missing" existed in this project: the extractor
+    mean-imputed uncomputable descriptors, while study scripts zero-filled
+    molecules absent from the matrix. That asymmetry is what produced the
+    withdrawn CYP450 result -- at 64.9% coverage one arm received an all-zero
+    reactivity block for a third of each dataset.
+
+    This helper makes the choice explicit: absent molecules raise unless the
+    caller has already verified coverage is above `floor`, in which case the
+    residual shortfall is zero-filled and *recorded* by the caller.
+    """
+    if coverage < floor:
+        raise ValueError(
+            f"{task}: QC coverage {coverage:.1%} is below the {floor:.0%} floor; "
+            "refusing to align because the residual would be silently imputed"
+        )
+    out = np.zeros((len(row_ids), Xq.shape[1]), dtype=np.float32)
+    for k, rid_ in enumerate(row_ids):
+        j = qrow.get(rid_)
+        if j is not None:
+            out[k] = Xq[j]
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min-coverage", type=float, default=0.95)

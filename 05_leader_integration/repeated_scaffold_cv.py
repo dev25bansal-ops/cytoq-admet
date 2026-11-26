@@ -134,30 +134,22 @@ def main() -> int:
         y = np.array([r[1] for r in rows], dtype=np.float64)
         Xclass = Xc[idx]
 
-        # QC block, aligned by the same molecule rows
-        Xqc = np.zeros((len(rows), Xq.shape[1]), dtype=np.float32)
-        # map feature-row index -> mol_id via the classical npz ordering
-        master = pd.read_csv(REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv")
+        # QC block, aligned through the shared helper. A molecule absent from the
+        # QC matrix used to become an all-zero feature block silently; with enough
+        # of those the arms stop being comparable and any delta measures coverage,
+        # not chemistry (this produced a spurious "+0.0074, 10/10" CYP2D6 result at
+        # 64.9% coverage that reversed to -0.0027 at 96.8%).
         cnpz = np.load(REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz",
                        allow_pickle=False)
         rid = cnpz["mol_ids"].astype(str)
-        matched = 0
-        for k, (i, _, _smi) in enumerate(rows):
-            j = qrow.get(rid[i])
-            if j is not None:
-                Xqc[k] = Xq[j]
-                matched += 1
-
-        # A molecule absent from the QC matrix silently becomes an all-zero
-        # feature block. With enough of those, the two arms are no longer
-        # comparable and any delta measures coverage, not chemistry. This exact
-        # failure produced a spurious "+0.0074, 10/10 repeats" CYP2D6 result at
-        # 64.9% coverage that reversed to -0.0027 at 96.8%.
+        row_ids = [rid[i] for i, _, _smi in rows]
+        matched = sum(1 for m in row_ids if qrow.get(m) is not None)
         coverage = matched / len(rows) if rows else 0.0
         if coverage < 0.95:
             print(f"  skip {task}: QC coverage {coverage:.1%} below 95% "
                   f"({matched}/{len(rows)} molecules)")
             continue
+        Xqc = align_qc_features(row_ids, qrow, Xq, task, coverage, floor=0.95)
 
         if Xqc.std() == 0:
             print(f"  skip {task}: QC features did not align")
