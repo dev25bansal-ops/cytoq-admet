@@ -135,6 +135,51 @@ TASKS: dict[str, dict[str, str]] = {
         "metric": "auroc",
         "dataverse_names": "dili,DILI",
     },
+    # --- Extended study: remaining ADME + toxicity endpoints ---
+    "CYP2C19_Veith": {
+        "task_type": "binary", "metric": "auprc",
+        "dataverse_names": "cyp2c19_veith,CYP2C19_Veith",
+    },
+    "CYP1A2_Veith": {
+        "task_type": "binary", "metric": "auprc",
+        "dataverse_names": "cyp1a2_veith,CYP1A2_Veith",
+    },
+    "PAMPA_NCATS": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "pampa_ncats,PAMPA_NCATS",
+    },
+    "HydrationFreeEnergy_FreeSolv": {
+        "task_type": "regression", "metric": "mae",
+        "dataverse_names": "hydrationfreeenergy_freesolv,HydrationFreeEnergy_FreeSolv",
+    },
+    "B3DB_Classification": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "b3db_classification,B3DB_Classification",
+    },
+    "hERG_Karim": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "herg_karim,hERG_Karim",
+    },
+    "hERG_Central": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "herg_central,hERG_Central",
+    },
+    "Skin_Reaction": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "skin_reaction,Skin_Reaction",
+    },
+    "Carcinogens_Lagunin": {
+        "task_type": "binary", "metric": "auroc",
+        "dataverse_names": "carcinogens_lagunin,Carcinogens_Lagunin",
+    },
+    "HLM": {
+        "task_type": "regression", "metric": "spearman",
+        "dataverse_names": "hlm,HLM",
+    },
+    "RLM": {
+        "task_type": "regression", "metric": "spearman",
+        "dataverse_names": "rlm,RLM",
+    },
 }
 
 DEFAULT_SEEDS: list[int] = [1, 2, 3, 4, 5]
@@ -780,14 +825,27 @@ def main(argv: list[str] | None = None) -> int:
 
     strip_salts = not args.keep_salts
     raw_task_splits: dict[str, dict[int, dict[str, pd.DataFrame]]] = {}
+    # Some endpoints expose several label columns (hERG_Central, Tox21 panels) and
+    # cannot be fetched without choosing one. Skip those rather than aborting the
+    # whole export, so one unsupported task cannot discard the other 30.
+    skipped_tasks: list[str] = []
     for task_name in args.tasks:
-        raw_task_splits[task_name] = fetch_task_splits(
-            task_name=task_name,
-            seeds=args.seeds,
-            data_dir=args.data_dir,
-            backend=args.backend,
-            strip_salts=strip_salts,
-        )
+        try:
+            raw_task_splits[task_name] = fetch_task_splits(
+                task_name=task_name,
+                seeds=args.seeds,
+                data_dir=args.data_dir,
+                backend=args.backend,
+                strip_salts=strip_salts,
+            )
+        except RuntimeError as exc:
+            logger.warning("SKIPPING task %s: %s", task_name, exc)
+            skipped_tasks.append(task_name)
+
+    if skipped_tasks:
+        logger.warning("Skipped %d task(s): %s", len(skipped_tasks), skipped_tasks)
+    if not raw_task_splits:
+        raise RuntimeError("No tasks could be fetched; nothing to export.")
 
     summary = process_and_export(
         raw_task_splits=raw_task_splits,
