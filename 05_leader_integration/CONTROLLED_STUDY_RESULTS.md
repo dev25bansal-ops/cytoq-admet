@@ -99,26 +99,28 @@ The controlled design is sound and reproducible. It simply found nothing.
 
 ---
 
-## Known limitation: 5 endpoints remain below the coverage target
+---
 
-`preflight_gate.py` admits 25 endpoints at >=95% QC coverage. Five sit between
-93.5% and 94.9% and are flagged `borderline` in `preflight_report.json` with
-their exact shortfall:
+## Coverage limitation: RESOLVED
 
-| Endpoint | QC coverage |
+The five endpoints previously flagged borderline (AMES 94.4%, Lipophilicity 94.9%,
+PPBR_AZ 94.9%, VDss_Lombardo 94.9%, hERG_Karim 93.5%) now sit at **100%** coverage.
+
+The stall that blocked the gap-fill was RDKit's ETKDG conformer embedding running
+with `maxIterations=0` and `timeout=0` -- both unlimited by default. Ordinary
+81-85 character SMILES were taking **60-83 seconds each** inside `_embed`; the
+stack dumps showed every stall parked at that exact line. Setting
+`maxIterations=50` and `timeout=2` brings those molecules to ~3 s each (20-26x),
+and the full 1,526-molecule gap-fill then completes normally.
+
+Feature matrix: 68,845 / 70,319 molecules (97.9%). All 30 endpoints clear the
+gate at strict 95% with no borderline tolerance:
+
+| statistic | QC coverage |
 | --- | ---: |
-| AMES | 94.4% |
-| Lipophilicity_AstraZeneca | 94.9% |
-| PPBR_AZ | 94.9% |
-| VDss_Lombardo | 94.9% |
-| hERG_Karim | 93.5% |
+| minimum | 95.8% |
+| median | 98.5% |
+| maximum | 100.0% |
 
-Completing them needs 1,526 additional molecules. Individual molecules from that
-set process cleanly at ~80 ms each (sampled first 120 and last 200, no outlier
-above 0.2 s), but the full sequential run stalls before emitting its first
-progress marker even though import and CSV load complete in 0.9 s. The cause is
-not in the descriptor code and was not isolated.
-
-**Consequence:** results for those five carry 4-5% of molecules with an all-zero
-reactivity block. They are reported with coverage attached and should be
-discounted accordingly. This is a documented limitation, not a silent one.
+`preflight_gate.py --min-coverage 0.95` now reports **30/30 clean passes, zero
+borderline, zero failing**.

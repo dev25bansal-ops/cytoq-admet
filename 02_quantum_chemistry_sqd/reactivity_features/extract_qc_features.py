@@ -308,6 +308,13 @@ def generate_3d_conformer(
         params = AllChem.ETKDGv3()
         params.randomSeed = int(seed)
         params.useRandomCoords = use_random_coords
+        # ETKDG can grind for minutes on strained or highly fused systems,
+        # retrying embeddings internally. A small attempt cap plus a short
+        # timeout makes those molecules fail fast into the retry/fallback path
+        # instead of stalling the whole batch (observed 60-83 s per molecule on
+        # ordinary 81-85 character SMILES).
+        params.maxIterations = 50
+        params.timeout = 2
         if num_confs <= 1:
             cid = AllChem.EmbedMolecule(mol_h, params)
             return [int(cid)] if cid >= 0 else []

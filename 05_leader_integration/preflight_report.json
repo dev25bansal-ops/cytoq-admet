@@ -164,86 +164,68 @@
           "endpoint": "AMES",
           "n": 7255,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9439,
+          "qc_coverage": 1.0,
           "passes": true,
-          "borderline": true,
-          "shortfall_vs_target": -0.0061
+          "borderline": false,
+          "shortfall_vs_target": 0.05
         },
         {
           "endpoint": "B3DB_Classification",
           "n": 6165,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.97,
+          "qc_coverage": 0.9768,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.02
+          "shortfall_vs_target": 0.0268
         },
         {
           "endpoint": "BBB_Martins",
           "n": 1966,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.971,
+          "qc_coverage": 0.9781,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.021
+          "shortfall_vs_target": 0.0281
         },
         {
           "endpoint": "Bioavailability_Ma",
           "n": 640,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9734,
+          "qc_coverage": 0.9859,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0234
+          "shortfall_vs_target": 0.0359
         },
         {
           "endpoint": "CYP2C9_Substrate_CarbonMangels",
           "n": 666,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.97,
+          "qc_coverage": 0.9865,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.02
+          "shortfall_vs_target": 0.0365
         },
         {
           "endpoint": "CYP2C9_Veith",
           "n": 12053,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.967,
+          "qc_coverage": 0.9679,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.017
+          "shortfall_vs_target": 0.0179
         },
         {
           "endpoint": "CYP2D6_Substrate_CarbonMangels",
           "n": 664,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9699,
+          "qc_coverage": 0.9864,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0199
+          "shortfall_vs_target": 0.0364
         },
         {
           "endpoint": "CYP2D6_Veith",
           "n": 13093,
-          "classical_coverage": 1.0,
-          "qc_coverage": 0.9681,
-          "passes": true,
-          "borderline": false,
-          "shortfall_vs_target": 0.0181
-        },
-        {
-          "endpoint": "CYP3A4_Substrate_CarbonMangels",
-          "n": 667,
-          "classical_coverage": 1.0,
-          "qc_coverage": 0.97,
-          "passes": true,
-          "borderline": false,
-          "shortfall_vs_target": 0.02
-        },
-        {
-          "endpoint": "CYP3A4_Veith",
-          "n": 12300,
           "classical_coverage": 1.0,
           "qc_coverage": 0.969,
           "passes": true,
@@ -251,194 +233,206 @@
           "shortfall_vs_target": 0.019
         },
         {
+          "endpoint": "CYP3A4_Substrate_CarbonMangels",
+          "n": 667,
+          "classical_coverage": 1.0,
+          "qc_coverage": 0.9865,
+          "passes": true,
+          "borderline": false,
+          "shortfall_vs_target": 0.0365
+        },
+        {
+          "endpoint": "CYP3A4_Veith",
+          "n": 12300,
+          "classical_coverage": 1.0,
+          "qc_coverage": 0.97,
+          "passes": true,
+          "borderline": false,
+          "shortfall_vs_target": 0.02
+        },
+        {
           "endpoint": "Caco2_Wang",
           "n": 905,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9657,
+          "qc_coverage": 0.9724,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0157
+          "shortfall_vs_target": 0.0224
         },
         {
           "endpoint": "Carcinogens_Lagunin",
           "n": 278,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9784,
+          "qc_coverage": 0.9856,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0284
+          "shortfall_vs_target": 0.0356
         },
         {
           "endpoint": "Clearance_Hepatocyte_AZ",
           "n": 1020,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9657,
+          "qc_coverage": 0.9951,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0157
+          "shortfall_vs_target": 0.0451
         },
         {
           "endpoint": "Clearance_Microsome_AZ",
           "n": 1102,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9755,
+          "qc_coverage": 0.9964,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0255
+          "shortfall_vs_target": 0.0464
         },
         {
           "endpoint": "DILI",
           "n": 475,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9642,
+          "qc_coverage": 0.9853,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0142
+          "shortfall_vs_target": 0.0353
         },
         {
           "endpoint": "HIA_Hou",
           "n": 578,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9689,
+          "qc_coverage": 0.9775,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0189
+          "shortfall_vs_target": 0.0275
         },
         {
           "endpoint": "HLM",
           "n": 6013,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9574,
+          "qc_coverage": 0.9603,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0074
+          "shortfall_vs_target": 0.0103
         },
         {
           "endpoint": "Half_Life_Obach",
           "n": 665,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9729,
+          "qc_coverage": 0.9865,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0229
+          "shortfall_vs_target": 0.0365
         },
         {
           "endpoint": "HydrationFreeEnergy_FreeSolv",
           "n": 642,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9595,
+          "qc_coverage": 0.9844,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0095
+          "shortfall_vs_target": 0.0344
         },
         {
           "endpoint": "LD50_Zhu",
           "n": 7342,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9764,
+          "qc_coverage": 0.9849,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0264
+          "shortfall_vs_target": 0.0349
         },
         {
           "endpoint": "Lipophilicity_AstraZeneca",
           "n": 4200,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9493,
+          "qc_coverage": 1.0,
           "passes": true,
-          "borderline": true,
-          "shortfall_vs_target": -0.0007
+          "borderline": false,
+          "shortfall_vs_target": 0.05
         },
         {
           "endpoint": "PAMPA_NCATS",
           "n": 2034,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9607,
+          "qc_coverage": 0.9641,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0107
+          "shortfall_vs_target": 0.0141
         },
         {
           "endpoint": "PPBR_AZ",
           "n": 1797,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9488,
+          "qc_coverage": 1.0,
           "passes": true,
-          "borderline": true,
-          "shortfall_vs_target": -0.0012
+          "borderline": false,
+          "shortfall_vs_target": 0.05
         },
         {
           "endpoint": "Pgp_Broccatelli",
           "n": 1212,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9728,
+          "qc_coverage": 0.9785,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0228
+          "shortfall_vs_target": 0.0285
         },
         {
           "endpoint": "RLM",
           "n": 5590,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9556,
+          "qc_coverage": 0.9578,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0056
+          "shortfall_vs_target": 0.0078
         },
         {
           "endpoint": "Skin_Reaction",
           "n": 404,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9777,
+          "qc_coverage": 0.9901,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0277
+          "shortfall_vs_target": 0.0401
         },
         {
           "endpoint": "Solubility_AqSolDB",
           "n": 9582,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9613,
+          "qc_coverage": 0.9707,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0113
+          "shortfall_vs_target": 0.0207
         },
         {
           "endpoint": "VDss_Lombardo",
           "n": 1111,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9487,
+          "qc_coverage": 1.0,
           "passes": true,
-          "borderline": true,
-          "shortfall_vs_target": -0.0013
+          "borderline": false,
+          "shortfall_vs_target": 0.05
         },
         {
           "endpoint": "hERG",
           "n": 642,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9517,
+          "qc_coverage": 0.9891,
           "passes": true,
           "borderline": false,
-          "shortfall_vs_target": 0.0017
+          "shortfall_vs_target": 0.0391
         },
         {
           "endpoint": "hERG_Karim",
           "n": 13274,
           "classical_coverage": 1.0,
-          "qc_coverage": 0.9353,
+          "qc_coverage": 1.0,
           "passes": true,
-          "borderline": true,
-          "shortfall_vs_target": -0.0147
+          "borderline": false,
+          "shortfall_vs_target": 0.05
         }
       ],
       "failing": [],
-      "borderline": [
-        "AMES",
-        "Lipophilicity_AstraZeneca",
-        "PPBR_AZ",
-        "VDss_Lombardo",
-        "hERG_Karim"
-      ]
+      "borderline": []
     },
     "split_independence": {
       "passed": true,
