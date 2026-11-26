@@ -60,3 +60,39 @@ More repeats. At 20 repeats the sign-test floor is 2⁻²⁰ ≈ 1e-6, and Holm 
 ## Honest position
 
 Eleven endpoints, one suggestive pattern, nothing significant. The controlled design is sound and the run is reproducible; it simply needs more repeats than the compute budget allowed. Reporting this as a null would overstate the evidence against the CYP substrate signal; reporting it as a positive would overstate the evidence for it.
+
+
+---
+
+## UPDATE: 20 repeats resolves the CYP substrate question — the signal decays
+
+The 5-repeat result flagged CYP2C9 and CYP3A4 substrates as the only two
+endpoints positive in every partition and beating their random controls. That
+observation was tested at 20 repeats, where the sign-test floor drops to ~1e-6
+and effect sizes have room to either hold or collapse.
+
+| Endpoint | 5 repeats | 20 repeats |
+| --- | ---: | ---: |
+| CYP2C9_Substrate | +0.0087 (5/5) | **+0.0058 (11/20)** |
+| CYP3A4_Substrate | +0.0021 (5/5) | **−0.0001 (11/20)** |
+
+Both effects decay toward zero and the sign consistency collapses to a coin
+flip. CYP3A4 is indistinguishable from zero. Exact sign test at 11/20:
+**p = 0.412**, Holm-adjusted **p = 0.824**.
+
+### Conclusion
+
+The CYP substrate pattern was low-repeat noise. It is the fourth result in this
+project to look consistent at small n and dissolve under more sampling:
+
+| Claim | Peak | Killed by |
+| --- | ---: | --- |
+| QC/SQD → Half-Life | +0.136 | transform mismatch, then non-independent splits |
+| QRC → Half-Life | +0.117 | random-width control, then independent splits |
+| CYP450 inhibition (3 endpoints) | +0.0074, Holm 0.0215 | 64.9% coverage -> sign reversal |
+| CYP substrate (5 repeats) | +0.0087, 5/5 | 20 repeats -> 11/20, p = 0.41 |
+
+**No quantum-derived feature block has demonstrated an advantage over a matched
+classical baseline on any TDC ADMET endpoint in this project.**
+
+The controlled design is sound and reproducible. It simply found nothing.
