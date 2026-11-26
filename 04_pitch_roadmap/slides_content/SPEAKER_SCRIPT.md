@@ -1,5 +1,6 @@
 # CytoQ-ADMET — 5-Minute Speaker Script (Dec 7 Quantum Developer Day)
 
+**Submission deadline:** Dec 2, 11:59 PM CT · **Judging:** Dec 3 · **Winners notified:** Dec 4 · **This talk:** Dec 7, Quantum Developer Day  
 **Target Spoken Length:** ~710 words (~142 WPM for 5:00 total)  
 **Note on Live Results:** All figures below are measured on 2,477 real TDC molecules across 5 scaffold seeds. Sources: `01_data_baselines/artifacts/classical_baselines.json` and `03_quantum_reservoir_mtl/artifacts/ablation_results.json`.
 
@@ -7,17 +8,17 @@
 
 ## Slide 1 — Title & Executive Hook (`0:00 – 0:35` | 35s)
 
-Good morning. I am presenting CytoQ-ADMET, our hybrid quantum-classical metabolism and pharmacokinetics engine built for Excelsior Labs. In early drug discovery, promising hits fail in the clinic because of Cytochrome P450 metabolism, rapid clearance, and short half-life. Classical ML treats these endpoints as 2D graph matching, missing the open-shell electronic physics that actually governs heme catalysis. Today we show how 12-qubit NISQ descriptors and quantum reservoir embeddings improve low-data ADMET prediction—without quantum hype.
+Good morning. I am presenting CytoQ-ADMET, a falsification-first protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. In early drug discovery, promising hits fail in the clinic because of Cytochrome P450 metabolism, rapid clearance, and short half-life. Classical ML treats these endpoints as 2D graph matching, missing the open-shell electronic physics that actually governs heme catalysis. Our proposal is that advantage, if it exists here, must come from that electronic structure — not from re-weighting the same fingerprint — and we bring the acceptance gate any such claim must pass, already validated against nine cheaper avenues we tested and rejected.
 
-> *Transition:* Let us start with why this problem genuinely needs quantum mechanics, and where today's hardware actually helps.
+> *Transition:* Let me start with why this problem genuinely needs quantum mechanics, and what we measured about where the advantage can and cannot come from.
 
 ---
 
 ## Slide 2 — Why CYP450 Needs Quantum Chemistry (`0:35 – 1:25` | 50s)
 
-CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. No 12-qubit simulation can reach Compound I directly, and we do not pretend otherwise. Instead, we use quantum chemistry as an inductive bias where classical fingerprints are blind: compact active-space Sample-based Quantum Diagonalization motifs, following Maekawa and colleagues' `CAS(8e,6o)` work, plus the electronic descriptors those calculations expose. When Excelsior Labs screens a novel scaffold with only a few hundred assay points, those physics-informed priors are what we test—and on one endpoint they help, modestly.
+CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. No 12-qubit simulation can reach Compound I directly, and we do not pretend otherwise. That gap is the proposal: the advantage has to come from correlated electronic structure — barriers and spin-state energetics a 2D graph cannot express — and it is not reachable by re-weighting descriptors. We tested that cheaper hypothesis thoroughly and it failed, which is precisely why we propose the harder path. Alongside the proposal we ship the five-control gate any advantage claim must pass: matched target transform, repeated scaffold folds, per-endpoint coverage with no zero-fill, a matched-width random control, and a learnability gate before any comparison. Six of our own candidate results died at that gate, including one at fifteen of fifteen repeats.
 
-> *Transition:* Here is how we turn that physical thesis into a reproducible engineering pipeline.
+> *Transition:* Here is how that proposal turns into a reproducible engineering pipeline.
 
 ---
 
