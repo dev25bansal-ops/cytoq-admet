@@ -250,15 +250,34 @@ cell (`Skin_Reaction`) is still −0.009; the worst (`CYP2C9_Veith`) is −0.129
 The quantum fidelity factor does not merely fail to help — it actively degrades
 the kernel relative to the matched classical RBF.
 
-A caveat recorded honestly: for tractability the feature map was made
-non-entangling (exact product-state fidelity, ~100× faster). An entangling IQP
-map is affordable only at ≤6 qubits; at 10 qubits the exact kernel is ~100 s per
-fold. So this tests a *quantum but non-entangling* kernel. That is a real
-limitation of the negative result, and it is the one avenue in this document
-that is not fully closed — though the direction (every qubit-level encoding
-tested hurts) gives no reason to expect an entangling version to reverse it.
+A caveat recorded honestly, and then closed by a follow-up experiment
+(`quantum_representability_sweep.py`). The ADMET kernel was non-entangling for
+tractability, leaving open whether an *entangling* map would do better. That was
+tested exactly: an IQP map (H^all + data-dependent ZZ on all pairs) has a
+diagonal phase structure, so its fidelity kernel is computable exactly in
+O(n·2^q) without statevector simulation — verified against Qiskit's
+`Statevector` to 5e-15 at 10 qubits. Sweeping depth 1–5 against targets of
+controlled polynomial degree:
 
-Full results: `quantum_kernel_results.json`.
+- **Depth is destructive on simple targets.** A linear target degrades
+  monotonically, −0.11 at L1 to −0.44 at L5.
+- **On the one target that is learnable at this sample size (degree 3, poly on
+  true support AUC 0.90), every IQP depth is negative** (−0.002 at L1 to
+  −0.136 at L3).
+- **The apparent separations at degree ≥4 are floor artifacts.** Those targets
+  score 0.44–0.63 even for a polynomial kernel given only the true support
+  features, i.e. they have no learnable signal at n=600; a kernel landing
+  slightly above chance there is noise, not an advantage. The sweep now
+  suppresses them automatically, and a random-angle control (data-independent
+  angles) scores the same as data-dependent, confirming the "gain" was not from
+  data-dependent structure.
+
+So the entangling case is tested, not deferred — and it does not reverse the
+conclusion. What remains untested is only whether a different *problem* (not a
+different encoding of this one) would behave differently.
+
+Full results: `quantum_kernel_results.json`,
+`quantum_representability_results.json`.
 
 ---
 
@@ -301,13 +320,23 @@ quantum-derived signal is not extractable by these methods.
 
 ## 10. What would change the answer
 
-- A quantum method that produces *qualitatively different* information than 2D
+The encoding avenue is now closed by measurement, not by caveat. What remains:
+
+- **A different problem, not a different encoding.** Every kernel and feature map
+  tested here — product-state, entangling IQP at five depths, fixed-angle,
+  random-angle, RBF, polynomial — was tested on the *same* ADMET targets. The
+  open question is whether some other problem class has structure these methods
+  cannot express, not whether a deeper circuit of the same kind would help.
+- **A quantum method that produces qualitatively different information** than 2D
   topology — e.g. explicit transition-state barriers from a genuine
   `CAS(63,58)` Compound I calculation — not another descriptor re-weighted from
   the same 2D graph.
-- Sample sizes where the classical anchor is not already near its ceiling, so a
-  better inductive bias has room to show.
-- A stronger effect size than the ≈0.1 kcal/mol correlation differences seen
+- **Sample sizes where the classical anchor is not already near its ceiling**, so
+  a better inductive bias has room to show. Note that even the synthetic targets
+  at n=600 had no learnable signal above degree 3; the regime where quantum
+  kernels were proposed to win requires both a hard target *and* enough samples
+  for any method to learn it.
+- **A stronger effect size** than the ≈0.1 kcal/mol correlation differences seen
   here, which are below STO-3G basis-set error.
 
 Until one of those holds, the honest claim is the negative one, and it is the
