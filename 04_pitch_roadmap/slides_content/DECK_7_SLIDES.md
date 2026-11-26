@@ -9,23 +9,38 @@
 ## Slide 1 — Title & Executive Hook
 
 ### Headline
-**CytoQ-ADMET:** a gate-verified pipeline for 30 ADMET endpoints, and the four
-results it tested and refuted
+**CytoQ-ADMET:** a gate-verified pipeline for 30 ADMET endpoints, and the nine
+quantum avenues it tested and refuted
 
 ### Headline: every candidate result was tested and none survived
 
-> Across **20 independent scaffold splits** with matched preprocessing, **no
-> quantum-derived feature block beats seed-to-seed variation on any of the six
-> ADMET endpoints.**
+> **132 pre-registered cells across 30 endpoints, zero Holm survivors.** No
+> quantum-derived feature block, model family, kernel, or circuit depth beats its
+> matched classical control on any ADMET endpoint.
 
 | Claim | Peak | Outcome | Killed by |
 | --- | ---: | --- | --- |
 | QC/SQD → Half-Life | +0.136 | +0.017 (null) | transform mismatch → non-independent splits → larger sample |
 | QRC → Half-Life | +0.117 | withdrawn | random-width control; independent splits |
-| QRC harms clearance | −0.030 | withdrawn | anchor-cache RNG reuse |
+| QC/SQD → CYP inhibit. | +0.0074 | −0.0027 | coverage asymmetry (zero-fill) |
+| Real-QM block → CYP2C9 | +0.024 (25/30) | −0.012 | same coverage defect, caught again |
+| Per-feature efficiency → LD50 | +0.028 (15/15) | −0.21 overall | small-n subsampling cap |
+| Quantum kernel (entangling, 5 depths) | +0.071 | floor artifact | learnability gate + random-angle control |
 
 Half-Life keeps a positive sign in **17 of 20** splits (+0.017, sd 0.019) —
 consistent with a small real effect, but not distinguishable from noise here.
+
+### Why a negative result is the stronger submission
+
+- **The comparison is not close.** Every avenue lands at or below the classical
+  anchor. A reviewer can reproduce any of the six withdrawn numbers as an
+  artifact in minutes; ours are already documented as artifacts, with runnable
+  verifiers.
+- **The controls are the contribution.** Five distinct failure modes that inflate
+  quantum-ADMET results, each with the specific control that catches it — three
+  of them caught here on results that had passed p < 1e-4.
+- **The question is now closed with mechanism, not caveat.** The entangling
+  quantum kernel was tested exactly at five depths, not deferred.
 
 ### The Excelsior Labs Problem
 - **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
@@ -52,8 +67,15 @@ consistent with a small real effect, but not distinguishable from noise here.
 | **Near-Term Utility (50–70 Qubits, 2027)** | Sample-based Quantum Diagonalization (GQE-SQD / BS-UHF SQD, Kumar et al., 2026) on larger heme-substrate fragments | Still constrained by shot-count scaling (`O(1/epsilon^2)`, Kanasugi et al. `arXiv:2603.22778`; Schroeder et al. `arXiv:2610.16379`) | Compute SQD selectively on scaffold centroids & high-value lead series; distill into surrogates |
 | **Fault-Tolerant (IQMP Era)** | Full sparse qubitization of CYP450 Compound I `CAS(63,58)` (Blunt et al., 2022) | — | Drop-in replacement of `qc_sqd_features.npz` with fault-tolerant reaction barriers |
 
-### Low-Data Regime
-- In early hit-ID, labeled assays for novel chemical series are sparse. At **25% training data** the quantum-reactivity tier averages **0.4398 vs 0.4168** for the classical anchor (+0.023 across 6 tasks). Directionally consistent, but below the minimum detectable effect (Slide 4) — we report it as a trend, not a proven small-data advantage.
+### Low-Data Regime — tested, and the advantage is absent
+- At **25% training data** an early run reported 0.4398 vs 0.4168 (+0.023 across
+  6 tasks). That figure came from non-independent splits and mismatched
+  preprocessing, so it is **withdrawn**, not reported.
+- The hypothesis was then tested properly: **116 cells across 30 endpoints and
+  five training sizes (n = 40 … 640)**, 12 repeats × 5 scaffold folds each. The
+  quantum delta is **negative at every n**, and its magnitude is *largest* at
+  the smallest sample (−0.0037 at n=40 vs −0.0028 at n=640) — the opposite of a
+  small-data inductive bias. Only 4 of 29 cells at n=40 had a positive mean.
 
 ---
 

@@ -40,9 +40,39 @@ Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integr
 | Schema validation | 38/38 checks pass |
 | QRC as a controlled negative | **Holds** — random-width control (+0.0176) matches the quantum config (+0.0162) |
 | Quantum-chemical descriptors improve CYP450 | **Withdrawn** — coverage artifact |
+| Quantum kernel (product-state and entangling IQP, depths 1–5) | **No advantage** — see below |
 | "Quantum advantage" | **Not claimed** |
 
-### Four methodological failures found and documented
+### Exhausted search for any quantum advantage
+
+Nine pre-registered attempts, every cell counted into a Holm correction, final
+artifact 132 cells across 30 endpoints with **zero survivors**:
+
+| Avenue | Outcome |
+| --- | --- |
+| QC/SQD reactivity descriptors | null under matched transform |
+| Quantum reservoir (Rydberg, Floquet, MI) | null; random-width control removes the gain |
+| Real PySCF MP2 correlation energy (324 mols) | **−0.034 to −0.047** |
+| H1 low-data inductive bias (116 cells, n=40…640) | negative at every n |
+| H2 residual correction | **−0.030**, 7% of cells positive |
+| H3 per-feature efficiency | **−0.211**, 0% of cells positive |
+| LightGBM / Ridge model families | coin flip |
+| Real HF/STO-3G values (6 endpoints, 777 mols) | **−0.018** |
+| Quantum kernel, non-entangling | 0 of 17 binary endpoints positive |
+| Quantum kernel, **entangling IQP at depths 1–5** | no advantage on any learnable target |
+
+The entangling kernel was tested exactly, not deferred: an IQP circuit is
+diagonal after the Hadamards, so its fidelity kernel is computable in
+O(samples·2<sup>q</sup>) with no statevector simulation — verified against
+Qiskit to 5×10<sup>−15</sup>. Depth is *destructive* on simple targets (−0.11 at
+depth 1 to −0.44 at depth 5 on a linear target), and on the one target
+learnable at n=600 every depth is negative. Apparent separations at higher
+target degree were floor artifacts, caught by a learnability gate and a
+random-angle control.
+
+Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
+
+### Five methodological failures found and documented
 
 Each was caught by a specific control, and each would have produced a false
 positive if left unchecked:
@@ -55,10 +85,18 @@ positive if left unchecked:
 3. **Target-transform mismatch** — one arm trained on `log1p`, the other on raw
    targets; the transform alone moved Half-Life Spearman 0.244 → 0.479.
 4. **Feature-coverage asymmetry** — zero-filled missing descriptors made one arm
-   half-empty.
+   half-empty. This one recurred during the pursuit phase as a +0.024 cell at
+   25/30 repeats that flipped to −0.012 once the zero-filled molecules were
+   dropped.
+5. **Small-n subsampling** — a +0.028, 15/15-repeat, Holm-significant cell that
+   was an artifact of a training-set cap. Both of the pursuit-phase artifacts
+   have runnable verifiers (`verify_h3_artifact.py`,
+   `verify_coverage_artifact.py`) that exit 0 only when the artifact is
+   confirmed.
 
-`repeated_scaffold_cv.py` now refuses any task whose QC coverage is below 95%,
-so failure 4 cannot recur silently.
+`repeated_scaffold_cv.py` refuses any task whose QC coverage is below 95%, and
+the pursuit battery drops zero-fill molecules for both arms rather than imputing
+them, so failures 4 and 5 cannot recur silently.
 
 ---
 
