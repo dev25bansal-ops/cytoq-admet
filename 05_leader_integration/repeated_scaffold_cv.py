@@ -57,7 +57,7 @@ def load_task_pool(split_dir: Path, task: str) -> pd.DataFrame:
 def load_feature_bundle():
     c = np.load(REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz",
                 allow_pickle=False)
-    q = np.load(REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_full.npz",
+    q = np.load(REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_all.npz",
                 allow_pickle=False)
     master = pd.read_csv(REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv")
     id2s = dict(zip(master.mol_id.astype(str), master.canonical_smiles.astype(str)))
