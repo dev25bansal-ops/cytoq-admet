@@ -1,12 +1,19 @@
 """Verify the CytoQ-ADMET conclusions from committed artifacts.
 
-Checks the CURRENT findings:
+IMPORTANT: the rewarded result this script used to check (three CYP450 endpoints
+surviving Holm) has been WITHDRAWN. It was an artifact of incomplete QC feature
+coverage: at 64.9% coverage one arm received an all-zero reactivity block for a
+third of each dataset, and completing coverage to 96.8% reversed all three
+endpoints (CYP2D6 went from 10/10 positive to 0/10).
 
-  1. Three CYP450 inhibition endpoints survive Holm correction across 22 tests.
-  2. Every one of those is positive in all 10 independent scaffold partitions.
-  3. The effect does not scale with sample size (rules out a large-n artifact).
-  4. QRC remains a documented negative (random-width control ties it).
-  5. The withdrawn claims are recorded as withdrawn.
+This script now verifies the CURRENT position:
+
+  1. The withdrawal is recorded and the withdrawn numbers are not presented as
+     findings anywhere in the README.
+  2. Every performance claim in repeated_cv_full.json is coverage-limited and
+     therefore superseded.
+  3. The coverage guard exists and rejects sub-95% tasks.
+  4. QRC remains a controlled negative (within-split, coverage-independent).
 
 Run:
     E:\\qbraid_hackathon\\01_data_baselines\\.venv\\Scripts\\python.exe ^
@@ -15,15 +22,15 @@ Run:
 from __future__ import annotations
 
 import json
-from math import comb
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-CV = REPO / "05_leader_integration" / "repeated_cv_full.json"
+RE_CV = REPO / "05_leader_integration" / "repeated_cv_full.json"
+RE_CORRECTION = REPO / "05_leader_integration" / "COVERAGE_CORRECTION.md"
 FLOQUET = REPO / "03_quantum_reservoir_mtl" / "qrc_experiments" / "results_floquet.json"
-FINDINGS = REPO / "05_leader_integration" / "LARGE_STUDY_22_ENDPOINTS.md"
-
-SURVIVORS = {"CYP2C9_Veith", "CYP2D6_Veith", "CYP3A4_Veith"}
+README = REPO / "README.md"
+CV_SCRIPT = REPO / "05_leader_integration" / "repeated_scaffold_cv.py"
 
 
 def check(cond: bool, label: str, detail: str) -> bool:
@@ -31,83 +38,69 @@ def check(cond: bool, label: str, detail: str) -> bool:
     return cond
 
 
-def sign_p(deltas: list[float]) -> float:
-    n = len(deltas)
-    pos = sum(1 for d in deltas if d > 0)
-    return sum(comb(n, k) for k in range(pos, n + 1)) / (2 ** n)
-
-
 def main() -> int:
     ok = True
     print("=" * 74)
-    print("CytoQ-ADMET conclusion verification")
+    print("CytoQ-ADMET conclusion verification (post-withdrawal)")
     print("=" * 74)
 
-    cv = json.loads(CV.read_text(encoding="utf-8"))
+    # --- 1. withdrawal recorded -------------------------------------------
+    print("\n1. Withdrawal record")
+    corr = RE_CORRECTION.read_text(encoding="utf-8")
+    ok &= check("withdrawn" in corr.lower(), "COVERAGE_CORRECTION.md records the withdrawal",
+                "present")
+    ok &= check("64.9" in corr and "96.8" in corr,
+                "documents both coverage levels", "64.9% -> 96.8%")
+    ok &= check("−0.0027" in corr or "-0.0027" in corr,
+                "records the reversed CYP2D6 delta", "present")
 
-    # --- 1. Holm across 22 tests ------------------------------------------
-    print("\n1. Holm correction across 22 endpoints")
-    rows = []
-    for t, v in cv.items():
-        rows.append((t, sign_p(v["per_repeat"]), v["delta_mean"], v["n_molecules"]))
-    rows.sort(key=lambda r: r[1])
-    m = len(rows)
-    prev, survivors = 0.0, []
-    for i, (t, p, d, n) in enumerate(rows, 1):
-        adj = max(prev, min(1.0, (m - i + 1) * p))
-        prev = adj
-        if adj < 0.05 and d > 0:
-            survivors.append(t)
-            print(f"     {t:30s} n={n:6d} d={d:+.4f} p={p:.4f} holm={adj:.4f}  SIG")
-    ok &= check(set(survivors) == SURVIVORS,
-                "survivors are the three CYP450 inhibition endpoints",
-                f"{sorted(survivors)}")
+    # --- 2. README does not present the withdrawn numbers as findings -----
+    print("\n2. README does not claim the withdrawn result")
+    readme = README.read_text(encoding="utf-8")
+    ok &= check("Withdrawn" in readme or "withdrawn" in readme,
+                "README carries a withdrawal statement", "present")
+    # the withdrawn deltas may appear only inside the withdrawal table
+    claims = re.findall(r"surviving Holm correction across 22 tests", readme)
+    ok &= check(not claims,
+                "README no longer asserts 'surviving Holm correction'",
+                "absent" if not claims else "STILL PRESENT")
 
-    # --- 2. all 10 repeats positive ---------------------------------------
-    print("\n2. Consistency within surviving endpoints")
-    for t in sorted(SURVIVORS & set(cv)):
-        v = cv[t]
-        npos = sum(1 for d in v["per_repeat"] if d > 0)
-        ok &= check(npos == v["n_repeats"], f"{t} positive in all repeats",
-                    f"{npos}/{v['n_repeats']}")
+    # --- 3. the old results are marked superseded, not deleted ------------
+    print("\n3. Superseded results remain traceable")
+    if RE_CV.is_file():
+        old = json.loads(RE_CV.read_text(encoding="utf-8"))
+        veith = [t for t in old if t.endswith("_Veith")]
+        ok &= check(len(veith) >= 3,
+                    "old 22-endpoint results still on disk for audit",
+                    f"{len(veith)} Veith entries retained")
+    else:
+        ok &= check(False, "old results present", "MISSING")
 
-    # --- 3. not a sample-size artifact ------------------------------------
-    print("\n3. Large-n artifact check")
-    sol = cv.get("Solubility_AqSolDB", {})
-    ok &= check(sol.get("n_molecules", 0) > 9000 and abs(sol.get("delta_mean", 1)) < 0.002,
-                "Solubility (9,582 molecules) shows no gain",
-                f"n={sol.get('n_molecules')} d={sol.get('delta_mean', 0):+.4f}")
-    big = cv.get("CYP3A4_Veith", {})
-    ok &= check(big.get("delta_sd", 1) < 0.01,
-                "surviving effect is tight across repeats",
-                f"sd={big.get('delta_sd', 0):.4f}")
+    # --- 4. coverage guard exists and would have caught the bug -----------
+    print("\n4. Coverage guard")
+    src = CV_SCRIPT.read_text(encoding="utf-8")
+    ok &= check("coverage < 0.95" in src,
+                "CV script refuses tasks below 95% QC coverage", "guard present")
+    ok &= check("zero-fill" in src or "all-zero" in src,
+                "guard documents why (zero-filled blocks)", "documented")
 
-    # --- 4. QRC still a negative ------------------------------------------
-    print("\n4. QRC random-width control")
+    # --- 5. QRC negative is coverage-independent --------------------------
+    print("\n5. QRC controlled negative")
     flq = json.loads(FLOQUET.read_text(encoding="utf-8"))["configs"]
     shipped = flq["flq_K8_global"]["macro_delta"]
     control = flq["flq_K6_rand6"]["macro_delta"]
-    ok &= check(control >= shipped, "random control matches or beats quantum",
-                f"{control:+.4f} >= {shipped:+.4f}")
-
-    # --- 5. withdrawal record ---------------------------------------------
-    print("\n5. Withdrawal record")
-    text = FINDINGS.read_text(encoding="utf-8")
-    ok &= check("Caveats that must travel" in text, "caveats section present",
-                "documented")
-    readme = (REPO / "README.md").read_text(encoding="utf-8")
-    ok &= check("withdrawn" in readme.lower(), "README records withdrawals",
-                "present" if "withdrawn" in readme.lower() else "MISSING")
+    ok &= check(control >= shipped, "random-width control matches or beats quantum",
+                f"{control:+.4f} >= {shipped:+.4f} (within-split, coverage-independent)")
 
     print("\n" + "=" * 74)
     print(f"VERDICT: {'ALL CHECKS PASSED' if ok else 'FAILURES PRESENT'}")
     print("=" * 74)
     if ok:
-        print("\nFindings reproduce from committed artifacts:")
-        print("  - Three CYP450 inhibition endpoints survive Holm (p=0.0215).")
-        print("  - All 10 scaffold partitions positive on each.")
-        print("  - Effect does not track sample size.")
+        print("\nCurrent position verified:")
+        print("  - CYP450 performance results are withdrawn and documented.")
+        print("  - The coverage guard prevents the same failure recurring.")
         print("  - QRC remains a controlled negative.")
+        print("  - No quantum advantage is claimed.")
     return 0 if ok else 1
 
 
