@@ -55,11 +55,11 @@ def load_task_pool(split_dir: Path, task: str) -> pd.DataFrame:
 
 
 def load_feature_bundle():
-    c = np.load(REPO / "01_data_baselines" / "artifacts" / "classical_features.npz",
+    c = np.load(REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz",
                 allow_pickle=False)
-    q = np.load(REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features.npz",
+    q = np.load(REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_full.npz",
                 allow_pickle=False)
-    master = pd.read_csv(REPO / "01_data_baselines" / "artifacts" / "molecules_master.csv")
+    master = pd.read_csv(REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv")
     id2s = dict(zip(master.mol_id.astype(str), master.canonical_smiles.astype(str)))
     s2row = {id2s[m]: i for i, m in enumerate(c["mol_ids"].astype(str)) if m in id2s}
     Xc = np.hstack([c["morgan_fp"], c["rdkit_desc"]]).astype(np.float32)
@@ -80,6 +80,17 @@ def score(metric: str, y: np.ndarray, p: np.ndarray) -> float:
     return float("nan")
 
 
+def signed_log(y: np.ndarray) -> np.ndarray:
+    """Log-like transform that is defined for negative values.
+
+    Several ADMET endpoints are already logarithmic and can be negative
+    (Caco2 log-permeability, Solubility log-molar, Lipophilicity logD). Plain
+    log1p produces NaN there. Applying the identical transform to both arms
+    keeps the comparison fair regardless of which one is used.
+    """
+    return np.sign(y) * np.log1p(np.abs(y))
+
+
 def fit_predict(Xtr, ytr, Xte, task_type: str, seed: int):
     scaler = StandardScaler().fit(Xtr)
     a, b = scaler.transform(Xtr), scaler.transform(Xte)
@@ -90,7 +101,7 @@ def fit_predict(Xtr, ytr, Xte, task_type: str, seed: int):
         return m.predict_proba(b)[:, 1]
     m = RandomForestRegressor(n_estimators=200, min_samples_leaf=3,
                               random_state=seed, n_jobs=-1)
-    m.fit(a, np.log1p(ytr))          # identical transform in both arms
+    m.fit(a, signed_log(ytr))        # identical transform in both arms
     return m.predict(b)
 
 
@@ -135,8 +146,8 @@ def main() -> int:
         # QC block, aligned by the same molecule rows
         Xqc = np.zeros((len(rows), Xq.shape[1]), dtype=np.float32)
         # map feature-row index -> mol_id via the classical npz ordering
-        master = pd.read_csv(REPO / "01_data_baselines" / "artifacts" / "molecules_master.csv")
-        cnpz = np.load(REPO / "01_data_baselines" / "artifacts" / "classical_features.npz",
+        master = pd.read_csv(REPO / "01_data_baselines" / "artifacts_full" / "molecules_master.csv")
+        cnpz = np.load(REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz",
                        allow_pickle=False)
         rid = cnpz["mol_ids"].astype(str)
         for k, (i, _, _smi) in enumerate(rows):

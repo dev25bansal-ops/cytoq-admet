@@ -33,3 +33,6 @@ Thumbs.db
 
 # Sharded featurization scratch
 02_quantum_chemistry_sqd/artifacts/qc_shards/
+
+# Lock/state files
+.claude/scheduled_tasks.lock
