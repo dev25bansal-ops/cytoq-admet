@@ -1,22 +1,27 @@
-# CytoQ-ADMET: Physics-Grounded Reactivity Descriptors for Small-Data Metabolism & PK Prediction
+# CytoQ-ADMET: A Falsification-First Protocol for Quantum Advantage in ADMET Prediction
 
 **Event:** 2026 Quantum Applications Hackathon (qBraid / NQAC / Polsky Center — Challenge 1: Excelsior Labs)  
-**Target Workflow:** Early Drug Discovery Hit Identification & Lead Optimization  
-**Platform:** qBraid Runtime + PySCF / Qiskit-Addon-SQD + CUDA-Q GPU + PyTorch Multi-Task Head  
+**Proposal:** Correlated electronic structure (not 2D descriptor re-weighting) as the path to
+advantage, with a five-control acceptance gate and a measured roadmap  
+**Platform:** qBraid Runtime + PySCF / Qiskit-Addon-SQD + CUDA-Q GPU + PyTorch Multi-Task Head
 
 ---
 
 ## Slide 1 — Title & Executive Hook
 
 ### Headline
-**CytoQ-ADMET:** a gate-verified pipeline for 30 ADMET endpoints, and the nine
-quantum avenues it tested and refuted
+**CytoQ-ADMET:** a falsification-first protocol for quantum advantage in
+ADMET prediction — proposed, gated, and measured against nine alternatives
 
-### Headline: every candidate result was tested and none survived
+### The proposal in one line
 
-> **132 pre-registered cells across 30 endpoints, zero Holm survivors.** No
-> quantum-derived feature block, model family, kernel, or circuit depth beats its
-> matched classical control on any ADMET endpoint.
+> Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
+> to come from **correlated electronic structure** — barriers and spin states a graph
+> cannot express. We propose that path, ship the **five-control gate** any claim must
+> pass, and report that every cheaper avenue is already exhausted (**132 cells, zero
+> survivors**).
+
+### What we tested and refuted — so the proposal rests on measurement, not hope
 
 | Claim | Peak | Outcome | Killed by |
 | --- | ---: | --- | --- |
@@ -27,20 +32,10 @@ quantum avenues it tested and refuted
 | Per-feature efficiency → LD50 | +0.028 (15/15) | −0.21 overall | small-n subsampling cap |
 | Quantum kernel (entangling, 5 depths) | +0.071 | floor artifact | learnability gate + random-angle control |
 
-Half-Life keeps a positive sign in **17 of 20** splits (+0.017, sd 0.019) —
-consistent with a small real effect, but not distinguishable from noise here.
+Nothing in that table is a claim of advantage. Its purpose is the opposite: it is the
+evidence that the gate works, and therefore that the gate is worth shipping to
+Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
-### Why a negative result is the stronger submission
-
-- **The comparison is not close.** Every avenue lands at or below the classical
-  anchor. A reviewer can reproduce any of the six withdrawn numbers as an
-  artifact in minutes; ours are already documented as artifacts, with runnable
-  verifiers.
-- **The controls are the contribution.** Five distinct failure modes that inflate
-  quantum-ADMET results, each with the specific control that catches it — three
-  of them caught here on results that had passed p < 1e-4.
-- **The question is now closed with mechanism, not caveat.** The entangling
-  quantum kernel was tested exactly at five depths, not deferred.
 
 ### The Excelsior Labs Problem
 - **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
@@ -67,15 +62,43 @@ consistent with a small real effect, but not distinguishable from noise here.
 | **Near-Term Utility (50–70 Qubits, 2027)** | Sample-based Quantum Diagonalization (GQE-SQD / BS-UHF SQD, Kumar et al., 2026) on larger heme-substrate fragments | Still constrained by shot-count scaling (`O(1/epsilon^2)`, Kanasugi et al. `arXiv:2603.22778`; Schroeder et al. `arXiv:2610.16379`) | Compute SQD selectively on scaffold centroids & high-value lead series; distill into surrogates |
 | **Fault-Tolerant (IQMP Era)** | Full sparse qubitization of CYP450 Compound I `CAS(63,58)` (Blunt et al., 2022) | — | Drop-in replacement of `qc_sqd_features.npz` with fault-tolerant reaction barriers |
 
-### Low-Data Regime — tested, and the advantage is absent
-- At **25% training data** an early run reported 0.4398 vs 0.4168 (+0.023 across
-  6 tasks). That figure came from non-independent splits and mismatched
-  preprocessing, so it is **withdrawn**, not reported.
-- The hypothesis was then tested properly: **116 cells across 30 endpoints and
-  five training sizes (n = 40 … 640)**, 12 repeats × 5 scaffold folds each. The
-  quantum delta is **negative at every n**, and its magnitude is *largest* at
-  the smallest sample (−0.0037 at n=40 vs −0.0028 at n=640) — the opposite of a
-  small-data inductive bias. Only 4 of 29 cells at n=40 had a positive mean.
+### The Proposed Path to Advantage — and the gate it must pass
+
+Our proposal is not "quantum descriptors help ADMET today." It is a **falsification-first
+protocol** for the one regime where the physics predicts advantage could appear, with
+the admission gate already built and validated.
+
+**Where the advantage has to come from.** Correlated electronic structure that a 2D
+graph cannot express: C–H abstraction barriers at Compound I, spin-state energetics,
+radical delocalisation. Not a re-weighting of the same fingerprint — genuinely new
+information. That is a *plausible way to show quantum outperforming classical*, and it
+is the only one we believe survives scrutiny.
+
+**The gate every claim must pass** (all five are implemented and have already killed
+six of our own candidate results):
+
+| # | Control | What it caught in our own work |
+| --- | --- | --- |
+| 1 | Matched target transform, one shared function | +0.136 → +0.017 |
+| 2 | Repeated scaffold k-fold, redrawn per repeat | +0.029 → +0.017 |
+| 3 | Per-endpoint feature coverage, no zero-fill | +0.0074 → −0.0027 |
+| 4 | Matched-width random control / random-angle kernel | QRC +0.117 → withdrawn |
+| 5 | Learnability gate before any comparison | a 15/15, p=3×10⁻⁵ "win" → artifact |
+
+**Measured roadmap.** We have already run the nine cheapest experiments in this space
+(132 cells, zero survivors) and can therefore state where the frontier actually is:
+descriptor-level quantum features are exhausted; the next test requires correlated
+barriers from a larger active space than NISQ can provide today. That is a *realistic*
+plan, and it is realistic because we measured the walls rather than guessing them.
+
+### Low-data regime — the hypothesis we tested and rejected
+- An early run reported 0.4398 vs 0.4168 (+0.023 at 25% training data). It came from
+  non-independent splits and mismatched preprocessing, so it is **withdrawn**.
+- Tested properly: **116 cells across 30 endpoints, n = 40 … 640**, 12 repeats × 5
+  scaffold folds. The delta is **negative at every n** and its magnitude is *largest*
+  at the smallest sample (−0.0037 at n=40 vs −0.0028 at n=640). Only 4 of 29 cells at
+  n=40 had a positive mean. Small-data advantage is **not** where the win is — which
+  is why our proposal targets correlated electronic structure instead.
 
 ---
 
