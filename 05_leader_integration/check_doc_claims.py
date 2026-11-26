@@ -112,6 +112,25 @@ def main() -> int:
             problems.append(f"{doc.name}: cites the superseded +0.017 / 17-of-20 "
                             "Half-Life result without labelling it superseded")
 
+    # 4. a retracted artifact must announce itself
+    chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
+    if chart.is_file():
+        cd = json.loads(chart.read_text(encoding="utf-8"))
+        if "_retraction" not in cd:
+            problems.append("ablation_results_charts.json: contains the withdrawn "
+                            "+0.106 Ablation-2-minus-1 gap but carries no _retraction block")
+        if not str(cd.get("dataset_source", "")).startswith("RETRACTED"):
+            problems.append("ablation_results_charts.json: dataset_source is not marked RETRACTED")
+
+    # 5. the deck must not present the withdrawn visual as evidence
+    deck = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    if deck.is_file():
+        dt = deck.read_text(encoding="utf-8")
+        if "Visual reference: `charts/ablation_results_charts.png`" in dt:
+            problems.append("deck: cites the withdrawn ablation chart as a visual reference")
+        if ("+0.106" in dt or "0.1057" in dt) and "Withdrawn" not in dt and "withdrawn" not in dt:
+            problems.append("deck: cites the +0.106 gap without labelling it withdrawn")
+
     print("=" * 70)
     if problems:
         for p in problems:

@@ -1,133 +1,168 @@
 {
   "schema_version": "1.0",
-  "dataset_source": "real_artifacts",
+  "dataset_source": "RETRACTED - see WITHDRAWN markers; do not use",
   "ablations": {
     "Ablation_1_Classical": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6459478021978022,
         "std": 0.016958089979008755
       },
       "CYP2C9_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.3676717271442877,
         "std": 0.02310710191791977
       },
       "CYP2D6_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.672691224366905,
         "std": 0.02271627245209482
       },
       "Half_Life_Obach": {
+        "_withdrawn": true,
         "mean": 0.16255862741714705,
         "std": 0.05691045660802482
       },
       "Clearance_Hepatocyte_AZ": {
+        "_withdrawn": true,
         "mean": 0.5090798001703462,
         "std": 0.018573078852799272
       },
       "Clearance_Microsome_AZ": {
+        "_withdrawn": true,
         "mean": 0.5594138708108665,
         "std": 0.02136685764847361
       }
     },
     "Ablation_2_QC_SQD": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6820970695970697,
         "std": 0.03551726675066336
       },
       "CYP2C9_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.4193477850221866,
         "std": 0.05817040736472359
       },
       "CYP2D6_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6964537752161395,
         "std": 0.033388748024075224
       },
       "Half_Life_Obach": {
+        "_withdrawn": true,
         "mean": 0.2682805001178544,
         "std": 0.039022156667233084
       },
       "Clearance_Hepatocyte_AZ": {
+        "_withdrawn": true,
         "mean": 0.49823578484549264,
         "std": 0.03659429130218612
       },
       "Clearance_Microsome_AZ": {
+        "_withdrawn": true,
         "mean": 0.5451921294049578,
         "std": 0.017549359724992043
       }
     },
     "Ablation_3_QRC": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6576694139194139,
         "std": 0.016808083570365062
       },
       "CYP2C9_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.41087124829422594,
         "std": 0.06606841920453115
       },
       "CYP2D6_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6743686845611585,
         "std": 0.035928171606694814
       },
       "Half_Life_Obach": {
+        "_withdrawn": true,
         "mean": 0.2235251291673504,
         "std": 0.06860608693588084
       },
       "Clearance_Hepatocyte_AZ": {
+        "_withdrawn": true,
         "mean": 0.48987787750817613,
         "std": 0.041051611299053756
       },
       "Clearance_Microsome_AZ": {
+        "_withdrawn": true,
         "mean": 0.5365290891303307,
         "std": 0.029085643683054725
       }
     },
     "Ablation_4_MTL_no_Q": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6613782051282051,
         "std": 0.02153553342833505
       },
       "CYP2C9_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.37310558008100836,
         "std": 0.025815558402976817
       },
       "CYP2D6_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6922944774204639,
         "std": 0.03430188945303402
       },
       "Half_Life_Obach": {
+        "_withdrawn": true,
         "mean": 0.25111959248352544,
         "std": 0.01830995945078369
       },
       "Clearance_Hepatocyte_AZ": {
+        "_withdrawn": true,
         "mean": 0.5107391758318145,
         "std": 0.030462484029798495
       },
       "Clearance_Microsome_AZ": {
+        "_withdrawn": true,
         "mean": 0.5492647339358314,
         "std": 0.01833315480147685
       }
     },
     "Ablation_5_Full_CytoQ": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6619505494505493,
         "std": 0.036602725624448315
       },
       "CYP2C9_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.3756616900407268,
         "std": 0.03906777353811132
       },
       "CYP2D6_Substrate_CarbonMangels": {
+        "_withdrawn": true,
         "mean": 0.6901153091895897,
         "std": 0.027280984760357216
       },
       "Half_Life_Obach": {
+        "_withdrawn": true,
         "mean": 0.25047431196253,
         "std": 0.036565267008047124
       },
       "Clearance_Hepatocyte_AZ": {
+        "_withdrawn": true,
         "mean": 0.5074535243947759,
         "std": 0.029778110355695445
       },
       "Clearance_Microsome_AZ": {
+        "_withdrawn": true,
         "mean": 0.555140281313933,
         "std": 0.03167041731616077
       }
@@ -135,6 +170,7 @@
   },
   "low_data": {
     "Quantum_MTL": {
+      "_withdrawn": true,
       "CYP3A4_Substrate_CarbonMangels": {
         "0.25": {
           "mean": 0.5649267399267399,
@@ -300,5 +336,10 @@
         "importance": 0.127715
       }
     ]
+  },
+  "_retraction": {
+    "status": "withdrawn",
+    "reason": "Ablation_2 minus Ablation_1 on Half_Life is +0.1057, which is the withdrawn \"+0.106 quantum gain\" from FINAL_FINDINGS.md section 2: the arms were trained on differently transformed targets, so the gap measures the transform, not quantum chemistry. Ablation_4_MTL_no_Q (0.2511) nearly matches Ablation_5_Full_CytoQ (0.2505), confirming the lift is the neural head, not the quantum block. The low_data curves are from the same superseded run that produced the withdrawn +0.023 figure.",
+    "do_not_use_for": "any claim of quantum advantage"
   }
 }

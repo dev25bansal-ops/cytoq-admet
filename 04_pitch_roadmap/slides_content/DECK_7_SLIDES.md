@@ -154,6 +154,11 @@ and it is smaller.*
 
 ### Ablation Ladder
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
+- **Withdrawn:** the ladder in `ablation_results.json` shows Ablation 2 exceeding Ablation 1 on
+  Half-Life by +0.106. That is the retracted headline: the arms used different target
+  transforms, and Ablation 4 (no quantum features at all) reaches 0.2511 against
+  Ablation 5's 0.2505, so the lift is the neural head. The ladder is quoted here for
+  completeness, **not** as evidence of a quantum contribution.
 
 ### QRC: a controlled negative result
 On Half-Life the shipped 8-qubit reservoir shows a large apparent gain
@@ -173,7 +178,9 @@ Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 ## Slide 5 — Low-Data Regime & Actionable SHAP Interpretability
 
 ### Sparse Scaffolds: Tested and Rejected
-*Visual reference: `charts/low_data_learning_curves.png`*
+*The existing `charts/low_data_learning_curves.png` is **not shown**: it plots the
+superseded pre-correction run that produced the withdrawn +0.023, and its curves
+contradict the numbers below. Regenerate from the corrected splits before use.*
 - **The claim we withdrew:** an early learning-curve run reported +0.023 mean at
   25% training data. It came from non-independent splits and mismatched
   preprocessing, so it is **not a finding** and is not reported as one.
