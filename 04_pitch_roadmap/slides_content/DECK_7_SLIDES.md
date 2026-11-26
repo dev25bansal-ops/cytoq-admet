@@ -160,11 +160,19 @@ quantum contribution. Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/Q
 
 ## Slide 5 — Low-Data Regime & Actionable SHAP Interpretability
 
-### Sparse Scaffolds: a Measured but Underpowered Trend
-*Visual references: `charts/low_data_learning_curves.png` & `charts/shap_quantum_attributions.png`*
-- **Protocol (`0.25, 0.50, 0.75, 1.00` train fractions across 5 seeds):** measures sample efficiency when a team enters a new series with fewer than 200 measured compounds.
-- **Measured (superseded):** the original learning-curve run reported +0.023 mean at 25% training data. Those figures came from the same non-independent splits and mismatched preprocessing described above, so they are **not reported as findings**. A learning-curve study on the corrected independent splits is the next planned experiment.
-- **Honest framing:** +0.023 is below the minimum detectable effect; we present it as a consistent direction, not a proven small-data advantage. Establishing it needs ≥20 seeds (Slide 7 roadmap).
+### Sparse Scaffolds: Tested and Rejected
+*Visual reference: `charts/low_data_learning_curves.png`*
+- **The claim we withdrew:** an early learning-curve run reported +0.023 mean at
+  25% training data. It came from non-independent splits and mismatched
+  preprocessing, so it is **not a finding** and is not reported as one.
+- **The test that replaced it:** 116 cells across 30 endpoints at n = 40, 80,
+  160, 320, 640, with 12 repeats x 5 scaffold folds per cell. The quantum delta is
+  **negative at every n**, and its magnitude is *largest* at the smallest sample
+  (−0.0037 at n=40 vs −0.0028 at n=640). Only 4 of 29 cells at n=40 had a
+  positive mean.
+- **Conclusion:** a small-data quantum advantage is **not** where the win is. This
+  is why the roadmap on Slide 7 targets correlated electronic structure rather
+  than sample efficiency.
 
 ### From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)
 - **Feature-Group Attribution:** Quantifies the SHAP contribution split across (1) classical 2D structure and (2) quantum-electronic/SQD reactivity descriptors per task (see `charts/shap_quantum_attributions.png`).

@@ -24,7 +24,7 @@ CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation 
 
 ## Slide 3 — CytoQ-ADMET Architecture (`1:25 – 2:10` | 45s)
 
-We built a strict dual-environment pipeline separating classical TDC exports from our quantum stack. Three complementary feature channels feed a single coupled multi-task PyTorch head. First, our classical anchor combines 2048-bit Morgan fingerprints with 200 RDKit descriptors. Second, our quantum chemistry channel computes substrate reactivity descriptors alongside broken-symmetry UHF SQD benchmarks. Third, inspired by QuEra and Merck and by Benson and colleagues, we encode molecular structure into neutral-atom Rydberg and Floquet Hamiltonian reservoirs using Bloqade. Because reservoirs evolve under fixed analog dynamics, we extract rich many-body correlations from projective bitstrings with zero variational training loops and zero barren plateaus.
+We built a strict dual-environment pipeline separating classical TDC exports from the quantum stack. Three feature channels feed one coupled multi-task head: a classical anchor of Morgan fingerprints plus RDKit descriptors, a quantum-chemistry channel of reactivity descriptors with SQD benchmarks, and neutral-atom Rydberg and Floquet reservoirs built with Bloqade. The reservoirs evolve under fixed analog dynamics, so they need no variational training and have no barren plateaus.
 
 > *Transition:* Let us look at what this delivers across Excelsior Labs' six coupled ADMET endpoints.
 
@@ -40,7 +40,7 @@ In medicinal chemistry, CYP3A4, CYP2C9, and CYP2D6 substrate liabilities directl
 
 ## Slide 5 — Low-Data Learning Curves & SHAP Interpretability (`2:55 – 3:40` | 45s)
 
-Here is what we measured, and what we had to withdraw. An early run suggested reactivity descriptors improved half-life by 0.029 across five splits. When we raised that to twenty repeats the effect fell to 0.017 and the sign count dropped to eleven of twenty—a coin flip. We report that as a null. Across thirty endpoints under a controlled design, no quantum-derived feature block beat its matched classical baseline. What we kept is the apparatus: a gate that refuses to run unless coverage, endpoint distinctness, and preprocessing are verified first.
+Here is what we measured, and what we had to withdraw. An early run suggested reactivity descriptors improved half-life by 0.029 across five splits; at twenty repeats it fell to 0.017 with eleven of twenty signs positive — a coin flip. We report that as a null. We then tested the low-data hypothesis directly: one hundred and sixteen cells across thirty endpoints at five training sizes. The quantum delta is negative at every size, and its magnitude is largest at the smallest sample. So a small-data advantage is not where the win is — which is why we target electronic structure instead. What we kept is the apparatus: a gate that refuses to run unless coverage, endpoint distinctness, and preprocessing are verified first.
 
 > *Transition:* Of course, any quantum drug-discovery proposal has to survive a hardware cost audit.
 
