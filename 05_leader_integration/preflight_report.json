@@ -473,8 +473,7 @@
     "transform": {
       "passed": true,
       "detail": {
-        "status": "study script not yet written",
-        "required": "import signed_log from preflight_gate"
+        "status": "study imports shared transform"
       },
       "transform": "signed_log"
     },
