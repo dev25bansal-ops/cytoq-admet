@@ -189,22 +189,49 @@ quantum contribution. Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/Q
 
 ---
 
-## Slide 7 — Realistic 3-Phase Roadmap: 12 Qubits Today to FTQC Compound I (Criterion 3)
+## Slide 7 — The Experiment That Would Settle It (Criterion 3: Realistic Roadmap)
 
-### Phase 1: Today (2026) — 12-Qubit NISQ Inductive Bias on qBraid
-- **Hardware & Stack:** 12-qubit NISQ backends via qBraid + `qiskit-addon-sqd 0.14.1` + `bloqade-analog 0.16.9`.
-- **Scientific Milestone:** Validate `CAS(8e,6o)` Fe-complex SQD benchmarks (Maekawa et al., 2026) + Rydberg/Floquet QRC (`arXiv:2412.06758`, `arXiv:2603.03109`) on the 6 coupled TDC ADMET tasks (QC/SQD reactivity carries the largest share on CYP substrates; see `charts/shap_quantum_attributions.png`).
-- **Excelsior Labs Deployment:** Low-data hit-ID prioritization & SHAP-guided metabolic soft-spot triage on pilot chemical series.
+### What we already know, so the roadmap starts where the evidence is
+Nine avenues tested, 153 cells, zero survivors. The mechanism is measured, not
+assumed: IQP kernel-target alignment is flat to **0.00026 across depth 1 to 16**
+while AUC falls — a **sample-complexity wall**, not a missing encoding.
+Descriptor-level quantum features are exhausted. A roadmap that proposes more of
+them would be dishonest.
 
-### Phase 2: 2027 — 50–70 Qubit Utility Scale (GQE-SQD & BS-UHF SQD)
-- **Hardware & Stack:** 50–70 qubit quantum processors with error mitigation and sample-efficient configuration recovery.
-- **Scientific Milestone:** Adopt **70-qubit GQE-SQD / BS-UHF SQD** (Kumar et al., 2026) to model coupled CYP450 heme-porphyrin + substrate binding fragments, governed by strict shot-budget orchestration informed by Kanasugi et al. (`arXiv:2603.22778`) and Schroeder et al. (`arXiv:2610.16379`).
-- **Excelsior Labs Deployment:** Active integration into lead-optimization DMTA cycles for scaffold-hopping clearance & half-life prediction.
+### The one experiment worth funding
 
-### Phase 3: IQMP Era — Fault-Tolerant CYP450 Compound I `CAS(63,58)`
-- **Hardware & Stack:** Early fault-tolerant logical qubits using sparse qubitization (Blunt et al., 2022).
-- **Scientific Milestone:** First-principles **`CAS(63,58)`** simulation of CYP450 Compound I transition-state barriers, spin-crossover energetics, and regioselective C–H hydroxylation rates.
-- **Excelsior Labs Deployment:** Near-experimental digital twin for metabolic liability before costly synthesis and hepatocyte wet-lab assays.
+| | |
+| --- | --- |
+| **Question** | Do correlated **C–H abstraction barriers** at a CYP450 Compound I model carry ADMET signal that 2D descriptors cannot? |
+| **System** | `[Fe(IV)=O]2+` porphyrin + substrate fragment, `CAS(14e,14o)` — the largest active space reachable with 2027-era SQD |
+| **Method** | SQD on 50–70 qubits with configuration recovery; barriers to 1 kcal/mol |
+| **N required** | ~300 substrates spanning benzylic / allylic / alpha-hetero C–H |
+| **Predicted effect** | **delta Spearman +0.03 to +0.08 on Half-Life** — at or just above our measured minimum detectable effect (0.024 at n=134 across 20 splits) |
+| **Cost** | ~$2–5k of QPU/GPU time at current rates; 6–8 weeks |
+| **Prior probability** | **Low.** arXiv:2611.34889 finds classical chemistry stays cheaper than fault-tolerant quantum in 6 of 7 systems at $7,000/QPU-hour, and our own alignment data says the binding constraint is samples, not encoding |
+
+### Why a low-probability, well-specified experiment is the right ask
+
+Because it is **falsifiable in one shot**. The gate is already built and has
+killed six of our own candidate results — including two that passed p < 1e-4. If
+barriers clear +0.03 on Half-Life across 20 scaffold splits and survive the five
+controls, that is a real, reportable signal. If not, the answer is settled and
+nobody spends another decade on descriptor-level quantum ADMET.
+
+**This is what we would do with the prize money: run this experiment and publish
+either outcome.** A negative would be as valuable as a positive, and we have
+demonstrated we can tell the difference.
+
+### Three phases, each gated
+
+| Phase | Hardware | Milestone | Gate to proceed |
+| --- | --- | --- | --- |
+| **1 (now)** | 12-qubit NISQ, CUDA-Q RTX 5060, qBraid | Pipeline + five controls shipped; nine avenues eliminated | **Met** — this submission |
+| **2 (2027)** | 50–70 qubit SQD | Compound I barriers for ~300 substrates | Barriers reproducible to 1 kcal/mol across two active spaces |
+| **3 (FTQC)** | Logical qubits, sparse qubitization | Full `CAS(63,58)` Compound I | Phase 2 shows at least +0.03 delta after Holm |
+
+Each phase carries an explicit **stop rule**. We do not proceed on optimism; we
+proceed on a measured effect that cleared the gate.
 
 ---
 
