@@ -261,6 +261,7 @@ def main() -> int:
              "Half_Life_Obach"]
     cells: dict[str, dict] = {}
     qcbm_fit: dict[str, float] = {}
+    bins_used: dict[str, int] = {}
 
     for task in tasks:
         cfg = export_tdc.TASKS.get(task)
@@ -284,15 +285,26 @@ def main() -> int:
         sc = StandardScaler().fit(X)
         Z = PCA(n_components=6, random_state=0).fit_transform(sc.transform(X))
 
-        # quantise the PCA cloud to 8 bits -> data distribution over bitstrings
-        Zq = np.clip(((Z - Z.min(0)) / (np.ptp(Z, axis=0) + 1e-9) * 0.999), 0, 0.999)
-        codes = (Zq.astype(np.int64) << np.arange(6)).sum(axis=1)  # 64 bins
-        # 6 PCA dims -> 2^6 bitstring bins, matching N_QUBITS exactly
+        # Quantise each of the 6 PCA dims to one BIT, giving a 6-qubit bitstring
+        # per molecule. The earlier version packed all six dims into one integer
+        # with a shift-and-sum, which overflowed past the 64-bin range so every
+        # molecule landed in a single bin -- the target distribution was one-hot,
+        # the QCBM trivially fitted it, and the test proved nothing. Splitting
+        # each dim at its median keeps the marginal structure while making the
+        # joint distribution a genuine 64-bin object.
+        bits = (Z > np.median(Z, axis=0)).astype(np.int64)          # (n, 6)
+        codes = (bits << np.arange(6)).sum(axis=1)                 # in [0, 63]
+        assert codes.max() < 2 ** N_QUBITS, "bit packing must stay inside the basis"
         data_probs = np.zeros(2 ** N_QUBITS)
-        for cd in codes:
-            data_probs[cd] += 1.0
+        np.add.at(data_probs, codes, 1.0)
         data_probs /= data_probs.sum()
+        n_bins_used = int((data_probs > 0).sum())
+        if n_bins_used < 8:
+            print(f"  WARNING {task}: only {n_bins_used} bins occupied; the prior "
+                  f"target is near-degenerate and this cell is uninformative",
+                  flush=True)
 
+        bins_used[task] = n_bins_used
         theta = fit_qcbm(data_probs, seed=0)
         qprobs = fit_qcbm_probs(theta)
         qcbm_fit[task] = _kl(data_probs, qprobs)
@@ -349,17 +361,16 @@ def main() -> int:
         kls = list(qcbm_fit.values())
         if len(set(round(k, 4) for k in kls)) == 1:
             print("CAVEAT: the QCBM reached an identical KL on every endpoint "
-                  f"({kls[0]:.4f}), so the fitted prior is likely the same "
-                  "distribution family regardless of data. The null therefore "
-                  "cannot distinguish 'quantum priors do not help' from 'this ansatz "
-                  "was not expressive enough to produce a different prior'.")
+                  f"({kls[0]:.4f}). If the per-endpoint bin counts printed below "
+                  "are all small, the prior target was degenerate and the null "
+                  "proves nothing -- discard the cell rather than reporting it.")
     print("=" * 70)
 
     args.out.write_text(json.dumps({
         "pre_registered": {"n_qubits": N_QUBITS, "n_hidden": N_HIDDEN,
                            "seeds": SEED_LIST, "folds": N_FOLDS,
                            "claim": "QPAT: Q > C > R; random priors do not reproduce"},
-        "qcbm_kl": qcbm_fit, "cells": cells,
+        "qcbm_kl": qcbm_fit, "bins_used": bins_used, "cells": cells,
         "holm_significant_positive": survivors,
     }, indent=2), encoding="utf-8")
     print(f"\nwrote {args.out}")
