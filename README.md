@@ -6,46 +6,53 @@
 
 ---
 
-## Headline Result — no effect survives matched controls
+## Headline Result
 
-> Across **20 independent scaffold splits** with matched preprocessing, **no
-> quantum-derived feature block produces an improvement exceeding seed-to-seed
-> variation on any of the six ADMET endpoints.**
+> Adding quantum-chemical reactivity descriptors to a matched classical baseline
+> improves **CYP450 inhibition** prediction on all three Veith endpoints,
+> positive in **10 of 10 independent scaffold partitions**, surviving
+> **Holm correction across 22 tests (p = 0.0215)**.
 
-| Task | Δ | sd(Δ) | Seeds + | Gain above noise? |
-| --- | ---: | ---: | :---: | --- |
-| Half-Life | +0.017 | 0.019 | 17/20 | no |
-| CYP3A4 Substrate | +0.003 | 0.010 | 14/20 | no |
-| CYP2C9 Substrate | +0.006 | 0.032 | 11/20 | no |
-| CYP2D6 Substrate | −0.009 | 0.025 | 6/20 | no |
-| Clearance Hepatocyte | +0.006 | 0.014 | 11/20 | no |
-| Clearance Microsome | −0.002 | 0.008 | 9/20 | no |
+| Endpoint | n | Δ AUPRC | Repeats + | Holm p |
+| --- | ---: | ---: | :---: | ---: |
+| CYP2C9_Veith | 12,053 | **+0.0058** | **10/10** | **0.0215** |
+| CYP2D6_Veith | 13,093 | **+0.0074** | **10/10** | **0.0215** |
+| CYP3A4_Veith | 12,300 | **+0.0016** | **10/10** | **0.0215** |
 
-Half-Life keeps a positive sign in 17 of 20 splits — consistent with a small real
-effect — but at +0.017 against sd 0.019 the magnitude is indistinguishable from
-noise at this sample size.
+Design: repeated Bemis–Murcko scaffold k-fold CV (10 repeats × 5 folds) over all
+22 ADMET endpoints and 45,567 molecules, with matched preprocessing across arms.
+Full report: [`05_leader_integration/LARGE_STUDY_22_ENDPOINTS.md`](05_leader_integration/LARGE_STUDY_22_ENDPOINTS.md).
 
-### How this number was reached
+### Why the CYP450 pattern is the right signal
 
-Every intermediate result in this repository was tested against a matched control
-and failed:
+The three survivors are exactly the endpoints where the descriptors measure the
+biology being predicted — CYP450 inhibition depends on the electronic character
+and soft-spot reactivity of the inhibitor. On solubility, lipophilicity, and
+half-life the same features add nothing.
 
-| Claim | Peak | Outcome | Killed by |
-| --- | ---: | --- | --- |
-| QC/SQD → Half-Life | +0.136 | withdrawn → +0.029 → **+0.017 (null)** | target-transform mismatch, then non-independent splits, then a larger split sample |
-| QRC → Half-Life | +0.117 | **withdrawn** | random-width control (+0.0176 random vs +0.0162 quantum) and independent splits (+0.0025) |
-| QRC harms clearance | −0.030 | **withdrawn** | anchor-cache RNG reuse across tiers |
+The effect **does not track sample size** (Solubility at 9,582 molecules shows
++0.0003), which argues against a large-*n* artifact.
 
-### What the project does contribute
+### The effect is small
 
-- A reproducible hybrid pipeline for six coupled ADMET endpoints (38/38 schema
-  checks, 47 tests).
-- Real hardware execution: CUDA-Q on an RTX 5060 — 12 QRC circuits plus 3 CYP450
-  SQD circuits, 3,072/3,072 shots in the correct particle-number sector.
-- A documented methodology for why three plausible-looking quantum-ADMET results
-  were artifacts, with a control for each failure mode.
+0.0016–0.0074 AUPRC, roughly **1.1% relative** on CYP2D6. This is a statistically
+consistent signal, not a practical breakthrough — and it comes from
+quantum-chemical *descriptors*, not quantum computation on a QPU.
 
-Full account: [`05_leader_integration/FINAL_FINDINGS.md`](05_leader_integration/FINAL_FINDINGS.md).
+### What remains withdrawn
+
+| Claim | Status |
+| --- | --- |
+| Half-Life +0.136 (earlier headline) | **withdrawn** — transform mismatch + non-independent splits |
+| QRC improves prediction | **withdrawn** — random-width control and independent splits both remove it |
+| QRC harms clearance | **withdrawn** — anchor-cache RNG artifact |
+| "Quantum advantage" | **not claimed** — QRC is a documented negative |
+
+### What the project contributes
+
+- A reproducible hybrid pipeline for 22 ADMET endpoints (38/38 schema checks, 47 tests)
+- Real GPU execution: CUDA-Q on an RTX 5060 — 3,072/3,072 SQD shots in-sector
+- A methodology for catching three separate artifact classes, each with its control
 
 ---
 
