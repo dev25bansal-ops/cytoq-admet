@@ -129,14 +129,20 @@ plan, and it is realistic because we measured the walls rather than guessing the
 ### Final Comparison: 20 Independent Scaffold Splits
 *matched log1p preprocessing across arms*
 
-| TDC ADMET Task | Metric | Δ | sd(Δ) | Seeds + | Gain? |
+| TDC ADMET Task | Metric | Δ | sd(Δ) | Repeats + | Gain? |
 | --- | --- | ---: | ---: | :---: | --- |
-| `Half_Life_Obach` | spearman | +0.017 | 0.019 | 17/20 | no |
-| `CYP3A4_Substrate` | auroc | +0.003 | 0.010 | 14/20 | no |
-| `CYP2C9_Substrate` | auprc | +0.006 | 0.032 | 11/20 | no |
-| `CYP2D6_Substrate` | auprc | −0.009 | 0.025 | 6/20 | no |
-| `Clearance_Hepatocyte` | spearman | +0.006 | 0.014 | 11/20 | no |
-| `Clearance_Microsome` | spearman | −0.002 | 0.008 | 9/20 | no |
+| `Half_Life_Obach` | spearman | **+0.004** | 0.007 | 6/10 | no |
+| `CYP3A4_Substrate` | auroc | −0.001 | 0.005 | 3/10 | no |
+| `CYP2C9_Substrate` | auprc | +0.011 | 0.010 | 9/10 | no |
+| `CYP2D6_Substrate` | auprc | +0.002 | 0.007 | 6/10 | no |
+| `Clearance_Hepatocyte` | spearman | +0.003 | 0.004 | 8/10 | no |
+| `Clearance_Microsome` | spearman | −0.000 | 0.003 | 5/10 | no |
+
+*Source: `repeated_cv_full.json`, repeated Bemis-Murcko scaffold k-fold. An earlier
+seed-based run (`fair_comparison_20seed.json`) reported Half-Life +0.017 at 17/20;
+that design was superseded because the TDC seed files share one fixed test set, so
+"20 seeds" was one evaluation repeated. The repeated-fold number is the honest one,
+and it is smaller.*
 
 ### Why three earlier numbers were wrong
 - **+0.136** — arms trained on differently transformed targets (`log1p` vs
@@ -149,12 +155,18 @@ plan, and it is realistic because we measured the walls rather than guessing the
 ### Ablation Ladder
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
 
-### QRC: a controlled negative result (unchanged)
-Quantum reservoir observables are **neutral on 5 of 6 endpoints**. The apparent
-Half-Life gain (+0.068, Holm p=0.042) **does not survive the random-width
-control** — six random reservoirs of matched dimension score +0.0176 versus
-+0.0162 for the shipped 8-qubit config. We therefore do **not** claim QRC as a
-quantum contribution. Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
+### QRC: a controlled negative result
+On Half-Life the shipped 8-qubit reservoir shows a large apparent gain
+(**+0.100**, 95% CI [0.049, 0.149]) — the kind of number that would be reported
+as a win. **It does not survive the random-width control:** six random reservoirs
+of matched dimension score **+0.097** against the shipped config's +0.100 on the
+same task, i.e. the control recovers essentially all of it. The macro-average
+delta is +0.0162 for the shipped config versus +0.0176 for the random control,
+and the control actually helps *more* tasks.
+
+So the apparent gain is a dimensionality effect, not quantum dynamics. We do
+**not** claim QRC as a quantum contribution.
+Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 
 ---
 
