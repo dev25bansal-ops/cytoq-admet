@@ -62,11 +62,19 @@ def test_checker_passes_on_clean_tree():
 
 
 def test_checker_fires_on_count_drift():
-    with _Corrupt(DECK, lambda s: s.replace("**315 pre-registered cells**",
-                                            "**999 pre-registered cells**")):
+    # The deck's phrasing changes as the text is edited ("315 pre-registered
+    # cells" vs "315 cells"), and an earlier version of this test hard-coded one
+    # form -- so when the deck was rewritten the test silently stopped corrupting
+    # anything and passed for the wrong reason. Locate the real occurrence.
+    def corrupt_count(s):
+        for needle in ("315 pre-registered cells", "315 cells"):
+            if needle in s:
+                return s.replace(needle, needle.replace("315", "999"), 1)
+        raise AssertionError("no 315-cell phrase found in the deck to corrupt")
+    with _Corrupt(DECK, corrupt_count):
         rc, out = _run(CHK)
-    assert rc != 0, "count drift went undetected:\n" + out
-    assert "999" in out or "cells" in out
+    assert rc != 0, "count drift went undetected"
+    assert "999" in out
 
 
 def test_checker_fires_on_retracted_figure():
