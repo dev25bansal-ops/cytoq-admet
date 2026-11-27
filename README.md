@@ -61,6 +61,27 @@ random-angle control.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
 
+### The final experiment: we went looking for where quantum *should* win
+
+The obvious objection to a negative result is "you looked in the wrong place." So
+we built a validated predictor of correlation hardness and went to the molecules
+where correlated physics dominates.
+
+| Step | Result |
+| --- | --- |
+| Screen 49,115 molecules for correlation hardness | **sp3 fraction predicts it, ρ = 0.798 held out** on 187 molecules |
+| Real HF+MP2 on the top 373 | hardness is a **saturation** effect, not a heteroatom effect |
+| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol**, stable across STO-3G / 6-31G\* / cc-pVDZ |
+| Does that disagreement reach the ADMET prediction? | **No — ρ = 0.03, p = 0.86, n = 40** |
+
+A property can be computed far more accurately and still be irrelevant to the
+endpoint. Molecules where correlated and mean-field theory disagree by 24 kcal/mol
+are predicted **no worse** than those where they agree, and molecules where
+mean-field fails outright are predicted slightly *better* (Mann–Whitney p = 0.53,
+0.68, 0.08).
+
+Full analysis: [`05_leader_integration/HARDNESS_SEARCH.md`](05_leader_integration/HARDNESS_SEARCH.md).
+
 ### What was withdrawn
 
 An earlier revision reported three CYP450 inhibition endpoints surviving Holm

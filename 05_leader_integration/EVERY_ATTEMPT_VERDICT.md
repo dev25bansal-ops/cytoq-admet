@@ -456,3 +456,30 @@ The encoding avenue is now closed by measurement, not by caveat. What remains:
 
 Until one of those holds, the honest claim is the negative one, and it is the
 claim this repository makes.
+
+---
+
+## 11. Attempt 10 — Going where quantum *should* win
+
+Everything above tests quantum components on ADMET features. The obvious objection
+is that we looked in the wrong place. This attempt answers it by finding the
+molecules where correlated physics dominates, then testing whether that matters.
+
+| Step | Result |
+| --- | --- |
+| Screen 49,115 molecules for correlation hardness ([`hardness_screen.py`](hardness_screen.py)) | first proxy was mass-dominated (ranked poly-iodinated compounds); rebuilt |
+| Real HF+MP2 on 373 molecules ([`hardness_confirm.py`](hardness_confirm.py)) | **sp3 fraction predicts corr/e at ρ=+0.797**, nitro −0.727, aromatic −0.449 |
+| Held-out validation | **ρ = +0.798, p = 1e-42** on 187 unseen molecules |
+| C–H barriers, UHF vs B3LYP ([`barrier_probe.py`](barrier_probe.py)) | **mean +24.0 kcal/mol**, all positive |
+| Basis sensitivity | stable: 25.8 / 24.5 / 23.8 across STO-3G / 6-31G\* / cc-pVDZ |
+| **Does the gap reach the ADMET prediction?** ([`gap_vs_error.py`](gap_vs_error.py)) | **ρ = +0.029, p = 0.86, n = 40** |
+| Are the SCF-failure molecules predicted worse? | **No** — p = 0.53, 0.68, 0.08; two of three point the wrong way |
+
+**Conclusion: the quantum-advantage avenue closes by measurement, not by
+exhaustion.** The quantum chemistry is not wrong and the effect is not small — a
+24 kcal/mol disagreement is 100× the ADMET signal. The property it improves simply
+does not determine the endpoint.
+
+Full record: [`HARDNESS_SEARCH.md`](HARDNESS_SEARCH.md), including the
+interpretation correction in §10 (B3LYP gives 101 kcal/mol where experiment is 93,
+so the 24 is "two methods disagree", not "correlation contributes 24").

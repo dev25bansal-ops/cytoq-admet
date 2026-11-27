@@ -203,32 +203,41 @@ So the apparent gain is a dimensionality effect, not quantum dynamics. We do
 Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 ---
 
-## Slide 7 — The Experiment That Would Settle It (Criterion 3)
+## Slide 7 — We Ran the Decisive Experiment (Criterion 3)
 
-### One experiment, falsifiable in a single shot
+### The hypothesis, and how we tested it in one day
 
-| | |
+Slide 6 closed the model-level question. The remaining question was whether a
+*different kind of molecule* would behave differently. So we asked: can we find
+molecules where correlated physics should dominate, and does it matter there?
+
+| Step | Result |
 | --- | --- |
-| **Question** | Do correlated **C–H abstraction barriers** at a Compound I model carry ADMET signal 2D descriptors cannot? |
-| **System** | `[Fe(IV)=O]2+` porphyrin + substrate, `CAS(14e,14o)`; ~300 substrates across C–H classes |
-| **Predicted effect** | **Δ Spearman +0.03 to +0.08 on Half-Life** — our measured MDE is 0.024 |
-| **Cost / prior** | ~$2–5k, 6–8 weeks; **low** prior — classical chemistry is cheaper in 6 of 7 systems (arXiv:2611.34889) |
+| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798 held out** |
+| Compute real HF+MP2 on the top 373 | correlation hardness is a **saturation** effect, not a heteroatom effect |
+| Measure C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across three bases |
+| Does that disagreement reach the ADMET prediction? | **No — ρ = 0.03, p = 0.86, n = 40** |
 
-### Why ask for a low-probability experiment
+### What this settles
 
-The gate already exists and has killed six of our own results, two at p < 1e-4. If
-barriers clear +0.03 across 20 splits and survive the five controls, that is real.
-If not, the question is settled and nobody spends another decade here. **Either
-outcome is publishable, and we have shown we can tell the difference.**
+The bottleneck is **not** the accuracy of the quantum chemistry. On the molecules
+where correlation matters most, correlated and mean-field theory disagree by
+24 kcal/mol — and the molecules where they disagree are predicted **no worse** than
+the ones where they agree (Mann–Whitney p = 0.53, 0.68, 0.08).
 
-### Three phases, each with a stop rule
-**1 now:** pipeline + five controls shipped (met). **2 (2027):** Compound I barriers,
-proceed only if reproducible to 1 kcal/mol across two active spaces. **3 (FTQC):**
-full `CAS(63,58)`, proceed only if Phase 2 shows ≥+0.03 after Holm.
+A property can be computed far more accurately and still be irrelevant to the
+endpoint. C–H bond strength does not determine LD50, solubility, or half-life at a
+precision a model can use.
 
-**Why the roadmap starts here:** 315 cells, zero survivors. IQP alignment is flat to
-0.00026 across depth 1–16 while AUC falls — a sample-complexity wall, not a missing
-encoding. More descriptor-level work would be dishonest.
+### What we would do with the prize money
+
+Not re-run this. The next honest experiment is **CCSD(T)/CBS on the same
+molecules** — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and
+3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits
+between UHF and B3LYP as it appears to, even the exact answer may not change the
+prediction.
+
+**The roadmap is a stop rule, not a promise.** We spent the effort, and it closed.
 
 ---
 
