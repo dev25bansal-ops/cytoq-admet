@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 759-cell total across twenty-three batteries --------------
+    # ---- 5. the 779-cell total across twenty-four batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 759,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 779,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-three artifacts")
+          f"recomputes from all twenty-four artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -158,6 +158,15 @@ def main() -> int:
           f"0/{len(qgat['cells'])} survivors; BBB_Martins QGAT "
           f"{bbb_g['mean_aucs']['QGAT_4q']:.3f} vs GATv2 {bbb_g['mean_aucs']['GATv2_Matched']:.3f} "
           f"vs LGBM {bbb_g['mean_aucs']['LGBM_Full']:.3f}")
+
+    # ---- 12. Geometric difference does not predict advantage --------------
+    gd = json.loads((L / "quantum_geometric_difference_results.json").read_text(encoding="utf-8"))
+    check("g_CQ does not predict quantum advantage (20 ADMET endpoints)",
+          gd["spearman_p"] > 0.05 and gd["positive_endpoints"] <= 2,
+          f"rho(g_cq, delta)={gd['spearman_rho']:+.3f}, p={gd['spearman_p']:.3f}, "
+          f"n={gd['n']}; only {gd['positive_endpoints']}/{gd['n']} endpoints positive; "
+          f"highest-g endpoint {gd['highest_g_endpoint']} delta "
+          f"{next(e['delta'] for e in gd['endpoints'] if e['task'] == gd['highest_g_endpoint']):+.4f}")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)
