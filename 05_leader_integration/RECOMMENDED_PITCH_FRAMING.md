@@ -1,3 +1,24 @@
+> # ⛔ SUPERSEDED — DO NOT USE
+>
+> **Every number in this document is withdrawn.** The headline it recommends
+> (+0.106 Half-Life, 5/5 seeds, Holm p=0.012) is the retracted result: the arms
+> were trained on differently transformed targets, so the gap measures the
+> transform, not quantum chemistry. Corrected value under repeated scaffold
+> k-fold: **+0.004 at 6/10 repeats** (`repeated_cv_full.json`).
+>
+> The document's own "Weakness" note already said most of the lift belongs to the
+> neural head (`classical_qw_mtl` gets +0.089 of the +0.106), and its own opening
+> constraint records that against the tuned baseline the QC/SQD gain is −0.004.
+>
+> **Current framing:** `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` and
+> `EVERY_ATTEMPT_VERDICT.md`. The submission proposes correlated electronic
+> structure as the path to advantage and reports 315 cells with zero survivors —
+> it does **not** claim any of the numbers below.
+>
+> Kept only as a record of the framing we considered and rejected.
+
+---
+
 # RECOMMENDED PITCH FRAMING — what you can actually say on slide 1
 
 **Constraint this document answers:** given that (a) only Half-Life_Obach is significant, (b) the macro CI spans zero, (c) the shipped p-values are anti-conservative, (d) the ablation's classical anchor is 0.286 Spearman below the project's own tuned baseline on Half-Life, and (e) against that tuned baseline the QC/SQD gain on Half-Life is −0.004 — what is the most defensible headline?

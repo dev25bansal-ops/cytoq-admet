@@ -22,22 +22,32 @@ fixtures. Current state:
 | Test suite | **46/46 passing** |
 | Git | committed as `a8f0e78` (142 files) |
 
-### Live ablation deltas vs. classical anchor (scaffold splits, 5 seeds)
+### ⛔ WITHDRAWN — these deltas are not valid
 
-| Task | Metric | Anchor | +QC/SQD | Δ |
-| --- | --- | ---: | ---: | ---: |
-| CYP3A4 Substrate | AUROC | 0.6459 | **0.6821** | **+0.036** |
-| CYP2C9 Substrate | AUPRC | 0.3677 | **0.4193** | **+0.052** |
-| CYP2D6 Substrate | AUPRC | 0.6727 | **0.6965** | **+0.024** |
-| Half-Life | Spearman | 0.1626 | **0.2683** | **+0.106** |
-| Clearance Hepatocyte | Spearman | **0.5091** | 0.4982 | −0.011 |
-| Clearance Microsome | Spearman | **0.5594** | 0.5452 | −0.014 |
+The table that stood here reported +0.036 / +0.052 / +0.024 / **+0.106** for the
+four CYP and half-life endpoints and concluded that "quantum-chemical reactivity
+features help on the CYP substrate and half-life endpoints."
 
-**Honest reading:** quantum-chemical reactivity features help on the CYP
-substrate and half-life endpoints (the small-*n*, mechanism-driven tasks the
-challenge targets) and are neutral-to-slightly-negative on the two clearance
-regressions. The pitch must say this — claiming uniform gains would not survive
-review.
+**That conclusion is retracted.** Every row came from the ablation run in which the
+two arms were trained on differently transformed targets, so the gaps measure the
+transform rather than chemistry. Ablation 4 (identical head, no quantum features)
+reaches 0.2511 on Half-Life against Ablation 5's 0.2505, so the lift is the neural
+head. Under matched preprocessing and repeated scaffold folds the deltas are:
+
+| Task | Metric | Δ | Repeats + |
+| --- | --- | ---: | :---: |
+| CYP3A4 Substrate | auroc | −0.001 | 3/10 |
+| CYP2C9 Substrate | auprc | +0.011 | 9/10 |
+| CYP2D6 Substrate | auprc | +0.002 | 6/10 |
+| Half-Life | spearman | **+0.004** | 6/10 |
+| Clearance Hepatocyte | spearman | +0.003 | 8/10 |
+| Clearance Microsome | spearman | −0.000 | 5/10 |
+
+Source: `repeated_cv_full.json`. None exceeds its own repeat-to-repeat variation,
+none survives Holm across 30 endpoints, and the low-data hypothesis was tested
+separately and is negative at every training size (H1, 116 cells). The full record
+of what was tested and what killed each claim is `EVERY_ATTEMPT_VERDICT.md`.
+
 
 ### Hardware execution
 

@@ -124,6 +124,25 @@ def main() -> int:
         if ("+0.106" in qa or "0.1057" in qa) and "withdrawn" not in qa.lower():
             problems.append("SPEAKER_SCRIPT.md Q&A: cites +0.106 without labelling it withdrawn")
 
+    # 3c. no doc may present +0.106 / +0.136 as a live result. A mention is only
+    # allowed when the same document labels it withdrawn/superseded/retracted.
+    retracted = ("+0.106", "0.106", "+0.136", "0.136")
+    # "unsupported" counts: CLAIMS_AUDIT.md is an audit whose whole point is to
+    # mark the +0.106 claim unsupported, so it is on the right side already.
+    label = ("withdraw", "retract", "supersed", "do not use", "not valid",
+             "unsupported", "does not survive", "not quantum advantage")
+    for doc in sorted(L.glob("*.md")) + [REPO / "README.md",
+                                         REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md",
+                                         REPO / "04_pitch_roadmap" / "slides_content" / "SPEAKER_SCRIPT.md"]:
+        if not doc.is_file():
+            continue
+        text = doc.read_text(encoding="utf-8")
+        low = text.lower()
+        if any(r in text for r in retracted) and not any(w in low for w in label):
+            problems.append(f"{doc.name}: quotes a retracted figure (+0.106/+0.136) "
+                            "with no withdrawn/retracted/superseded label anywhere in "
+                            "the document")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
