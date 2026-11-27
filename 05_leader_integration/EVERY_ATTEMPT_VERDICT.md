@@ -347,6 +347,41 @@ quantum-derived signal is not extractable by these methods.
 
 ---
 
+## 8b. A reproducibility failure found on the last audit
+
+While testing the README's reproduce commands, `evaluate_ablations.py` was re-run
+end to end. It completed and wrote a new `ablation_results.json` whose numbers do
+**not** match the committed one:
+
+| Tier | committed file | regenerated | delta |
+| --- | ---: | ---: | ---: |
+| classical_anchor (Half-Life) | 0.1626 | **0.1778** | +0.015 |
+| classical_plus_qc_sqd (Half-Life) | 0.2683 | **0.2572** | −0.011 |
+
+The committed artifact is therefore **not reproducible by the script that
+produces it** — it came from an earlier code state. Two consequences:
+
+1. Every ablation number in the deck is unauditable from the shipped code. That is
+   precisely why the withdrawn +0.106 survived so long: nobody could regenerate the
+   file and notice it had changed.
+2. The **mechanism** is nonetheless confirmed by the independent rerun. In the fresh
+   run, `classical_qw_mtl` — the identical neural head with **no quantum features** —
+   scores 0.2474 against the anchor's 0.1778, capturing +0.070 of the +0.079 total.
+   The QC block adds only +0.010 on top of that.
+
+So the withdrawal stands, but for a sharper reason than `FINAL_FINDINGS.md` gives:
+the +0.106 was **not** a target-transform artifact. It was a weak classical anchor
+plus a neural multi-task head, with quantum chemistry contributing roughly a tenth
+of it. The original explanation named a real defect (the transform mismatch is
+documented and real) but attributed the whole gap to it. The rerun shows the gap
+reappears under the same transform — so the dominant cause is the head, not the
+transform.
+
+**Action taken:** the regenerated file was reverted (it would have replaced an
+artifact whose provenance we cannot reconstruct), and this discrepancy is recorded
+rather than silently patched. Regenerating and committing a reproducible artifact,
+then re-deriving the deck numbers from it, is the correct fix and is outstanding.
+
 ## 9. What the evidence supports instead
 
 1. **A working, reproducible hybrid pipeline** for 30 ADMET endpoints with
