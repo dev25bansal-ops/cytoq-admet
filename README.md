@@ -212,6 +212,28 @@ python 05_leader_integration/scf_failure_test.py     # were SCF failures predict
 
 # 5. SQD ansatz finite-shot audit (~1 min, Env B)
 python 05_leader_integration/sqd_ansatz_audit.py     # 225-dim tautology control + 3072-shot SQD
+
+# 6. The quantum battery (26 scripts, ~25 min total; each writes one JSON)
+#    Grouped by the question each answers. Any subset can be run alone.
+python 05_leader_integration/quantum_pqk_nonlinear.py            # PQK + bandwidth scaling (216 cells)
+python 05_leader_integration/quantum_pqk_allin_real.py           # non-oracle baselines + real ADMET MKL
+python 05_leader_integration/quantum_cliff_and_qrc_nonlinear.py  # activity cliffs + QRC
+python 05_leader_integration/quantum_rydberg_and_mp2_nonlinear.py # analog Rydberg + MP2 regression
+python 05_leader_integration/quantum_trainable_vqc_qka.py        # trainable VQC / QKA
+python 05_leader_integration/quantum_trig_control_v3.py          # trig-family scaling control
+python 05_leader_integration/quantum_lowdata_pqk.py              # low-data regime (n=40..240)
+python 05_leader_integration/quantum_residual_boost.py           # cross-fitted residual correction
+python 05_leader_integration/quantum_selective_triage.py         # abstention gating
+python 05_leader_integration/quantum_active_learning.py          # query strategies
+python 05_leader_integration/quantum_mi_hamiltonian_features.py  # reconstruction of arXiv:2603.03109
+python 05_leader_integration/quantum_atom_som.py                 # per-atom site of metabolism
+python 05_leader_integration/quantum_daft_bbb_nonlinear.py       # 10-qubit DAFT (arXiv:2609.03220)
+python 05_leader_integration/quantum_nonunitary_lcu_channel.py   # non-unitary LCU / Kraus
+python 05_leader_integration/quantum_graph_attention_qgat.py     # edge-aware QGAT
+python 05_leader_integration/quantum_geometric_difference_scan.py # g_CQ across 20 endpoints
+python 05_leader_integration/quantum_ensemble_diversity.py       # quantum-in-ensemble diversity
+python 05_leader_integration/quantum_property_alignment.py       # property-alignment scan
+python 05_leader_integration/quantum_cliff_qm.py                 # cliff test on real QM
 ```
 
 The hardness pipeline is the newest and least obvious: step 4 will regenerate
