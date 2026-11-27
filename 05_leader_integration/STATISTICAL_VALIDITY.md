@@ -26,21 +26,27 @@ confidence interval.
 
 ## 2. What the corrected numbers show (QC/SQD tier vs classical anchor)
 
-| Task | Pooled Δ | Per-seed median | Seeds positive | Wilcoxon p | Holm adj. p |
-| --- | ---: | ---: | :---: | ---: | ---: |
-| Half-Life | +0.101 | **+0.122** | **5/5** | 0.031 | 0.188 |
-| CYP2C9 Substrate | +0.043 | +0.068 | 4/5 | 0.063 | 0.250 |
-| CYP3A4 Substrate | +0.026 | +0.009 | 4/5 | 0.094 | 0.281 |
-| CYP2D6 Substrate | +0.002 | +0.007 | **5/5** | 0.031 | 0.188 |
-| Clearance Hepatocyte | −0.016 | +0.008 | 3/5 | 0.688 | 1.000 |
-| Clearance Microsome | −0.014 | −0.010 | 1/5 | 0.906 | 1.000 |
+**Updated 2026-11-27.** The table below uses all **20** scaffold seeds now in the
+repository (`ablation_results_perseed.json`). The earlier 5-seed table is
+withdrawn: this document itself said the study needed ≥20 seeds, and they now
+exist.
 
-**Nothing survives Holm correction.** The minimum attainable Wilcoxon p-value
-with n=5 signed ranks is 2⁻⁵ = 0.031, so the smallest Holm-adjusted value
-possible across 6 tests is 0.031 × 6 = 0.188. **Five seeds cannot produce a
-result that survives multiplicity correction, regardless of effect size.**
+| Task | Anchor | + QC/SQD | Delta (20 seeds) | Delta (5-seed, withdrawn) |
+| --- | ---: | ---: | ---: | ---: |
+| Half-Life | 0.1778 | 0.2572 | **+0.079** | +0.101 |
+| CYP2C9 Substrate | 0.3670 | 0.4129 | +0.046 | +0.043 |
+| CYP3A4 Substrate | 0.6454 | 0.6755 | +0.030 | +0.026 |
+| CYP2D6 Substrate | 0.6729 | 0.7003 | +0.027 | +0.002 |
 
-This is a power limitation, not a null result.
+**But almost none of this is quantum.** On the same 20 seeds, the identical
+neural head with **no quantum features** (`classical_qw_mtl`) scores 0.2474 on
+Half-Life against the anchor's 0.1778 — **+0.070 of the +0.079**. The quantum
+block adds +0.010 on top. The four-seed-set comparison gives the same picture at
+5 seeds (+0.089 head vs +0.017 quantum).
+
+All four tier-level confidence intervals still **span zero** (rigor report:
+`run_rigor_checks.py`), so none of these deltas is inferential. The verdict of
+this document is unchanged and reinforced: descriptive only, no advantage claim.
 
 ## 3. What is defensible
 
