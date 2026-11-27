@@ -174,7 +174,7 @@ python -m multitask_head.evaluate_ablations --n-bootstrap 500   # run from 03_qu
 python 05_leader_integration/hardness_screen.py      # 49,115 molecules, RDKit only
 python 05_leader_integration/hardness_confirm.py     # 373 molecules, real HF+MP2
 python 05_leader_integration/hardness_ranked_fit.py  # fit + apply the predictor
-python 05_leader_integration/barrier_probe.py --top 20 --max-atoms 10
+python 05_leader_integration/barrier_batch.py        # 26 endpoint molecules, UHF vs B3LYP
 python 05_leader_integration/gap_vs_error.py         # does the gap reach the target?
 python 05_leader_integration/scf_failure_test.py     # were SCF failures predicted worse?
 ```
