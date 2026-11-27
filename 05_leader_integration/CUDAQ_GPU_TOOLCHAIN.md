@@ -111,3 +111,36 @@ good approximation to the true ground-state sector, and nothing about chemistry.
 **A more informative figure, and one we have not computed**, would be the overlap
 between the sampled subspace and the exact CASCI ground state. Without that, "all
 shots in-sector" is a plumbing check.
+
+### The measurement that replaces "100% retention"
+
+Last section said the informative figure would be the overlap between the sampled
+subspace and the exact ground state. Computed it — classically, no QPU time
+(`subspace_overlap.py`). Exact diagonalisation of the 225-dimensional (4,4) sector
+against the circuit's exact output distribution:
+
+| Top-K determinants sampled | Overlap with exact ground state | Energy error |
+| ---: | ---: | ---: |
+| 81 (all with non-zero amplitude) | 34.5% | **1,162 kcal/mol** |
+| 64 | 24.7% | 1,409 |
+| 32 | 14.4% | 1,867 |
+| 16 | 3.0% | 2,981 |
+| 8 | 1.3% | 4,613 |
+
+**The sampled subspace captures a third of the ground state, and its best energy is
+wrong by over a thousand kcal/mol.**
+
+This does not impeach the hardware execution — the gates ran as intended, which the
+sector check does confirm. It impeaches the **ansatz**: the LUCJ-style circuit with
+randomly initialised parameters does not concentrate amplitude on the
+ground-state determinants. SQD on this distribution cannot recover the correct
+energy at any shot count, because more shots sample the same wrong subspace harder.
+
+The fix is circuit design, not hardware: the parameters must be optimised (VQE-style
+) or the reference/dressing chosen so that the dominant determinants coincide. That
+is a real piece of work and is not attempted here.
+
+Model caveat: the Hamiltonian used is an explicit Hubbard model on 6 spatial
+orbitals with 8 electrons (U/t = 4), chosen because it is the model the sampling
+circuit's gate set targets. It is **not** a literature Fe-porphyrin active-space
+Hamiltonian, which would require a real active-space build around the metal centre.
