@@ -174,13 +174,18 @@ def test_preflight_gate_fires_on_misaligned_features():
 
 
 def test_verifier_fires_on_reversed_headline():
-    # This guard was blind until it was given an explicit headline check.
-    def flip(s):
-        return s.replace("no quantum advantage demonstrated",
-                         "quantum advantage demonstrated")
-    with _Corrupt(README, flip):
+    # This guard was blind until it was given an explicit headline check. Its
+    # corruption target has since moved twice -- the README no longer contains the
+    # literal "no quantum advantage demonstrated", so an exact-string replace
+    # silently did nothing and the test passed for the wrong reason. Append a
+    # sentence that asserts a demonstrated advantage instead; that is a real claim
+    # the verifier must reject, independent of how the headline is phrased.
+    def inject(s):
+        return s + chr(10) + chr(10) + "Quantum advantage demonstrated across all endpoints." + chr(10)
+    with _Corrupt(README, inject):
         rc, out = _run(VER)
-    assert rc != 0, "reversed README headline went undetected"
+    assert rc != 0, "an appended advantage claim went undetected"
+    assert "advantage" in out.lower()
 
 
 def test_verifier_passes_on_clean_tree():
