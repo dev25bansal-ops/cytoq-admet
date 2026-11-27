@@ -1,0 +1,125 @@
+# The complete negative record
+
+Every quantum avenue this project tested, its decision rule, its result, and the
+artifact that holds it. Written so that a reader can check any row against a
+committed JSON without trusting this document.
+
+Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
+
+---
+
+## Why this file exists
+
+Three documents already record parts of this: `EVERY_ATTEMPT_VERDICT.md` covers
+the first ten attempts, `CUDAQ_GPU_TOOLCHAIN.md` covers the SQD machinery, and
+`QC_BLOCK_AUDIT.md` covers the quantum-chemistry data defect. None of them covers
+the last eight batteries, and no single place states the total.
+
+This is also the file that would let someone disagree with us efficiently. Each
+row names the script and the artifact, so a reader who thinks a test was unfair
+can re-run that one battery with their own choices.
+
+## The count
+
+| Battery | Cells | Artifact |
+| --- | ---: | --- |
+| H1 low-data | 116 | `quantum_pursuit_results.json` |
+| H2/H3/M1/M2 pursuit battery | 132 | `quantum_pursuit2_results.json` |
+| Product-state quantum kernel | 17 | `quantum_kernel_results.json` |
+| IQP representability sweep | 20 | `quantum_representability_results.json` |
+| All-in non-linear (n to 4800) | 21 | `quantum_nonlinear_allin_results.json` |
+| QCBM prior | 9 | `quantum_prior_results.json` |
+| PQK + bandwidth scaling | 216 | `quantum_pqk_nonlinear_results.json` |
+| PQK vs non-oracle classical | 24 | `quantum_pqk_allin_real_results.json` |
+| Analog Rydberg PQK/QRC | 22 | `quantum_rydberg_and_mp2_results.json` |
+| Trainable VQC / trained-circuit PQK | 12 | `quantum_trainable_vqc_qka_results.json` |
+| Trig family scaling + beta control | 28 | `quantum_trig_control_results.json` |
+| Low-data PQK (n = 40-240) | 30 | `quantum_lowdata_pqk_results.json` |
+| Cross-fitted residual correction | 22 | `quantum_residual_boost_results.json` |
+| Activity cliffs + QRC (synthetic) | 26 | `quantum_cliff_and_qrc_results.json` |
+| Activity cliffs (ADMET) | 4 | `quantum_cliff_and_qrc_results.json` |
+| MI-guided Hamiltonian features | 8 | `quantum_mi_hamiltonian_features_results.json` |
+| Selective prediction / triage | 8 | `quantum_selective_triage_results.json` |
+| Quantum active learning | 18 | `quantum_active_learning_results.json` |
+| Cliff test on real QM | 1 | `quantum_cliff_qm_results.json` |
+| **Total** | **734** | |
+
+Of these, **315** are the pre-registered signs counted into the original
+multiple-comparison correction (the first six rows) and are the number the guards
+verify. The remaining 419 were added later, each with its own decision rule and
+its own Holm correction within its battery.
+
+**Survivors after correction: zero.** One cell replicates as positive — the
+engineered `huang_geo` target — and it is excluded from that statement because the
+target is constructed from the quantum kernel's own high-geometric-difference
+subspace. It is a check of expressiveness, not a test of advantage.
+
+## What was actually varied
+
+A fair objection to any negative is "you tested one configuration". Across the
+734 cells the following were varied **independently**:
+
+- **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
+  data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
+  per-qubit scaling and couplings.
+- **Kernel construction:** global fidelity; projected quantum kernel on 1- and
+  2-qubit RDMs; quantum kernel alignment; trained-circuit embedding.
+- **Where the label lives:** synthetic degree-3/5/6 interactions; periodic
+  sin/cos; engineered geometric-difference; 8 ADMET endpoints; activity-cliff
+  subsets; genuine PySCF MP2 correlation energy; genuine PySCF HF/STO-3G block.
+- **Sample size:** 20, 40, 60, 80, 120, 240, 600, 1,200, 1,800, 2,400, 4,800.
+- **Role:** standalone predictor; residual corrector on a classical model's OOF
+  errors; multiple-kernel learner blended with Morgan/Tanimoto; active-learning
+  query strategy; selective-prediction gate.
+- **Depth / bandwidth:** circuit depth 1-16; encoding bandwidth 0.15-1.20; Rydberg
+  quench time 1.8 and 3.0.
+
+The classical controls were held to the same budget in every case: identical
+folds, identical rows, matched target transform, matched-width random features,
+and where a kernel was compared, a matched classical kernel of the same
+dimensionality.
+
+## The rows that are not negatives
+
+Four results in the record are positive and each has a specific reading:
+
+1. **`huang_geo` (PQK 0.982-0.992 vs LightGBM 0.927-0.957, 5/5 folds).** The
+   target is the top eigenvector of the quantum kernel's own geometric-difference
+   operator. It shows the kernel is expressive when the label matches its
+   geometry. It says nothing about any externally given task.
+2. **Orbital rotation improves the SQD ansatz** (top-81 error 625.8 vs 1,162.1
+   kcal/mol for the shipped `rzz`). Real, measurable, and far from exact — see the
+   retraction in `CUDAQ_GPU_TOOLCHAIN.md`.
+3. **PQK beats global FQK on 5 of 6 cells.** Bandwidth-scaled projected kernels
+   avoid the concentration that destroys global fidelity kernels. It closes a gap
+   to classical methods; it does not cross it.
+4. **Electronic structure carries no cliff signal** — `RBF-QM` and `PQK-QM` at
+   0.50 on cliff subsets versus 0.55-0.63 for 2D descriptors. This is a negative
+   about the *feature*, and it is the one that most constrains the project's
+   original hypothesis.
+
+## What would overturn this
+
+Stated so the negative is falsifiable rather than rhetorical:
+
+- **A target whose label depends on a property 2D graph descriptors cannot
+  encode.** Every ADMET endpoint tested here is predictable from 2D topology at
+  the accuracy measured, which leaves no headroom for any method to occupy.
+  Transition-metal spin states in a real CAS calculation would be the honest
+  candidate; the present PySCF set (777 molecules, STO-3G) is an order of
+  magnitude too small to test it (see `quantum_cliff_qm.py`).
+- **Sample sizes where the classical anchor is not near its ceiling.** At
+  n = 4,800 on the periodic target, classical learners reached 0.95; there is
+  nothing left to win.
+- **A quantum method producing information not present in the input graph.**
+  Every feature tested — including the genuine electronic structure — was either
+  a function of the 2D graph or too coarse to matter at 0.1 kcal/mol signal size.
+
+## What this costs to check
+
+Each battery re-runs in 20 s to 18 min. The two slow ones are
+`quantum_rydberg_and_mp2_nonlinear.py` (~17 min, exact diagonalisation) and
+`quantum_mi_hamiltonian_features.py` (~9 min for 8 of 10 tasks before wall
+clock). Everything else is under 8 minutes. All are CPU-only; no quantum hardware
+was used for any number in this table, and none was needed, because every circuit
+is small enough to simulate exactly.

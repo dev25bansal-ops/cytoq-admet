@@ -240,6 +240,23 @@ def test_checker_fires_on_empty_qc_block_described_as_quantum():
     assert "QC_BLOCK_AUDIT" in out or "qm_" in out
 
 
+def test_checker_fires_on_negative_record_count_drift():
+    # NEGATIVE_RECORD.md states a total cell count recomputed from the artifacts.
+    # Guard 8 must notice when the prose and the artifacts disagree -- the same
+    # failure the deck carried for five ticks as "153 cells" while the artifacts
+    # held 315.
+    REC = REPO / "05_leader_integration" / "NEGATIVE_RECORD.md"
+    import re as _re
+    def drift(s):
+        m = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", s)
+        assert m, "no Total row in NEGATIVE_RECORD.md to corrupt"
+        return s.replace(m.group(0), "**Total** | **1**")
+    with _Corrupt(REC, drift):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "negative-record count drift went undetected"
+    assert "NEGATIVE_RECORD" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out

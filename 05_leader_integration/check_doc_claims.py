@@ -95,16 +95,44 @@ def main() -> int:
             # -- the deck carried exactly that through five ticks.
             # Scope can appear before ("H1 ... 116 cells") or after
             # ("116 cells across 30 endpoints"), so look both ways.
-            window = text[max(0, m.start() - 90):m.end() + 60].lower()
+            #
+            # The window used to be 90 chars each way, which made the check far too
+            # permissive once a sentence contained TWO totals: "315 pre-registered
+            # cells, zero survivors -- and 734 cells across nineteen batteries"
+            # put "across" within 90 chars of the 315 and suppressed the real
+            # total claim. Scope words must now be adjacent to the count itself
+            # (within 40 chars) to suppress it.
+            window = text[max(0, m.start() - 40):m.end() + 40].lower()
             scoped = any(w in window
                          for w in ("pursuit2", "kernel", "h1", "low-data",
                                    "representability", "all-in", "prior",
-                                   "of ", "across", "per task", "per endpoint"))
+                                   "across", "per task", "per endpoint"))
             if scoped:
                 continue
-            if n != total:
+            # "4 of 29 cells" is a subset statement, not a total. Checked
+            # separately so the bare "of " no longer suppresses everything within
+            # 90 characters of it.
+            if re.search(r"\d+\s+of\s+$", before):
+                continue
+            # A battery count inside a markdown table row is a per-battery
+            # statement, not a total claim -- e.g. "| 116 cells (30 ep x 5 sizes) |".
+            line_start = text.rfind("\n", 0, m.start()) + 1
+            line_end = text.find("\n", m.end())
+            row = text[line_start:line_end if line_end != -1 else len(text)]
+            if row.lstrip().startswith("|"):
+                continue
+            # A count immediately followed by a parenthetical breakdown
+            # ("116 cells (30 ep ...)") is also per-battery. Allow optional
+            # whitespace so the non-ASCII multiplication sign cannot defeat it.
+            if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
+                continue
+            # Two totals are legitimate: the pre-registered 315 and the full
+            # 734 across all nineteen batteries (NEGATIVE_RECORD.md). Any other
+            # number is drift.
+            if n not in (total, 734):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
-                problems.append(f"{doc.name}: cites '{n} cells' but total is {total} "
+                problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
+                                f"{total} (pre-registered) and 734 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -486,6 +514,56 @@ def main() -> int:
                                 f"entirely RDKit/SMARTS. See QC_BLOCK_AUDIT.md"
                             )
                             break
+
+    # 8. NEGATIVE_RECORD.md states a total cell count. Recompute it from the
+    # artifacts; a drifted total is the same class of error as the "153 cells"
+    # the deck carried for five ticks.
+    neg = L / "NEGATIVE_RECORD.md"
+    if neg.is_file():
+        SPECS = [
+            ("quantum_pursuit_results.json", ("H1", "cells")),
+            ("quantum_pursuit2_results.json", ("cells",)),
+            ("quantum_kernel_results.json", ("cells",)),
+            ("quantum_representability_results.json", ("aggregate",)),
+            ("quantum_nonlinear_allin_results.json", ("aggregate",)),
+            ("quantum_prior_results.json", ("cells",)),
+            ("quantum_pqk_nonlinear_results.json", ("cells",)),
+            ("quantum_pqk_allin_real_results.json", ("part_a_non_oracle_nonlinear",)),
+            ("quantum_rydberg_and_mp2_results.json", ("part_a_rydberg_nonlinear",)),
+            ("quantum_trainable_vqc_qka_results.json", ("part_a_trainable_nonlinear",)),
+            ("quantum_trig_control_results.json", ("cells",)),
+            ("quantum_lowdata_pqk_results.json", ("cells",)),
+            ("quantum_residual_boost_results.json", ("cells",)),
+            ("quantum_cliff_and_qrc_results.json", ("part_b_qrc_and_oos_geo",)),
+            ("quantum_cliff_and_qrc_results.json", ("part_a_activity_cliffs",)),
+            ("quantum_mi_hamiltonian_features_results.json", ("tasks",)),
+            ("quantum_selective_triage_results.json", ("per_task",)),
+            ("quantum_active_learning_results.json", ("cells",)),
+            ("quantum_cliff_qm_results.json", ("per_task",)),
+        ]
+        actual_total = 0
+        for fname, path in SPECS:
+            fp = L / fname
+            if not fp.is_file():
+                problems.append(f"NEGATIVE_RECORD.md cites {fname} which is missing")
+                continue
+            node = json.loads(fp.read_text(encoding="utf-8"))
+            try:
+                for k in path:
+                    node = node[k]
+                actual_total += len(node)
+            except (KeyError, TypeError):
+                problems.append(f"NEGATIVE_RECORD.md: {fname} has no path {path}")
+        neg_txt = neg.read_text(encoding="utf-8")
+        m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
+        if not m:
+            problems.append("NEGATIVE_RECORD.md: no 'Total' row found in the count table")
+        else:
+            cited = int(m.group(1).replace(",", ""))
+            if cited != actual_total:
+                problems.append(
+                    f"NEGATIVE_RECORD.md: states {cited} total cells but the "
+                    f"artifacts hold {actual_total}")
 
     print("=" * 70)
     if problems:
