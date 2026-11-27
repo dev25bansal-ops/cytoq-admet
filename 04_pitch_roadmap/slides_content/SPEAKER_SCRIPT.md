@@ -14,9 +14,9 @@ Good morning. I am presenting CytoQ-ADMET, a falsification-first protocol for qu
 
 ---
 
-## Slide 2 — Why CYP450 Needs Quantum Chemistry (`0:35 – 1:25` | 50s)
+## Slide 2 — The Proposed Path to Advantage (`0:35 – 1:25` | 50s)
 
-CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. No 12-qubit simulation can reach Compound I directly, and we do not pretend otherwise. That gap is the proposal: advantage has to come from correlated electronic structure — barriers and spin-state energetics a 2D graph cannot express — not from re-weighting descriptors. We tested the cheaper hypothesis thoroughly and it failed, which is why we propose the harder path. Alongside it we ship the five-control gate any advantage claim must pass. Six of our own candidate results died at that gate, one at fifteen of fifteen repeats.
+Our proposal is to predict metabolic liability from correlated electronic structure rather than from 2D topology. CYP450 oxidation is driven by Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states require a 63-electron, 58-orbital active space for exact simulation, as Blunt and colleagues quantified in 2022. No 12-qubit machine reaches Compound I directly, and we do not pretend otherwise. The claim is narrow and testable: a barrier-quality electronic descriptor should add signal exactly where a 2D model is blind — small, novel, metabolically labile series — and add nothing where the fingerprint already saturates. We state it that way because it can fail. The cheaper hypothesis — descriptor-level quantum features — we tested thoroughly and it did fail, which is why we propose the harder path. Alongside it we ship the five-control gate any advantage claim must pass; six of our own results died there, one at fifteen of fifteen repeats.
 
 > *Transition:* Here is how that proposal turns into a reproducible engineering pipeline.
 
@@ -38,7 +38,7 @@ In medicinal chemistry, CYP3A4, CYP2C9, and CYP2D6 substrate liabilities directl
 
 ---
 
-## Slide 5 — Low-Data Learning Curves & SHAP Interpretability (`2:55 – 3:40` | 45s)
+## Slide 5 — Low-Data Regime & SHAP Interpretability (`2:55 – 3:40` | 45s)
 
 Here is what we measured, and what we had to withdraw. We first saw descriptors improve half-life by 0.029 across five splits. That comparison had two defects — one arm was trained on a different target transform, and the five splits shared a single fixed test set. Corrected with repeated scaffold folds, the effect falls to 0.004 with six of ten repeats positive. We report that as a null. We also tested the low-data hypothesis directly: a hundred and sixteen cells across thirty endpoints at five training sizes, negative at every size. So a small-data advantage is not where the win is, which is why we target electronic structure instead. What we kept is the apparatus: a gate that refuses to run unless coverage, endpoint distinctness, and preprocessing are verified first.
 
@@ -48,7 +48,7 @@ Here is what we measured, and what we had to withdraw. We first saw descriptors 
 
 ## Slide 6 — Hardware Reality Check: qBraid & Shot Scaling (`3:40 – 4:20` | 40s)
 
-We execute our 12-qubit SQD and reservoir circuits on qBraid's statevector simulator and on CUDA-Q running on a local RTX 5060 — three thousand seventy-two of three thousand seventy-two shots in the correct particle-number sector. To be precise: simulator and local GPU, not a physical QPU. Recent analyses by Kanasugi and Schroeder show naive variational quantum chemistry suffers prohibitive shot scaling, so we tier SQD to scaffold centroids and distill into a classical surrogate. We also tested a quantum reservoir; a random-width control showed its gain was a dimensionality effect, so we report it as a controlled negative and do not claim it.
+We execute our 12-qubit circuits on qBraid's simulator and on CUDA-Q running on a local RTX 5060 — three thousand seventy-two of three thousand seventy-two shots in the correct particle-number sector. To be precise: simulator and local GPU, not a physical QPU. Kanasugi and Schroeder show naive variational quantum chemistry suffers prohibitive shot scaling, so we tier SQD to scaffold centroids and distil into a classical surrogate. A quantum reservoir we tested showed a gain that its random-width control reproduced, so we report it as a controlled negative.
 
 > *Transition:* That pragmatic architecture anchors our three-phase roadmap for Excelsior Labs.
 
