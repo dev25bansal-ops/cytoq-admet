@@ -40,7 +40,11 @@ SYNTHETIC_SMILES_POOL: list[str] = [
 
 
 def test_task_and_seed_contract() -> None:
-    expected_tasks = {
+    # The original six-task scope has since expanded to the full 30-endpoint
+    # TDC ADMET set used by the pursuit batteries and hardness screen. The
+    # contract checked here is: the original six remain present with their
+    # declared types and metrics, and every task carries a well-formed spec.
+    core_tasks = {
         "CYP3A4_Substrate_CarbonMangels": ("binary", "auroc"),
         "CYP2C9_Substrate_CarbonMangels": ("binary", "auprc"),
         "CYP2D6_Substrate_CarbonMangels": ("binary", "auprc"),
@@ -48,10 +52,15 @@ def test_task_and_seed_contract() -> None:
         "Clearance_Hepatocyte_AZ": ("regression", "spearman"),
         "Clearance_Microsome_AZ": ("regression", "spearman"),
     }
-    assert set(TASKS.keys()) == set(expected_tasks.keys())
-    for name, (t_type, metric) in expected_tasks.items():
+    for name, (t_type, metric) in core_tasks.items():
+        assert name in TASKS, f"core task {name} missing from TASKS"
         assert TASKS[name]["task_type"] == t_type
         assert TASKS[name]["metric"] == metric
+    assert set(TASKS.keys()) >= set(core_tasks.keys())
+    for name, spec in TASKS.items():
+        assert spec["task_type"] in {"binary", "regression"}, name
+        assert isinstance(spec["metric"], str) and spec["metric"], name
+    assert len(TASKS) >= 30, f"TASKS shrank to {len(TASKS)}"
     assert DEFAULT_SEEDS == [1, 2, 3, 4, 5]
 
 
