@@ -1,0 +1,44 @@
+{
+  "CYP2C9_Substrate_CarbonMangels": {
+    "n": 666,
+    "coverage_qc": 0.97,
+    "metric": "auprc",
+    "delta_mean": 0.00577,
+    "delta_sd": 0.01598,
+    "positive_repeats": 11,
+    "n_repeats": 20,
+    "sign_p": 0.4119,
+    "random_control_delta": 0.00025,
+    "quantum_beats_random": true,
+    "holm_p": 1.0,
+    "verdict": "no gain"
+  },
+  "CYP3A4_Substrate_CarbonMangels": {
+    "n": 667,
+    "coverage_qc": 0.97,
+    "metric": "auroc",
+    "delta_mean": -0.00012,
+    "delta_sd": 0.00873,
+    "positive_repeats": 11,
+    "n_repeats": 20,
+    "sign_p": 0.4119,
+    "random_control_delta": -0.01652,
+    "quantum_beats_random": true,
+    "holm_p": 1.0,
+    "verdict": "no gain"
+  },
+  "CYP2D6_Substrate_CarbonMangels": {
+    "n": 664,
+    "coverage_qc": 0.9699,
+    "metric": "auprc",
+    "delta_mean": -0.00498,
+    "delta_sd": 0.01056,
+    "positive_repeats": 6,
+    "n_repeats": 20,
+    "sign_p": 0.97931,
+    "random_control_delta": -0.00793,
+    "quantum_beats_random": true,
+    "holm_p": 1.0,
+    "verdict": "no gain"
+  }
+}
