@@ -292,6 +292,18 @@ def main() -> int:
                     problems.append(f"deck claims {label} = {val:,} molecules but the "
                                     f"matrix has {actual:,}")
 
+    # 3g. if the deck states the pursuit cap, it must match MAX_N in the code.
+    if deck3.is_file():
+        m = re.search(r"cap each endpoint at\s*\**([\d,]+)\**", dt3)
+        if m:
+            cited_cap = int(m.group(1).replace(",", ""))
+            src = REPO / "05_leader_integration" / "quantum_pursuit2.py"
+            if src.is_file():
+                mm = re.search(r"^MAX_N\s*=\s*(\d+)", src.read_text(encoding="utf-8"), re.M)
+                if mm and int(mm.group(1)) != cited_cap:
+                    problems.append(f"deck states the pursuit cap is {cited_cap} but "
+                                    f"quantum_pursuit2.py sets MAX_N={mm.group(1)}")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():

@@ -96,7 +96,11 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <tr><td>study set (<code>artifacts/</code>)</td><td><strong>2,477</strong></td><td>ablation ladder, SHAP, QRC sweep, baseline curves</td></tr>
 <tr><td>full TDC set (<code>artifacts_full/</code>)</td><td><strong>70,319</strong></td><td>preflight gate, all 315 pursuit cells</td></tr>
 </tbody></table>
-<p>The 2,477 is a strict subset of the 70,319 (every id present). The <strong>315-cell negative result rests on the full set</strong>; the ablation ladder and SHAP figures rest on the study set. We state both rather than implying one dataset throughout.</p></section>
+<p>The 2,477 is a strict subset of the 70,319 (every id present). Two details we state rather than let a reader assume:</p>
+<ul><li>The pursuit batteries <strong>cap each endpoint at 800 molecules</strong> (scaffold-sampled)</li></ul>
+<p>to keep the 315-cell sweep tractable, and H1 additionally trains at n = 40…640. So &quot;315 cells&quot; means 315 endpoint × configuration cells, each fit on ≤800 molecules drawn from the full matrix — not 70,319 molecules per fit.</p>
+<ul><li>The ablation ladder and SHAP figures rest on the 2,477-molecule study set.</li></ul>
+<p>Every number on slides 4–7 names its source artifact, so the scale is checkable.</p></section>
 <section class="slide"><h2>4 — Real-World Impact for Excelsior Labs: Coupled 6-Task TDC Benchmarks (Criterion 2)</h2><h3>Why Multi-Task Coupling Matters in Hit-ID &amp; Lead Selection</h3>
 <ul><li>CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (<code>CL_int</code>) and half-life (<code>t_1/2</code>).</li><li>Jointly training the 3 CYP substrate tasks with <code>Half_Life_Obach</code>, <code>Clearance_Hepatocyte_AZ</code>, and <code>Clearance_Microsome_AZ</code> turns isolated alerts into a unified <strong>metabolic stability decision surface</strong> for Excelsior Labs chemists.</li></ul>
 <h3>Final Comparison: 20 Independent Scaffold Splits</h3>

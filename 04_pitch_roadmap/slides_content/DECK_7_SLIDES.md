@@ -94,9 +94,16 @@ quantum features are exhausted; Slide 7 states the experiment that would settle 
 | study set (`artifacts/`) | **2,477** | ablation ladder, SHAP, QRC sweep, baseline curves |
 | full TDC set (`artifacts_full/`) | **70,319** | preflight gate, all 315 pursuit cells |
 
-The 2,477 is a strict subset of the 70,319 (every id present). The **315-cell
-negative result rests on the full set**; the ablation ladder and SHAP figures rest
-on the study set. We state both rather than implying one dataset throughout.
+The 2,477 is a strict subset of the 70,319 (every id present). Two details we state
+rather than let a reader assume:
+
+- The pursuit batteries **cap each endpoint at 800 molecules** (scaffold-sampled)
+  to keep the 315-cell sweep tractable, and H1 additionally trains at n = 40…640.
+  So "315 cells" means 315 endpoint × configuration cells, each fit on ≤800
+  molecules drawn from the full matrix — not 70,319 molecules per fit.
+- The ablation ladder and SHAP figures rest on the 2,477-molecule study set.
+
+Every number on slides 4–7 names its source artifact, so the scale is checkable.
 
 ---
 
