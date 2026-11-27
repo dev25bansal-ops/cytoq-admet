@@ -127,12 +127,12 @@ def main() -> int:
             if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
                 continue
             # Two totals are legitimate: the pre-registered 315 and the full
-            # 734 across all nineteen batteries (NEGATIVE_RECORD.md). Any other
+            # 747 across all twenty-one batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 739):
+            if n not in (total, 747):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 739 (all batteries) "
+                                f"{total} (pre-registered) and 747 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -543,6 +543,7 @@ def main() -> int:
             # one cell per fold (the decision unit), not per arm. The artifact
             # stores that as the fold count, so read it as a scalar.
             ("quantum_atom_som_results.json", ("n_folds_cells",)),
+            ("quantum_daft_bbb_results.json", ("cells",)),
         ]
         actual_total = 0
         for fname, path in SPECS:
@@ -568,6 +569,12 @@ def main() -> int:
                 problems.append(
                     f"NEGATIVE_RECORD.md: states {cited} total cells but the "
                     f"artifacts hold {actual_total}")
+
+    # 9. SPEAKER_SCRIPT.md must not carry unfilled placeholder tokens (`measured`)
+    if script.is_file():
+        sc_txt = script.read_text(encoding="utf-8")
+        if "`measured`" in sc_txt:
+            problems.append("SPEAKER_SCRIPT.md: contains unfilled `measured` placeholder")
 
     print("=" * 70)
     if problems:

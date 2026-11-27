@@ -74,8 +74,8 @@ reservoir and pursuit code. The set has killed six of our own candidate results.
 not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
 scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors. Twenty batteries in
-total reach 739 cells, still zero survivors (`NEGATIVE_RECORD.md`).
+**Measured basis:** 315 pre-registered cells, zero survivors. Twenty-one batteries
+in total reach 747 cells, still zero survivors (`NEGATIVE_RECORD.md`).
 Descriptor-level quantum features are exhausted; Slide 7 states the experiment
 that would settle it.
 

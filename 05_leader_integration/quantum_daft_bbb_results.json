@@ -1,0 +1,198 @@
+{
+  "design": {
+    "nq": 10,
+    "depth": 2,
+    "method": "DAFT soft-collision encoder + 10q reupload"
+  },
+  "cells": {
+    "BBB_Martins/VQC_10q": {
+      "n": 1966,
+      "n_folds": 15,
+      "collision_rate_train": 0.6071242638992047,
+      "mean_aucs": {
+        "LGBM_full": 0.9163278589214523,
+        "Morgan_full": 0.8914366229931049,
+        "VQC_10q": 0.8887239469440682,
+        "TPQK_10q": 0.8724301758610793,
+        "RBF_bits": 0.8685162573652653,
+        "LGBM_bits": 0.8819039968578252,
+        "MLP_bits": 0.8873061142285039
+      },
+      "mean_accs": {
+        "LGBM_full": 0.8791093023570029,
+        "Morgan_full": 0.8719275268366081,
+        "VQC_10q": 0.876563035426486,
+        "TPQK_10q": 0.8739065392012882,
+        "RBF_bits": 0.8742228905906076,
+        "LGBM_bits": 0.8741684301602899,
+        "MLP_bits": 0.8758422298996452
+      },
+      "delta_vs_best_10bit_cl": -0.0030167542925413054,
+      "pos_vs_10bit_cl": 4,
+      "p_raw_vs_10bit": 0.982421875,
+      "delta_vs_full_cl": -0.02803489269240058,
+      "pos_vs_full_cl": 0,
+      "p_holm_vs_10bit": 1.0
+    },
+    "BBB_Martins/TPQK_10q": {
+      "n": 1966,
+      "n_folds": 15,
+      "collision_rate_train": 0.6071242638992047,
+      "mean_aucs": {
+        "LGBM_full": 0.9163278589214523,
+        "Morgan_full": 0.8914366229931049,
+        "VQC_10q": 0.8887239469440682,
+        "TPQK_10q": 0.8724301758610793,
+        "RBF_bits": 0.8685162573652653,
+        "LGBM_bits": 0.8819039968578252,
+        "MLP_bits": 0.8873061142285039
+      },
+      "mean_accs": {
+        "LGBM_full": 0.8791093023570029,
+        "Morgan_full": 0.8719275268366081,
+        "VQC_10q": 0.876563035426486,
+        "TPQK_10q": 0.8739065392012882,
+        "RBF_bits": 0.8742228905906076,
+        "LGBM_bits": 0.8741684301602899,
+        "MLP_bits": 0.8758422298996452
+      },
+      "delta_vs_best_10bit_cl": -0.01931052537553033,
+      "pos_vs_10bit_cl": 1,
+      "p_raw_vs_10bit": 0.999969482421875,
+      "delta_vs_full_cl": -0.044328663775389604,
+      "pos_vs_full_cl": 0,
+      "p_holm_vs_10bit": 1.0
+    },
+    "B3DB_Classification/VQC_10q": {
+      "n": 1600,
+      "n_folds": 15,
+      "collision_rate_train": 0.6238100290520734,
+      "mean_aucs": {
+        "LGBM_full": 0.8902302367770871,
+        "Morgan_full": 0.8653760361047277,
+        "VQC_10q": 0.8522838251775234,
+        "TPQK_10q": 0.8344250263009616,
+        "RBF_bits": 0.8439968982601272,
+        "LGBM_bits": 0.8493933995700712,
+        "MLP_bits": 0.8603576582758514
+      },
+      "mean_accs": {
+        "LGBM_full": 0.810086114792312,
+        "Morgan_full": 0.7929267118346406,
+        "VQC_10q": 0.7986294956124903,
+        "TPQK_10q": 0.8009182807388739,
+        "RBF_bits": 0.8071215450635236,
+        "LGBM_bits": 0.8044991937286673,
+        "MLP_bits": 0.8087416483080662
+      },
+      "delta_vs_best_10bit_cl": -0.009109688210140531,
+      "pos_vs_10bit_cl": 4,
+      "p_raw_vs_10bit": 0.982421875,
+      "delta_vs_full_cl": -0.038127902128568016,
+      "pos_vs_full_cl": 0,
+      "p_holm_vs_10bit": 1.0
+    },
+    "B3DB_Classification/TPQK_10q": {
+      "n": 1600,
+      "n_folds": 15,
+      "collision_rate_train": 0.6238100290520734,
+      "mean_aucs": {
+        "LGBM_full": 0.8902302367770871,
+        "Morgan_full": 0.8653760361047277,
+        "VQC_10q": 0.8522838251775234,
+        "TPQK_10q": 0.8344250263009616,
+        "RBF_bits": 0.8439968982601272,
+        "LGBM_bits": 0.8493933995700712,
+        "MLP_bits": 0.8603576582758514
+      },
+      "mean_accs": {
+        "LGBM_full": 0.810086114792312,
+        "Morgan_full": 0.7929267118346406,
+        "VQC_10q": 0.7986294956124903,
+        "TPQK_10q": 0.8009182807388739,
+        "RBF_bits": 0.8071215450635236,
+        "LGBM_bits": 0.8044991937286673,
+        "MLP_bits": 0.8087416483080662
+      },
+      "delta_vs_best_10bit_cl": -0.026968487086702447,
+      "pos_vs_10bit_cl": 1,
+      "p_raw_vs_10bit": 0.999969482421875,
+      "delta_vs_full_cl": -0.05598670100512993,
+      "pos_vs_full_cl": 1,
+      "p_holm_vs_10bit": 1.0
+    },
+    "k5_poly/VQC_10q": {
+      "n": 1200,
+      "n_folds": 5,
+      "collision_rate_train": 0.39520833333333333,
+      "mean_aucs": {
+        "LGBM_full": 0.7706163194444445,
+        "VQC_10q": 0.553884548611111,
+        "TPQK_10q": 0.5248697916666666,
+        "RBF_bits": 0.5312282986111111,
+        "LGBM_bits": 0.510546875,
+        "MLP_bits": 0.5111762152777778
+      },
+      "delta_vs_best_10bit_cl": -0.003385416666666685,
+      "pos_vs_10bit_cl": 3,
+      "p_raw_vs_10bit": 0.5,
+      "delta_vs_full_cl": -0.21673177083333334,
+      "p_holm_vs_10bit": 1.0
+    },
+    "k5_poly/TPQK_10q": {
+      "n": 1200,
+      "n_folds": 5,
+      "collision_rate_train": 0.39520833333333333,
+      "mean_aucs": {
+        "LGBM_full": 0.7706163194444445,
+        "VQC_10q": 0.553884548611111,
+        "TPQK_10q": 0.5248697916666666,
+        "RBF_bits": 0.5312282986111111,
+        "LGBM_bits": 0.510546875,
+        "MLP_bits": 0.5111762152777778
+      },
+      "delta_vs_best_10bit_cl": -0.03240017361111115,
+      "pos_vs_10bit_cl": 2,
+      "p_raw_vs_10bit": 0.8125,
+      "delta_vs_full_cl": -0.2457465277777778,
+      "p_holm_vs_10bit": 1.0
+    },
+    "trig_pair/VQC_10q": {
+      "n": 1200,
+      "n_folds": 5,
+      "collision_rate_train": 0.39625,
+      "mean_aucs": {
+        "LGBM_full": 0.917165798611111,
+        "VQC_10q": 0.5598958333333334,
+        "TPQK_10q": 0.565646701388889,
+        "RBF_bits": 0.5708116319444445,
+        "LGBM_bits": 0.5875217013888888,
+        "MLP_bits": 0.5098524305555555
+      },
+      "delta_vs_best_10bit_cl": -0.03661024305555551,
+      "pos_vs_10bit_cl": 0,
+      "p_raw_vs_10bit": 1.0,
+      "delta_vs_full_cl": -0.35726996527777777,
+      "p_holm_vs_10bit": 1.0
+    },
+    "trig_pair/TPQK_10q": {
+      "n": 1200,
+      "n_folds": 5,
+      "collision_rate_train": 0.39625,
+      "mean_aucs": {
+        "LGBM_full": 0.917165798611111,
+        "VQC_10q": 0.5598958333333334,
+        "TPQK_10q": 0.565646701388889,
+        "RBF_bits": 0.5708116319444445,
+        "LGBM_bits": 0.5875217013888888,
+        "MLP_bits": 0.5098524305555555
+      },
+      "delta_vs_best_10bit_cl": -0.030859374999999932,
+      "pos_vs_10bit_cl": 3,
+      "p_raw_vs_10bit": 0.5,
+      "delta_vs_full_cl": -0.35151909722222213,
+      "p_holm_vs_10bit": 1.0
+    }
+  },
+  "survivors_vs_10bit": []
+}

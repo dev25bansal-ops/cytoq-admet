@@ -277,6 +277,15 @@ def test_verifier_fires_on_headline_number_drift():
     assert "do not reproduce" in out
 
 
+def test_checker_fires_on_speaker_placeholder():
+    def inject(s):
+        return s + chr(10) + "Our anchor scores `measured`." + chr(10)
+    with _Corrupt(SCRIPT, inject):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "unfilled speaker-script placeholder went undetected"
+    assert "measured" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
