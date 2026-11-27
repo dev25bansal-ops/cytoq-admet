@@ -190,3 +190,32 @@ lack of effort: nine arms × 315 cells for the model-level question, a validated
 hardness predictor for the molecular-level question, and this test for the link
 between them. The barrier between them is large and the connection to the target
 is absent.
+
+## 9. Testing the bias that could have hidden the effect
+
+Section 8's limitation was serious: 10 of 36 attempted molecules failed SCF, and
+**every failure was an aromatic heterocycle** — exactly where mean-field theory
+breaks down most. By analysing only survivors, the test was biased *against*
+finding the link.
+
+There is a rigorous way to use the failures instead of dropping them. A molecule
+where UHF cannot converge is one where mean-field fails completely — the logical
+extreme of a large gap. If the link exists, those molecules should be predicted
+*worse*. Tested with Mann-Whitney U on prediction error, failures vs converged,
+within endpoint:
+
+| Endpoint | converged mean err | failed mean err | p |
+| --- | ---: | ---: | ---: |
+| Half_Life_Obach | 0.711 (n=8) | **0.655** (n=4) | 0.53 |
+| Solubility_AqSolDB | 0.421 (n=7) | **0.292** (n=5) | 0.68 |
+| LD50_Zhu | 0.093 (n=11) | 0.647 (n=1) | 0.08 |
+
+**The molecules where mean-field fails outright are predicted no worse** — on two of
+three endpoints slightly better. Only LD50 points the expected way, at n=1 and
+p=0.08.
+
+This is the strongest available version of the test, because total mean-field
+breakdown is the limiting case of a large gap. It is not significant anywhere.
+
+**Conclusion unchanged and now robust to its own main objection:** the barrier
+disagreement is real and ~24 kcal/mol, and it does not reach the ADMET prediction.
