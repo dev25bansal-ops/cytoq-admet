@@ -125,7 +125,9 @@ Expect `38/38 checks passed`.
 
 ### Re-run the analysis from scratch
 
-Requires the two environments described below (~30 min for the full TDC pipeline):
+Requires the two environments described below. **Budget about an hour**: the three
+steps below take roughly 8 + 25 + 20 minutes on CPU. (An earlier version of this
+file said ~30 min, which did not add up -- the step estimates alone sum to 53.)
 
 ```bash
 # 1. Classical anchor (~8 min)
@@ -136,7 +138,7 @@ python 01_data_baselines/classical_anchor/run_baselines.py \
 python 02_quantum_chemistry_sqd/reactivity_features/extract_qc_features.py \
   --qm-backend pyscf --max-qm-atoms 22
 
-# 3. Multi-task ablations (~20 min)
+# 3. Multi-task ablations (~15 min measured on CPU, n-bootstrap 500)
 python -m multitask_head.evaluate_ablations --n-bootstrap 500   # run from 03_quantum_reservoir_mtl/
 ```
 
