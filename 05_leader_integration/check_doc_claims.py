@@ -325,6 +325,24 @@ def main() -> int:
                 problems.append(f"SPEAKER_SCRIPT.md cites the superseded 5-seed "
                                 f"ablation value {val}")
 
+    # 3i. no source or doc file may contain stray control bytes. Writing Python
+    # regex through a shell heredoc turned the word-boundary escape into a literal 0x08 backspace byte
+    # three times in this session, each time producing a guard that could never
+    # match anything and passed silently. The committed tree was always clean, but
+    # nothing checked -- this does.
+    for f in list(REPO.glob("05_leader_integration/*.py")) +              list(REPO.glob("05_leader_integration/tests/*.py")) +              list((REPO / "04_pitch_roadmap" / "slides_content").glob("*.py")):
+        try:
+            b = f.read_bytes()
+        except Exception:
+            continue
+        # chr() rather than escape sequences: a heredoc mangles them
+        for code, name in ((8, "backspace"), (7, "bell"),
+                           (11, "vertical tab"), (12, "form feed")):
+            byte = bytes([code])
+            if byte in b:
+                problems.append(f"{f.name}: contains {b.count(byte)} {name} byte(s); "
+                                "a heredoc likely mangled an escape sequence")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
