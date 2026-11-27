@@ -70,7 +70,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-Complete counted record of all twenty-two batteries (757 cells, per-battery table,
+Complete counted record of all twenty-three batteries (759 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 

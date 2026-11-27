@@ -1,0 +1,42 @@
+{
+  "design": {
+    "nq": 4,
+    "depth": 2,
+    "hid_dim": 32,
+    "epochs": 24,
+    "comparison": "QGAT_4q vs parameter-matched GATv2_Matched and LGBM_Full"
+  },
+  "cells": {
+    "BBB_Martins": {
+      "n": 1400,
+      "n_folds": 5,
+      "mean_aucs": {
+        "GATv2_Matched": 0.861438820546646,
+        "QGAT_4q": 0.8544741954112007,
+        "LGBM_Full": 0.9160032767671424
+      },
+      "delta_vs_gatv2": -0.006964625135445201,
+      "pos_vs_gatv2": 3,
+      "delta_vs_best_cl": -0.06299177423271199,
+      "pos_vs_best_cl": 0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    "CYP3A4_Substrate_CarbonMangels": {
+      "n": 667,
+      "n_folds": 10,
+      "mean_aucs": {
+        "GATv2_Matched": 0.6073275956053906,
+        "QGAT_4q": 0.5990803769813519,
+        "LGBM_Full": 0.6731113779515218
+      },
+      "delta_vs_gatv2": -0.00824721862403872,
+      "pos_vs_gatv2": 3,
+      "delta_vs_best_cl": -0.07561582239874129,
+      "pos_vs_best_cl": 0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "survivors": []
+}

@@ -143,6 +143,24 @@ The 17/20 positive sign is worth noting — it is consistent with a small real
 effect — but a sign test at that proportion does not establish a magnitude, and
 no endpoint's delta exceeds its own seed-to-seed variation.
 
+---
+
+## 7. Postscript (2026-11-28) — Superseded by Subsequent Audits
+
+This document records the Nov 25 20-seed analysis. Three later audits refine and
+supersede parts of Section 3 above:
+
+1. **Repeated Bemis–Murcko scaffold CV (`repeated_cv_full.json`)** supersedes the
+   17/20 fixed-test-set Half-Life figure (`+0.017` -> `+0.004`, `6/10` repeats).
+2. **QC block & SQD audits (`QC_BLOCK_AUDIT.md`, `CUDAQ_GPU_TOOLCHAIN.md`):**
+   all 26 `qm_*` columns in the large `qc_sqd_features_all.npz` matrix are empty
+   (real PySCF values cover only 777 molecules in `qc_sqd_features.npz`), and
+   the 3,072/3,072 in-sector SQD shot rate is a gate-set tautology (`488.8 kcal/mol`
+   error vs `0.00` for uniform random sampling over the 225-state sector).
+3. **Consolidated 759-cell record (`NEGATIVE_RECORD.md`):** across 23 batteries
+   and 759 cells (verified end-to-end by `verify_headline_numbers.py`), zero
+   quantum wins survive Holm correction.
+
 **The +0.029 and +0.012 figures from §6 earlier in this document are superseded
 by these numbers.** They were computed on 5 splits whose distinct-partition
 count was smaller than it appeared.

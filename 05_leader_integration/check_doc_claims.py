@@ -127,12 +127,12 @@ def main() -> int:
             if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
                 continue
             # Two totals are legitimate: the pre-registered 315 and the full
-            # 757 across all twenty-two batteries (NEGATIVE_RECORD.md). Any other
+            # 759 across all twenty-three batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 757):
+            if n not in (total, 759):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 757 (all batteries) "
+                                f"{total} (pre-registered) and 759 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -545,6 +545,7 @@ def main() -> int:
             ("quantum_atom_som_results.json", ("n_folds_cells",)),
             ("quantum_daft_bbb_results.json", ("cells",)),
             ("quantum_nonunitary_results.json", ("cells",)),
+            ("quantum_graph_attention_results.json", ("cells",)),
         ]
         actual_total = 0
         for fname, path in SPECS:

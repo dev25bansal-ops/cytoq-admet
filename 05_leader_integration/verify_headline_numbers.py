@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 757-cell total across twenty-two batteries ----------------
+    # ---- 5. the 759-cell total across twenty-three batteries --------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 757,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 759,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-two artifacts")
+          f"recomputes from all twenty-three artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -147,6 +147,17 @@ def main() -> int:
           f"0/{len(nonu['cells'])} survivors vs classical; "
           f"CYP3A4 LCU {nonu['cells']['CYP3A4_Substrate_CarbonMangels/LCU_VQC']['delta_vs_unitary']:+.4f} vs unitary, "
           f"{nonu['cells']['CYP3A4_Substrate_CarbonMangels/LCU_VQC']['delta_vs_best_cl']:+.4f} vs classical")
+
+    # ---- 11. Edge-aware Quantum Graph Attention (QGAT) --------------------
+    qgat = json.loads((L / "quantum_graph_attention_results.json").read_text(encoding="utf-8"))
+    bbb_g = qgat["cells"]["BBB_Martins"]
+    check("QGAT 4q molecular graph attention: 0 Holm survivors",
+          len(qgat["survivors"]) == 0
+          and bbb_g["delta_vs_gatv2"] < 0
+          and bbb_g["delta_vs_best_cl"] < 0,
+          f"0/{len(qgat['cells'])} survivors; BBB_Martins QGAT "
+          f"{bbb_g['mean_aucs']['QGAT_4q']:.3f} vs GATv2 {bbb_g['mean_aucs']['GATv2_Matched']:.3f} "
+          f"vs LGBM {bbb_g['mean_aucs']['LGBM_Full']:.3f}")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

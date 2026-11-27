@@ -45,11 +45,12 @@ can re-run that one battery with their own choices.
 | Per-atom site of metabolism | 5 | `quantum_atom_som_results.json` |
 | Discretization-aware 10q BBBP & nonlinear (DAFT) | 8 | `quantum_daft_bbb_results.json` |
 | Non-unitary LCU & Kraus channels | 10 | `quantum_nonunitary_results.json` |
-| **Total** | **757** | |
+| Edge-aware quantum graph attention (QGAT) | 2 | `quantum_graph_attention_results.json` |
+| **Total** | **759** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 442 were added later, each with its own decision rule and
+verify. The remaining 444 were added later, each with its own decision rule and
 its own Holm correction within its battery.
 
 **Survivors after correction: zero.** One cell replicates as positive — the
@@ -60,7 +61,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-757 cells the following were varied **independently**:
+759 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
