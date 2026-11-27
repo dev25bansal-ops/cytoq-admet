@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 747-cell total across twenty-one batteries ----------------
+    # ---- 5. the 757-cell total across twenty-two batteries ----------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 747,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 757,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-one artifacts")
+          f"recomputes from all twenty-two artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -139,6 +139,14 @@ def main() -> int:
           f"0/{len(daft['cells'])} survivors; BBB_Martins full LGBM "
           f"{bbb_vqc['mean_aucs']['LGBM_full']:.3f} vs VQC_10q "
           f"{bbb_vqc['mean_aucs']['VQC_10q']:.3f}")
+
+    # ---- 10. Non-unitary LCU & Kraus channels -----------------------------
+    nonu = json.loads((L / "quantum_nonunitary_results.json").read_text(encoding="utf-8"))
+    check("Non-unitary LCU/Kraus: 0 Holm survivors vs classical",
+          len(nonu["survivors"]) == 0 and len(nonu["cells"]) == 10,
+          f"0/{len(nonu['cells'])} survivors vs classical; "
+          f"CYP3A4 LCU {nonu['cells']['CYP3A4_Substrate_CarbonMangels/LCU_VQC']['delta_vs_unitary']:+.4f} vs unitary, "
+          f"{nonu['cells']['CYP3A4_Substrate_CarbonMangels/LCU_VQC']['delta_vs_best_cl']:+.4f} vs classical")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)
