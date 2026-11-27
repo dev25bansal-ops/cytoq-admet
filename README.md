@@ -1,37 +1,26 @@
 # CytoQ-ADMET
 
-**Physics-grounded reactivity descriptors for small-data CYP450 metabolism and PK prediction**
+**A falsification-first protocol for quantum advantage in ADMET prediction**
 
 2026 Quantum Applications Hackathon — Challenge 1, Excelsior Labs (qBraid / NQAC / Polsky Center — University of Chicago)
 
 ---
 
-## Headline Result — no quantum advantage demonstrated
+## The proposal
 
-> After correcting a feature-coverage defect, **no quantum-derived feature block
-> shows a gain that survives matched controls** on any of the 30 TDC ADMET
-> endpoints tested.
+> **Advantage has to come from correlated electronic structure** — Compound I C–H
+> abstraction barriers and spin-state energetics a 2D graph cannot express — not
+> from re-weighting a fingerprint. We propose that path, ship the five controls any
+> claim must pass, and report that every cheaper avenue is already exhausted.
 
-### What was withdrawn
+## What we measured, and why it is credible
 
-An earlier revision reported three CYP450 inhibition endpoints surviving Holm
-correction (CYP2C9 +0.0058, CYP2D6 +0.0074, CYP3A4 +0.0016, all 10/10 repeats).
-Those results **reversed sign** when the QC descriptor coverage was completed:
+> **315 pre-registered cells across 30 endpoints, zero survivors.** After
+> correcting a feature-coverage defect, no quantum-derived feature block shows a
+> gain that survives matched controls. The controls have killed six of our own
+> candidate results — that is what makes the proposal worth believing.
 
-| Endpoint | Δ at 64.9% coverage | Δ at 96.8% coverage |
-| --- | ---: | ---: |
-| CYP2C9_Veith | +0.0058 (10/10) | **−0.0011** (3/10) |
-| CYP2D6_Veith | +0.0074 (10/10) | **−0.0027** (0/10) |
-| CYP3A4_Veith | +0.0016 (10/10) | **−0.0014** (2/10) |
-
-The cause: the CV aligns QC features by molecule ID and **silently zero-fills**
-any molecule absent from the feature matrix. At 64.9% coverage, roughly a third
-of each Veith dataset entered the quantum arm with an all-zero reactivity block,
-so the reported "gain" measured coverage asymmetry, not chemistry.
-
-Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integration/COVERAGE_CORRECTION.md).
-
-### What the project actually contributes
+### What the project ships
 
 | Contribution | Status |
 | --- | --- |
@@ -45,7 +34,7 @@ Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integr
 
 ### Exhausted search for any quantum advantage
 
-Nine pre-registered attempts, every cell counted into a Holm correction, final
+Ten pre-registered attempts, every cell counted into a Holm correction, final
 artifact 315 cells across 30 endpoints with **zero survivors**:
 
 | Avenue | Outcome |
@@ -71,6 +60,25 @@ target degree were floor artifacts, caught by a learnability gate and a
 random-angle control.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
+
+### What was withdrawn
+
+An earlier revision reported three CYP450 inhibition endpoints surviving Holm
+correction (CYP2C9 +0.0058, CYP2D6 +0.0074, CYP3A4 +0.0016, all 10/10 repeats).
+Those results **reversed sign** when the QC descriptor coverage was completed:
+
+| Endpoint | Δ at 64.9% coverage | Δ at 96.8% coverage |
+| --- | ---: | ---: |
+| CYP2C9_Veith | +0.0058 (10/10) | **−0.0011** (3/10) |
+| CYP2D6_Veith | +0.0074 (10/10) | **−0.0027** (0/10) |
+| CYP3A4_Veith | +0.0016 (10/10) | **−0.0014** (2/10) |
+
+The cause: the CV aligns QC features by molecule ID and **silently zero-fills**
+any molecule absent from the feature matrix. At 64.9% coverage, roughly a third
+of each Veith dataset entered the quantum arm with an all-zero reactivity block,
+so the reported "gain" measured coverage asymmetry, not chemistry.
+
+Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integration/COVERAGE_CORRECTION.md).
 
 ### Five methodological failures found and documented
 

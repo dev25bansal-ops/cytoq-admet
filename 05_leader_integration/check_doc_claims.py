@@ -374,6 +374,22 @@ def main() -> int:
                 problems.append(f"control '{label}' points at {where}, which does "
                                 "not exist")
 
+    # 3k. "N attempts / avenues" must agree across README, deck and script. It has
+    # drifted twice: the script said nine while the deck said ten, and the README
+    # said nine while its own table listed ten rows.
+    words = {"nine": 9, "ten": 10, "eleven": 11}
+    seen = {}
+    for doc in (REPO / "README.md", deck_p, script):
+        if not doc.is_file():
+            continue
+        txt = doc.read_text(encoding="utf-8")
+        m = re.search(r"(nine|ten|eleven)[^.]{0,40}(attempts|avenues|alternatives)",
+                      txt, re.I)
+        if m:
+            seen[doc.name] = words[m.group(1).lower()]
+    if len(set(seen.values())) > 1:
+        problems.append(f"attempt count disagrees across documents: {seen}")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
