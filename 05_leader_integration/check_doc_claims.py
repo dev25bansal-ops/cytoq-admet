@@ -183,6 +183,51 @@ def main() -> int:
                 problems.append(f"deck SOTA table: {label} cited at {cited:.3f} but the "
                                 f"artifact's best model is {actual:.3f}")
 
+    # 3e. every artifact that records a seed list must agree with the split files
+    # actually present. Two artifacts (ablation_results.json and its _perseed
+    # sibling) were stale by exactly this measure: seeds 6-20 were added to
+    # 01_data_baselines/artifacts without regenerating either file, so both
+    # answered questions about a 5-seed world while the repo held 20.
+    split_dir = REPO / "01_data_baselines" / "artifacts"
+    if split_dir.is_dir():
+        on_disk = set()
+        for f in split_dir.glob("task_*_seed*.csv"):
+            try:
+                on_disk.add(int(f.stem.rsplit("_seed", 1)[1]))
+            except ValueError:
+                pass
+        if on_disk:
+            for art in sorted(L.glob("*.json")) + sorted(
+                    (REPO / "03_quantum_reservoir_mtl" / "artifacts").glob("*.json")):
+                try:
+                    d = json.loads(art.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                if not isinstance(d, dict) or "seeds" not in d:
+                    continue
+                recorded = d["seeds"]
+                if not isinstance(recorded, list):
+                    continue
+                # a synthetic or partial fixture is allowed to differ
+                if str(d.get("dataset_source", "")).startswith("synthetic"):
+                    continue
+                # per_molecule_probe.json is a DETERMINISM check: it re-derives
+                # each seed's score from scratch and reports abs_diff. Five seeds
+                # is a legitimate sample for that purpose; it makes no performance
+                # claim about the full seed set. Exempted explicitly rather than
+                # silently, so the exception is visible here.
+                if art.name == "per_molecule_probe.json":
+                    if "per_seed_check" not in d:
+                        problems.append("per_molecule_probe.json: exempted as a "
+                                        "determinism check but has no per_seed_check")
+                    continue
+                missing = on_disk - set(int(x) for x in recorded if str(x).isdigit())
+                if missing:
+                    problems.append(
+                        f"{art.name}: records {len(recorded)} seeds but the split "
+                        f"files include {len(on_disk)}; missing {sorted(missing)[:5]}"
+                        f"{'...' if len(missing) > 5 else ''} -- artifact is stale")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():

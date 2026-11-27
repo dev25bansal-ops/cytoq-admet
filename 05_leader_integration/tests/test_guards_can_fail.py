@@ -106,6 +106,22 @@ def test_checker_fires_on_chart_retraction_removed():
     assert rc != 0, "chart retraction removal went undetected:\n" + out
 
 
+def test_checker_fires_on_stale_seed_count():
+    # Two artifacts were stale by exactly this measure: seeds 6-20 were added to
+    # the split files without regenerating them. The guard compares each
+    # artifact's recorded seed list against the split files on disk.
+    ABL = REPO / "03_quantum_reservoir_mtl" / "artifacts" / "ablation_results.json"
+
+    def truncate_seeds(s):
+        d = json.loads(s)
+        d["seeds"] = [1, 2, 3, 4, 5]
+        return json.dumps(d, indent=2)
+    with _Corrupt(ABL, truncate_seeds):
+        rc, out = _run(CHK)
+    assert rc != 0, "stale seed count went undetected"
+    assert "seed" in out.lower()
+
+
 def test_verifier_fires_on_reversed_headline():
     # This guard was blind until it was given an explicit headline check.
     def flip(s: str) -> str:
