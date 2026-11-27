@@ -15,10 +15,12 @@
 
 ## What we measured, and why it is credible
 
-> **315 pre-registered cells across 30 endpoints, zero survivors.** After
-> correcting a feature-coverage defect, no quantum-derived feature block shows a
-> gain that survives matched controls. The controls have killed six of our own
-> candidate results — that is what makes the proposal worth believing.
+> **785 measured cells across 25 batteries, zero Holm survivors.** Of these, 315
+> are the pre-registered signs from the original correction; the rest carry
+> their own per-battery corrections. After fixing a feature-coverage defect, no
+> quantum-derived feature block shows a gain that survives matched controls. The
+> controls have killed six of our own candidate results — that is what makes the
+> proposal worth believing.
 
 ### What the project ships
 
@@ -34,8 +36,9 @@
 
 ### Exhausted search for any quantum advantage
 
-Ten pre-registered attempts, every cell counted into a Holm correction, final
-artifact 315 cells across 30 endpoints with **zero survivors**:
+Twenty-five batteries, every cell counted into a per-battery Holm correction.
+The 315-cell pre-registered core plus 470 later cells give **785 total, zero
+survivors** (`NEGATIVE_RECORD.md` recomputes this from the artifacts):
 
 | Avenue | Outcome |
 | --- | --- |
