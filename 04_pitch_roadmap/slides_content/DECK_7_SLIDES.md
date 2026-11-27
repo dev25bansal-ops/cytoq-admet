@@ -49,56 +49,36 @@ Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
 ---
 
-## Slide 2 — Why CYP450 Metabolism Needs Quantum Chemistry (Criterion 1: Credible Path to Advantage)
+## Slide 2 — The Proposed Path to Advantage (Criterion 1)
 
-### Why CYP450 Metabolism Is Intrinsically Quantum-Mechanical
-- **Strongly correlated heme active site:** The catalytic oxidant of CYP450, **Compound I** (`[Fe(IV)=O]•+` porphyrin radical cation), exhibits near-degenerate doublet/quartet spin states and multi-reference electron correlation requiring a **`CAS(63,58)`** active space for full ab-initio treatment (Blunt et al., 2022).
-- **Substrate reactivity is electronic, not topological:** Regioselective metabolism depends on C–H bond dissociation energies, radical Fukui indices ($f^0$), HOMO–LUMO gaps, and spin-density delocalization—quantities classical 2D graphs approximate poorly across scaffold jumps.
+### Where advantage has to come from
+CYP450 oxidation runs through **Compound I** (`[Fe(IV)=O]•+`), whose near-degenerate
+doublet/quartet states need `CAS(63,58)` for exact treatment (Blunt et al., 2022).
+Substrate reactivity is electronic — C–H bond strengths, Fukui indices, spin
+delocalisation — not topological. **That is the only place a quantum advantage could
+live, and it is not reachable by re-weighting 2D fingerprints.**
 
-### Honest Assessment: NISQ Reality vs. Fault-Tolerant Horizon
-| Regime | What Quantum Computing Can Do | What It Cannot Do (No Hype) | CytoQ-ADMET Design Choice |
-| :--- | :--- | :--- | :--- |
-| **Today (12-Qubit NISQ on CUDA-Q / qBraid)** | Extract compact active-space SQD correlations (`CAS(8e,6o)` motif, Maekawa et al., 2026) + physics-grounded electronic descriptors | Cannot run `CAS(63,58)` transition-state barriers or brute-force $10^6$-compound QPU screening | Use quantum chemistry as a **physics-grounded inductive bias** in low-data multi-task learning |
-| **Near-Term Utility (50–70 Qubits, 2027)** | Sample-based Quantum Diagonalization (GQE-SQD / BS-UHF SQD, Kumar et al., 2026) on larger heme-substrate fragments | Still constrained by shot-count scaling (`O(1/epsilon^2)`, Kanasugi et al. `arXiv:2603.22778`; Schroeder et al. `arXiv:2610.16379`) | Compute SQD selectively on scaffold centroids & high-value lead series; distill into surrogates |
-| **Fault-Tolerant (IQMP Era)** | Full sparse qubitization of CYP450 Compound I `CAS(63,58)` (Blunt et al., 2022) | — | Drop-in replacement of `qc_sqd_features.npz` with fault-tolerant reaction barriers |
+### The gate every claim must pass
+Built and validated; it has already killed six of our own candidate results.
 
-### The Proposed Path to Advantage — and the gate it must pass
-
-Our proposal is not "quantum descriptors help ADMET today." It is a **falsification-first
-protocol** for the one regime where the physics predicts advantage could appear, with
-the admission gate already built and validated.
-
-**Where the advantage has to come from.** Correlated electronic structure that a 2D
-graph cannot express: C–H abstraction barriers at Compound I, spin-state energetics,
-radical delocalisation. Not a re-weighting of the same fingerprint — genuinely new
-information. That is a *plausible way to show quantum outperforming classical*, and it
-is the only one we believe survives scrutiny.
-
-**The gate every claim must pass** (all five are implemented and have already killed
-six of our own candidate results):
-
-| # | Control | What it caught in our own work |
+| # | Control | Caught in our work |
 | --- | --- | --- |
-| 1 | Matched target transform, one shared function | +0.136 → +0.017 |
-| 2 | Repeated scaffold k-fold, redrawn per repeat | +0.029 → +0.017 |
-| 3 | Per-endpoint feature coverage, no zero-fill | +0.0074 → −0.0027 |
-| 4 | Matched-width random control / random-angle kernel | QRC +0.117 → withdrawn |
-| 5 | Learnability gate before any comparison | a 15/15, p=3×10⁻⁵ "win" → artifact |
+| 1 | One shared target transform | +0.136 → +0.017 |
+| 2 | Repeated scaffold k-fold | +0.029 → +0.017 |
+| 3 | Per-endpoint coverage, no zero-fill | +0.0074 → −0.0027 |
+| 4 | Matched-width random control | QRC +0.117 → withdrawn |
+| 5 | Learnability gate before comparing | 15/15, p=3×10⁻⁵ → artifact |
 
-**Measured roadmap.** We have already run the nine cheapest experiments in this space
-(132 cells, zero survivors) and can therefore state where the frontier actually is:
-descriptor-level quantum features are exhausted; the next test requires correlated
-barriers from a larger active space than NISQ can provide today. That is a *realistic*
-plan, and it is realistic because we measured the walls rather than guessing them.
+### Three regimes, honestly separated
 
-### Low-data regime — the hypothesis we tested and rejected
-- An early run reported 0.4398 vs 0.4168 (+0.023 at 25% training data). It came from
-  non-independent splits and mismatched preprocessing, so it is **withdrawn**.
-- Tested properly: **116 cells across 30 endpoints, n = 40 … 640**, 12 repeats × 5
-  scaffold folds. The delta is **negative at every n** and its magnitude is *largest*
-  at the smallest sample (−0.0037 at n=40 vs −0.0028 at n=640). Only 4 of 29 cells at
-  n=40 had a positive mean. Small-data advantage is **not** where the win is — which
-  is why our proposal targets correlated electronic structure instead.
+| Regime | Can do | Cannot do |
+| --- | --- | --- |
+| **NISQ today** (12q, CUDA-Q) | active-space SQD motifs, electronic descriptors | Compound I barriers; brute-force screening |
+| **2027** (50–70q SQD) | heme–substrate fragments | shot-count scaling still binds |
+| **FTQC** | full `CAS(63,58)` Compound I | — |
+
+**Measured basis:** 315 pre-registered cells, zero survivors. Descriptor-level
+quantum features are exhausted; Slide 7 states the experiment that would settle it.
 
 ---
 
@@ -144,22 +124,11 @@ that design was superseded because the TDC seed files share one fixed test set, 
 "20 seeds" was one evaluation repeated. The repeated-fold number is the honest one,
 and it is smaller.*
 
-### Why three earlier numbers were wrong
-- **+0.136** — arms trained on differently transformed targets (`log1p` vs
-  z-scored); the transform alone moves Half-Life 0.244 → 0.479.
-- **+0.029 / +0.012** — computed on 5 splits that were not as independent as they
-  appeared; extending to 20 splits halved the effect while sd held.
-- **+0.117 (QRC)** — the TDC `admet_group` protocol ships one fixed test set, and
-  `--splits-dir` did not redirect the feature load.
-
-### Ablation Ladder
-- **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
-- **Withdrawn:** the ladder in `ablation_results.json` shows Ablation 2 exceeding Ablation 1 on
-  Half-Life by +0.106. That is the retracted headline: the arms used different target
-  transforms, and the no-quantum neural head reaches 0.2474 against 0.2572 for the
-  quantum tier on 20 seeds (+0.070 of the +0.079), so most of the lift is the head.
-  The ladder is quoted here for
-  completeness, **not** as evidence of a quantum contribution.
+### The ablation ladder — quoted, not claimed
+Ablation 1 anchor → 2 +QC/SQD → 3 +QRC → 4 multi-task → 5 full.
+The ladder shows Ablation 2 exceeding 1 on Half-Life by +0.106, but that is the
+**retracted** headline: on 20 seeds the no-quantum neural head alone reaches 0.2474
+against the quantum tier's 0.2572 (+0.070 of +0.079). Most of the lift is the head.
 
 ### QRC: a controlled negative result
 On Half-Life the shipped 8-qubit reservoir shows a large apparent gain
@@ -217,49 +186,32 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
 
 ---
 
-## Slide 7 — The Experiment That Would Settle It (Criterion 3: Realistic Roadmap)
+## Slide 7 — The Experiment That Would Settle It (Criterion 3)
 
-### What we already know, so the roadmap starts where the evidence is
-Ten avenues tested, **315 pre-registered cells**, zero survivors. The mechanism is measured, not
-assumed: IQP kernel-target alignment is flat to **0.00026 across depth 1 to 16**
-while AUC falls — a **sample-complexity wall**, not a missing encoding.
-Descriptor-level quantum features are exhausted. A roadmap that proposes more of
-them would be dishonest.
-
-### The one experiment worth funding
+### One experiment, falsifiable in a single shot
 
 | | |
 | --- | --- |
-| **Question** | Do correlated **C–H abstraction barriers** at a CYP450 Compound I model carry ADMET signal that 2D descriptors cannot? |
-| **System** | `[Fe(IV)=O]2+` porphyrin + substrate fragment, `CAS(14e,14o)` — the largest active space reachable with 2027-era SQD |
-| **Method** | SQD on 50–70 qubits with configuration recovery; barriers to 1 kcal/mol |
-| **N required** | ~300 substrates spanning benzylic / allylic / alpha-hetero C–H |
-| **Predicted effect** | **delta Spearman +0.03 to +0.08 on Half-Life** — at or just above our measured minimum detectable effect (0.024 at n=134 across 20 splits) |
-| **Cost** | ~$2–5k of QPU/GPU time at current rates; 6–8 weeks |
-| **Prior probability** | **Low.** arXiv:2611.34889 finds classical chemistry stays cheaper than fault-tolerant quantum in 6 of 7 systems at $7,000/QPU-hour, and our own alignment data says the binding constraint is samples, not encoding |
+| **Question** | Do correlated **C–H abstraction barriers** at a Compound I model carry ADMET signal 2D descriptors cannot? |
+| **System** | `[Fe(IV)=O]2+` porphyrin + substrate, `CAS(14e,14o)`; ~300 substrates across C–H classes |
+| **Predicted effect** | **Δ Spearman +0.03 to +0.08 on Half-Life** — our measured MDE is 0.024 |
+| **Cost / prior** | ~$2–5k, 6–8 weeks; **low** prior — classical chemistry is cheaper in 6 of 7 systems (arXiv:2611.34889) |
 
-### Why a low-probability, well-specified experiment is the right ask
+### Why ask for a low-probability experiment
 
-Because it is **falsifiable in one shot**. The gate is already built and has
-killed six of our own candidate results — including two that passed p < 1e-4. If
-barriers clear +0.03 on Half-Life across 20 scaffold splits and survive the five
-controls, that is a real, reportable signal. If not, the answer is settled and
-nobody spends another decade on descriptor-level quantum ADMET.
+The gate already exists and has killed six of our own results, two at p < 1e-4. If
+barriers clear +0.03 across 20 splits and survive the five controls, that is real.
+If not, the question is settled and nobody spends another decade here. **Either
+outcome is publishable, and we have shown we can tell the difference.**
 
-**This is what we would do with the prize money: run this experiment and publish
-either outcome.** A negative would be as valuable as a positive, and we have
-demonstrated we can tell the difference.
+### Three phases, each with a stop rule
+**1 now:** pipeline + five controls shipped (met). **2 (2027):** Compound I barriers,
+proceed only if reproducible to 1 kcal/mol across two active spaces. **3 (FTQC):**
+full `CAS(63,58)`, proceed only if Phase 2 shows ≥+0.03 after Holm.
 
-### Three phases, each gated
-
-| Phase | Hardware | Milestone | Gate to proceed |
-| --- | --- | --- | --- |
-| **1 (now)** | 12-qubit NISQ, CUDA-Q RTX 5060, qBraid | Pipeline + five controls shipped; nine avenues eliminated | **Met** — this submission |
-| **2 (2027)** | 50–70 qubit SQD | Compound I barriers for ~300 substrates | Barriers reproducible to 1 kcal/mol across two active spaces |
-| **3 (FTQC)** | Logical qubits, sparse qubitization | Full `CAS(63,58)` Compound I | Phase 2 shows at least +0.03 delta after Holm |
-
-Each phase carries an explicit **stop rule**. We do not proceed on optimism; we
-proceed on a measured effect that cleared the gate.
+**Why the roadmap starts here:** 315 cells, zero survivors. IQP alignment is flat to
+0.00026 across depth 1–16 while AUC falls — a sample-complexity wall, not a missing
+encoding. More descriptor-level work would be dishonest.
 
 ---
 
