@@ -219,3 +219,38 @@ breakdown is the limiting case of a large gap. It is not significant anywhere.
 
 **Conclusion unchanged and now robust to its own main objection:** the barrier
 disagreement is real and ~24 kcal/mol, and it does not reach the ADMET prediction.
+
+## 10. Basis-set check — and a correction to the interpretation
+
+The 24 kcal/mol figure came from a single basis. Tested whether it is a basis
+artifact on the +24.45 case (`CC(C)(C)C1CCCCC1`, weakest C–H):
+
+| Basis | nbas | BDE UHF | BDE B3LYP | gap |
+| --- | ---: | ---: | ---: | ---: |
+| STO-3G | 50 | 101.2 | 127.0 | +25.79 |
+| 6-31G* | 100 | 77.6 | 102.1 | +24.45 |
+| cc-pVDZ | 110 | 77.0 | 100.8 | +23.82 |
+
+**The gap is stable across bases (23.8–25.8 kcal/mol). It is not a basis artifact.**
+
+### But the absolute values change the interpretation
+
+Experimental tertiary C–H BDE is ≈93 kcal/mol. Here **B3LYP gives 101** and
+**UHF gives 77**. Both are wrong, in opposite directions, by comparable amounts.
+
+That means "correlation changes the C–H bond energy by 24 kcal/mol" was too
+charitable a reading. The more accurate statement is:
+
+> UHF is missing nearly all correlation (77 vs 93), and B3LYP *over*-corrects for
+> this particular bond (101 vs 93). The 24 kcal/mol is the size of their
+> disagreement, not the size of the correlation contribution, and neither number
+> is right.
+
+This does **not** change section 8–9's conclusion — an error of that size still
+fails to correlate with ADMET prediction error — but it does mean the ~24 kcal/mol
+figure should not be quoted as "correlation matters by 24 kcal/mol". It is
+"two methods disagree by 24 kcal/mol, and the reference value sits between them."
+
+A proper treatment needs CCSD(T)/CBS, which was out of reach here (measured: 800+
+CPU-s and 3.3 GB per molecule at 6-31G* for MP2, two orders more for CCSD(T)).
+That remains the honest gap in this work.
