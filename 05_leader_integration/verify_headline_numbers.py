@@ -71,8 +71,8 @@ def main() -> int:
     rows = json.loads((L / "barrier_endpoints.json").read_text(encoding="utf-8"))
     gaps = [r["gap_b3lyp_uhf"] for r in rows if r.get("gap_b3lyp_uhf") is not None]
     mean_gap = float(np.mean(gaps)) if gaps else float("nan")
-    check("24 kcal/mol barrier disagreement", abs(mean_gap - 24.0) < 0.5,
-          f"mean {mean_gap:+.2f} over {len(gaps)} molecules, all positive "
+    check("24 kcal/mol barrier disagreement", abs(mean_gap - 24.09) < 0.05,
+          f"mean {mean_gap:+.4f} over {len(gaps)} molecules, all positive "
           f"{all(g > 0 for g in gaps)}")
 
     # ---- 3. the gap does not reach the endpoint, rho = 0.03 ---------------
@@ -121,8 +121,8 @@ def main() -> int:
           abs(rnd["full_support_sqd_err_kcal"]) < 0.01,
           f"random draw full-support err {rnd['full_support_sqd_err_kcal']:.4f} "
           f"kcal/mol on {rnd['full_support_count']} determinants")
-    check("SQD: 3,072-shot error is ~489 kcal/mol, not 0",
-          400 < opt["shots_mean_err_kcal"] < 600,
+    check("SQD: 3,072-shot error is 488.8 kcal/mol, not 0",
+          abs(opt["shots_mean_err_kcal"] - 488.84) < 0.05,
           f"optimised ansatz {opt['shots_mean_err_kcal']:.1f} kcal/mol at "
           f"{opt['shots_mean_dets']:.0f} determinants")
     check("SQD: uniform sampling beats the circuit at 3072 shots",
