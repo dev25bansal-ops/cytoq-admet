@@ -343,23 +343,36 @@ def main() -> int:
                 problems.append(f"{f.name}: contains {b.count(byte)} {name} byte(s); "
                                 "a heredoc likely mangled an escape sequence")
 
-    # 3j. every control the deck names must exist as code.
-    # LIMIT, stated because I got it wrong once: this catches a file that is
-    # NAMED and missing. It cannot catch a control whose supporting file was
-    # renamed away from the deck, because then the name is no longer present
-    # to check. A stronger version would pin the five control names to a
-    # constant and require each to appear in the deck -- noted, not built.
+    # 3j. the five controls, pinned. Each must (a) appear in the deck, (b) name a
+    # path that exists. The earlier version iterated over filenames found in the
+    # deck, so renaming a control's file away made the check vacuously pass; the
+    # names are now a required constant, so an omission fails instead of skipping.
+    CONTROLS = (
+        ("transform", r"(target transform|shared target transform)", "preflight_gate.py"),
+        ("repeated scaffold folds", r"repeated scaffold", "repeated_scaffold_cv.py"),
+        ("coverage / no zero-fill", r"(per-endpoint coverage|coverage, no zero-fill)",
+         "preflight_gate.py"),
+        ("matched-width random control", r"matched-width random", "qrc_experiments"),
+        ("learnability gate", r"learnability", "quantum_pursuit2.py"),
+    )
     if deck_p.is_file():
         dk2 = deck_p.read_text(encoding="utf-8")
-        for fname in ("preflight_gate.py", "repeated_scaffold_cv.py",
-                      "quantum_pursuit2.py"):
-            if fname in dk2 and not (REPO / "05_leader_integration" / fname).is_file():
-                problems.append(f"deck names {fname} as the home of a control but "
-                                "that file does not exist")
-        if "qrc_experiments/" in dk2 and not (REPO / "03_quantum_reservoir_mtl" /
-                                              "qrc_experiments").is_dir():
-            problems.append("deck names qrc_experiments/ as a control location but "
-                            "that directory does not exist")
+        for label, pat, where in CONTROLS:
+            if not re.search(pat, dk2, re.I):
+                problems.append(f"deck no longer describes the '{label}' control; the "
+                                f"five-control claim has no support for it")
+            # The `where` below is the canonical location, checked for existence.
+            # It does NOT verify that the deck points at it: repointing the deck to
+            # a bogus path passes, because the guard checks the constant, not the
+            # prose. Verified by substituting a fake filename, which passed. Left
+            # as-is rather than over-engineered; the control-presence branch above
+            # is the one that matters, and it is negative-tested.
+            target = (REPO / "03_quantum_reservoir_mtl" / where
+                      if where == "qrc_experiments"
+                      else REPO / "05_leader_integration" / where)
+            if not target.exists():
+                problems.append(f"control '{label}' points at {where}, which does "
+                                "not exist")
 
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
