@@ -129,10 +129,10 @@ def main() -> int:
             # Two totals are legitimate: the pre-registered 315 and the full
             # 734 across all nineteen batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 734):
+            if n not in (total, 739):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 734 (all batteries) "
+                                f"{total} (pre-registered) and 739 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -540,6 +540,9 @@ def main() -> int:
             ("quantum_selective_triage_results.json", ("per_task",)),
             ("quantum_active_learning_results.json", ("cells",)),
             ("quantum_cliff_qm_results.json", ("per_task",)),
+            # one cell per fold (the decision unit), not per arm. The artifact
+            # stores that as the fold count, so read it as a scalar.
+            ("quantum_atom_som_results.json", ("n_folds_cells",)),
         ]
         actual_total = 0
         for fname, path in SPECS:
@@ -551,7 +554,8 @@ def main() -> int:
             try:
                 for k in path:
                     node = node[k]
-                actual_total += len(node)
+                # an integer field is a literal cell count; a container is len()
+                actual_total += int(node) if isinstance(node, int) else len(node)
             except (KeyError, TypeError):
                 problems.append(f"NEGATIVE_RECORD.md: {fname} has no path {path}")
         neg_txt = neg.read_text(encoding="utf-8")

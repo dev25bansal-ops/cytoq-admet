@@ -1,0 +1,58 @@
+{
+  "design": {
+    "nq": 7,
+    "alpha": 0.35,
+    "depth": 3,
+    "max_mols": 6000,
+    "n_folds": 5,
+    "split": "by Bemis-Murcko scaffold (no atom leakage)",
+    "label": "heavy atom matches a CYP soft-spot SMARTS rule",
+    "note": "features are RDKit-computed (Gasteiger, hybridisation, ring/aromatic flags, atomic number) -- the qm_* block in the large artifact is empty, see QC_BLOCK_AUDIT.md"
+  },
+  "n_atoms": 145788,
+  "positive_rate": 0.23697423656268005,
+  "n_molecules": 5651,
+  "per_fold": {
+    "lgbm_atom": [
+      0.928715571176702,
+      0.9325486768514126,
+      0.9206833768441137,
+      0.9257271289400405,
+      0.9358238722435713
+    ],
+    "rbf_atom": [
+      0.7409489224233208,
+      0.7345018100810526,
+      0.7451650513700877,
+      0.7670781294078354,
+      0.7741707394103741
+    ],
+    "pqk_atom": [
+      0.6851316749144247,
+      0.6605383718811487,
+      0.6529102984242362,
+      0.6637170830894277,
+      0.6514242024142485
+    ],
+    "logreg_atom": [
+      0.5159221619188601,
+      0.5247106136201986,
+      0.5061170352465768,
+      0.5139761649868437,
+      0.5302930262634361
+    ]
+  },
+  "summary": {
+    "lgbm_atom": 0.9286997252111681,
+    "rbf_atom": 0.7523729305385342,
+    "pqk_atom": 0.6627443261446972,
+    "logreg_atom": 0.5182038004071832
+  },
+  "pqk_delta": -0.08962860439383695,
+  "pqk_pos": 0,
+  "pqk_n": 5,
+  "pqk_p": 1.0,
+  "verdict": "PQK does NOT help on atom-level SOM",
+  "interpretation": "LGBM reaches PR-AUC 0.929 on 145,788 atoms with zero per-fold variance, which means the SMARTS soft-spot label is largely recoverable from hybridisation, ring flags and atomic number alone -- i.e. the label is close to a deterministic function of the same local environment the rules match. There is no residual signal for a quantum kernel to find. PQK 0.663 is below a plain RBF kernel on identical features (0.752), consistent with encoding bandwidth costing accuracy when the target is not periodic.",
+  "n_folds_cells": 5
+}

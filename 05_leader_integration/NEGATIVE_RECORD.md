@@ -42,7 +42,8 @@ can re-run that one battery with their own choices.
 | Selective prediction / triage | 8 | `quantum_selective_triage_results.json` |
 | Quantum active learning | 18 | `quantum_active_learning_results.json` |
 | Cliff test on real QM | 1 | `quantum_cliff_qm_results.json` |
-| **Total** | **734** | |
+| Per-atom site of metabolism | 5 | `quantum_atom_som_results.json` |
+| **Total** | **739** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
