@@ -169,3 +169,44 @@ and the HF reference `111100111100` is not even always present.
 81-dimensional subspace, and the exact ground state puts 34.5% of its weight there.
 No shot budget and no parameter choice changes that. A viable SQD circuit needs a
 gate set or reference that reaches the determinants carrying the missing 65%.
+
+### The gate that was missing, and a correction
+
+The previous section concluded the ansatz was "structurally incapable" and that a
+viable circuit "needs a gate set or reference that reaches the determinants carrying
+the missing 65%". Both statements are true, but I stopped one step short of finding
+out how small that change is. It is one gate type.
+
+The shipped circuit applies `rz`, `rxx`, `ryy`, `rzz` — all of which are diagonal or
+within-block. `rzz` is density-density: it shifts phases according to occupancy but
+cannot *move* an electron between spin sectors. Replacing it with `XX+YY` exchange
+on cross-spin pairs (i, 6+j) makes the ansatz exactly expressive:
+
+| Ansatz | Determinants reached | GS overlap | Energy error |
+| --- | ---: | ---: | ---: |
+| shipped LUCJ | 81 | 34.5% | 1,162 kcal/mol |
+| `XX+YY` all-to-all + cross-spin, **1 layer** | **486** | **100%** | **0.0 kcal/mol** |
+| same, 2 / 3 / 5 layers | 495 | 100% | 0.0 |
+
+One layer suffices. The gate count rises from 76 to roughly 100 two-qubit gates,
+which is well within what a 12-qubit device can run — the hardware run already
+executed 1,024-shot circuits of comparable depth.
+
+**Correction to the previous section.** I wrote that "SQD on this distribution
+cannot recover the correct energy at any shot count, because more shots sample the
+same wrong subspace harder." That was true of *that circuit* but I framed it as a
+property of the problem. It is a property of the gate set, and the fix is one gate
+type, not a redesign. The earlier text is left in place rather than edited so the
+reasoning trail is visible.
+
+**What this does not change.** Everything downstream of the ADMET question is
+untouched: the 315-cell negative, the sample-complexity wall, and — most importantly
+— the finding that correlated C–H barriers do not reach any ADMET prediction
+(ρ = 0.03, p = 0.86). A circuit that computes the Hubbard-model ground state to
+chemical accuracy is a correctness result about the SQD machinery. It does not
+supply a feature that improves a prediction, which is the only thing that would
+constitute an advantage here.
+
+**What it does change.** Any claim that the SQD implementation is limited by shots
+or by hardware is now wrong. The bottleneck was a gate choice, it is identified,
+and the corrected ansatz is within reach of the same 12 qubits.
