@@ -50,7 +50,20 @@ def signed_log(y: np.ndarray) -> np.ndarray:
 
 
 def _smiles_set(npz: np.lib.npyio.NpzFile, id2s: dict[str, str]) -> set[str]:
-    return {id2s[m] for m in npz["mol_ids"].astype(str) if m in id2s}
+    # Assert internal consistency before trusting the id list. Truncating the
+    # feature matrices without truncating mol_ids used to pass every downstream
+    # coverage check while silently misaligning every row -- the gate reported
+    # 30/30 admissible with half the features missing. Row counts are the only
+    # cheap way to catch that.
+    ids = npz["mol_ids"]
+    n = len(ids)
+    for key in ("morgan_fp", "rdkit_desc", "qc_features"):
+        if key in npz.files:
+            if npz[key].shape[0] != n:
+                raise ValueError(
+                    f"{key} has {npz[key].shape[0]} rows but mol_ids has {n}; "
+                    "the feature matrix is misaligned with its identifiers")
+    return {id2s[m] for m in ids.astype(str) if m in id2s}
 
 
 def check_endpoint_distinctness(tasks: list[str]) -> tuple[bool, list[dict[str, Any]]]:
@@ -252,4 +265,13 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception as exc:                     # noqa: BLE001
+        # A gate that crashes must not exit 0. An earlier run raised the
+        # misalignment ValueError and still reported exit=0, which a CI wrapper
+        # reads as success.
+        print(f"GATE: ERROR -- {type(exc).__name__}: {exc}")
+        raise SystemExit(2)

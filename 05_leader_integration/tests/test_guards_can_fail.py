@@ -130,14 +130,42 @@ def test_checker_fires_on_stale_seed_count():
     assert "seed" in out.lower()
 
 
+def test_preflight_gate_fires_on_misaligned_features():
+    # The gate reported 30/30 admissible with half the feature rows missing,
+    # because its coverage check read mol_ids only and never compared row counts.
+    GATE = REPO / "05_leader_integration" / "preflight_gate.py"
+    FEATS = REPO / "01_data_baselines" / "artifacts_full" / "classical_features.npz"
+
+    def truncate(s_bytes):
+        import numpy as _np
+        import io
+        d = dict(_np.load(io.BytesIO(s_bytes), allow_pickle=False))
+        n = len(d["mol_ids"])
+        d["morgan_fp"] = d["morgan_fp"][: n // 2]
+        buf = io.BytesIO()
+        _np.savez_compressed(buf, **d)
+        return buf.getvalue()
+
+    backup = FEATS.read_bytes()
+    try:
+        FEATS.write_bytes(truncate(backup))
+        r = subprocess.run([sys.executable, "-u", str(GATE)],
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=900)
+        assert r.returncode != 0, "gate passed with a misaligned feature matrix"
+        assert "misaligned" in ((r.stdout or "") + (r.stderr or "")).lower()
+    finally:
+        FEATS.write_bytes(backup)
+
+
 def test_verifier_fires_on_reversed_headline():
     # This guard was blind until it was given an explicit headline check.
-    def flip(s: str) -> str:
+    def flip(s):
         return s.replace("no quantum advantage demonstrated",
                          "quantum advantage demonstrated")
     with _Corrupt(README, flip):
         rc, out = _run(VER)
-    assert rc != 0, "reversed README headline went undetected:\n" + out
+    assert rc != 0, "reversed README headline went undetected"
 
 
 def test_verifier_passes_on_clean_tree():
