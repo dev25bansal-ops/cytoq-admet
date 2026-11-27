@@ -41,12 +41,19 @@ Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
 ## Slide 2 — The Proposed Path to Advantage (Criterion 1)
 
-### Where advantage has to come from
-CYP450 oxidation runs through **Compound I** (`[Fe(IV)=O]•+`), whose near-degenerate
-doublet/quartet states need `CAS(63,58)` for exact treatment (Blunt et al., 2022).
-Substrate reactivity is electronic — C–H bond strengths, Fukui indices, spin
-delocalisation — not topological. **That is the only place a quantum advantage could
-live, and it is not reachable by re-weighting 2D fingerprints.**
+### What we propose
+**We propose to predict metabolic liability from correlated electronic structure
+rather than from 2D topology.** CYP450 oxidation runs through **Compound I**
+(`[Fe(IV)=O]•+`), whose near-degenerate doublet/quartet states need `CAS(63,58)` for
+exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electronic —
+C–H bond strengths, Fukui indices, spin delocalisation — and the classical route
+cannot recover it by re-weighting a fingerprint.
+
+**This is a narrow, testable claim.** It predicts that a barrier-quality electronic
+descriptor will add signal exactly where a 2D model is blind — small, novel,
+metabolically labile series — and will add nothing where the fingerprint already
+saturates. We state it in that form because it can fail, and we specify in Slide 7
+how we would know.
 
 ### The gate every claim must pass
 Built and validated; it has already killed six of our own candidate results.
