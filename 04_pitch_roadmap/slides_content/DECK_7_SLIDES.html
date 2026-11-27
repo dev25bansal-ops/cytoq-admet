@@ -148,7 +148,19 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <tr><td>Does that disagreement reach the ADMET prediction?</td><td><strong>No — ρ = 0.03, p = 0.86, n = 40</strong></td></tr>
 </tbody></table>
 <h3>What this settles</h3>
-<p>The bottleneck is <strong>not</strong> the accuracy of the quantum chemistry. A property can be computed far more accurately and still be irrelevant to the endpoint: C–H bond strength does not determine LD50, solubility, or half-life at a precision a model can use.</p>
+<p>The bottleneck is <strong>not</strong> the quantum chemistry: a property can be far more accurate and still irrelevant — C–H bond strength does not determine LD50, solubility, or half-life at a usable precision.</p>
+<h3>The shot budget, stated honestly</h3>
+<p>Our validated SQD benchmark ran <strong>1,024 shots on a 225-determinant active space</strong> (<code>CAS(8e,6o)</code>). The earlier proposal in this deck was <code>CAS(14e,14o)</code>:</p>
+<table>
+<thead><tr>
+<th></th>
+<th>Valid determinants</th>
+<th>Shots</th>
+</tr></thead><tbody>
+<tr><td>shipped benchmark</td><td>225</td><td>1,024</td></tr>
+<tr><td>proposed space</td><td><strong>11,778,624</strong></td><td><strong>10⁶–10⁸ needed</strong></td></tr>
+</tbody></table>
+<p>At 1,024 shots the proposed space is sampled to <strong>0.0004 of its state vector.</strong> The benchmark validated the <em>pipeline</em>, not chemistry at that scale — and the gap is <strong>three to five orders of magnitude</strong>, not a matter of engineering.</p>
 <h3>What we would do with the prize money</h3>
 <p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits between UHF and B3LYP as it appears to, even the exact answer may not change the prediction.</p>
 <p><strong>The roadmap is a stop rule, not a promise.</strong> We spent the effort, and it closed.</p></section>

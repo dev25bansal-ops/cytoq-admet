@@ -207,10 +207,23 @@ of molecule* behave differently?
 
 ### What this settles
 
-The bottleneck is **not** the accuracy of the quantum chemistry. A property can be
-computed far more accurately and still be irrelevant to the endpoint: C–H bond
-strength does not determine LD50, solubility, or half-life at a precision a model
-can use.
+The bottleneck is **not** the quantum chemistry: a property can be far more
+accurate and still irrelevant — C–H bond strength does not determine LD50,
+solubility, or half-life at a usable precision.
+
+### The shot budget, stated honestly
+
+Our validated SQD benchmark ran **1,024 shots on a 225-determinant active space**
+(`CAS(8e,6o)`). The earlier proposal in this deck was `CAS(14e,14o)`:
+
+| | Valid determinants | Shots |
+| --- | ---: | ---: |
+| shipped benchmark | 225 | 1,024 |
+| proposed space | **11,778,624** | **10⁶–10⁸ needed** |
+
+At 1,024 shots the proposed space is sampled to **0.0004 of its state vector.** The
+benchmark validated the *pipeline*, not chemistry at that scale — and the gap is
+**three to five orders of magnitude**, not a matter of engineering.
 
 ### What we would do with the prize money
 
