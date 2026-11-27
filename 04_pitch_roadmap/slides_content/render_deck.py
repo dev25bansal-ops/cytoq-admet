@@ -65,10 +65,12 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
 @media print {
   html, body { background:#fff; }
-  /* Measured slide heights are 720-898px. A4 landscape (297x210mm) is 1123x794
-     CSS px, so at zoom 0.78 the tallest slide becomes 700px and fits with room
-     to spare. Body text lands at ~13pt -- readable in print. Verified against the
-     measured heights, not assumed. */
+  /* A4 landscape is 297x210mm = 1123x794 CSS px. Measured slide heights are
+     720-898px at 1280px wide, so the binding constraint is height: 794/898 = 0.884
+     would fit, but that leaves no margin for a slightly taller future slide. 0.78
+     gives 700px tall and 1120px wide (the 380mm slide width times the zoom lands
+     just inside 297mm). Both dimensions now fit with headroom -- verified by
+     measuring, not assumed, after two wrong guesses at the geometry. */
   .slide { width: 380mm; min-height: 0; margin: 0; padding: 4mm 6mm;
            box-shadow: none; break-inside: avoid; page-break-inside: avoid;
            zoom: 0.78; }

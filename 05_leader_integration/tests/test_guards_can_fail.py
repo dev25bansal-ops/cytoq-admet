@@ -173,6 +173,18 @@ def test_preflight_gate_fires_on_misaligned_features():
         FEATS.write_bytes(backup)
 
 
+def test_deck_geometry_fits_a4():
+    # Two commits fixed the print geometry by hand after measuring on screen,
+    # where the print stylesheet's zoom does not apply. This makes the check
+    # mechanical: the rendered deck must fit A4 landscape at its own zoom.
+    GEO = REPO / "05_leader_integration" / "check_deck_geometry.py"
+    if not GEO.is_file():
+        import pytest
+        pytest.skip("geometry checker not present")
+    rc, out = _run(GEO)
+    assert rc == 0, "deck does not fit one A4 page per slide"
+
+
 def test_verifier_fires_on_reversed_headline():
     # This guard was blind until it was given an explicit headline check. Its
     # corruption target has since moved twice -- the README no longer contains the
