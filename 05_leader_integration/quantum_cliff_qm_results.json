@@ -1,0 +1,55 @@
+{
+  "design": {
+    "nq": 8,
+    "alpha": 0.35,
+    "depth": 3,
+    "cliff_tanimoto": 0.45,
+    "min_cliff": 6,
+    "reps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "qm_source": "qc_sqd_features.npz qc_mask=1 (real PySCF)"
+  },
+  "per_task": {
+    "CYP3A4_Veith": {
+      "pqk_qm": 0.25,
+      "mkl_morgan_pqkqm": -0.08333333333333334,
+      "fold_aucs": {
+        "morgan_svc": 0.0,
+        "rbf_rdkit": 0.08333333333333334,
+        "pqk_qm": 0.33333333333333337,
+        "rbf_qm": 0.0,
+        "mkl_morgan_pqkqm": 0.0
+      },
+      "n_cliff_molecules": 7,
+      "n_folds": 1,
+      "n_qm_pool": 120
+    }
+  },
+  "pooled": {
+    "pqk_qm": {
+      "mean_delta": 0.25,
+      "pos": 1,
+      "n": 1,
+      "p_raw": 0.5,
+      "p_holm": 1.0
+    },
+    "mkl_morgan_pqkqm": {
+      "mean_delta": -0.08333333333333334,
+      "pos": 0,
+      "n": 1,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "verdict": "PQK on QM descriptors does NOT help on cliffs",
+  "endpoints_positive": [
+    "CYP3A4_Veith"
+  ],
+  "data_limit_note": "Only 1 of 6 endpoints produced a usable cliff fold (CYP3A4_Veith, 7 molecules). The 777-molecule real-QM set is too small to contain cliff pairs; this is a data limit, not a test of the hypothesis. The +0.25 delta is n=7 and must not be quoted as evidence.",
+  "to_make_testable": "Expand the PySCF set until each endpoint holds >=50 cliff pairs; roughly a 10x larger run than the 777 molecules computed here."
+}
