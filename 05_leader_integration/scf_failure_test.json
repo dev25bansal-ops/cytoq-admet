@@ -1,0 +1,31 @@
+{
+  "attempted": 36,
+  "converged": 26,
+  "failed": 10,
+  "endpoints": {
+    "Half_Life_Obach": {
+      "n_converged": 8,
+      "n_failed": 4,
+      "mean_err_converged": 0.7114169926482996,
+      "mean_err_failed": 0.655257316959377,
+      "mannwhitney_p_failed_worse": 0.5333333333333333,
+      "verdict": "no difference -- bias does not hide an effect"
+    },
+    "Solubility_AqSolDB": {
+      "n_converged": 7,
+      "n_failed": 5,
+      "mean_err_converged": 0.4213556001103669,
+      "mean_err_failed": 0.2921115557558924,
+      "mannwhitney_p_failed_worse": 0.6805555555555555,
+      "verdict": "no difference -- bias does not hide an effect"
+    },
+    "LD50_Zhu": {
+      "n_converged": 11,
+      "n_failed": 1,
+      "mean_err_converged": 0.09331365671756205,
+      "mean_err_failed": 0.646780251752725,
+      "mannwhitney_p_failed_worse": 0.08333333333333333,
+      "verdict": "no difference -- bias does not hide an effect"
+    }
+  }
+}

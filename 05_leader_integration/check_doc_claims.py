@@ -390,6 +390,29 @@ def main() -> int:
     if len(set(seen.values())) > 1:
         problems.append(f"attempt count disagrees across documents: {seen}")
 
+    # 3l. the hardness claims must have artifacts behind them. The Mann-Whitney
+    # result was quoted in the deck and in HARDNESS_SEARCH.md for two commits
+    # while existing only in a shell transcript -- the one claim in this project
+    # with no file to check it against.
+    HARD = {
+        "05_leader_integration/hardness_screen.json": None,
+        "05_leader_integration/hardness_confirm.json": None,
+        "05_leader_integration/hardness_ranked.json": None,
+        "05_leader_integration/barrier_endpoints.json": None,
+        "05_leader_integration/gap_vs_error.json": None,
+        "05_leader_integration/scf_failure_test.json": None,
+    }
+    deck_h = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    cites_hardness = False
+    if deck_h.is_file():
+        dt_h = deck_h.read_text(encoding="utf-8")
+        cites_hardness = ("ρ = 0.798" in dt_h or "49,115" in dt_h
+                          or "Mann" in dt_h or "24 kcal/mol" in dt_h)
+    if cites_hardness:
+        for rel in HARD:
+            if not (REPO / rel).is_file():
+                problems.append(f"deck cites hardness results but {rel} is missing")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
