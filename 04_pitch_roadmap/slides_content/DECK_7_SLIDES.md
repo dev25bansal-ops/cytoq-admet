@@ -37,16 +37,6 @@ evidence that the gate works, and therefore that the gate is worth shipping to
 Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
 
-### The Excelsior Labs Problem
-- **Clinical attrition starts at metabolism:** Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.
-- **Classical ML treats metabolism as independent 2D pattern matching:** Morgan fingerprints and 2D RDKit descriptors lack explicit electronic structure—radical stabilization energies, spin-state gaps, and frontier orbital localization—that govern C–H abstraction by CYP450 Compound I.
-- **Data scarcity in hit-ID:** Medicinal chemistry teams evaluate novel scaffolds with only tens to a few hundred assay points (`N = 664–1,102` across TDC benchmarks), causing purely data-driven GNNs and transformers to overfit scaffold splits.
-
-### Our Solution at a Glance
-- **6 Coupled TDC ADMET Tasks modeled jointly:** `CYP3A4_Substrate_CarbonMangels`, `CYP2C9_Substrate_CarbonMangels`, `CYP2D6_Substrate_CarbonMangels`, `Half_Life_Obach`, `Clearance_Hepatocyte_AZ`, and `Clearance_Microsome_AZ`.
-- **Hybrid 3-Channel Architecture:** Classical anchor (`Morgan FP + RDKit`) + quantum-chemical reactivity & BS-UHF SQD descriptors + Multi-Task Head with SHAP explainability.
-- **Honest Quantum Engineering:** Runs on **12-qubit NISQ via CUDA-Q on a local RTX 5060 and qBraid**, with a shot-budgeted bridge to 50–70 qubit SQD (2027) and fault-tolerant CYP450 Compound I `CAS(63,58)`.
-
 ---
 
 ## Slide 2 — The Proposed Path to Advantage (Criterion 1)
@@ -70,12 +60,9 @@ Built and validated; it has already killed six of our own candidate results.
 | 5 | Learnability gate before comparing | 15/15, p=3×10⁻⁵ → artifact |
 
 ### Three regimes, honestly separated
-
-| Regime | Can do | Cannot do |
-| --- | --- | --- |
-| **NISQ today** (12q, CUDA-Q) | active-space SQD motifs, electronic descriptors | Compound I barriers; brute-force screening |
-| **2027** (50–70q SQD) | heme–substrate fragments | shot-count scaling still binds |
-| **FTQC** | full `CAS(63,58)` Compound I | — |
+**NISQ today** (12q, CUDA-Q): active-space SQD motifs and electronic descriptors —
+not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
+scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
 **Measured basis:** 315 pre-registered cells, zero survivors. Descriptor-level
 quantum features are exhausted; Slide 7 states the experiment that would settle it.
@@ -130,19 +117,6 @@ The ladder shows Ablation 2 exceeding 1 on Half-Life by +0.106, but that is the
 **retracted** headline: on 20 seeds the no-quantum neural head alone reaches 0.2474
 against the quantum tier's 0.2572 (+0.070 of +0.079). Most of the lift is the head.
 
-### QRC: a controlled negative result
-On Half-Life the shipped 8-qubit reservoir shows a large apparent gain
-(**+0.100**, 95% CI [0.049, 0.149]) — the kind of number that would be reported
-as a win. **It does not survive the random-width control:** six random reservoirs
-of matched dimension score **+0.097** against the shipped config's +0.100 on the
-same task, i.e. the control recovers essentially all of it. The macro-average
-delta is +0.0162 for the shipped config versus +0.0176 for the random control,
-and the control actually helps *more* tasks.
-
-So the apparent gain is a dimensionality effect, not quantum dynamics. We do
-**not** claim QRC as a quantum contribution.
-Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
-
 ---
 
 ## Slide 5 — Low-Data Regime & Actionable SHAP Interpretability
@@ -184,6 +158,19 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
   2. **Selective SQD Tiering:** Expensive `BS-UHF` / `CAS` SQD calculations are reserved for **scaffold centroids, heme-iron benchmarks, and late hit-to-lead finalists**—never wasted on unvalidated 10-million-molecule virtual libraries.
   3. **Classical Surrogate Distillation:** Precomputed quantum features (`qc_sqd_features.npz`, `qrc_features.npz`) train a sub-millisecond PyTorch MTL inference head for Excelsior Labs' high-throughput triage.
 
+
+### QRC: a controlled negative result
+On Half-Life the shipped 8-qubit reservoir shows a large apparent gain
+(**+0.100**, 95% CI [0.049, 0.149]) — the kind of number that would be reported
+as a win. **It does not survive the random-width control:** six random reservoirs
+of matched dimension score **+0.097** against the shipped config's +0.100 on the
+same task, i.e. the control recovers essentially all of it. The macro-average
+delta is +0.0162 for the shipped config versus +0.0176 for the random control,
+and the control actually helps *more* tasks.
+
+So the apparent gain is a dimensionality effect, not quantum dynamics. We do
+**not** claim QRC as a quantum contribution.
+Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 ---
 
 ## Slide 7 — The Experiment That Would Settle It (Criterion 3)

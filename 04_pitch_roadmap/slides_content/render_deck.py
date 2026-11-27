@@ -40,7 +40,7 @@ CSS = """
 html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 .slide {
-  width: 100%; max-width: 1280px; min-height: 720px; margin: 24px auto; padding: 48px 64px;
+  width: 1280px; min-height: 720px; margin: 24px auto; padding: 44px 56px;
   background:#fff; box-shadow: 0 2px 12px rgba(0,0,0,.10);
   page-break-after: always; break-after: page; display:flex; flex-direction:column;
 }
@@ -50,9 +50,9 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .slide h3 { font-size: 19px; margin: 20px 0 8px 0; color:var(--ink); }
 .slide p, .slide li { font-size: 16.5px; line-height: 1.5; margin: 7px 0; }
 .slide ul { margin: 6px 0 6px 0; padding-left: 26px; }
-.slide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14.5px; }
-.slide th, .slide td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left;
-  vertical-align: top; }
+.slide table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+.slide th, .slide td { border: 1px solid var(--rule); padding: 5px 8px; text-align: left;
+  vertical-align: top; line-height: 1.35; }
 .slide th { background: #f4f7fa; font-weight: 600; }
 .slide code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em;
   background: #f1f4f8; padding: 1px 4px; border-radius: 3px; }
@@ -65,9 +65,12 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
 @media print {
   html, body { background:#fff; }
-  .slide { width:auto; min-height:0; margin:0; padding: 28px 40px;
-           box-shadow:none; }
-  @page { size: 1280px 720px; margin: 0; }
+  /* Do NOT pin a fixed page height: measured heights run 720-1470px because
+     table cells wrap, and a fixed 720px page split slides in two or clipped
+     them. Let each slide size to its content and page-break between slides. */
+  .slide { width: 277mm; min-height: 0; margin: 0; padding: 4mm 6mm;
+           box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+  @page { size: A4 landscape; margin: 10mm; }
 }
 """
 

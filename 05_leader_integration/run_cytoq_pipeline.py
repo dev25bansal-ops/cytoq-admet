@@ -187,6 +187,13 @@ def _run_step(
     t0 = time.perf_counter()
     env = os.environ.copy()
     env.setdefault("PYTHONUNBUFFERED", "1")
+    # OpenBLAS sizes its thread pool from the core count and then fails with
+    # "Memory allocation still failed after 10 retries" on machines where free
+    # RAM is tight -- this killed the PySCF step of the integration test at
+    # ~2.9 GB free. Pipeline steps are small; one BLAS thread each is both
+    # sufficient and far more robust. Callers can still override.
+    for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        env.setdefault(var, "1")
     if env_extra:
         env.update(env_extra)
 
