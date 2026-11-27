@@ -148,15 +148,30 @@ them, so failures 4 and 5 cannot recur silently.
 
 ```bash
 python 05_leader_integration/verify_headline_claim.py
-python 05_leader_integration/verify_headline_numbers.py   # recompute all 11 figures
+python 05_leader_integration/verify_headline_numbers.py   # recompute all 14 figures
+python 05_leader_integration/check_doc_claims.py
+python 05_leader_integration/check_deck_geometry.py
 pytest 05_leader_integration/tests/test_headline_claim.py -v
 ```
 
-### Full test suite
+### Full test suite (77 tests across all modules)
 
 ```bash
-pytest 05_leader_integration/tests/ -v
+# Env B has pytest; it can run every module's tests including Env A's
+02_quantum_chemistry_sqd/.venv/Scripts/python.exe -m pytest \
+  01_data_baselines/tdc_export/test_tdc_export.py \
+  01_data_baselines/classical_anchor/test_classical_anchor.py \
+  02_quantum_chemistry_sqd/active_space_sqd/test_active_space_sqd.py \
+  02_quantum_chemistry_sqd/reactivity_features/test_reactivity_features.py \
+  03_quantum_reservoir_mtl/multitask_head/test_multitask_head.py \
+  03_quantum_reservoir_mtl/reservoirs/test_reservoirs.py \
+  04_pitch_roadmap/qbraid_runner/test_qbraid_runner.py \
+  04_pitch_roadmap/slides_content/test_charts.py \
+  05_leader_integration/tests/ -q
 ```
+
+Expect `77 passed`. (Env A's venv has no pytest, so those two files are run with
+the Env B interpreter; they are written to be numpy-version-agnostic.)
 
 ### Validate artifacts against the data contract
 
