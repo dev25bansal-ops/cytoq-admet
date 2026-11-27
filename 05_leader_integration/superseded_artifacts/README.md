@@ -33,3 +33,27 @@ of the analysed path restores the rule for everything that remains.
 See the "Re-run the analysis from scratch" section of the top-level README. Every
 JSON left in `05_leader_integration/` is written by one of those commands, except
 the two input files and the deliberately-kept superseded record.
+
+## A check that could not work, recorded so it is not retried naively
+
+After archiving the four orphans above, I swept every `.json` in the repository for
+one with no script naming it. The sweep reported 9 more "orphans" in
+`01_data_baselines/artifacts`, `02_quantum_chemistry_sqd/artifacts`,
+`03_quantum_reservoir_mtl/artifacts`, `04_pitch_roadmap/qbraid*`, and
+`05_leader_integration`.
+
+**All nine were false positives.** Seven are written through a runtime `--out` /
+`--output` flag, so the filename never appears in source. The other two are
+referenced through a variable my regex missed. Nothing in the repository is
+unexplained.
+
+The lesson is about the check, not the repo: **name-matching cannot establish
+provenance.** A file whose path is computed at runtime is indistinguishable from
+one that is hand-edited. Establishing that an artifact came from code requires
+either (a) running the code and comparing outputs, which `hardness_ranked_fit.py`
+and the reproduce section now make possible for the hardness chain, or (b) a
+provenance record written at generation time, which this project does not have.
+
+So the sweep was abandoned rather than added as a guard. A check with a 100%
+false-positive rate on the cases it is meant to catch teaches readers to ignore
+it, which is worse than no check.
