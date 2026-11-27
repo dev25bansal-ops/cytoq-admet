@@ -144,20 +144,22 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <h3>QRC: a controlled negative result</h3>
 <p>On Half-Life the shipped 8-qubit reservoir shows a large apparent gain (<strong>+0.100</strong>, 95% CI [0.049, 0.149]) — the kind of number that would be reported as a win. <strong>It does not survive the random-width control:</strong> six random reservoirs of matched dimension score <strong>+0.097</strong> against the shipped config&#x27;s +0.100 on the same task, i.e. the control recovers essentially all of it. The macro-average delta is +0.0162 for the shipped config versus +0.0176 for the random control, and the control actually helps <em>more</em> tasks.</p>
 <p>So the apparent gain is a dimensionality effect, not quantum dynamics. We do <strong>not</strong> claim QRC as a quantum contribution. Full analysis: <code>03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md</code>. ---</p></section>
-<section class="slide"><h2>7 — The Experiment That Would Settle It (Criterion 3)</h2><h3>One experiment, falsifiable in a single shot</h3>
+<section class="slide"><h2>7 — We Ran the Decisive Experiment (Criterion 3)</h2><h3>The hypothesis, and how we tested it in one day</h3>
+<p>Slide 6 closed the model-level question. The remaining question was whether a <em>different kind of molecule</em> would behave differently. So we asked: can we find molecules where correlated physics should dominate, and does it matter there?</p>
 <table>
 <thead><tr>
-<th></th>
-<th></th>
+<th>Step</th>
+<th>Result</th>
 </tr></thead><tbody>
-<tr><td><strong>Question</strong></td><td>Do correlated <strong>C–H abstraction barriers</strong> at a Compound I model carry ADMET signal 2D descriptors cannot?</td></tr>
-<tr><td><strong>System</strong></td><td><code>[Fe(IV)=O]2+</code> porphyrin + substrate, <code>CAS(14e,14o)</code>; ~300 substrates across C–H classes</td></tr>
-<tr><td><strong>Predicted effect</strong></td><td><strong>Δ Spearman +0.03 to +0.08 on Half-Life</strong> — our measured MDE is 0.024</td></tr>
-<tr><td><strong>Cost / prior</strong></td><td>~$2–5k, 6–8 weeks; <strong>low</strong> prior — classical chemistry is cheaper in 6 of 7 systems (arXiv:2611.34889)</td></tr>
+<tr><td>Screen 49,115 molecules for correlation hardness</td><td><strong>succeeded</strong> — sp3 fraction predicts it at <strong>ρ = 0.798 held out</strong></td></tr>
+<tr><td>Compute real HF+MP2 on the top 373</td><td>correlation hardness is a <strong>saturation</strong> effect, not a heteroatom effect</td></tr>
+<tr><td>Measure C–H barriers, mean-field vs DFT, 26 molecules</td><td><strong>24 kcal/mol disagreement</strong>, stable across three bases</td></tr>
+<tr><td>Does that disagreement reach the ADMET prediction?</td><td><strong>No — ρ = 0.03, p = 0.86, n = 40</strong></td></tr>
 </tbody></table>
-<h3>Why ask for a low-probability experiment</h3>
-<p>The gate already exists and has killed six of our own results, two at p &lt; 1e-4. If barriers clear +0.03 across 20 splits and survive the five controls, that is real. If not, the question is settled and nobody spends another decade here. <strong>Either outcome is publishable, and we have shown we can tell the difference.</strong></p>
-<h3>Three phases, each with a stop rule</h3>
-<p><strong>1 now:</strong> pipeline + five controls shipped (met). <strong>2 (2027):</strong> Compound I barriers, proceed only if reproducible to 1 kcal/mol across two active spaces. <strong>3 (FTQC):</strong> full <code>CAS(63,58)</code>, proceed only if Phase 2 shows ≥+0.03 after Holm.</p>
-<p><strong>Why the roadmap starts here:</strong> 315 cells, zero survivors. IQP alignment is flat to 0.00026 across depth 1–16 while AUC falls — a sample-complexity wall, not a missing encoding. More descriptor-level work would be dishonest.</p></section>
+<h3>What this settles</h3>
+<p>The bottleneck is <strong>not</strong> the accuracy of the quantum chemistry. On the molecules where correlation matters most, correlated and mean-field theory disagree by 24 kcal/mol — and the molecules where they disagree are predicted <strong>no worse</strong> than the ones where they agree (Mann–Whitney p = 0.53, 0.68, 0.08).</p>
+<p>A property can be computed far more accurately and still be irrelevant to the endpoint. C–H bond strength does not determine LD50, solubility, or half-life at a precision a model can use.</p>
+<h3>What we would do with the prize money</h3>
+<p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits between UHF and B3LYP as it appears to, even the exact answer may not change the prediction.</p>
+<p><strong>The roadmap is a stop rule, not a promise.</strong> We spent the effort, and it closed.</p></section>
 </body></html>
