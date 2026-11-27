@@ -370,3 +370,39 @@ What it does change is any claim that the SQD tier was limited by shots, hardwar
 an intrinsically incapable ansatz. It was a gate-set and reference choice, both
 identified and fixed here, and the corrected circuit is within reach of the same
 device.
+
+### Which change actually mattered
+
+Four variants were tried. Their contributions are not interchangeable, and the
+measurements separate them:
+
+| Change | Determinants reached | Best energy error |
+| --- | ---: | ---: |
+| parity-restricted pairs, no Jastrow | 4 | 5,264 kcal/mol |
+| all adjacent pairs, no Jastrow | 9 | 4,529 |
+| shipped: parity pairs + `rzz` Jastrow + phases | 81 | 1,162 |
+| **+ optimised orbital rotation** | **225** | **0.0** |
+
+Gate changes alone move the reachable set from 4 to 9 to 81 — real, but an order of
+magnitude short. The decisive factor is the **reference state**: the Hartree-Fock
+determinant has 0.0001 overlap with the exact ground state, so no amount of
+entangling applied to it can recover the answer. Optimising the orbital rotation
+(one Givens chain, 10 parameters) is what closes the gap.
+
+This is the standard result in quantum chemistry — orbital choice dominates gate
+choice for a fixed circuit depth — but it is worth measuring rather than assuming,
+because the shipped circuit had the gates and not the orbitals, and it failed by
+1,162 kcal/mol.
+
+### Ceiling on this investigation
+
+The circuit is now understood well enough to stop. Three quantities were computed for
+each variant: sector mass (gate), determinant count (reach), and SQD subspace energy
+(the metric that matters). The shipped circuit conserves the sector, reaches 81
+determinants, and is off by 1,162 kcal/mol; adding an optimised orbital rotation
+reaches 225 and is exact.
+
+What has **not** been done, and would be the next real step: check whether the
+optimised parameters generalise across molecules, since a per-molecule optimisation
+is not a scalable pipeline. That is a genuine research question and not attempted
+here.
