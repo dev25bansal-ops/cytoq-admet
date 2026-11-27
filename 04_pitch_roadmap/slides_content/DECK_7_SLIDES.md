@@ -97,23 +97,11 @@ quantum features are exhausted; Slide 7 states the experiment that would settle 
    endpoints with shared latent representations, evaluated via mean ± std across
    scaffold splits, paired bootstrap CIs, and SHAP attributions.
 
-### Two study scales — stated, because the numbers differ
+### Two study scales
+`artifacts/` = **2,477 molecules** (ablation ladder, SHAP, QRC);
+`artifacts_full/` = **70,319** (preflight gate, all 315 pursuit cells, each fit on
+≤800 molecules). The small set is a strict subset.
 
-| Set | Molecules | Used by |
-| --- | ---: | --- |
-| study set (`artifacts/`) | **2,477** | ablation ladder, SHAP, QRC sweep, baseline curves |
-| full TDC set (`artifacts_full/`) | **70,319** | preflight gate, all 315 pursuit cells |
-
-The 2,477 is a strict subset of the 70,319 (every id present). Two details we state
-rather than let a reader assume:
-
-- The pursuit batteries **cap each endpoint at 800 molecules** (scaffold-sampled)
-  to keep the 315-cell sweep tractable, and H1 additionally trains at n = 40…640.
-  So "315 cells" means 315 endpoint × configuration cells, each fit on ≤800
-  molecules drawn from the full matrix — not 70,319 molecules per fit.
-- The ablation ladder and SHAP figures rest on the 2,477-molecule study set.
-
-Every number on slides 4–7 names its source artifact, so the scale is checkable.
 
 ---
 

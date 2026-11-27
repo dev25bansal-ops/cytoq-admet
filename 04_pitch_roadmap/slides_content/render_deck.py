@@ -65,12 +65,14 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
 @media print {
   html, body { background:#fff; }
-  /* Do NOT pin a fixed page height: measured heights run 720-1470px because
-     table cells wrap, and a fixed 720px page split slides in two or clipped
-     them. Let each slide size to its content and page-break between slides. */
-  .slide { width: 277mm; min-height: 0; margin: 0; padding: 4mm 6mm;
-           box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-  @page { size: A4 landscape; margin: 10mm; }
+  /* Measured slide heights are 720-898px. A4 landscape (297x210mm) is 1123x794
+     CSS px, so at zoom 0.78 the tallest slide becomes 700px and fits with room
+     to spare. Body text lands at ~13pt -- readable in print. Verified against the
+     measured heights, not assumed. */
+  .slide { width: 380mm; min-height: 0; margin: 0; padding: 4mm 6mm;
+           box-shadow: none; break-inside: avoid; page-break-inside: avoid;
+           zoom: 0.78; }
+  @page { size: A4 landscape; margin: 0; }
 }
 """
 

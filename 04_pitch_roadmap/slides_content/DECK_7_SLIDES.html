@@ -30,12 +30,14 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
 @media print {
   html, body { background:#fff; }
-  /* Do NOT pin a fixed page height: measured heights run 720-1470px because
-     table cells wrap, and a fixed 720px page split slides in two or clipped
-     them. Let each slide size to its content and page-break between slides. */
-  .slide { width: 277mm; min-height: 0; margin: 0; padding: 4mm 6mm;
-           box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-  @page { size: A4 landscape; margin: 10mm; }
+  /* Measured slide heights are 720-898px. A4 landscape (297x210mm) is 1123x794
+     CSS px, so at zoom 0.78 the tallest slide becomes 700px and fits with room
+     to spare. Body text lands at ~13pt -- readable in print. Verified against the
+     measured heights, not assumed. */
+  .slide { width: 380mm; min-height: 0; margin: 0; padding: 4mm 6mm;
+           box-shadow: none; break-inside: avoid; page-break-inside: avoid;
+           zoom: 0.78; }
+  @page { size: A4 landscape; margin: 0; }
 }
 </style></head><body>
 <section class="slide title-slide"><h1>CytoQ-ADMET: A Falsification-First Protocol for Quantum Advantage in ADMET Prediction</h1><p><strong>Event:</strong> 2026 Quantum Applications Hackathon (qBraid / NQAC / Polsky Center — Challenge 1: Excelsior Labs)</p><p><strong>Proposal:</strong> Correlated electronic structure (not 2D descriptor re-weighting) as the path to advantage, with a five-control acceptance gate and a measured roadmap</p><p><strong>Platform:</strong> qBraid Runtime + PySCF / Qiskit-Addon-SQD + CUDA-Q GPU + PyTorch Multi-Task Head</p></section>
@@ -88,21 +90,8 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <p>3. <strong>Channel 3 — Analog Quantum Reservoir Computing (<code>03_quantum_reservoir_mtl/</code>):</strong></p>
 <ul><li><strong>Neutral-Atom Rydberg QRC</strong> (<code>bloqade-analog</code>, QuEra + Merck <code>arXiv:2412.06758</code>) encoding molecular graph geometry into Rydberg blockade dynamics—<strong>zero barren plateaus, zero variational training loops</strong>.</li><li><strong>Floquet &amp; Molecular-Interaction Hamiltonian QRC</strong> (Benson et al., <code>arXiv:2603.03109</code>) capturing multi-body spin correlations from projective bitstring readouts.</li></ul>
 <p>4. <strong>Coupled Multi-Task Head &amp; Statistical Rigor:</strong> Jointly predicts all 6 CYP + PK endpoints with shared latent representations, evaluated via mean ± std across scaffold splits, paired bootstrap CIs, and SHAP attributions.</p>
-<h3>Two study scales — stated, because the numbers differ</h3>
-<table>
-<thead><tr>
-<th>Set</th>
-<th>Molecules</th>
-<th>Used by</th>
-</tr></thead><tbody>
-<tr><td>study set (<code>artifacts/</code>)</td><td><strong>2,477</strong></td><td>ablation ladder, SHAP, QRC sweep, baseline curves</td></tr>
-<tr><td>full TDC set (<code>artifacts_full/</code>)</td><td><strong>70,319</strong></td><td>preflight gate, all 315 pursuit cells</td></tr>
-</tbody></table>
-<p>The 2,477 is a strict subset of the 70,319 (every id present). Two details we state rather than let a reader assume:</p>
-<ul><li>The pursuit batteries <strong>cap each endpoint at 800 molecules</strong> (scaffold-sampled)</li></ul>
-<p>to keep the 315-cell sweep tractable, and H1 additionally trains at n = 40…640. So &quot;315 cells&quot; means 315 endpoint × configuration cells, each fit on ≤800 molecules drawn from the full matrix — not 70,319 molecules per fit.</p>
-<ul><li>The ablation ladder and SHAP figures rest on the 2,477-molecule study set.</li></ul>
-<p>Every number on slides 4–7 names its source artifact, so the scale is checkable.</p></section>
+<h3>Two study scales</h3>
+<p><code>artifacts/</code> = <strong>2,477 molecules</strong> (ablation ladder, SHAP, QRC); <code>artifacts_full/</code> = <strong>70,319</strong> (preflight gate, all 315 pursuit cells, each fit on ≤800 molecules). The small set is a strict subset.</p></section>
 <section class="slide"><h2>4 — Real-World Impact for Excelsior Labs: Coupled 6-Task TDC Benchmarks (Criterion 2)</h2><h3>Why Multi-Task Coupling Matters in Hit-ID &amp; Lead Selection</h3>
 <ul><li>CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (<code>CL_int</code>) and half-life (<code>t_1/2</code>).</li><li>Jointly training the 3 CYP substrate tasks with <code>Half_Life_Obach</code>, <code>Clearance_Hepatocyte_AZ</code>, and <code>Clearance_Microsome_AZ</code> turns isolated alerts into a unified <strong>metabolic stability decision surface</strong> for Excelsior Labs chemists.</li></ul>
 <h3>Final Comparison: 20 Independent Scaffold Splits</h3>
