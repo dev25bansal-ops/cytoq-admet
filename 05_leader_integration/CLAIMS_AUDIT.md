@@ -99,7 +99,9 @@ The strongest defensible statement is therefore: **Half-Life is the only task wh
 
 ### 1c. Other tiers
 
-`classical_qw_mtl` (classical features through the neural MTL head, **no quantum features**) gets Half-Life Δ = +0.0886 (raw p 0.000) and is the only other tier with a surviving shipped-Holm task (CYP2D6, p_holm 0.020). This is important: **most of the Half-Life lift is attributable to the neural multi-task head, not to the quantum features.** The marginal QC/SQD contribution over `classical_qw_mtl` on Half-Life is +0.017 ± 0.042 — inside one seed sd.
+`classical_qw_mtl` (classical features through the neural MTL head, **no quantum features**) gets Half-Life Δ = +0.0886 (raw p 0.000).
+
+> **Updated 2026-11-27 (20 seeds).** The earlier note here said this tier was "the only other tier with a surviving shipped-Holm task (CYP2D6, p_holm 0.020)". On the 20-seed artifacts CYP2D6's p_holm is **0.472** — it does not survive. The only tasks still clearing shipped Holm for the no-quantum tier are Half-Life and Clearance_Microsome, both at p_holm 0.000. Since this tier contains **no quantum features**, those are classical-head effects, which is the point the paragraph already makes. This is important: **most of the Half-Life lift is attributable to the neural multi-task head, not to the quantum features.** The marginal QC/SQD contribution over `classical_qw_mtl` on Half-Life is +0.017 ± 0.042 — inside one seed sd.
 
 ---
 
