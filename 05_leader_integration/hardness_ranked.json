@@ -28,7 +28,8 @@
   "heldout_rho": 0.7981103472776884,
   "heldout_p": 1.438641972868778e-42,
   "fit_n": 186,
-  "test_n": 187
+  "test_n": 187,
+  "split_seed": 0
  },
  "rows": [
   {
