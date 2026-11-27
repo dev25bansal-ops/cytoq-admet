@@ -276,3 +276,40 @@ Both are withdrawn.
 diagonal — for example a Jordan-Wigner `XX+YY` between orbitals *within* one spin
 sector only, which does move amplitude between determinants while preserving N_α.
 That is the natural candidate and it is now the next experiment, not a conclusion.
+
+### The ansatz question, answered: neither gate set can do it
+
+Three claims were made in this document about fixing the sampling circuit, and two
+were wrong. The resolved picture, with every number verified:
+
+| Ansatz | Sector conserved | Max overlap with exact GS | Best energy error |
+| --- | :---: | ---: | ---: |
+| shipped `rzz` | yes | **34.5%** (81 dets, fixed) | 1,162 kcal/mol (parameter-independent) |
+| `XX+YY` within block | yes (1.000000) | **3.8%** (best of 400 draws) | **863 kcal/mol** (best of 6 optimisations) |
+| `XX+YY` cross-spin | **no** (0.465) | invalid — leaves the sector | withdrawn |
+
+Both valid gate sets fail, for different reasons. `rzz` is diagonal: it reaches only
+81 determinants, but those 81 happen to carry 34.5% of the ground state.
+Within-block `XX+YY` reaches 180–225 determinants, but its manifold sits almost
+entirely away from the ground state — best overlap over 400 random draws is 3.8%,
+and Powell optimisation from six starts converges to 4.158 Ha against an exact
+2.783 Ha.
+
+**The conclusion that survives all of this** is the one from the first measurement:
+the shipped circuit samples 34.5% of the ground state and no parameter choice
+changes that. Attempts to improve the gate set made it worse, not better.
+
+What would be needed is a circuit whose *manifold* contains the ground state, which
+for this Hubbard model means proper orbital optimisation or a much deeper ansatz.
+That is a real research task and is not attempted here.
+
+### Method note on how these errors happened
+
+The cross-spin claim and the "486 determinants" figure were produced without running
+the sector check that had already been built one section earlier. The within-block
+run applied it first — `SECTOR CHECK (must be 1.0): 1.000000` — and every number in
+the table above came from a run where that check passed.
+
+The overlap metric in one intermediate script was also vacuous: it summed the top-225
+amplitudes over a 225-state sector, which is 1.0 by definition. Energy was the real
+signal and was read correctly; the overlap column was discarded.
