@@ -112,6 +112,18 @@ def main() -> int:
             problems.append(f"{doc.name}: cites the superseded +0.017 / 17-of-20 "
                             "Half-Life result without labelling it superseded")
 
+    # 3b. the Q&A notes are where a judge cross-examines: they must not cite the
+    # withdrawn ladder as evidence either.
+    script = REPO / "04_pitch_roadmap" / "slides_content" / "SPEAKER_SCRIPT.md"
+    if script.is_file():
+        st = script.read_text(encoding="utf-8")
+        qa = st.split("## Q&A Backup Notes")[-1]
+        if "ablation ladder isolates" in qa.lower():
+            problems.append("SPEAKER_SCRIPT.md Q&A: cites the withdrawn ablation ladder "
+                            "as isolating a contribution")
+        if ("+0.106" in qa or "0.1057" in qa) and "withdrawn" not in qa.lower():
+            problems.append("SPEAKER_SCRIPT.md Q&A: cites +0.106 without labelling it withdrawn")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
