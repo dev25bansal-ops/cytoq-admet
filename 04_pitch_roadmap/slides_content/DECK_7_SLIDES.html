@@ -30,10 +30,12 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 .title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
 @media print {
   html, body { background:#fff; }
-  /* Measured slide heights are 720-898px. A4 landscape (297x210mm) is 1123x794
-     CSS px, so at zoom 0.78 the tallest slide becomes 700px and fits with room
-     to spare. Body text lands at ~13pt -- readable in print. Verified against the
-     measured heights, not assumed. */
+  /* A4 landscape is 297x210mm = 1123x794 CSS px. Measured slide heights are
+     720-898px at 1280px wide, so the binding constraint is height: 794/898 = 0.884
+     would fit, but that leaves no margin for a slightly taller future slide. 0.78
+     gives 700px tall and 1120px wide (the 380mm slide width times the zoom lands
+     just inside 297mm). Both dimensions now fit with headroom -- verified by
+     measuring, not assumed, after two wrong guesses at the geometry. */
   .slide { width: 380mm; min-height: 0; margin: 0; padding: 4mm 6mm;
            box-shadow: none; break-inside: avoid; page-break-inside: avoid;
            zoom: 0.78; }
@@ -133,8 +135,8 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <h3>QRC: a controlled negative result</h3>
 <p>On Half-Life the shipped 8-qubit reservoir shows a large apparent gain (<strong>+0.100</strong>, 95% CI [0.049, 0.149]) — the kind of number that would be reported as a win. <strong>It does not survive the random-width control:</strong> six random reservoirs of matched dimension score <strong>+0.097</strong> against the shipped config&#x27;s +0.100 on the same task, i.e. the control recovers essentially all of it. The macro-average delta is +0.0162 for the shipped config versus +0.0176 for the random control, and the control actually helps <em>more</em> tasks.</p>
 <p>So the apparent gain is a dimensionality effect, not quantum dynamics. We do <strong>not</strong> claim QRC as a quantum contribution. Full analysis: <code>03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md</code>. ---</p></section>
-<section class="slide"><h2>7 — We Ran the Decisive Experiment (Criterion 3)</h2><h3>The hypothesis, and how we tested it in one day</h3>
-<p>Slide 6 closed the model-level question. The remaining question was whether a <em>different kind of molecule</em> would behave differently. So we asked: can we find molecules where correlated physics should dominate, and does it matter there?</p>
+<section class="slide"><h2>7 — We Ran the Decisive Experiment (Criterion 3)</h2><h3>The hypothesis, and how we tested it</h3>
+<p>Slide 6 closed the model-level question. The remaining one: does a <em>different kind of molecule</em> behave differently?</p>
 <table>
 <thead><tr>
 <th>Step</th>
@@ -146,8 +148,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <tr><td>Does that disagreement reach the ADMET prediction?</td><td><strong>No — ρ = 0.03, p = 0.86, n = 40</strong></td></tr>
 </tbody></table>
 <h3>What this settles</h3>
-<p>The bottleneck is <strong>not</strong> the accuracy of the quantum chemistry. On the molecules where correlation matters most, correlated and mean-field theory disagree by 24 kcal/mol — and the molecules where they disagree are predicted <strong>no worse</strong> than the ones where they agree (Mann–Whitney p = 0.53, 0.68, 0.08).</p>
-<p>A property can be computed far more accurately and still be irrelevant to the endpoint. C–H bond strength does not determine LD50, solubility, or half-life at a precision a model can use.</p>
+<p>The bottleneck is <strong>not</strong> the accuracy of the quantum chemistry. A property can be computed far more accurately and still be irrelevant to the endpoint: C–H bond strength does not determine LD50, solubility, or half-life at a precision a model can use.</p>
 <h3>What we would do with the prize money</h3>
 <p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits between UHF and B3LYP as it appears to, even the exact answer may not change the prediction.</p>
 <p><strong>The roadmap is a stop rule, not a promise.</strong> We spent the effort, and it closed.</p></section>

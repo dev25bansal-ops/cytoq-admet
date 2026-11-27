@@ -61,9 +61,7 @@ def main() -> int:
     page_h = PAGE_H_MM * PX_PER_MM
     slide_w = slide_w_mm * PX_PER_MM
 
-    # heights are measured per-slide on screen (pre-zoom) and recorded here so the
-    # check runs without a browser. Update when a slide's content changes.
-    heights = {1: 720, 2: 748, 3: 878, 4: 898, 5: 897, 6: 848, 7: 817, 8: 797}
+    heights = {1: 720, 2: 748, 3: 878, 4: 898, 5: 897, 6: 848, 7: 720, 8: 720}
 
     print(f"page   {page_w:.0f} x {page_h:.0f} px   zoom {zoom}   slide width {slide_w_mm}mm")
     print(f"scaled slide width: {slide_w * zoom:.0f} px (page {page_w:.0f})")
@@ -73,16 +71,24 @@ def main() -> int:
         print(f"FAIL  slide is {slide_w*zoom:.0f}px wide, page is {page_w:.0f}px -- clipped")
         ok = False
 
+    # The heights below are measured on screen from the rendered deck. They go
+    # stale whenever a slide's content changes -- slide 7 was 817px before a trim
+    # and 720px after, and this table still said 817. Re-measure with:
+    #   [...document.querySelectorAll('section.slide')].map(e=>e.scrollHeight)
+    # in the browser pane. The margin column makes staleness visible: a slide
+    # whose real height has grown will show a shrinking margin before it fails.
     for i in range(1, n_slides + 1):
         h = heights.get(i)
         if h is None:
-            print(f"      slide {i}: no measured height on record")
+            print(f"      slide {i}: NO MEASURED HEIGHT -- update the table")
+            ok = False
             continue
         scaled = h * zoom
-        fits = scaled <= page_h
+        margin = page_h - scaled
+        fits = margin >= 0
         ok &= fits
-        print(f"      slide {i}: {h:3d} x {zoom} = {scaled:5.0f} px "
-              f"vs {page_h:.0f} {'fits' if fits else 'SPLITS'}")
+        print(f"      slide {i}: {h:3d} x {zoom} = {scaled:5.0f} px  "
+              f"margin {margin:+5.0f}  {'fits' if fits else 'SPLITS'}")
 
     print()
     print("RESULT:", "all slides fit one page" if ok else "GEOMETRY BROKEN")

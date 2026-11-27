@@ -193,11 +193,10 @@ Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 
 ## Slide 7 — We Ran the Decisive Experiment (Criterion 3)
 
-### The hypothesis, and how we tested it in one day
+### The hypothesis, and how we tested it
 
-Slide 6 closed the model-level question. The remaining question was whether a
-*different kind of molecule* would behave differently. So we asked: can we find
-molecules where correlated physics should dominate, and does it matter there?
+Slide 6 closed the model-level question. The remaining one: does a *different kind
+of molecule* behave differently?
 
 | Step | Result |
 | --- | --- |
@@ -208,14 +207,10 @@ molecules where correlated physics should dominate, and does it matter there?
 
 ### What this settles
 
-The bottleneck is **not** the accuracy of the quantum chemistry. On the molecules
-where correlation matters most, correlated and mean-field theory disagree by
-24 kcal/mol — and the molecules where they disagree are predicted **no worse** than
-the ones where they agree (Mann–Whitney p = 0.53, 0.68, 0.08).
-
-A property can be computed far more accurately and still be irrelevant to the
-endpoint. C–H bond strength does not determine LD50, solubility, or half-life at a
-precision a model can use.
+The bottleneck is **not** the accuracy of the quantum chemistry. A property can be
+computed far more accurately and still be irrelevant to the endpoint: C–H bond
+strength does not determine LD50, solubility, or half-life at a precision a model
+can use.
 
 ### What we would do with the prize money
 
