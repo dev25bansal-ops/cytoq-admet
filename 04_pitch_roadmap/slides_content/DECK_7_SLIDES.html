@@ -62,19 +62,20 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <section class="slide"><h2>2 — The Proposed Path to Advantage (Criterion 1)</h2><h3>What we propose</h3>
 <p><strong>We propose to predict metabolic liability from correlated electronic structure rather than from 2D topology.</strong> CYP450 oxidation runs through <strong>Compound I</strong> (<code>[Fe(IV)=O]•+</code>), whose near-degenerate doublet/quartet states need <code>CAS(63,58)</code> for exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electronic — C–H bond strengths, Fukui indices, spin delocalisation — and the classical route cannot recover it by re-weighting a fingerprint.</p>
 <p><strong>This is a narrow, testable claim.</strong> It predicts that a barrier-quality electronic descriptor will add signal exactly where a 2D model is blind — small, novel, metabolically labile series — and will add nothing where the fingerprint already saturates. We state it in that form because it can fail, and we specify in Slide 7 how we would know.</p>
-<h3>The gate every claim must pass</h3>
-<p>Built and validated; it has already killed six of our own candidate results.</p>
+<h3>The five controls every claim must pass</h3>
+<p>All five are implemented and in use. They are not one script: <code>preflight_gate.py</code> runs endpoint distinctness, coverage and transform; repeated scaffold k-fold lives in <code>repeated_scaffold_cv.py</code>; the random-width and learnability checks sit in the reservoir and pursuit code. The set has killed six of our own candidate results.</p>
 <table>
 <thead><tr>
 <th>#</th>
 <th>Control</th>
+<th>Where</th>
 <th>Caught in our work</th>
 </tr></thead><tbody>
-<tr><td>1</td><td>One shared target transform</td><td>+0.136 → +0.017</td></tr>
-<tr><td>2</td><td>Repeated scaffold k-fold</td><td>+0.029 → +0.017</td></tr>
-<tr><td>3</td><td>Per-endpoint coverage, no zero-fill</td><td>+0.0074 → −0.0027</td></tr>
-<tr><td>4</td><td>Matched-width random control</td><td>QRC +0.117 → withdrawn</td></tr>
-<tr><td>5</td><td>Learnability gate before comparing</td><td>15/15, p=3×10⁻⁵ → artifact</td></tr>
+<tr><td>1</td><td>One shared target transform</td><td><code>preflight_gate.py</code></td><td>+0.136 → +0.017</td></tr>
+<tr><td>2</td><td>Repeated scaffold k-fold</td><td><code>repeated_scaffold_cv.py</code></td><td>+0.029 → +0.017</td></tr>
+<tr><td>3</td><td>Per-endpoint coverage, no zero-fill</td><td><code>preflight_gate.py</code></td><td>+0.0074 → −0.0027</td></tr>
+<tr><td>4</td><td>Matched-width random control</td><td><code>qrc_experiments/</code></td><td>QRC +0.117 → withdrawn</td></tr>
+<tr><td>5</td><td>Learnability gate before comparing</td><td><code>quantum_pursuit2.py</code></td><td>15/15, p=3×10⁻⁵ → artifact</td></tr>
 </tbody></table>
 <h3>Three regimes, honestly separated</h3>
 <p><strong>NISQ today</strong> (12q, CUDA-Q): active-space SQD motifs and electronic descriptors — not Compound I barriers. <strong>2027</strong> (50–70q): heme–substrate fragments; shot-count scaling still binds. <strong>FTQC:</strong> full <code>CAS(63,58)</code> Compound I.</p>

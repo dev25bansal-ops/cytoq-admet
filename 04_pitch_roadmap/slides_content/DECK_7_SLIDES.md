@@ -55,16 +55,19 @@ metabolically labile series — and will add nothing where the fingerprint alrea
 saturates. We state it in that form because it can fail, and we specify in Slide 7
 how we would know.
 
-### The gate every claim must pass
-Built and validated; it has already killed six of our own candidate results.
+### The five controls every claim must pass
+All five are implemented and in use. They are not one script: `preflight_gate.py`
+runs endpoint distinctness, coverage and transform; repeated scaffold k-fold lives
+in `repeated_scaffold_cv.py`; the random-width and learnability checks sit in the
+reservoir and pursuit code. The set has killed six of our own candidate results.
 
-| # | Control | Caught in our work |
-| --- | --- | --- |
-| 1 | One shared target transform | +0.136 → +0.017 |
-| 2 | Repeated scaffold k-fold | +0.029 → +0.017 |
-| 3 | Per-endpoint coverage, no zero-fill | +0.0074 → −0.0027 |
-| 4 | Matched-width random control | QRC +0.117 → withdrawn |
-| 5 | Learnability gate before comparing | 15/15, p=3×10⁻⁵ → artifact |
+| # | Control | Where | Caught in our work |
+| --- | --- | --- | --- |
+| 1 | One shared target transform | `preflight_gate.py` | +0.136 → +0.017 |
+| 2 | Repeated scaffold k-fold | `repeated_scaffold_cv.py` | +0.029 → +0.017 |
+| 3 | Per-endpoint coverage, no zero-fill | `preflight_gate.py` | +0.0074 → −0.0027 |
+| 4 | Matched-width random control | `qrc_experiments/` | QRC +0.117 → withdrawn |
+| 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15, p=3×10⁻⁵ → artifact |
 
 ### Three regimes, honestly separated
 **NISQ today** (12q, CUDA-Q): active-space SQD motifs and electronic descriptors —

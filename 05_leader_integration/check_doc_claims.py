@@ -343,6 +343,24 @@ def main() -> int:
                 problems.append(f"{f.name}: contains {b.count(byte)} {name} byte(s); "
                                 "a heredoc likely mangled an escape sequence")
 
+    # 3j. every control the deck names must exist as code.
+    # LIMIT, stated because I got it wrong once: this catches a file that is
+    # NAMED and missing. It cannot catch a control whose supporting file was
+    # renamed away from the deck, because then the name is no longer present
+    # to check. A stronger version would pin the five control names to a
+    # constant and require each to appear in the deck -- noted, not built.
+    if deck_p.is_file():
+        dk2 = deck_p.read_text(encoding="utf-8")
+        for fname in ("preflight_gate.py", "repeated_scaffold_cv.py",
+                      "quantum_pursuit2.py"):
+            if fname in dk2 and not (REPO / "05_leader_integration" / fname).is_file():
+                problems.append(f"deck names {fname} as the home of a control but "
+                                "that file does not exist")
+        if "qrc_experiments/" in dk2 and not (REPO / "03_quantum_reservoir_mtl" /
+                                              "qrc_experiments").is_dir():
+            problems.append("deck names qrc_experiments/ as a control location but "
+                            "that directory does not exist")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
