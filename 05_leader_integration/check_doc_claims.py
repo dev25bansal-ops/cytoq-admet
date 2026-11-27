@@ -304,6 +304,27 @@ def main() -> int:
                     problems.append(f"deck states the pursuit cap is {cited_cap} but "
                                     f"quantum_pursuit2.py sets MAX_N={mm.group(1)}")
 
+    # 3h. the deck and the speaker script must agree. Three separate drifts were
+    # found by hand (slide 7's roadmap, slide 2's proposal, and the avenue count),
+    # so check the cheap invariants mechanically: the avenue count, and any
+    # superseded 5-seed ablation value appearing in the script.
+    script = REPO / "04_pitch_roadmap" / "slides_content" / "SPEAKER_SCRIPT.md"
+    deck_p = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    if script.is_file() and deck_p.is_file():
+        sc = script.read_text(encoding="utf-8")
+        dk = deck_p.read_text(encoding="utf-8")
+        # the deck states ten avenues; the script must not say nine
+        nine_sc = re.search(r"nine[^.]{0,40}(avenues|alternatives)", sc, re.I)
+        ten_dk = re.search(r"ten[^.]{0,40}(avenues|alternatives)", dk, re.I)
+        if nine_sc and ten_dk:
+            problems.append("SPEAKER_SCRIPT.md says 'nine' avenues while the deck "
+                            "says 'ten'")
+        # superseded 5-seed ablation values must not appear unlabelled in the script
+        for val in ("0.2511", "0.2505"):
+            if val in sc:
+                problems.append(f"SPEAKER_SCRIPT.md cites the superseded 5-seed "
+                                f"ablation value {val}")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
