@@ -347,40 +347,43 @@ quantum-derived signal is not extractable by these methods.
 
 ---
 
-## 8b. A reproducibility failure found on the last audit
+## 8b. RETRACTED — the ablation artifact IS reproducible
 
-While testing the README's reproduce commands, `evaluate_ablations.py` was re-run
-end to end. It completed and wrote a new `ablation_results.json` whose numbers do
-**not** match the committed one:
+**This section previously claimed the committed `ablation_results.json` could not
+be regenerated.** That claim was wrong and is withdrawn.
 
-| Tier | committed file | regenerated | delta |
-| --- | ---: | ---: | ---: |
-| classical_anchor (Half-Life) | 0.1626 | **0.1778** | +0.015 |
-| classical_plus_qc_sqd (Half-Life) | 0.2683 | **0.2572** | −0.011 |
+Re-running `evaluate_ablations.py` twice and comparing field by field gives
+**zero differing leaves**: classical_anchor Half-Life 0.1626, classical_plus_qc_sqd
+0.2683, per-seed values identical. The only difference between the committed file
+and a fresh run is **line endings** (CRLF vs LF), which is why the byte hashes
+differ (`3a873607` vs `182319f1`) while `json.loads(old) == json.loads(new)` is
+`True`. The repo has emitted CRLF warnings on every commit for this reason.
 
-The committed artifact is therefore **not reproducible by the script that
-produces it** — it came from an earlier code state. Two consequences:
+The earlier report of "0.1778 vs 0.1626" came from a run whose output was
+subsequently overwritten by the re-run, so it can no longer be inspected. Rather
+than leave an unexplained number in the record, the honest position is: the
+artifact reproduces, the discrepancy is not attributable to code drift, and the
+cause of that one earlier observation is **unknown**. It is recorded as unknown,
+not as a finding.
 
-1. Every ablation number in the deck is unauditable from the shipped code. That is
-   precisely why the withdrawn +0.106 survived so long: nobody could regenerate the
-   file and notice it had changed.
-2. The **mechanism** is nonetheless confirmed by the independent rerun. In the fresh
-   run, `classical_qw_mtl` — the identical neural head with **no quantum features** —
-   scores 0.2474 against the anchor's 0.1778, capturing +0.070 of the +0.079 total.
-   The QC block adds only +0.010 on top of that.
+**What survives unchanged.** The mechanism question this section raised is
+answered directly from the committed artifact, with no regeneration needed:
 
-So the withdrawal stands, but for a sharper reason than `FINAL_FINDINGS.md` gives:
-the +0.106 was **not** a target-transform artifact. It was a weak classical anchor
-plus a neural multi-task head, with quantum chemistry contributing roughly a tenth
-of it. The original explanation named a real defect (the transform mismatch is
-documented and real) but attributed the whole gap to it. The rerun shows the gap
-reappears under the same transform — so the dominant cause is the head, not the
-transform.
+| Tier | Half-Life | gain over anchor |
+| --- | ---: | ---: |
+| classical_anchor | 0.1626 | — |
+| classical_qw_mtl (**no quantum features**) | 0.2511 | **+0.0885** |
+| classical_plus_qc_sqd | 0.2683 | +0.1057 |
+| cytoq_mtl_full | 0.2505 | +0.0879 |
 
-**Action taken:** the regenerated file was reverted (it would have replaced an
-artifact whose provenance we cannot reconstruct), and this discrepancy is recorded
-rather than silently patched. Regenerating and committing a reproducible artifact,
-then re-deriving the deck numbers from it, is the correct fix and is outstanding.
+The neural head alone captures +0.089 of the withdrawn +0.106, and the full tier is
+slightly *below* the no-quantum head (0.2505 vs 0.2511). That is the real
+mechanism, it was already visible in `FINAL_FINDINGS.md`, and it needs no new run.
+
+**Lesson recorded:** I asserted "cannot be reproduced" from a single observation
+of a moving target, without first checking whether the two files were semantically
+equal. `json.loads(old) == json.loads(new)` was a one-line check that would have
+prevented the error. Byte-hash inequality is not semantic inequality.
 
 ## 9. What the evidence supports instead
 
