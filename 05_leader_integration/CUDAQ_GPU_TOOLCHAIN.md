@@ -144,3 +144,28 @@ Model caveat: the Hamiltonian used is an explicit Hubbard model on 6 spatial
 orbitals with 8 electrons (U/t = 4), chosen because it is the model the sampling
 circuit's gate set targets. It is **not** a literature Fe-porphyrin active-space
 Hamiltonian, which would require a real active-space build around the metal centre.
+
+### Why tuning does not rescue it
+
+The 34.5% overlap could have meant "parameters untrained" rather than "ansatz
+incapable". Distinguished them by optimising the 40 circuit parameters
+(Powell, 2000 iterations) against the exact ground state:
+
+| | Energy | Error | Top-81 overlap |
+| --- | ---: | ---: | ---: |
+| random init | 12.746 Ha | 6,252 kcal/mol | 34.5% |
+| optimised | 6.564 Ha | 2,373 kcal/mol | **34.5%** |
+
+Energy improved by 3,900 kcal/mol; **overlap did not move at all.** The optimiser
+reweights within a fixed subspace rather than expanding it.
+
+Confirmed by the support itself. Eight random parameter draws give 81, 81, 81, 81,
+**67**, 81, 81, 81 determinants; the union across all eight is **81**. The circuit
+cannot reach more than 81 of the 225 sector determinants regardless of parameters,
+and the HF reference `111100111100` is not even always present.
+
+**Conclusion: the ansatz is structurally incapable, not untrained.** The gate set —
+`rz`, `rxx`, `ryy`, `rzz` acting from a single HF reference — spans a fixed
+81-dimensional subspace, and the exact ground state puts 34.5% of its weight there.
+No shot budget and no parameter choice changes that. A viable SQD circuit needs a
+gate set or reference that reaches the determinants carrying the missing 65%.
