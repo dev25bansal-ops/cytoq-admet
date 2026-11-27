@@ -126,7 +126,10 @@ def main() -> int:
 
     # 3c. no doc may present +0.106 / +0.136 as a live result. A mention is only
     # allowed when the same document labels it withdrawn/superseded/retracted.
-    retracted = ("+0.106", "0.106", "+0.136", "0.136")
+    # Match the retracted figures with their sign and a decimal boundary, so
+    # unrelated numbers like the IQP depth delta '-0.136 at L3' do not trip it.
+    retracted = (r'\+0\.106', r'(?<![\d.\u2212-])0\.106', r'\+0\.136',
+                 r'(?<![\d.\u2212-])0\.136')
     # "unsupported" counts: CLAIMS_AUDIT.md is an audit whose whole point is to
     # mark the +0.106 claim unsupported, so it is on the right side already.
     label = ("withdraw", "retract", "supersed", "do not use", "not valid",
@@ -138,7 +141,20 @@ def main() -> int:
             continue
         text = doc.read_text(encoding="utf-8")
         low = text.lower()
-        if any(r in text for r in retracted) and not any(w in low for w in label):
+        # A doc that quotes a retracted figure must label it NEAR the quote, not
+        # merely somewhere in the file: STATUS_AND_ADVICE kept the word 'retracted'
+        # in body prose after its withdrawal header was removed, which defeated a
+        # document-wide test.
+        def _labelled_near(txt):
+            lines = txt.splitlines()
+            for i, ln in enumerate(lines):
+                if not any(re.search(r, ln) for r in retracted):
+                    continue
+                window = ' '.join(lines[max(0, i - 6):i + 7]).lower()
+                if any(w in window for w in label):
+                    return True
+            return False
+        if any(re.search(r, text) for r in retracted) and not _labelled_near(text):
             problems.append(f"{doc.name}: quotes a retracted figure (+0.106/+0.136) "
                             "with no withdrawn/retracted/superseded label anywhere in "
                             "the document")

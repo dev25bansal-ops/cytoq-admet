@@ -1,0 +1,122 @@
+"""Meta-tests: prove the guards can FAIL, not merely that they pass.
+
+WHY THIS FILE EXISTS
+--------------------
+`check_doc_claims.py` has eight guards and `verify_headline_claim.py` has a
+headline check. Until now one test ran the latter and asserted its exit code was
+0 -- which is exactly the assertion a *blind* checker also satisfies.
+
+Two of the guards were in fact blind when first written: the SOTA check compared
+its own hard-coded constants (so it could never see a document drift), and the
+headline check's regex had been mangled into literal 0x08 backspace bytes by
+shell escaping (so it matched nothing and "found" a violation everywhere).
+
+A guard is only worth having if corrupting its target makes it fail. Each test
+below writes a deliberate corruption to a real repository file, runs the checker,
+asserts it fails for the right reason, and always restores the file.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+CHK = REPO / "05_leader_integration" / "check_doc_claims.py"
+VER = REPO / "05_leader_integration" / "verify_headline_claim.py"
+DECK = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+SCRIPT = REPO / "04_pitch_roadmap" / "slides_content" / "SPEAKER_SCRIPT.md"
+README = REPO / "README.md"
+STATUS = REPO / "05_leader_integration" / "STATUS_AND_ADVICE.md"
+CHART = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
+
+
+def _run(script: Path) -> tuple[int, str]:
+    r = subprocess.run([sys.executable, "-u", str(script)],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=900)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+class _Corrupt:
+    """Context manager: corrupt a file, run, always restore."""
+
+    def __init__(self, path: Path, fn):
+        self.path, self.fn = path, fn
+        self.backup: str | None = None
+
+    def __enter__(self):
+        self.backup = self.path.read_text(encoding="utf-8")
+        self.path.write_text(self.fn(self.backup), encoding="utf-8")
+        return self
+
+    def __exit__(self, *exc):
+        self.path.write_text(self.backup, encoding="utf-8")
+        return False
+
+
+def test_checker_passes_on_clean_tree():
+    rc, out = _run(CHK)
+    assert rc == 0, out
+
+
+def test_checker_fires_on_count_drift():
+    with _Corrupt(DECK, lambda s: s.replace("**315 pre-registered cells**",
+                                            "**999 pre-registered cells**")):
+        rc, out = _run(CHK)
+    assert rc != 0, "count drift went undetected:\n" + out
+    assert "999" in out or "cells" in out
+
+
+def test_checker_fires_on_retracted_figure():
+    # Remove BOTH the header and the body sentence that labels the figure, so the
+    # document genuinely presents +0.106 as live. Removing only the header left
+    # "That conclusion is retracted" three lines below, which IS real labelling --
+    # an earlier version of this test asserted a failure that was not one.
+    def strip_all_labels(s):
+        s = s.replace("### ⛔ WITHDRAWN — these deltas are not valid", "### Live deltas")
+        s = s.replace("**That conclusion is retracted.**", "**Therefore:**")
+        return s
+    with _Corrupt(STATUS, strip_all_labels):
+        rc, out = _run(CHK)
+    assert rc != 0, "retracted-figure label removal went undetected"
+
+
+def test_checker_fires_on_sota_number():
+    # This is the guard that was blind in its first version: it compared its own
+    # constants instead of parsing the deck.
+    def corrupt(s: str) -> str:
+        return s.replace("| CYP2C9 Substrate (AUPRC) | 0.381 |",
+                         "| CYP2C9 Substrate (AUPRC) | 0.481 |")
+    with _Corrupt(DECK, corrupt):
+        rc, out = _run(CHK)
+    assert rc != 0, "SOTA table corruption went undetected:\n" + out
+    assert "0.481" in out or "0.381" in out
+
+
+def test_checker_fires_on_chart_retraction_removed():
+    def strip(s: str) -> str:
+        d = json.loads(s)
+        d.pop("_retraction", None)
+        d["dataset_source"] = "real_artifacts"
+        return json.dumps(d, indent=2)
+    with _Corrupt(CHART, strip):
+        rc, out = _run(CHK)
+    assert rc != 0, "chart retraction removal went undetected:\n" + out
+
+
+def test_verifier_fires_on_reversed_headline():
+    # This guard was blind until it was given an explicit headline check.
+    def flip(s: str) -> str:
+        return s.replace("no quantum advantage demonstrated",
+                         "quantum advantage demonstrated")
+    with _Corrupt(README, flip):
+        rc, out = _run(VER)
+    assert rc != 0, "reversed README headline went undetected:\n" + out
+
+
+def test_verifier_passes_on_clean_tree():
+    rc, out = _run(VER)
+    assert rc == 0, out
+    assert "ALL CHECKS PASSED" in out
