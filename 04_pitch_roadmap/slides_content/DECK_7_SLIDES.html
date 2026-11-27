@@ -85,7 +85,18 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <ul><li>Substrate electronic &amp; reactivity descriptors (<code>qc_sqd_features.npz</code> with explicit validity masks <code>qc_mask</code>).</li><li>Representative Fe-complex <code>CAS(8e,6o)</code> / broken-symmetry UHF (<code>BS-UHF</code>) SQD benchmarks following Maekawa et al. (2026).</li></ul>
 <p>3. <strong>Channel 3 — Analog Quantum Reservoir Computing (<code>03_quantum_reservoir_mtl/</code>):</strong></p>
 <ul><li><strong>Neutral-Atom Rydberg QRC</strong> (<code>bloqade-analog</code>, QuEra + Merck <code>arXiv:2412.06758</code>) encoding molecular graph geometry into Rydberg blockade dynamics—<strong>zero barren plateaus, zero variational training loops</strong>.</li><li><strong>Floquet &amp; Molecular-Interaction Hamiltonian QRC</strong> (Benson et al., <code>arXiv:2603.03109</code>) capturing multi-body spin correlations from projective bitstring readouts.</li></ul>
-<p>4. <strong>Coupled Multi-Task Head &amp; Statistical Rigor:</strong> Jointly predicts all 6 CYP + PK endpoints with shared latent representations, evaluated via 5-seed mean ± std, paired bootstrap CIs, and SHAP attributions (<code>ablation_results.json</code>).</p></section>
+<p>4. <strong>Coupled Multi-Task Head &amp; Statistical Rigor:</strong> Jointly predicts all 6 CYP + PK endpoints with shared latent representations, evaluated via mean ± std across scaffold splits, paired bootstrap CIs, and SHAP attributions.</p>
+<h3>Two study scales — stated, because the numbers differ</h3>
+<table>
+<thead><tr>
+<th>Set</th>
+<th>Molecules</th>
+<th>Used by</th>
+</tr></thead><tbody>
+<tr><td>study set (<code>artifacts/</code>)</td><td><strong>2,477</strong></td><td>ablation ladder, SHAP, QRC sweep, baseline curves</td></tr>
+<tr><td>full TDC set (<code>artifacts_full/</code>)</td><td><strong>70,319</strong></td><td>preflight gate, all 315 pursuit cells</td></tr>
+</tbody></table>
+<p>The 2,477 is a strict subset of the 70,319 (every id present). The <strong>315-cell negative result rests on the full set</strong>; the ablation ladder and SHAP figures rest on the study set. We state both rather than implying one dataset throughout.</p></section>
 <section class="slide"><h2>4 — Real-World Impact for Excelsior Labs: Coupled 6-Task TDC Benchmarks (Criterion 2)</h2><h3>Why Multi-Task Coupling Matters in Hit-ID &amp; Lead Selection</h3>
 <ul><li>CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (<code>CL_int</code>) and half-life (<code>t_1/2</code>).</li><li>Jointly training the 3 CYP substrate tasks with <code>Half_Life_Obach</code>, <code>Clearance_Hepatocyte_AZ</code>, and <code>Clearance_Microsome_AZ</code> turns isolated alerts into a unified <strong>metabolic stability decision surface</strong> for Excelsior Labs chemists.</li></ul>
 <h3>Final Comparison: 20 Independent Scaffold Splits</h3>

@@ -274,6 +274,24 @@ def main() -> int:
                         f"files include {len(on_disk)}; missing {sorted(missing)[:5]}"
                         f"{'...' if len(missing) > 5 else ''} -- artifact is stale")
 
+    # 3f. the deck's stated study sizes must match the feature matrices.
+    deck3 = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    if deck3.is_file():
+        import numpy as _np
+        dt3 = deck3.read_text(encoding="utf-8")
+        for label, rel in (("study set", "01_data_baselines/artifacts/classical_features.npz"),
+                           ("full TDC set", "01_data_baselines/artifacts_full/classical_features.npz")):
+            f = REPO / rel
+            if not f.is_file():
+                continue
+            actual = len(_np.load(f, allow_pickle=False)["mol_ids"])
+            cited = re.findall(r"\|\s*" + re.escape(label) + r"\s*\([^)]*\)\s*\|\s*\**([\d,]+)\**", dt3)
+            if cited:
+                val = int(cited[0].replace(",", ""))
+                if val != actual:
+                    problems.append(f"deck claims {label} = {val:,} molecules but the "
+                                    f"matrix has {actual:,}")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():

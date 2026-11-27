@@ -83,7 +83,20 @@ quantum features are exhausted; Slide 7 states the experiment that would settle 
 3. **Channel 3 — Analog Quantum Reservoir Computing (`03_quantum_reservoir_mtl/`):**
    - **Neutral-Atom Rydberg QRC** (`bloqade-analog`, QuEra + Merck `arXiv:2412.06758`) encoding molecular graph geometry into Rydberg blockade dynamics—**zero barren plateaus, zero variational training loops**.
    - **Floquet & Molecular-Interaction Hamiltonian QRC** (Benson et al., `arXiv:2603.03109`) capturing multi-body spin correlations from projective bitstring readouts.
-4. **Coupled Multi-Task Head & Statistical Rigor:** Jointly predicts all 6 CYP + PK endpoints with shared latent representations, evaluated via 5-seed mean ± std, paired bootstrap CIs, and SHAP attributions (`ablation_results.json`).
+4. **Coupled Multi-Task Head & Statistical Rigor:** Jointly predicts all 6 CYP + PK
+   endpoints with shared latent representations, evaluated via mean ± std across
+   scaffold splits, paired bootstrap CIs, and SHAP attributions.
+
+### Two study scales — stated, because the numbers differ
+
+| Set | Molecules | Used by |
+| --- | ---: | --- |
+| study set (`artifacts/`) | **2,477** | ablation ladder, SHAP, QRC sweep, baseline curves |
+| full TDC set (`artifacts_full/`) | **70,319** | preflight gate, all 315 pursuit cells |
+
+The 2,477 is a strict subset of the 70,319 (every id present). The **315-cell
+negative result rests on the full set**; the ablation ladder and SHAP figures rest
+on the study set. We state both rather than implying one dataset throughout.
 
 ---
 
