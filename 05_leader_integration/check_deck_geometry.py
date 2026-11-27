@@ -61,7 +61,7 @@ def main() -> int:
     page_h = PAGE_H_MM * PX_PER_MM
     slide_w = slide_w_mm * PX_PER_MM
 
-    heights = {1: 720, 2: 748, 3: 878, 4: 898, 5: 897, 6: 848, 7: 720, 8: 971}
+    heights = {1: 720, 2: 748, 3: 878, 4: 981, 5: 897, 6: 907, 7: 961, 8: 971}
 
     print(f"page   {page_w:.0f} x {page_h:.0f} px   zoom {zoom}   slide width {slide_w_mm}mm")
     print(f"scaled slide width: {slide_w * zoom:.0f} px (page {page_w:.0f})")
@@ -82,7 +82,7 @@ def main() -> int:
     # markdown word count per slide is recorded alongside each measurement; if the
     # count has moved since, the height for that slide is stale and must be
     # re-measured. This is the guard against the guard drifting.
-    WORD_AT_MEASURE = {1: 264, 2: 333, 3: 252, 4: 309, 5: 268, 6: 284, 7: 598}
+    WORD_AT_MEASURE = {1: 264, 2: 333, 3: 308, 4: 309, 5: 288, 6: 375, 7: 598}
     deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
     if deck_md.is_file():
         md = deck_md.read_text(encoding="utf-8")

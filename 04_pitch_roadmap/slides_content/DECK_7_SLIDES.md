@@ -88,11 +88,17 @@ quantum features are exhausted; Slide 7 states the experiment that would settle 
 ### Three Complementary Feature Channels + Coupled Multi-Task Head
 1. **Channel 1 — Classical Anchor (`01_data_baselines/`):** `Morgan FP (2048)` + `RDKit (200)` with LightGBM / RandomForest / Ridge / MLP baselines across 5 scaffold-split seeds.
 2. **Channel 2 — Quantum Chemistry & BS-UHF SQD (`02_quantum_chemistry_sqd/`):**
-   - Substrate electronic & reactivity descriptors (`qc_sqd_features.npz` with explicit validity masks `qc_mask`).
+   - Substrate reactivity block (`qc_sqd_features_all.npz`): its 26 `qm_*` columns
+     are empty — audited, see `QC_BLOCK_AUDIT.md`. The genuine PySCF subgroup is
+     the separate 777-molecule artifact used by the M2 arm.
    - Representative Fe-complex `CAS(8e,6o)` / broken-symmetry UHF (`BS-UHF`) SQD benchmarks following Maekawa et al. (2026).
 3. **Channel 3 — Analog Quantum Reservoir Computing (`03_quantum_reservoir_mtl/`):**
    - **Neutral-Atom Rydberg QRC** (`bloqade-analog`, QuEra + Merck `arXiv:2412.06758`) encoding molecular graph geometry into Rydberg blockade dynamics—**zero barren plateaus, zero variational training loops**.
-   - **Floquet & Molecular-Interaction Hamiltonian QRC** (Benson et al., `arXiv:2603.03109`) capturing multi-body spin correlations from projective bitstring readouts.
+   - **Floquet & Molecular-Interaction Hamiltonian QRC:** follow-up of the MI-guided
+     Hamiltonian construction from Benson et al. (`arXiv:2603.03109`); we **reconstructed
+     and tested that paper's method directly** and it did not reproduce on our splits
+     (Slide 6, "The one published claim we could replicate"). It is cited as the
+     published baseline our reconstruction is measured against, not as evidence.
 4. **Coupled Multi-Task Head & Statistical Rigor:** Jointly predicts all 6 CYP + PK
    endpoints with shared latent representations, evaluated via mean ± std across
    scaffold splits, paired bootstrap CIs, and SHAP attributions.
@@ -156,7 +162,11 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
   than sample efficiency.
 
 ### From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)
-- **Feature-Group Attribution:** Quantifies the SHAP contribution split across (1) classical 2D structure and (2) quantum-electronic/SQD reactivity descriptors per task (see `charts/shap_quantum_attributions.png`).
+- **Feature-Group Attribution:** SHAP split across (1) classical 2D structure and
+  (2) the SMARTS/reactivity block. The 26 `qm_*` columns are empty in the large
+  artifacts (`QC_BLOCK_AUDIT.md`), so this is 2D-vs-2D; the real electronic-
+  structure comparison is the 777-molecule M2 subgroup.
+  See `charts/shap_quantum_attributions.png`.
 - **Chemically Grounded Explanations:**
   - **CYP Substrate Liability:** high radical Fukui susceptibility on benzylic/tertiary C–H sites and narrow HOMO–LUMO gaps flag soft spots for CYP3A4/2C9/2D6 oxidation.
   - **Half-Life:** electronic descriptors capturing metabolic soft-spot density and polarizability drive the significant improvement on this endpoint.
@@ -172,7 +182,7 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
 ### Confronting Shot-Count Scaling Honestly
 - **Recent literature exposes the NISQ bottleneck:** Kanasugi et al. (`arXiv:2603.22778`) and Schroeder et al. (`arXiv:2610.16379`) quantify the severe shot-count scaling required for chemical-accuracy energy and gradient estimation in variational quantum chemistry.
 - **Why CytoQ-ADMET Does Not Break on Shot Budgets:**
-  1. **Zero Variational Loops in QRC:** Following QuEra + Merck (`arXiv:2412.06758`) and Benson et al. (`arXiv:2603.03109`), reservoir feature extraction requires only single-pass projective bitstring sampling—no iterative parameter-shift gradients.
+  1. **Zero Variational Loops in QRC:** Following QuEra + Merck (`arXiv:2412.06758`), reservoir feature extraction requires only single-pass projective bitstring sampling—no iterative parameter-shift gradients. The MI-Hamiltonian variant from Benson et al. (`arXiv:2603.03109`) was reconstructed and measured here; see Slide 6.
   2. **Selective SQD Tiering:** Expensive `BS-UHF` / `CAS` SQD calculations are reserved for **scaffold centroids, heme-iron benchmarks, and late hit-to-lead finalists**—never wasted on unvalidated 10-million-molecule virtual libraries.
   3. **Classical Surrogate Distillation:** Precomputed quantum features (`qc_sqd_features.npz`, `qrc_features.npz`) train a sub-millisecond PyTorch MTL inference head for Excelsior Labs' high-throughput triage.
 
@@ -189,6 +199,15 @@ and the control actually helps *more* tasks.
 So the apparent gain is a dimensionality effect, not quantum dynamics. We do
 **not** claim QRC as a quantum contribution.
 Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
+
+### The one published claim we could replicate
+
+Benson et al. (`arXiv:2603.03109`) report MI-guided Hamiltonian features beating
+classical baselines on 8 of 10 TDC ADMET tasks. Rebuilt from that description on
+5 repeats × 5 stacked scaffold folds against matched `Morgan + RBF`: **0 of 8
+tasks improved, mean Δ = −0.016**, including `CYP3A4` (ours `0.684` blended vs
+classical `0.699`). A reconstruction, not the authors' code — but the one public
+positive here does not transfer to a leakage-controlled split.
 ---
 
 ## Slide 7 — We Ran the Decisive Experiment (Criterion 3)

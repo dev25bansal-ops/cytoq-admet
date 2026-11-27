@@ -39,7 +39,7 @@ artifact 315 cells across 30 endpoints with **zero survivors**:
 
 | Avenue | Outcome |
 | --- | --- |
-| QC/SQD reactivity descriptors | null under matched transform |
+| QC/SQD reactivity descriptors | null under matched transform — but see `QC_BLOCK_AUDIT.md`: the large artifact's 26 `qm_*` columns are empty |
 | Quantum reservoir (Rydberg, Floquet, MI) | null; random-width control removes the gain |
 | Real PySCF MP2 correlation energy (324 mols) | **−0.034 to −0.047** |
 | H1 low-data inductive bias (116 cells, n=40…640) | negative at every n |
@@ -58,6 +58,16 @@ depth 1 to −0.44 at depth 5 on a linear target), and on the one target
 learnable at n=600 every depth is negative. Apparent separations at higher
 target degree were floor artifacts, caught by a learnability gate and a
 random-angle control.
+
+### Reproducing the published positive — and not finding it
+
+The strongest published counter-claim (Benson et al., [arXiv:2603.03109](https://arxiv.org/abs/2603.03109))
+reports MI-guided Hamiltonian features beating classical baselines on 8 of 10
+TDC ADMET tasks. We reconstructed that method and ran it on 5 repeats × 5
+stacked Bemis–Murcko scaffold folds against a matched `Morgan + RBF` baseline:
+**0 of 8 tasks improved, mean Δ = −0.016**, including `CYP3A4` substrate where the
+paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blended
+against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
 
@@ -177,6 +187,9 @@ python 05_leader_integration/hardness_ranked_fit.py  # fit + apply the predictor
 python 05_leader_integration/barrier_batch.py        # 26 endpoint molecules, UHF vs B3LYP
 python 05_leader_integration/gap_vs_error.py         # does the gap reach the target?
 python 05_leader_integration/scf_failure_test.py     # were SCF failures predicted worse?
+
+# 5. SQD ansatz finite-shot audit (~1 min, Env B)
+python 05_leader_integration/sqd_ansatz_audit.py     # 225-dim tautology control + 3072-shot SQD
 ```
 
 The hardness pipeline is the newest and least obvious: step 4 will regenerate
