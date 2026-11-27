@@ -210,3 +210,31 @@ constitute an advantage here.
 **What it does change.** Any claim that the SQD implementation is limited by shots
 or by hardware is now wrong. The bottleneck was a gate choice, it is identified,
 and the corrected ansatz is within reach of the same 12 qubits.
+
+### Correction to the correction: one layer is better, not exact
+
+The table above reported "1 layer → 100% overlap, 0.0 kcal/mol" from a single random
+parameter draw. Testing eight independent draws:
+
+| Seed | Determinants | Overlap | Energy error |
+| ---: | ---: | ---: | ---: |
+| 0, 3, 5, 6 | 225 | 100.0% | 0.00 kcal/mol |
+| 1 | 217 | 96.3% | 83.9 |
+| 2 | 219 | 98.4% | 57.8 |
+| 4 | 212 | 92.4% | 180.9 |
+| 7 | 212 | 91.2% | 179.2 |
+
+**Four of eight seeds are exact; four are not.** I reported seed 0 as though it were
+a property of the ansatz rather than of one draw.
+
+What survives:
+
+- Cross-spin `XX+YY` is decisively better than `rzz`. Worst case here is
+  181 kcal/mol against a *fixed* 1,162 for the shipped circuit, which no parameter
+  choice improved.
+- One layer is **not** reliably exact. It needs parameter optimisation, or more
+  layers, or both — none of which is tested here.
+
+What does not survive: the claim that a single layer of `XX+YY` solves it. That was
+one lucky draw, and reporting it as a result is the same error as every other one
+this project has caught — a single observation presented as a finding.
