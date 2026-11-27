@@ -238,3 +238,41 @@ What survives:
 What does not survive: the claim that a single layer of `XX+YY` solves it. That was
 one lucky draw, and reporting it as a result is the same error as every other one
 this project has caught — a single observation presented as a finding.
+
+### Retraction: the cross-spin "fix" does not conserve the sector
+
+The two sections above proposed replacing `rzz` with `XX+YY` exchange, including on
+cross-spin pairs `(i, 6+j)`, and reported 486 determinants at 100% overlap. **That
+was wrong**, and the error is one I should have caught with the same check I applied
+to the original circuit.
+
+`XX+YY` between an α orbital and a β orbital couples configurations that differ in
+N_α and N_β separately — it conserves total electron number, not the sector. Measured
+directly, with all other gates unchanged:
+
+| Gate set | Probability mass in the (4,4) sector |
+| --- | ---: |
+| within-block `XX+YY` only (30 pairs) | **1.000000** |
+| with cross-spin `XX+YY` (48 pairs) | **0.465169** |
+
+More than half the state leaves the sector. So the "486 determinants, 100% overlap,
+0.0 kcal/mol" figure counted determinants across the full 12-qubit space, not the
+sector the SQD run is defined on. The subsequent correction — "one layer is better
+but not reliably exact" — was a correction to a measurement that was itself invalid.
+Both are withdrawn.
+
+**What remains true, unretracted:**
+
+- The shipped `rzz` circuit reaches exactly 81 of 225 sector determinants and
+  captures 34.5% of the ground state. This was verified with sector-conserving gates
+  throughout and is unaffected.
+- Parameter optimisation did not change that overlap (34.5% before and after),
+  because `rzz` is diagonal and cannot move amplitude between determinants at all —
+  only reweight what is already there.
+- The 34.5% ceiling is therefore a property of the shipped gate set, and the question
+  of what gate set *would* reach the rest is **open**, not answered.
+
+**What would answer it**, and has not been done: a number-conserving gate that is not
+diagonal — for example a Jordan-Wigner `XX+YY` between orbitals *within* one spin
+sector only, which does move amplitude between determinants while preserving N_α.
+That is the natural candidate and it is now the next experiment, not a conclusion.
