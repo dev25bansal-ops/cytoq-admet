@@ -384,6 +384,38 @@ multi-task head; quantum chemistry adds about a hundredth of a Spearman point.
 3. A negative finding ("it does not reproduce") needs the same controls as a
    positive one. I applied none, twice.
 
+## 8c. Two feature directories, and the errors that caused
+
+Three times in one session I "tested" a guard by corrupting
+`01_data_baselines/artifacts/classical_features.npz` and found it still passed.
+Each time the guard was reading `artifacts_full/`. The directory names are one
+word apart and both exist:
+
+| Directory | Molecules | Read by |
+| --- | ---: | --- |
+| `01_data_baselines/artifacts/` | 2,477 | `schema_audit.py`, `run_baselines.py` |
+| `01_data_baselines/artifacts_full/` | 70,319 | `preflight_gate.py`, the pursuit batteries, `repeated_scaffold_cv.py` |
+
+They are consistent — the smaller set is a strict subset of the larger (all 2,477
+ids present in the 70,319). Two legitimate scopes: a MolPort-scale study set and
+the full TDC set.
+
+**What this produced, honestly:**
+
+- `schema_audit.py` validates the 2,477-row file and **always worked**. Corrupting
+  it yields `morgan_fp shape (1238, 2048) != expected (2477, 2048)`, `passed=False`,
+  exit 1. My first attempt corrupted the other directory and I nearly concluded the
+  audit was broken.
+- `preflight_gate.py` validates the 70,319-row file and **genuinely was broken** --
+  it had no row-count check at all (fixed in 8b's sibling commit).
+- One "exit=0" reading was my own error: `cmd | grep ...; echo $?` reports grep's
+  status, not the program's. `schema_audit.py` had in fact exited 1.
+
+**Lesson:** a negative test is only valid if it corrupts the exact artifact the
+check reads. Twice in this session a test that "passed" was testing a file nothing
+was looking at — the fifth and sixth instances of a check that appeared to verify
+and did not.
+
 ## 9. What the evidence supports instead
 
 1. **A working, reproducible hybrid pipeline** for 30 ADMET endpoints with
