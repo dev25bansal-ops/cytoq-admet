@@ -258,8 +258,8 @@ prediction.
 
 ---
 
-### External Literature & Benchmark References (Verified)
-- **TDC Classical SOTA:** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman.
+### External Literature & Benchmark References
+- **TDC classical SOTA (quoted, not re-derived here):** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman. **These are external leaderboard values transcribed by hand and are not verifiable against any artifact here** — guard 3d validates only the "our best" column. Every gap below is negative, so a moved SOTA figure changes the size but not the conclusion.
 
 **Where our anchor stands against that SOTA — stated plainly.** We do not match it,
 and the deck should not imply otherwise:
