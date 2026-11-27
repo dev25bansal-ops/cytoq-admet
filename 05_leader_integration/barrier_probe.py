@@ -105,6 +105,17 @@ def _energy(pm, method: str):
         if not mf.converged:
             mf = scf.newton(mf)
             mf.kernel()
+        if not mf.converged:
+            # Aromatic heterocycles routinely fail plain UHF. Fractional
+            # occupation smearing converges where it will not -- worth doing
+            # because dropping those molecules biases the sample toward
+            # sp3-rich cases and compresses the gap variance we need to test.
+            try:
+                mf = scf.addons.smearing_(scf.UHF(pm), sigma=0.01)
+                mf.max_cycle = 120
+                mf.kernel()
+            except Exception:
+                return None, None
         return (float(mf.e_tot), float(mf.spin_square()[0])) if mf.converged else (None, None)
     if method == "b3lyp":
         mf = dft.UKS(pm)

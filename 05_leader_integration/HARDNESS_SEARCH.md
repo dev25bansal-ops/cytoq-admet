@@ -136,3 +136,57 @@ disagreement that does not reach the prediction is not an advantage, however lar
   when cost was measured at 50-60 s per molecule above 22 heavy atoms.
 - The screen's first proxy was mass-dominated and produced poly-iodinated top hits;
   that version is not used anywhere in the numbers above.
+
+---
+
+## 8. The decisive test — and it closes the avenue
+
+Section 7 named the missing link: does the barrier disagreement reach the ADMET
+prediction? Tested it. **It does not.**
+
+26 molecules with measured B3LYP−UHF gaps were matched to their endpoints and a
+repeated 5-fold RandomForest was run to get per-molecule prediction error.
+Spearman between the two, within endpoint (so endpoint difficulty cancels):
+
+| Endpoint | n | ρ(gap, error) | p |
+| --- | ---: | ---: | ---: |
+| Half_Life_Obach | 8 | −0.214 | 0.61 |
+| Solubility_AqSolDB | 16 | +0.191 | 0.48 |
+| LD50_Zhu | 16 | −0.200 | 0.46 |
+| **pooled** | **40** | **+0.029** | **0.86** |
+
+**ρ = +0.029, p = 0.86.** The sign flips between endpoints and the pooled estimate
+is indistinguishable from zero. Molecules where mean-field and correlated theory
+disagree by 25 kcal/mol are predicted **no worse** than molecules where they agree.
+
+### What this establishes
+
+A methodological disagreement that is **100× larger than the ADMET signal** does not
+propagate into the prediction. The bottleneck is not the accuracy of the quantum
+chemistry — it is that C–H bond strength does not determine LD50, solubility, or
+half-life at the precision a model can use.
+
+This is the answer to "is quantum winning somewhere we have not looked": for this
+class of question, no. Not because the quantum calculation is wrong, but because
+the quantity it improves is not the quantity that decides the prediction.
+
+### Limits, stated
+
+- n=40 across 26 unique molecules. Enough to exclude a large effect, not enough to
+  exclude a small one. A ρ of 0.2 would need ~100 molecules to resolve.
+- 16 of 38 attempted molecules failed SCF (all aromatic heterocycles, where UHF has
+  no stable solution). That biases the sample toward sp3-rich cases and compresses
+  gap variance — the surviving sd is 1.99 kcal/mol, not the full range.
+- Binary endpoints were excluded; the error metric is a rank error on a continuous
+  target and does not transfer directly.
+- MP2 at 6-31G* remained unaffordable (800+ CPU-s, 3.3 GB per 12-heavy-atom
+  radical), so UHF-vs-B3LYP stands in for "uncorrelated vs correlated". A
+  B3LYP-vs-CCSD(T) gap could behave differently.
+
+### The honest conclusion
+
+The quantum-advantage avenue in this project is closed by measurement, not by
+lack of effort: nine arms × 315 cells for the model-level question, a validated
+hardness predictor for the molecular-level question, and this test for the link
+between them. The barrier between them is large and the connection to the target
+is absent.
