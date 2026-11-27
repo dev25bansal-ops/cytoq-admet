@@ -148,6 +148,7 @@ them, so failures 4 and 5 cannot recur silently.
 
 ```bash
 python 05_leader_integration/verify_headline_claim.py
+python 05_leader_integration/verify_headline_numbers.py   # recompute all 11 figures
 pytest 05_leader_integration/tests/test_headline_claim.py -v
 ```
 

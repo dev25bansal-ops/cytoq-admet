@@ -257,6 +257,26 @@ def test_checker_fires_on_negative_record_count_drift():
     assert "NEGATIVE_RECORD" in out
 
 
+def test_verifier_fires_on_headline_number_drift():
+    # verify_headline_numbers.py re-derives every headline figure from its
+    # artifact. It must notice when an artifact no longer supports the number the
+    # deck quotes -- otherwise it is a check that can only ever pass.
+    VERH = REPO / "05_leader_integration" / "verify_headline_numbers.py"
+    GAP = REPO / "05_leader_integration" / "gap_vs_error.json"
+    if not VERH.is_file():
+        import pytest
+        pytest.skip("headline verifier not present")
+
+    def drift(s):
+        d = json.loads(s)
+        d["_pooled"]["rho"] = 0.42
+        return json.dumps(d, indent=2)
+    with _Corrupt(GAP, drift):
+        rc, out = _run(VERH)
+    assert rc != 0, "a corrupted gap-vs-error rho went undetected"
+    assert "do not reproduce" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
