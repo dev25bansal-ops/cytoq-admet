@@ -264,6 +264,25 @@ proceed on a measured effect that cleared the gate.
 
 ### External Literature & Benchmark References (Verified)
 - **TDC Classical SOTA:** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman.
+
+**Where our anchor stands against that SOTA — stated plainly.** We do not match it,
+and the deck should not imply otherwise:
+
+| Endpoint | Our best classical | Published SOTA | Gap |
+| --- | ---: | ---: | ---: |
+| CYP2C9 Substrate (AUPRC) | 0.381 | 0.474 | **−0.093** |
+| CYP3A4 Substrate (AUROC) | 0.655 | 0.667 | −0.012 |
+| Clearance Hepatocyte (Spearman) | 0.501 | 0.536 | −0.035 |
+| Half-Life (Spearman) | 0.526 | 0.576 | −0.050 |
+
+Two things follow, and both are load-bearing rather than defensive:
+1. **The negative result is strengthened, not weakened.** A weaker classical anchor
+   gives the quantum arm *more* room to show a gain. It had that room and still
+   produced nothing across 315 cells.
+2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
+   inside the headroom above our anchor. We are not asking for a gain on top of a
+   model that is already at the state of the art.
+
 - **CYP450 FTQC Resource Scaling:** Blunt et al. (2022), sparse qubitization for CYP450 Compound I `CAS(63,58)`.
 - **Trapped-Ion CYP450 SQD:** Maekawa et al. (2026), CYP450 `CAS(8e,6o)` on trapped-ion hardware.
 - **70-Qubit GQE-SQD / BS-UHF SQD:** Kumar et al. (2026).

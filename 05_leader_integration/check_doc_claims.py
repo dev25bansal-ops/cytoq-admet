@@ -143,6 +143,30 @@ def main() -> int:
                             "with no withdrawn/retracted/superseded label anywhere in "
                             "the document")
 
+    # 3d. the SOTA comparison table on the deck must match the artifact.
+    # This PARSES the deck rather than comparing against hard-coded literals --
+    # a guard that checks its own constants can never catch a drift in the doc.
+    cb = json.loads((REPO / "01_data_baselines" / "artifacts" / "classical_baselines.json")
+                    .read_text(encoding="utf-8"))["tasks"]
+    deck_path = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    if deck_path.is_file():
+        dt = deck_path.read_text(encoding="utf-8")
+        row = re.compile(r"^\|\s*([A-Za-z0-9_ ]+?)\s*\((?:AUPRC|AUROC|Spearman)\)\s*\|\s*([0-9.]+)\s*\|", re.M)
+        name_map = {"CYP2C9 Substrate": "CYP2C9_Substrate_CarbonMangels",
+                    "CYP3A4 Substrate": "CYP3A4_Substrate_CarbonMangels",
+                    "Clearance Hepatocyte": "Clearance_Hepatocyte_AZ",
+                    "Half-Life": "Half_Life_Obach"}
+        for m in row.finditer(dt):
+            label, cited = m.group(1).strip(), float(m.group(2))
+            task = name_map.get(label)
+            if task is None or task not in cb:
+                continue
+            ms = cb[task]["models"]
+            actual = max(ms.items(), key=lambda kv: kv[1].get("full_test_mean", -9))[1]["full_test_mean"]
+            if abs(actual - cited) > 0.002:
+                problems.append(f"deck SOTA table: {label} cited at {cited:.3f} but the "
+                                f"artifact's best model is {actual:.3f}")
+
     # 4. a retracted artifact must announce itself
     chart = REPO / "04_pitch_roadmap" / "slides_content" / "charts" / "ablation_results_charts.json"
     if chart.is_file():
