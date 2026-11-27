@@ -1,0 +1,29 @@
+{
+  "target": "qm_electrophilicity_ev",
+  "alpha": 0.35,
+  "depth": 3,
+  "nq": 8,
+  "distribution": {
+    "n": 777,
+    "median": 0.015469381585717201,
+    "p95": 0.18911014795303333,
+    "max": 22.197145462036133,
+    "frac_below_p95": 0.9498069498069498
+  },
+  "measured": {
+    "raw_quantum": 0.48403673975454653,
+    "raw_classical": 0.044058706741239274,
+    "rank_quantum": 0.5839161556504467,
+    "rank_classical": 0.597352721269452
+  },
+  "asserted_in_diagnosis": {
+    "raw_quantum": 0.484,
+    "raw_classical": 0.044,
+    "rank_quantum": 0.584,
+    "rank_classical": 0.597
+  },
+  "tolerance": 0.02,
+  "all_within_tolerance": true,
+  "conclusion_holds": true,
+  "note": "Regenerates the rank-transform control previously hand-inserted into quantum_property_alignment_results.json; flagged by the 2026-11-28 independent audit as having no generating script."
+}

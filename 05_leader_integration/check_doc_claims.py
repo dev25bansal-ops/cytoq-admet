@@ -575,6 +575,51 @@ def main() -> int:
                     f"NEGATIVE_RECORD.md: states {cited} total cells but the "
                     f"artifacts hold {actual_total}")
 
+        # 8b. The correction-status table must also match reality. An earlier
+        # version invented its breakdown by hand ("15 batteries / 429 cells")
+        # and the total-only check above could not see it, because the two
+        # errors happened not to cancel. Recompute the split from the same
+        # SPECS list, classifying each battery by its declared correction.
+        NO_CORRECTION = {
+            "quantum_mi_hamiltonian_features_results.json",
+            "quantum_selective_triage_results.json",
+            "quantum_cliff_qm_results.json",
+            "quantum_atom_som_results.json",
+            "quantum_geometric_difference_results.json",
+        }
+        BH_FDR = {"quantum_property_alignment_results.json"}
+        split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}
+        for fname, path in SPECS:
+            fp = L / fname
+            if not fp.is_file():
+                continue
+            node = json.loads(fp.read_text(encoding="utf-8"))
+            try:
+                for k in path:
+                    node = node[k]
+            except (KeyError, TypeError):
+                continue
+            n = int(node) if isinstance(node, int) else len(node)
+            kind = ("bh" if fname in BH_FDR
+                    else "none" if fname in NO_CORRECTION else "holm")
+            split[kind][0] += 1
+            split[kind][1] += n
+        for label, key in (("Holm–Bonferroni", "holm"), ("BH-FDR", "bh"),
+                           ("None", "none")):
+            row = re.search(
+                r"\|\s*" + re.escape(label) + r"[^|]*\|\s*(\d+)\s*\|\s*([\d,]+)\s*\|",
+                neg_txt)
+            if not row:
+                problems.append(f"NEGATIVE_RECORD.md: correction table has no "
+                                f"'{label}' row")
+                continue
+            got_b, got_c = int(row.group(1)), int(row.group(2).replace(",", ""))
+            want_b, want_c = split[key]
+            if got_b != want_b or got_c != want_c:
+                problems.append(
+                    f"NEGATIVE_RECORD.md: '{label}' row says {got_b} batteries / "
+                    f"{got_c} cells but the artifacts give {want_b} / {want_c}")
+
     # 9. SPEAKER_SCRIPT.md must not carry unfilled placeholder tokens (`measured`)
     if script.is_file():
         sc_txt = script.read_text(encoding="utf-8")

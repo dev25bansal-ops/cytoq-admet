@@ -179,15 +179,28 @@ def main() -> int:
           f"(positive = NOT decorrelated)")
 
     # ---- 14. Property alignment: the one apparent win is a distribution artifact
+    # Checks the REGENERATED control (quantum_property_alignment_control.json,
+    # produced by committed code) rather than the hand-inserted field in the
+    # alignment results -- an independent audit flagged that the original block
+    # had no generating script.
     pa = json.loads((L / "quantum_property_alignment_results.json").read_text(encoding="utf-8"))
-    ctrl = pa["post_hoc_diagnosis"]["decisive_control"]
-    check("Property alignment: apparent quantum win vanishes under rank transform",
-          ctrl["rank_transformed"]["classical"] > ctrl["rank_transformed"]["quantum"]
-          and ctrl["raw_zscored"]["classical"] < 0.1,
-          f"raw: quantum {ctrl['raw_zscored']['quantum']:.3f} vs classical "
-          f"{ctrl['raw_zscored']['classical']:.3f}; after rank transform: "
-          f"quantum {ctrl['rank_transformed']['quantum']:.3f} vs classical "
-          f"{ctrl['rank_transformed']['classical']:.3f}")
+    ctrl_path = L / "quantum_property_alignment_control.json"
+    if not ctrl_path.is_file():
+        check("Property alignment control has a generating script", False,
+              "quantum_property_alignment_control.json missing; run "
+              "quantum_property_alignment_control.py")
+    else:
+        ctl = json.loads(ctrl_path.read_text(encoding="utf-8"))
+        m = ctl["measured"]
+        check("Property alignment: apparent quantum win vanishes under rank transform",
+              ctl["conclusion_holds"]
+              and m["rank_classical"] > m["rank_quantum"]
+              and m["raw_classical"] < 0.1,
+              f"raw: quantum {m['raw_quantum']:.3f} vs classical "
+              f"{m['raw_classical']:.3f}; after rank transform: "
+              f"quantum {m['rank_quantum']:.3f} vs classical "
+              f"{m['rank_classical']:.3f} "
+              f"(regenerated, all_within_tolerance={ctl['all_within_tolerance']})")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

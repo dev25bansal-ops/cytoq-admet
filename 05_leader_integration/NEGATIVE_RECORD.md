@@ -53,8 +53,30 @@ can re-run that one battery with their own choices.
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 542 were added later, each with its own decision rule and
-its own Holm correction within its battery.
+verify. The remaining 542 were added later. Their correction status is not
+uniform, and this table states it exactly rather than implying one family-wide
+correction across all 857:
+
+| Correction | Batteries | Cells | Which |
+| --- | ---: | ---: | --- |
+| Holm–Bonferroni across cells | 20 | 743 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble batteries |
+| BH-FDR | 1 | 72 | property-alignment scan |
+| None — raw p reported | 5 | 42 | MI-Hamiltonian (8), selective triage (8), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
+
+The five uncorrected batteries each report a raw p-value and label it as raw in
+their artifact. Three of them (MI-Hamiltonian, selective triage, `g_CQ`) are
+descriptive or secondary analyses; the per-atom SOM battery uses a scaffold
+split as its control instead of a multiple-comparison correction; the cliff-on-QM
+battery produced a single usable fold and is recorded as a data limit.
+
+**How the total should be read: 857 is the number of measured comparisons, not
+the number that entered one family-wide correction.** The family-wide number is
+315. Both are stated so neither can be quoted as the other.
+
+*Correction (2026-11-28, found by an independent audit): an earlier version of
+this paragraph said all 542 later cells had "its own Holm correction", which was
+false for five batteries. The counts above are computed from the artifacts, not
+transcribed.*
 
 **Survivors after correction: zero.** One cell replicates as positive — the
 engineered `huang_geo` target — and it is excluded from that statement because the
