@@ -11,14 +11,14 @@ advantage, with a five-control acceptance gate and a measured roadmap
 
 ### Headline
 **CytoQ-ADMET:** a falsification-first protocol for quantum advantage in
-ADMET prediction — proposed, gated, and measured against nine alternatives
+ADMET prediction — proposed, gated, and measured against ten alternatives
 
 ### The proposal in one line
 
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**132 cells, zero
+> pass, and report that every cheaper avenue is already exhausted (**315 cells, zero
 > survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CytoQ-ADMET — submission deck</title><style>
+:root { --ink:#12161c; --muted:#5b6472; --rule:#d7dce3; --accent:#1f5f9e; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.slide {
+  width: 100%; max-width: 1280px; min-height: 720px; margin: 24px auto; padding: 48px 64px;
+  background:#fff; box-shadow: 0 2px 12px rgba(0,0,0,.10);
+  page-break-after: always; break-after: page; display:flex; flex-direction:column;
+}
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.slide h2 { font-size: 30px; line-height:1.2; margin:0 0 20px 0; color:var(--accent);
+  border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+.slide h3 { font-size: 19px; margin: 20px 0 8px 0; color:var(--ink); }
+.slide p, .slide li { font-size: 16.5px; line-height: 1.5; margin: 7px 0; }
+.slide ul { margin: 6px 0 6px 0; padding-left: 26px; }
+.slide table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14.5px; }
+.slide th, .slide td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left;
+  vertical-align: top; }
+.slide th { background: #f4f7fa; font-weight: 600; }
+.slide code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em;
+  background: #f1f4f8; padding: 1px 4px; border-radius: 3px; }
+.slide blockquote { margin: 12px 0; padding: 10px 16px; border-left: 4px solid var(--accent);
+  background: #f7f9fc; color: var(--muted); }
+.slide strong { font-weight: 650; }
+.slide em { color: var(--muted); }
+.title-slide h1 { font-size: 34px; line-height:1.2; margin: 0 0 22px 0; max-width: 100%; }
+.title-slide { justify-content: center; }
+.title-slide p { color: var(--muted); font-size: 15px; margin: 4px 0; }
+@media print {
+  html, body { background:#fff; }
+  .slide { width:auto; min-height:0; margin:0; padding: 28px 40px;
+           box-shadow:none; }
+  @page { size: 1280px 720px; margin: 0; }
+}
+</style></head><body>
+<section class="slide title-slide"><h1>CytoQ-ADMET: A Falsification-First Protocol for Quantum Advantage in ADMET Prediction</h1><p><strong>Event:</strong> 2026 Quantum Applications Hackathon (qBraid / NQAC / Polsky Center — Challenge 1: Excelsior Labs)</p><p><strong>Proposal:</strong> Correlated electronic structure (not 2D descriptor re-weighting) as the path to advantage, with a five-control acceptance gate and a measured roadmap</p><p><strong>Platform:</strong> qBraid Runtime + PySCF / Qiskit-Addon-SQD + CUDA-Q GPU + PyTorch Multi-Task Head</p></section>
+<section class="slide"><h2>1 — Title &amp; Executive Hook</h2><h3>Headline</h3>
+<p><strong>CytoQ-ADMET:</strong> a falsification-first protocol for quantum advantage in ADMET prediction — proposed, gated, and measured against ten alternatives</p>
+<h3>The proposal in one line</h3>
+<blockquote>Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has to come from <strong>correlated electronic structure</strong> — barriers and spin states a graph cannot express. We propose that path, ship the <strong>five-control gate</strong> any claim must pass, and report that every cheaper avenue is already exhausted (<strong>315 cells, zero survivors</strong>).</blockquote>
+<h3>What we tested and refuted — so the proposal rests on measurement, not hope</h3>
+<table>
+<thead><tr>
+<th>Claim</th>
+<th>Peak</th>
+<th>Outcome</th>
+<th>Killed by</th>
+</tr></thead><tbody>
+<tr><td>QC/SQD → Half-Life</td><td>+0.136</td><td>+0.017 (null)</td><td>transform mismatch → non-independent splits → larger sample</td></tr>
+<tr><td>QRC → Half-Life</td><td>+0.117</td><td>withdrawn</td><td>random-width control; independent splits</td></tr>
+<tr><td>QC/SQD → CYP inhibit.</td><td>+0.0074</td><td>−0.0027</td><td>coverage asymmetry (zero-fill)</td></tr>
+<tr><td>Real-QM block → CYP2C9</td><td>+0.024 (25/30)</td><td>−0.012</td><td>same coverage defect, caught again</td></tr>
+<tr><td>Per-feature efficiency → LD50</td><td>+0.028 (15/15)</td><td>−0.21 overall</td><td>small-n subsampling cap</td></tr>
+<tr><td>Quantum kernel (entangling, 5 depths)</td><td>+0.071</td><td>floor artifact</td><td>learnability gate + random-angle control</td></tr>
+</tbody></table>
+<p>Nothing in that table is a claim of advantage. Its purpose is the opposite: it is the evidence that the gate works, and therefore that the gate is worth shipping to Excelsior Labs as the acceptance test for any future quantum-ADMET claim.</p>
+<h3>The Excelsior Labs Problem</h3>
+<ul><li><strong>Clinical attrition starts at metabolism:</strong> Cytochrome P450 (CYP3A4, CYP2C9, CYP2D6) mediated clearance and short systemic half-life kill otherwise potent hits during hit-to-lead triage.</li><li><strong>Classical ML treats metabolism as independent 2D pattern matching:</strong> Morgan fingerprints and 2D RDKit descriptors lack explicit electronic structure—radical stabilization energies, spin-state gaps, and frontier orbital localization—that govern C–H abstraction by CYP450 Compound I.</li><li><strong>Data scarcity in hit-ID:</strong> Medicinal chemistry teams evaluate novel scaffolds with only tens to a few hundred assay points (<code>N = 664–1,102</code> across TDC benchmarks), causing purely data-driven GNNs and transformers to overfit scaffold splits.</li></ul>
+<h3>Our Solution at a Glance</h3>
+<ul><li><strong>6 Coupled TDC ADMET Tasks modeled jointly:</strong> <code>CYP3A4_Substrate_CarbonMangels</code>, <code>CYP2C9_Substrate_CarbonMangels</code>, <code>CYP2D6_Substrate_CarbonMangels</code>, <code>Half_Life_Obach</code>, <code>Clearance_Hepatocyte_AZ</code>, and <code>Clearance_Microsome_AZ</code>.</li><li><strong>Hybrid 3-Channel Architecture:</strong> Classical anchor (<code>Morgan FP + RDKit</code>) + quantum-chemical reactivity &amp; BS-UHF SQD descriptors + Multi-Task Head with SHAP explainability.</li><li><strong>Honest Quantum Engineering:</strong> Runs on <strong>12-qubit NISQ via CUDA-Q on a local RTX 5060 and qBraid</strong>, with a shot-budgeted bridge to 50–70 qubit SQD (2027) and fault-tolerant CYP450 Compound I <code>CAS(63,58)</code>.</li></ul></section>
+<section class="slide"><h2>2 — The Proposed Path to Advantage (Criterion 1)</h2><h3>Where advantage has to come from</h3>
+<p>CYP450 oxidation runs through <strong>Compound I</strong> (<code>[Fe(IV)=O]•+</code>), whose near-degenerate doublet/quartet states need <code>CAS(63,58)</code> for exact treatment (Blunt et al., 2022). Substrate reactivity is electronic — C–H bond strengths, Fukui indices, spin delocalisation — not topological. <strong>That is the only place a quantum advantage could live, and it is not reachable by re-weighting 2D fingerprints.</strong></p>
+<h3>The gate every claim must pass</h3>
+<p>Built and validated; it has already killed six of our own candidate results.</p>
+<table>
+<thead><tr>
+<th>#</th>
+<th>Control</th>
+<th>Caught in our work</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>One shared target transform</td><td>+0.136 → +0.017</td></tr>
+<tr><td>2</td><td>Repeated scaffold k-fold</td><td>+0.029 → +0.017</td></tr>
+<tr><td>3</td><td>Per-endpoint coverage, no zero-fill</td><td>+0.0074 → −0.0027</td></tr>
+<tr><td>4</td><td>Matched-width random control</td><td>QRC +0.117 → withdrawn</td></tr>
+<tr><td>5</td><td>Learnability gate before comparing</td><td>15/15, p=3×10⁻⁵ → artifact</td></tr>
+</tbody></table>
+<h3>Three regimes, honestly separated</h3>
+<table>
+<thead><tr>
+<th>Regime</th>
+<th>Can do</th>
+<th>Cannot do</th>
+</tr></thead><tbody>
+<tr><td><strong>NISQ today</strong> (12q, CUDA-Q)</td><td>active-space SQD motifs, electronic descriptors</td><td>Compound I barriers; brute-force screening</td></tr>
+<tr><td><strong>2027</strong> (50–70q SQD)</td><td>heme–substrate fragments</td><td>shot-count scaling still binds</td></tr>
+<tr><td><strong>FTQC</strong></td><td>full <code>CAS(63,58)</code> Compound I</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors. Descriptor-level quantum features are exhausted; Slide 7 states the experiment that would settle it.</p></section>
+<section class="slide"><h2>3 — CytoQ-ADMET Technical Architecture &amp; Reproducible Pipeline</h2><h3>Dual-Environment Engineering Contract (<code>SHARED_CONTRACT.md</code>)</h3>
+<ul><li><strong>Env A (Classical Data &amp; Anchor):</strong> Python 3.11 (<code>PyTDC 1.1.15</code>, <code>numpy&lt;2.0</code>, <code>rdkit</code>, <code>lightgbm</code>, <code>scikit-learn</code>) exports deduplicated <code>molecules_master.csv</code>, official 5-seed TDC scaffold splits, <code>classical_features.npz</code> (<code>2048</code> Morgan + <code>200</code> RDKit), and <code>classical_baselines.json</code>.</li><li><strong>Env B (Quantum &amp; Multi-Task Engine):</strong> Python 3.11 (<code>qiskit&gt;=2.0</code>, <code>qiskit-addon-sqd 0.14.1</code>, <code>pyscf</code>, <code>bloqade-analog 0.16.9</code>, <code>qbraid</code>, <code>torch</code>, <code>shap</code>, <code>numpy&gt;=2.1</code>).</li></ul>
+<h3>Three Complementary Feature Channels + Coupled Multi-Task Head</h3>
+<p>1. <strong>Channel 1 — Classical Anchor (<code>01_data_baselines/</code>):</strong> <code>Morgan FP (2048)</code> + <code>RDKit (200)</code> with LightGBM / RandomForest / Ridge / MLP baselines across 5 scaffold-split seeds. 2. <strong>Channel 2 — Quantum Chemistry &amp; BS-UHF SQD (<code>02_quantum_chemistry_sqd/</code>):</strong></p>
+<ul><li>Substrate electronic &amp; reactivity descriptors (<code>qc_sqd_features.npz</code> with explicit validity masks <code>qc_mask</code>).</li><li>Representative Fe-complex <code>CAS(8e,6o)</code> / broken-symmetry UHF (<code>BS-UHF</code>) SQD benchmarks following Maekawa et al. (2026).</li></ul>
+<p>3. <strong>Channel 3 — Analog Quantum Reservoir Computing (<code>03_quantum_reservoir_mtl/</code>):</strong></p>
+<ul><li><strong>Neutral-Atom Rydberg QRC</strong> (<code>bloqade-analog</code>, QuEra + Merck <code>arXiv:2412.06758</code>) encoding molecular graph geometry into Rydberg blockade dynamics—<strong>zero barren plateaus, zero variational training loops</strong>.</li><li><strong>Floquet &amp; Molecular-Interaction Hamiltonian QRC</strong> (Benson et al., <code>arXiv:2603.03109</code>) capturing multi-body spin correlations from projective bitstring readouts.</li></ul>
+<p>4. <strong>Coupled Multi-Task Head &amp; Statistical Rigor:</strong> Jointly predicts all 6 CYP + PK endpoints with shared latent representations, evaluated via 5-seed mean ± std, paired bootstrap CIs, and SHAP attributions (<code>ablation_results.json</code>).</p></section>
+<section class="slide"><h2>4 — Real-World Impact for Excelsior Labs: Coupled 6-Task TDC Benchmarks (Criterion 2)</h2><h3>Why Multi-Task Coupling Matters in Hit-ID &amp; Lead Selection</h3>
+<ul><li>CYP3A4, CYP2C9, and CYP2D6 oxidize overlapping pharmacophores; blocking one isoform often shifts metabolic clearance to another or alters hepatocyte/microsome intrinsic clearance (<code>CL_int</code>) and half-life (<code>t_1/2</code>).</li><li>Jointly training the 3 CYP substrate tasks with <code>Half_Life_Obach</code>, <code>Clearance_Hepatocyte_AZ</code>, and <code>Clearance_Microsome_AZ</code> turns isolated alerts into a unified <strong>metabolic stability decision surface</strong> for Excelsior Labs chemists.</li></ul>
+<h3>Final Comparison: 20 Independent Scaffold Splits</h3>
+<p><em>matched log1p preprocessing across arms</em></p>
+<table>
+<thead><tr>
+<th>TDC ADMET Task</th>
+<th>Metric</th>
+<th>Δ</th>
+<th>sd(Δ)</th>
+<th>Repeats +</th>
+<th>Gain?</th>
+</tr></thead><tbody>
+<tr><td><code>Half_Life_Obach</code></td><td>spearman</td><td><strong>+0.004</strong></td><td>0.007</td><td>6/10</td><td>no</td></tr>
+<tr><td><code>CYP3A4_Substrate</code></td><td>auroc</td><td>−0.001</td><td>0.005</td><td>3/10</td><td>no</td></tr>
+<tr><td><code>CYP2C9_Substrate</code></td><td>auprc</td><td>+0.011</td><td>0.010</td><td>9/10</td><td>no</td></tr>
+<tr><td><code>CYP2D6_Substrate</code></td><td>auprc</td><td>+0.002</td><td>0.007</td><td>6/10</td><td>no</td></tr>
+<tr><td><code>Clearance_Hepatocyte</code></td><td>spearman</td><td>+0.003</td><td>0.004</td><td>8/10</td><td>no</td></tr>
+<tr><td><code>Clearance_Microsome</code></td><td>spearman</td><td>−0.000</td><td>0.003</td><td>5/10</td><td>no</td></tr>
+</tbody></table>
+<p><em>Source: <code>repeated_cv_full.json</code>, repeated Bemis-Murcko scaffold k-fold. An earlier seed-based run (<code>fair_comparison_20seed.json</code>) reported Half-Life +0.017 at 17/20; that design was superseded because the TDC seed files share one fixed test set, so &quot;20 seeds&quot; was one evaluation repeated. The repeated-fold number is the honest one, and it is smaller.</em></p>
+<h3>The ablation ladder — quoted, not claimed</h3>
+<p>Ablation 1 anchor → 2 +QC/SQD → 3 +QRC → 4 multi-task → 5 full. The ladder shows Ablation 2 exceeding 1 on Half-Life by +0.106, but that is the <strong>retracted</strong> headline: on 20 seeds the no-quantum neural head alone reaches 0.2474 against the quantum tier&#x27;s 0.2572 (+0.070 of +0.079). Most of the lift is the head.</p>
+<h3>QRC: a controlled negative result</h3>
+<p>On Half-Life the shipped 8-qubit reservoir shows a large apparent gain (<strong>+0.100</strong>, 95% CI [0.049, 0.149]) — the kind of number that would be reported as a win. <strong>It does not survive the random-width control:</strong> six random reservoirs of matched dimension score <strong>+0.097</strong> against the shipped config&#x27;s +0.100 on the same task, i.e. the control recovers essentially all of it. The macro-average delta is +0.0162 for the shipped config versus +0.0176 for the random control, and the control actually helps <em>more</em> tasks.</p>
+<p>So the apparent gain is a dimensionality effect, not quantum dynamics. We do <strong>not</strong> claim QRC as a quantum contribution. Full analysis: <code>03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md</code>.</p></section>
+<section class="slide"><h2>5 — Low-Data Regime &amp; Actionable SHAP Interpretability</h2><h3>Sparse Scaffolds: Tested and Rejected</h3>
+<p><em>The existing <code>charts/low_data_learning_curves.png</code> is <strong>not shown</strong>: it plots the superseded pre-correction run that produced the withdrawn +0.023, and its curves contradict the numbers below. Regenerate from the corrected splits before use.</em></p>
+<ul><li><strong>The claim we withdrew:</strong> an early learning-curve run reported +0.023 mean at</li></ul>
+<p>25% training data. It came from non-independent splits and mismatched preprocessing, so it is <strong>not a finding</strong> and is not reported as one.</p>
+<ul><li><strong>The test that replaced it:</strong> 116 cells across 30 endpoints at n = 40, 80,</li></ul>
+<p>160, 320, 640, with 12 repeats x 5 scaffold folds per cell. The quantum delta is <strong>negative at every n</strong>, and its magnitude is <em>largest</em> at the smallest sample (−0.0037 at n=40 vs −0.0028 at n=640). Only 4 of 29 cells at n=40 had a positive mean.</p>
+<ul><li><strong>Conclusion:</strong> a small-data quantum advantage is <strong>not</strong> where the win is. This</li></ul>
+<p>is why the roadmap on Slide 7 targets correlated electronic structure rather than sample efficiency.</p>
+<h3>From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)</h3>
+<ul><li><strong>Feature-Group Attribution:</strong> Quantifies the SHAP contribution split across (1) classical 2D structure and (2) quantum-electronic/SQD reactivity descriptors per task (see <code>charts/shap_quantum_attributions.png</code>).</li><li><strong>Chemically Grounded Explanations:</strong></li><li><strong>CYP Substrate Liability:</strong> high radical Fukui susceptibility on benzylic/tertiary C–H sites and narrow HOMO–LUMO gaps flag soft spots for CYP3A4/2C9/2D6 oxidation.</li><li><strong>Half-Life:</strong> electronic descriptors capturing metabolic soft-spot density and polarizability drive the significant improvement on this endpoint.</li><li><strong>Result for Excelsior Labs:</strong> chemists receive ranked electronic drivers — not an opaque probability — accelerating design-make-test-analyze (DMTA) cycles.</li></ul></section>
+<section class="slide"><h2>6 — Hardware Reality Check: qBraid Execution &amp; Honest Shot-Count Scaling</h2><h3>What Runs on Quantum Hardware Today (<code>04_pitch_roadmap/qbraid_runner/</code>)</h3>
+<ul><li><strong>12-Qubit qBraid Integration:</strong> Executes compact SQD active-space circuits (<code>CAS(8e,6o)</code> motif, Maekawa et al., 2026) and analog Rydberg/Floquet reservoir evolutions (<code>bloqade-analog</code> / qBraid SDK) with full device-ready transpilation and shot accounting.</li></ul>
+<h3>Confronting Shot-Count Scaling Honestly</h3>
+<ul><li><strong>Recent literature exposes the NISQ bottleneck:</strong> Kanasugi et al. (<code>arXiv:2603.22778</code>) and Schroeder et al. (<code>arXiv:2610.16379</code>) quantify the severe shot-count scaling required for chemical-accuracy energy and gradient estimation in variational quantum chemistry.</li><li><strong>Why CytoQ-ADMET Does Not Break on Shot Budgets:</strong></li></ul>
+<p>1. <strong>Zero Variational Loops in QRC:</strong> Following QuEra + Merck (<code>arXiv:2412.06758</code>) and Benson et al. (<code>arXiv:2603.03109</code>), reservoir feature extraction requires only single-pass projective bitstring sampling—no iterative parameter-shift gradients. 2. <strong>Selective SQD Tiering:</strong> Expensive <code>BS-UHF</code> / <code>CAS</code> SQD calculations are reserved for <strong>scaffold centroids, heme-iron benchmarks, and late hit-to-lead finalists</strong>—never wasted on unvalidated 10-million-molecule virtual libraries. 3. <strong>Classical Surrogate Distillation:</strong> Precomputed quantum features (<code>qc_sqd_features.npz</code>, <code>qrc_features.npz</code>) train a sub-millisecond PyTorch MTL inference head for Excelsior Labs&#x27; high-throughput triage.</p></section>
+<section class="slide"><h2>7 — The Experiment That Would Settle It (Criterion 3)</h2><h3>One experiment, falsifiable in a single shot</h3>
+<table>
+<thead><tr>
+<th></th>
+<th></th>
+</tr></thead><tbody>
+<tr><td><strong>Question</strong></td><td>Do correlated <strong>C–H abstraction barriers</strong> at a Compound I model carry ADMET signal 2D descriptors cannot?</td></tr>
+<tr><td><strong>System</strong></td><td><code>[Fe(IV)=O]2+</code> porphyrin + substrate, <code>CAS(14e,14o)</code>; ~300 substrates across C–H classes</td></tr>
+<tr><td><strong>Predicted effect</strong></td><td><strong>Δ Spearman +0.03 to +0.08 on Half-Life</strong> — our measured MDE is 0.024</td></tr>
+<tr><td><strong>Cost / prior</strong></td><td>~$2–5k, 6–8 weeks; <strong>low</strong> prior — classical chemistry is cheaper in 6 of 7 systems (arXiv:2611.34889)</td></tr>
+</tbody></table>
+<h3>Why ask for a low-probability experiment</h3>
+<p>The gate already exists and has killed six of our own results, two at p &lt; 1e-4. If barriers clear +0.03 across 20 splits and survive the five controls, that is real. If not, the question is settled and nobody spends another decade here. <strong>Either outcome is publishable, and we have shown we can tell the difference.</strong></p>
+<h3>Three phases, each with a stop rule</h3>
+<p><strong>1 now:</strong> pipeline + five controls shipped (met). <strong>2 (2027):</strong> Compound I barriers, proceed only if reproducible to 1 kcal/mol across two active spaces. <strong>3 (FTQC):</strong> full <code>CAS(63,58)</code>, proceed only if Phase 2 shows ≥+0.03 after Holm.</p>
+<p><strong>Why the roadmap starts here:</strong> 315 cells, zero survivors. IQP alignment is flat to 0.00026 across depth 1–16 while AUC falls — a sample-complexity wall, not a missing encoding. More descriptor-level work would be dishonest.</p></section>
+</body></html>

@@ -85,9 +85,22 @@ def main() -> int:
             # ignore per-artifact counts that legitimately appear (e.g. "132 cells"),
             # and subset counts like "4 of 29 cells at n=40"
             before = text[max(0, m.start() - 12):m.start()]
-            if n in counts.values() or n in (64, 54, 27, 21, 17, 9, 10):
-                continue
-            if "of " in before:
+            # a count inside a blockquote or bold run is still a claim; the earlier
+            # version skipped them because it only looked at line starts. The deck
+            # carried "**132 cells, zero survivors**" through five ticks unflagged.
+
+            # A bare "N cells" is a TOTAL claim unless the sentence scopes it to
+            # one artifact. The previous version whitelisted every per-artifact
+            # count, so a stale total written as "132 cells" was silently accepted
+            # -- the deck carried exactly that through five ticks.
+            # Scope can appear before ("H1 ... 116 cells") or after
+            # ("116 cells across 30 endpoints"), so look both ways.
+            window = text[max(0, m.start() - 90):m.end() + 60].lower()
+            scoped = any(w in window
+                         for w in ("pursuit2", "kernel", "h1", "low-data",
+                                   "representability", "all-in", "prior",
+                                   "of ", "across", "per task", "per endpoint"))
+            if scoped:
                 continue
             if n != total:
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")

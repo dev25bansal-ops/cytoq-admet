@@ -46,7 +46,7 @@ Full analysis: [`05_leader_integration/COVERAGE_CORRECTION.md`](05_leader_integr
 ### Exhausted search for any quantum advantage
 
 Nine pre-registered attempts, every cell counted into a Holm correction, final
-artifact 132 cells across 30 endpoints with **zero survivors**:
+artifact 315 cells across 30 endpoints with **zero survivors**:
 
 | Avenue | Outcome |
 | --- | --- |
