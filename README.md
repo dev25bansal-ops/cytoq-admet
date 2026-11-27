@@ -215,7 +215,7 @@ python 05_leader_integration/sqd_ansatz_audit.py     # 225-dim tautology control
 
 # 6. The quantum battery (26 scripts, ~25 min total; each writes one JSON)
 #    Grouped by the question each answers. Any subset can be run alone.
-python 05_leader_integration/quantum_pqk_nonlinear.py            # PQK + bandwidth scaling (216 cells)
+python 05_leader_integration/quantum_pqk_nonlinear.py            # PQK + bandwidth scaling
 python 05_leader_integration/quantum_pqk_allin_real.py           # non-oracle baselines + real ADMET MKL
 python 05_leader_integration/quantum_cliff_and_qrc_nonlinear.py  # activity cliffs + QRC
 python 05_leader_integration/quantum_rydberg_and_mp2_nonlinear.py # analog Rydberg + MP2 regression
