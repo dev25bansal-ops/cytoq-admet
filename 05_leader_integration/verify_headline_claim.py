@@ -59,6 +59,23 @@ def main() -> int:
     readme = README.read_text(encoding="utf-8")
     ok &= check("Withdrawn" in readme or "withdrawn" in readme,
                 "README carries a withdrawal statement", "present")
+    # The previous version stopped there, so flipping the README headline to
+    # "quantum advantage demonstrated" still passed. The headline is the most
+    # load-bearing sentence in the repo; check it explicitly.
+    # scan the whole README but require a NEGATION (no / not / never / without)
+    # for any line that mentions a demonstrated advantage -- the legitimate
+    # headline "no quantum advantage demonstrated" must pass.
+    bad_lines = []
+    for line in readme.splitlines():
+        if not re.search(r"advantage", line, re.I):
+            continue
+        if not re.search(r"(demonstrat|proven|achiev)", line, re.I):
+            continue
+        if re.search(r"(no|not|never|without|cannot|don't)", line, re.I):
+            continue
+        bad_lines.append(line.strip()[:80])
+    ok &= check(not bad_lines, "README claims no demonstrated advantage",
+                "absent" if not bad_lines else f"CLAIMS FOUND: {bad_lines[0]}")
     # the withdrawn deltas may appear only inside the withdrawal table
     claims = re.findall(r"surviving Holm correction across 22 tests", readme)
     ok &= check(not claims,
