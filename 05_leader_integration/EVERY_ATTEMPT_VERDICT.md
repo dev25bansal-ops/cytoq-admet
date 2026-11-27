@@ -347,43 +347,42 @@ quantum-derived signal is not extractable by these methods.
 
 ---
 
-## 8b. RETRACTED — the ablation artifact IS reproducible
+## 8b. The ablation artifact was stale, not irreproducible
 
-**This section previously claimed the committed `ablation_results.json` could not
-be regenerated.** That claim was wrong and is withdrawn.
+This section has been wrong twice, so the final account is set out carefully.
 
-Re-running `evaluate_ablations.py` twice and comparing field by field gives
-**zero differing leaves**: classical_anchor Half-Life 0.1626, classical_plus_qc_sqd
-0.2683, per-seed values identical. The only difference between the committed file
-and a fresh run is **line endings** (CRLF vs LF), which is why the byte hashes
-differ (`3a873607` vs `182319f1`) while `json.loads(old) == json.loads(new)` is
-`True`. The repo has emitted CRLF warnings on every commit for this reason.
+**Claim 1 (withdrawn):** "the committed artifact cannot be regenerated."
+**Claim 2 (withdrawn):** "it is reproducible, zero differing leaves."
+**What is actually true:** `discover_seeds()` globs `task_*_seed*.csv`, and seeds
+6–20 were added to the repository without regenerating `ablation_results.json`.
+The committed file was a **5-seed** artifact; a fresh run picks up **20 seeds**.
+Both are correct for their seed sets, which is why a 5-seed comparison showed zero
+difference and a 20-seed comparison did not.
 
-The earlier report of "0.1778 vs 0.1626" came from a run whose output was
-subsequently overwritten by the re-run, so it can no longer be inspected. Rather
-than leave an unexplained number in the record, the honest position is: the
-artifact reproduces, the discrepancy is not attributable to code drift, and the
-cause of that one earlier observation is **unknown**. It is recorded as unknown,
-not as a finding.
+The artifact is now regenerated on all 20 seeds, with a `_provenance` block
+recording seed count, command, wall clock (908 s), what it supersedes, and why the
+old file was stale.
 
-**What survives unchanged.** The mechanism question this section raised is
-answered directly from the committed artifact, with no regeneration needed:
+**The science is stable across both seed sets** — this is the point that matters:
 
-| Tier | Half-Life | gain over anchor |
+| Tier (Half-Life, Spearman) | 5 seeds | 20 seeds |
 | --- | ---: | ---: |
-| classical_anchor | 0.1626 | — |
-| classical_qw_mtl (**no quantum features**) | 0.2511 | **+0.0885** |
-| classical_plus_qc_sqd | 0.2683 | +0.1057 |
-| cytoq_mtl_full | 0.2505 | +0.0879 |
+| classical_anchor | 0.1626 | 0.1778 |
+| classical_qw_mtl (no quantum features) | 0.2511 | 0.2474 |
+| classical_plus_qc_sqd | 0.2683 | 0.2572 |
+| **neural-head-only gain** | **+0.089** | **+0.070** |
+| **quantum-specific gain** | **+0.017** | **+0.010** |
 
-The neural head alone captures +0.089 of the withdrawn +0.106, and the full tier is
-slightly *below* the no-quantum head (0.2505 vs 0.2511). That is the real
-mechanism, it was already visible in `FINAL_FINDINGS.md`, and it needs no new run.
+Under either seed set the neural head contributes four to seven times what the
+quantum block does. The withdrawn +0.106 was mostly a weak anchor plus a
+multi-task head; quantum chemistry adds about a hundredth of a Spearman point.
 
-**Lesson recorded:** I asserted "cannot be reproduced" from a single observation
-of a moving target, without first checking whether the two files were semantically
-equal. `json.loads(old) == json.loads(new)` was a one-line check that would have
-prevented the error. Byte-hash inequality is not semantic inequality.
+**Three lessons, recorded because I got this wrong three times:**
+1. Byte-hash inequality is not semantic inequality — compare parsed JSON.
+2. A file that changes between two observations may be a *moving target*, not a
+   bug; check what inputs differ before concluding code drift.
+3. A negative finding ("it does not reproduce") needs the same controls as a
+   positive one. I applied none, twice.
 
 ## 9. What the evidence supports instead
 

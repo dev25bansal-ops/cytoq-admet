@@ -156,8 +156,9 @@ and it is smaller.*
 - **Ablation 1:** Classical anchor | **2:** + quantum reactivity (`qc_features`) | **3:** + QRC | **4:** multi-task coupling | **5:** full CytoQ-ADMET.
 - **Withdrawn:** the ladder in `ablation_results.json` shows Ablation 2 exceeding Ablation 1 on
   Half-Life by +0.106. That is the retracted headline: the arms used different target
-  transforms, and Ablation 4 (no quantum features at all) reaches 0.2511 against
-  Ablation 5's 0.2505, so the lift is the neural head. The ladder is quoted here for
+  transforms, and the no-quantum neural head reaches 0.2474 against 0.2572 for the
+  quantum tier on 20 seeds (+0.070 of the +0.079), so most of the lift is the head.
+  The ladder is quoted here for
   completeness, **not** as evidence of a quantum contribution.
 
 ### QRC: a controlled negative result
