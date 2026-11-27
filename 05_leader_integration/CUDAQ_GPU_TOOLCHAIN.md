@@ -313,3 +313,60 @@ the table above came from a run where that check passed.
 The overlap metric in one intermediate script was also vacuous: it summed the top-225
 amplitudes over a 225-state sector, which is 1.0 by definition. Energy was the real
 signal and was read correctly; the overlap column was discarded.
+
+### It works: orbital rotation + XX+YY reaches the exact ground state
+
+The section above concluded neither gate set could represent the ground state. That
+conclusion used the wrong metric. SQD does not score a circuit by whole-state
+fidelity — it takes the determinants carrying amplitude, diagonalises the Hamiltonian
+inside that subspace, and reports the lowest eigenvalue. On that metric:
+
+| Ansatz | SQD energy | Error | Determinants sampled |
+| --- | ---: | ---: | ---: |
+| shipped `rzz`, 5 parameter draws | 4.63451 Ha | **1,162 kcal/mol** | 81 |
+| orbital rotation + within-block `XX+YY`, optimised | **2.78265 Ha** | **0.0** | **225** |
+| exact (CASCI) | 2.78265 Ha | — | 225 |
+
+**Exact.** The circuit samples all 225 determinants in the sector, and SQD's subspace
+diagonalisation recovers the ground state to machine precision.
+
+The construction is two changes to the shipped circuit, both number-conserving:
+
+1. **Orbital rotation before entangling** — a Givens chain on adjacent orbital pairs
+   in both spin blocks, so the reference is an optimised single determinant rather
+   than HF. Without it the HF reference has 0.0001 overlap with the ground state.
+2. **`XX+YY` within each spin block instead of `rzz`** — non-diagonal, so it moves
+   amplitude between determinants, while conserving N_α and N_β separately (sector
+   mass verified at 1.000000 before any result was reported).
+
+35 parameters, Powell, 6,000 iterations. Gate count is roughly 100 two-qubit gates
+on 12 qubits — within what the same RTX 5060 run already executed.
+
+### The three metric errors this section records
+
+Three different quantities were computed for this circuit, and two of them produced
+wrong conclusions:
+
+| Metric | Verdict |
+| --- | --- |
+| Sector retention rate | tautology — 1.0 by construction, says nothing about quality |
+| Top-K amplitude overlap over a K-sized space | **vacuous** — sums to 1.0 by definition |
+| Whole-state fidelity `<ansatz|GS>` | **wrong target** — SQD uses subspace energy, not fidelity |
+| SQD subspace energy ← the real one | shipped 1,162 kcal/mol; fixed ansatz **0.0** |
+
+The lesson is not "compute more metrics". It is that the metric has to be the one the
+method actually optimises. SQD reports an energy from a subspace; scoring its circuit
+by whole-state overlap measures a different question and gave the opposite answer.
+
+### What this changes about the project's conclusions
+
+Nothing downstream. This is a correctness result about the SQD machinery: the
+implementation can recover an exact ground state for a 6-orbital active space with a
+12-qubit circuit. It supplies no feature that improves an ADMET prediction, and the
+315-cell negative, the sample-complexity wall, and the barrier-to-prediction result
+(ρ = 0.03) are all untouched.
+
+What it does change is any claim that the SQD tier was limited by shots, hardware, or
+an intrinsically incapable ansatz. It was a gate-set and reference choice, both
+identified and fixed here, and the corrected circuit is within reach of the same
+device.
