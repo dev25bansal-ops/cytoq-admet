@@ -173,6 +173,19 @@ def test_preflight_gate_fires_on_misaligned_features():
         FEATS.write_bytes(backup)
 
 
+def test_readme_reproduce_commands_exist():
+    # The reproduce section documented three commands for many commits while the
+    # hardness work -- the newest and least obvious part -- had none. A reader
+    # could see the results and have no way to regenerate them.
+    import re as _re
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    block = readme.split("### Re-run the analysis from scratch")[-1].split("```")[1]
+    cmds = _re.findall(r"python\s+(\S+\.py)", block)
+    missing = [c for c in cmds if not (REPO / c).is_file()]
+    assert not missing, f"README documents scripts that do not exist: {missing}"
+    assert len(cmds) >= 5, f"only {len(cmds)} reproduce commands documented"
+
+
 def test_deck_geometry_fits_a4():
     # Two commits fixed the print geometry by hand after measuring on screen,
     # where the print stylesheet's zoom does not apply. This makes the check

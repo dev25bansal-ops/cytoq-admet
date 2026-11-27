@@ -169,7 +169,20 @@ python 02_quantum_chemistry_sqd/reactivity_features/extract_qc_features.py \
 
 # 3. Multi-task ablations (~15 min measured on CPU, n-bootstrap 500)
 python -m multitask_head.evaluate_ablations --n-bootstrap 500   # run from 03_quantum_reservoir_mtl/
+
+# 4. Hardness search (~2 min screen, ~27 min confirm, ~30 min barriers)
+python 05_leader_integration/hardness_screen.py      # 49,115 molecules, RDKit only
+python 05_leader_integration/hardness_confirm.py     # 373 molecules, real HF+MP2
+python 05_leader_integration/barrier_probe.py --top 20 --max-atoms 10
+python 05_leader_integration/gap_vs_error.py         # does the gap reach the target?
+python 05_leader_integration/scf_failure_test.py     # were SCF failures predicted worse?
 ```
+
+The hardness pipeline is the newest and least obvious: step 4 will regenerate
+`hardness_screen.json`, `hardness_confirm.json`, `hardness_ranked.json`,
+`barrier_endpoints.json`, `gap_vs_error.json` and `scf_failure_test.json` in that
+order. Timings are measured, not estimated. The barrier step is the slow one — it
+runs four SCF calculations per molecule at 6-31G\*.
 
 ---
 
