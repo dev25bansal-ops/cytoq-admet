@@ -1,0 +1,162 @@
+{
+  "exact_u4_ha": 2.7826533969388647,
+  "sector_dim": 225,
+  "n_params": 40,
+  "shots": 3072,
+  "qiskit_statevector_max_diff": 6.677181410677363e-16,
+  "bfgs_u4_var_ha": 3.990381157780225,
+  "bfgs_u4_var_err_kcal": 757.8606120169675,
+  "bfgs_u4_fidelity": 0.4225141381407183,
+  "variants": [
+    {
+      "label": "rotated + XX+YY (BFGS opt)",
+      "full_support_count": 225,
+      "full_support_sqd_err_kcal": -6.13074410322243e-12,
+      "topk": {
+        "16": {
+          "err_kcal": 1278.2743413182184,
+          "gs_overlap": 0.1992188207192419
+        },
+        "32": {
+          "err_kcal": 955.127670767478,
+          "gs_overlap": 0.2859136659731401
+        },
+        "64": {
+          "err_kcal": 714.7793505080018,
+          "gs_overlap": 0.408423747245934
+        },
+        "81": {
+          "err_kcal": 625.7941016790567,
+          "gs_overlap": 0.4759526480543465
+        },
+        "128": {
+          "err_kcal": 420.0540086906763,
+          "gs_overlap": 0.6535970680703354
+        }
+      },
+      "shots_mean_dets": 116.6,
+      "shots_mean_err_kcal": 488.84329139279833,
+      "shots_max_err_kcal": 517.7620655965718
+    },
+    {
+      "label": "rotated + XX+YY (random th)",
+      "full_support_count": 225,
+      "full_support_sqd_err_kcal": -6.13074410322243e-12,
+      "topk": {
+        "16": {
+          "err_kcal": 2074.6016706171467,
+          "gs_overlap": 0.03247713309569544
+        },
+        "32": {
+          "err_kcal": 1926.5185990056932,
+          "gs_overlap": 0.1278194204482367
+        },
+        "64": {
+          "err_kcal": 1376.0121260007447,
+          "gs_overlap": 0.3429631721035468
+        },
+        "81": {
+          "err_kcal": 997.9187415945385,
+          "gs_overlap": 0.43139250204103896
+        },
+        "128": {
+          "err_kcal": 609.5848489611143,
+          "gs_overlap": 0.626045207686307
+        }
+      },
+      "shots_mean_dets": 139.95,
+      "shots_mean_err_kcal": 609.7358620714958,
+      "shots_max_err_kcal": 698.4750791287252
+    },
+    {
+      "label": "shipped rzz (random draw)",
+      "full_support_count": 81,
+      "full_support_sqd_err_kcal": 1162.0546786220011,
+      "topk": {
+        "16": {
+          "err_kcal": 2666.1031265521274,
+          "gs_overlap": 0.034144806975577646
+        },
+        "32": {
+          "err_kcal": 2283.930614941872,
+          "gs_overlap": 0.06949551594532591
+        },
+        "64": {
+          "err_kcal": 1531.048482826498,
+          "gs_overlap": 0.24607500305646585
+        },
+        "81": {
+          "err_kcal": 1162.054678622002,
+          "gs_overlap": 0.3448813157308967
+        },
+        "128": {
+          "err_kcal": 639.26663582242,
+          "gs_overlap": 0.5655874432343666
+        }
+      },
+      "shots_mean_dets": 72.0,
+      "shots_mean_err_kcal": 1367.2774463711442,
+      "shots_max_err_kcal": 1484.902452660834
+    },
+    {
+      "label": "uniform over 225 dets",
+      "full_support_count": 225,
+      "full_support_sqd_err_kcal": -6.13074410322243e-12,
+      "topk": {
+        "16": {
+          "err_kcal": 1720.685043572738,
+          "gs_overlap": 0.027100507718802548
+        },
+        "32": {
+          "err_kcal": 1285.193990790206,
+          "gs_overlap": 0.11296879591223567
+        },
+        "64": {
+          "err_kcal": 967.3357787600929,
+          "gs_overlap": 0.31047909307719174
+        },
+        "81": {
+          "err_kcal": 909.4898466489958,
+          "gs_overlap": 0.34443254833657716
+        },
+        "128": {
+          "err_kcal": 466.0443535733661,
+          "gs_overlap": 0.6098845912369262
+        }
+      },
+      "shots_mean_dets": 225.0,
+      "shots_mean_err_kcal": -6.130744103222429e-12,
+      "shots_max_err_kcal": -6.13074410322243e-12
+    }
+  ],
+  "transfer_from_u4": {
+    "2.0": {
+      "exact_ha": -1.8678427138135045,
+      "transferred_var_err_kcal": 714.5834079117949,
+      "transferred_fidelity": 0.43249794608938075,
+      "full_support_sqd_err_kcal": -2.647366771846049e-12,
+      "shots_mean_err_kcal": 567.8549139197828
+    },
+    "4.0": {
+      "exact_ha": 2.7826533969388647,
+      "transferred_var_err_kcal": 757.8606120169675,
+      "transferred_fidelity": 0.4225141381407183,
+      "full_support_sqd_err_kcal": -6.13074410322243e-12,
+      "shots_mean_err_kcal": 488.84329139279833
+    },
+    "6.0": {
+      "exact_ha": 7.188223924995258,
+      "transferred_var_err_kcal": 954.8309397042915,
+      "transferred_fidelity": 0.4027467818855043,
+      "full_support_sqd_err_kcal": -1.0032126714363976e-11,
+      "shots_mean_err_kcal": 425.8667908541385
+    },
+    "8.0": {
+      "exact_ha": 11.453282407308254,
+      "transferred_var_err_kcal": 1239.9739073155833,
+      "transferred_fidelity": 0.3834683704166376,
+      "full_support_sqd_err_kcal": 4.458722984161767e-12,
+      "shots_mean_err_kcal": 378.9041428959991
+    }
+  }
+}

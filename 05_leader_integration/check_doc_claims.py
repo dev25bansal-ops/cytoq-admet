@@ -432,6 +432,61 @@ def main() -> int:
         if ("+0.106" in dt or "0.1057" in dt) and "Withdrawn" not in dt and "withdrawn" not in dt:
             problems.append("deck: cites the +0.106 gap without labelling it withdrawn")
 
+    # 6. the retracted SQD 225-determinant exact-energy claim must stay labelled
+    # as retracted/tautology wherever it appears, and its audit artifact must exist.
+    sqd_doc = L / "CUDAQ_GPU_TOOLCHAIN.md"
+    if sqd_doc.is_file():
+        sqd_txt = sqd_doc.read_text(encoding="utf-8")
+        if "reaches 225 and is exact" in sqd_txt.lower():
+            problems.append("CUDAQ_GPU_TOOLCHAIN.md: still asserts the retracted 'reaches 225 and is exact' claim")
+        if not (L / "sqd_ansatz_audit.json").is_file():
+            problems.append("sqd_ansatz_audit.json is missing; run sqd_ansatz_audit.py")
+        lines = sqd_txt.splitlines()
+        for i, ln in enumerate(lines):
+            if "2.78265 Ha" in ln and "exact (CASCI)" not in ln:
+                win = " ".join(lines[max(0, i - 6):i + 7]).lower()
+                if not any(w in win for w in ("retract", "tautolog", "supersed")):
+                    problems.append(
+                        f"CUDAQ_GPU_TOOLCHAIN.md:{i + 1}: cites 2.78265 Ha without a "
+                        "retracted/tautology/superseded label nearby"
+                    )
+
+    # 7. the QC feature block handed to the quantum arms must actually contain
+    # quantum chemistry. The committed qc_sqd_features_all.npz has 26 qm_* columns
+    # that are entirely masked out (qc_mask=0 for all 68,845 rows), so any arm
+    # loading it receives 26 all-zero columns plus 28 RDKit/SMARTS columns computed
+    # classically from the 2D graph. A doc that calls that block "electronic /
+    # reactivity descriptors" is describing something the artifact does not hold.
+    qc_all = REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features_all.npz"
+    if qc_all.is_file():
+        import numpy as _np7
+        _q7 = _np7.load(qc_all, allow_pickle=False)
+        _names7 = [str(x) for x in _q7["qc_names"]]
+        _qm7 = [j for j, n in enumerate(_names7) if n.startswith("qm_")]
+        _valid7 = int(_q7["qc_mask"][:, _qm7].sum()) if _qm7 else 0
+        if _qm7 and _valid7 == 0:
+            for doc in (REPO / "README.md", deck, L / "EVERY_ATTEMPT_VERDICT.md",
+                        REPO / "04_pitch_roadmap" / "slides_content" / "SPEAKER_SCRIPT.md"):
+                if not doc.is_file():
+                    continue
+                t7 = doc.read_text(encoding="utf-8")
+                for phrase in ("Substrate electronic & reactivity descriptors",
+                               "QC/SQD reactivity descriptors",
+                               "electronic & reactivity descriptors"):
+                    if phrase not in t7:
+                        continue
+                    # A document that names the audit on the same line is
+                    # describing the defect, not repeating the false claim.
+                    for line in t7.splitlines():
+                        if phrase in line and "QC_BLOCK_AUDIT" not in line:
+                            problems.append(
+                                f"{doc.name}: describes qc_sqd_features as "
+                                f"'{phrase}', but its {len(_qm7)} qm_* columns are "
+                                f"all masked out (0 valid entries); the block is "
+                                f"entirely RDKit/SMARTS. See QC_BLOCK_AUDIT.md"
+                            )
+                            break
+
     print("=" * 70)
     if problems:
         for p in problems:

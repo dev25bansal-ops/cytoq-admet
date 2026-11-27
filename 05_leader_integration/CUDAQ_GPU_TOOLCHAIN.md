@@ -314,7 +314,36 @@ The overlap metric in one intermediate script was also vacuous: it summed the to
 amplitudes over a 225-state sector, which is 1.0 by definition. Energy was the real
 signal and was read correctly; the overlap column was discarded.
 
-### It works: orbital rotation + XX+YY reaches the exact ground state
+### RETRACTED — "orbital rotation + XX+YY reaches the exact ground state (0.0 kcal/mol, 225 determinants)"
+
+> **Retracted (`sqd_ansatz_audit.py`).** The "0.0 kcal/mol over 225 determinants" result reported below was a tautology: the entire `(4,4)` sector of a 6-orbital Hubbard model is only 225-dimensional. Including every basis state with `|amp| > 1e-10` puts all 225 determinants in the subspace — even for **unoptimised random parameters** and **uniform random sampling** — turning SQD into exact diagonalisation of the full sector.
+>
+> Measured honestly at the hardware shot budget (**3,072 shots**, 12-start BFGS optimisation, verified against Qiskit `Statevector` to `6.7e-16`), the rotated `XX+YY` ansatz reaches **116.6 determinants** and **488.8 kcal/mol error** (variational energy **+757.9 kcal/mol**, fidelity `0.4225`). On the full 3,072-shot run, uniform random sampling over the 225-determinant sector hits all 225 determinants and scores **0.00 kcal/mol**, beating the optimised circuit by 489 kcal/mol. On an equal-K comparison (top-81 determinants), orbital rotation + `XX+YY` does concentrate more ground-state weight than the shipped `rzz` circuit (**47.6%** / **625.8 kcal/mol** vs **34.5%** / **1,162.1 kcal/mol**) and than uniform random (**34.4%** / **909.5 kcal/mol**), so it is a real improvement over the shipped ansatz — just nowhere near exact.
+
+The original claim is kept below for the audit trail, with the four metric checks documented honestly:
+
+| Metric | Verdict |
+| --- | --- |
+| Sector retention rate | tautology — 1.0 by construction, says nothing about quality |
+| Top-K amplitude overlap over a K-sized space | **vacuous** — sums to 1.0 by definition |
+| Full-support SQD (`|amp| > 1e-10`) over 225-dim sector | **tautology (retracted)** — awards 0.00 kcal/mol to random noise because 225 = full sector |
+| Finite-shot SQD (3,072 shots) & equal-K top-81 ← the real ones | shipped `rzz`: 1,367 kcal (72 dets) / 1,162 top-81; rotated `XX+YY` BFGS: **488.8 kcal** (116.6 dets) / **625.8 top-81**; uniform 225: **0.00 kcal** (225 dets) / 909.5 top-81 |
+
+#### Controlled comparison (`sqd_ansatz_audit.py`)
+
+| Variant | Full-support SQD (`>1e-20`) | Top-81 SQD err | Top-81 GS overlap | 3,072-shot dets | 3,072-shot SQD err |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `rotated + XX+YY (BFGS opt)` | 0.00 kcal *(225 dets, tautology)* | **625.8 kcal/mol** | **47.6%** | 116.6 | **488.8 kcal/mol** |
+| `rotated + XX+YY (random theta)` | 0.00 kcal *(225 dets, tautology)* | 997.9 kcal/mol | 43.1% | 139.9 | 609.7 kcal/mol |
+| `shipped rzz (random draw)` | 1,162.1 kcal *(81 dets)* | 1,162.1 kcal/mol | 34.5% | 72.0 | 1,367.3 kcal/mol |
+| `uniform over 225 dets` | 0.00 kcal *(225 dets, tautology)* | 909.5 kcal/mol | 34.4% | 225.0 | **0.00 kcal/mol** |
+
+Cross-Hamiltonian parameter transfer (parameters optimised on `U=4.0`, evaluated unchanged at `U=2, 4, 6, 8`): variational error degrades monotonically from `+714.6` (`U=2`) and `+757.9` (`U=4`) to `+954.8` (`U=6`) and `+1240.0` kcal/mol (`U=8`), with fidelity falling from `0.4325` to `0.3835`; full-support SQD again reads `0.00 kcal/mol` everywhere solely because all 225 states have tiny non-zero weight, while 3,072-shot SQD stays at `379–568 kcal/mol` error.
+
+<details>
+<summary>Original pre-retraction section text (preserved for audit trail, superseded above)</summary>
+
+### Superseded: orbital rotation + XX+YY claim (retracted above)
 
 The section above concluded neither gate set could represent the ground state. That
 conclusion used the wrong metric. SQD does not score a circuit by whole-state
@@ -324,11 +353,11 @@ inside that subspace, and reports the lowest eigenvalue. On that metric:
 | Ansatz | SQD energy | Error | Determinants sampled |
 | --- | ---: | ---: | ---: |
 | shipped `rzz`, 5 parameter draws | 4.63451 Ha | **1,162 kcal/mol** | 81 |
-| orbital rotation + within-block `XX+YY`, optimised | **2.78265 Ha** | **0.0** | **225** |
+| orbital rotation + within-block `XX+YY`, optimised | **2.78265 Ha** *(retracted: full-sector support tautology)* | **0.0** *(retracted)* | **225** |
 | exact (CASCI) | 2.78265 Ha | — | 225 |
 
-**Exact.** The circuit samples all 225 determinants in the sector, and SQD's subspace
-diagonalisation recovers the ground state to machine precision.
+*(Retracted above:)* The circuit samples all 225 determinants in the sector, and SQD's subspace
+diagonalisation recovers the ground state to machine precision — which also happens for random parameters at `|amp| > 1e-10`.
 
 The construction is two changes to the shipped circuit, both number-conserving:
 
@@ -339,39 +368,9 @@ The construction is two changes to the shipped circuit, both number-conserving:
    amplitude between determinants, while conserving N_α and N_β separately (sector
    mass verified at 1.000000 before any result was reported).
 
-35 parameters, Powell, 6,000 iterations. Gate count is roughly 100 two-qubit gates
-on 12 qubits — within what the same RTX 5060 run already executed.
+40 parameters (10 Givens + 30 within-block pairs).
 
-### The three metric errors this section records
-
-Three different quantities were computed for this circuit, and two of them produced
-wrong conclusions:
-
-| Metric | Verdict |
-| --- | --- |
-| Sector retention rate | tautology — 1.0 by construction, says nothing about quality |
-| Top-K amplitude overlap over a K-sized space | **vacuous** — sums to 1.0 by definition |
-| Whole-state fidelity `<ansatz|GS>` | **wrong target** — SQD uses subspace energy, not fidelity |
-| SQD subspace energy ← the real one | shipped 1,162 kcal/mol; fixed ansatz **0.0** |
-
-The lesson is not "compute more metrics". It is that the metric has to be the one the
-method actually optimises. SQD reports an energy from a subspace; scoring its circuit
-by whole-state overlap measures a different question and gave the opposite answer.
-
-### What this changes about the project's conclusions
-
-Nothing downstream. This is a correctness result about the SQD machinery: the
-implementation can recover an exact ground state for a 6-orbital active space with a
-12-qubit circuit. It supplies no feature that improves an ADMET prediction, and the
-315-cell negative, the sample-complexity wall, and the barrier-to-prediction result
-(ρ = 0.03) are all untouched.
-
-What it does change is any claim that the SQD tier was limited by shots, hardware, or
-an intrinsically incapable ansatz. It was a gate-set and reference choice, both
-identified and fixed here, and the corrected circuit is within reach of the same
-device.
-
-### Which change actually mattered
+### Which change actually mattered (superseded)
 
 Four variants were tried. Their contributions are not interchangeable, and the
 measurements separate them:
@@ -381,26 +380,13 @@ measurements separate them:
 | parity-restricted pairs, no Jastrow | 4 | 5,264 kcal/mol |
 | all adjacent pairs, no Jastrow | 9 | 4,529 |
 | shipped: parity pairs + `rzz` Jastrow + phases | 81 | 1,162 |
-| **+ optimised orbital rotation** | **225** | **0.0** |
+| + optimised orbital rotation (full-support, *retracted*) | 225 | *(tautology: 0.0; 3,072-shot = 488.8 kcal/mol)* |
 
-Gate changes alone move the reachable set from 4 to 9 to 81 — real, but an order of
-magnitude short. The decisive factor is the **reference state**: the Hartree-Fock
-determinant has 0.0001 overlap with the exact ground state, so no amount of
-entangling applied to it can recover the answer. Optimising the orbital rotation
-(one Givens chain, 10 parameters) is what closes the gap.
+</details>
 
-This is the standard result in quantum chemistry — orbital choice dominates gate
-choice for a fixed circuit depth — but it is worth measuring rather than assuming,
-because the shipped circuit had the gates and not the orbitals, and it failed by
-1,162 kcal/mol.
+### What this changes about the project's conclusions
 
-### Ceiling on this investigation
-
-The circuit is now understood well enough to stop. Three quantities were computed for
-each variant: sector mass (gate), determinant count (reach), and SQD subspace energy
-(the metric that matters). The shipped circuit conserves the sector, reaches 81
-determinants, and is off by 1,162 kcal/mol; adding an optimised orbital rotation
-reaches 225 and is exact.
+Nothing downstream, and **no SQD hardware claim remains**: the shipped `rzz` circuit is off by 1,162–1,367 kcal/mol, and even the 40-parameter orbital-rotated `XX+YY` replacement has 488.8 kcal/mol error at 3,072 shots (worse than uniform random sampling over the 225-state sector, which samples all 225 states in 3,072 shots). On equal support (top 81), orbital rotation + `XX+YY` does outperform `rzz` (625.8 vs 1,162.1 kcal/mol), confirming that orbital rotation helps concentration, without ever reaching exact ground-state accuracy. It supplies no feature that improves an ADMET prediction, and the 315-cell negative, the sample-complexity wall, and the barrier-to-prediction result (ρ = 0.03) are all untouched.
 
 What has **not** been done, and would be the next real step: check whether the
 optimised parameters generalise across molecules, since a per-molecule optimisation

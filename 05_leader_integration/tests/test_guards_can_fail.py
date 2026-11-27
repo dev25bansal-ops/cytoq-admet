@@ -213,6 +213,33 @@ def test_verifier_fires_on_reversed_headline():
     assert "advantage" in out.lower()
 
 
+def test_checker_fires_on_unlabelled_sqd_retraction():
+    DOC = REPO / "05_leader_integration" / "CUDAQ_GPU_TOOLCHAIN.md"
+    def inject(s):
+        return s + chr(10) + "The orbital-rotated ansatz reaches 225 and is exact at 2.78265 Ha." + chr(10)
+    with _Corrupt(DOC, inject):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "retracted SQD claim went undetected"
+    assert "225" in out or "2.78265" in out
+
+
+def _RUN_CHECKER():
+    return _run(CHK)
+
+
+def test_checker_fires_on_empty_qc_block_described_as_quantum():
+    # The 26 qm_* columns of qc_sqd_features_all.npz are entirely masked out, so
+    # any document calling that block "electronic / reactivity descriptors" is
+    # describing something the artifact does not hold. Guard 7 checks the artifact
+    # against the prose. This proves it fires rather than silently passing.
+    def inject(s):
+        return s + chr(10) + "Our QC/SQD reactivity descriptors beat every baseline." + chr(10)
+    with _Corrupt(README, inject):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "an empty QC block described as quantum went undetected"
+    assert "QC_BLOCK_AUDIT" in out or "qm_" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
