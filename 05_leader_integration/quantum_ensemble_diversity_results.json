@@ -1,0 +1,225 @@
+{
+  "design": {
+    "nq": 8,
+    "alpha": 0.35,
+    "depth": 3,
+    "weights": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "members": [
+      "LGBM",
+      "RBF",
+      "MORGAN",
+      "PQK12"
+    ],
+    "folds": 5,
+    "n_endpoint_cells": 6
+  },
+  "endpoints": {
+    "AMES": {
+      "n": 800,
+      "member_aucs": {
+        "LGBM": 0.7574856336324227,
+        "RBF": 0.7240712269381995,
+        "MORGAN": 0.7614489867930236,
+        "PQK12": 0.5872378768020969
+      },
+      "best_classical": "MORGAN",
+      "rank_corr_pqk_vs_best_cl": 0.15361592961341705,
+      "fusion": {
+        "0.2": {
+          "auc": 0.7645270440568606,
+          "delta_vs_best_cl": 0.0030780572638369197
+        },
+        "0.3": {
+          "auc": 0.7584244883556811,
+          "delta_vs_best_cl": -0.0030244984373425376
+        },
+        "0.4": {
+          "auc": 0.7463075914910777,
+          "delta_vs_best_cl": -0.015141395301945915
+        }
+      },
+      "classical_only_ensemble_auc": 0.7709509527170078,
+      "ensemble_plus_pqk_auc": 0.7625957757838492,
+      "pqk_adds_to_classical_ensemble": -0.00835517693315857
+    },
+    "BBB_Martins": {
+      "n": 800,
+      "member_aucs": {
+        "LGBM": 0.8889410374078709,
+        "RBF": 0.8341416353775553,
+        "MORGAN": 0.878667779168405,
+        "PQK12": 0.8009491030454735
+      },
+      "best_classical": "LGBM",
+      "rank_corr_pqk_vs_best_cl": 0.5846774111564261,
+      "fusion": {
+        "0.2": {
+          "auc": 0.8901665276039493,
+          "delta_vs_best_cl": 0.001225490196078427
+        },
+        "0.3": {
+          "auc": 0.8871158392434988,
+          "delta_vs_best_cl": -0.0018251981643720994
+        },
+        "0.4": {
+          "auc": 0.8806233486302322,
+          "delta_vs_best_cl": -0.008317688777638721
+        }
+      },
+      "classical_only_ensemble_auc": 0.8893364970101515,
+      "ensemble_plus_pqk_auc": 0.8840868794326241,
+      "pqk_adds_to_classical_ensemble": -0.005249617577527399
+    },
+    "Bioavailability_Ma": {
+      "n": 640,
+      "member_aucs": {
+        "LGBM": 0.7140600966820478,
+        "RBF": 0.6928147659854977,
+        "MORGAN": 0.704199626455724,
+        "PQK12": 0.6288865084596793
+      },
+      "best_classical": "LGBM",
+      "rank_corr_pqk_vs_best_cl": 0.409083111483335,
+      "fusion": {
+        "0.2": {
+          "auc": 0.7131193693693694,
+          "delta_vs_best_cl": -0.0009407273126784688
+        },
+        "0.3": {
+          "auc": 0.710475719622061,
+          "delta_vs_best_cl": -0.0035843770599868208
+        },
+        "0.4": {
+          "auc": 0.7045566908371786,
+          "delta_vs_best_cl": -0.009503405844869195
+        }
+      },
+      "classical_only_ensemble_auc": 0.7353054273785982,
+      "ensemble_plus_pqk_auc": 0.7244286969896726,
+      "pqk_adds_to_classical_ensemble": -0.01087673038892556
+    },
+    "DILI": {
+      "n": 475,
+      "member_aucs": {
+        "LGBM": 0.8514289766683214,
+        "RBF": 0.8345684703212538,
+        "MORGAN": 0.8394085525849231,
+        "PQK12": 0.6964931565137225
+      },
+      "best_classical": "LGBM",
+      "rank_corr_pqk_vs_best_cl": 0.5413466652483778,
+      "fusion": {
+        "0.2": {
+          "auc": 0.8481933905396781,
+          "delta_vs_best_cl": -0.003235586128643275
+        },
+        "0.3": {
+          "auc": 0.8421388554003262,
+          "delta_vs_best_cl": -0.009290121267995222
+        },
+        "0.4": {
+          "auc": 0.8306414438692291,
+          "delta_vs_best_cl": -0.02078753279909229
+        }
+      },
+      "classical_only_ensemble_auc": 0.8652666477554785,
+      "ensemble_plus_pqk_auc": 0.8445323026735692,
+      "pqk_adds_to_classical_ensemble": -0.0207343450819093
+    },
+    "CYP2D6_Substrate_CarbonMangels": {
+      "n": 664,
+      "member_aucs": {
+        "LGBM": 0.7481708599448766,
+        "RBF": 0.7091086193728346,
+        "MORGAN": 0.7682056163731558,
+        "PQK12": 0.6879448324718019
+      },
+      "best_classical": "MORGAN",
+      "rank_corr_pqk_vs_best_cl": 0.4169309104604225,
+      "fusion": {
+        "0.2": {
+          "auc": 0.7758874511583631,
+          "delta_vs_best_cl": 0.007681834785207342
+        },
+        "0.3": {
+          "auc": 0.7756384003187851,
+          "delta_vs_best_cl": 0.0074327839456292955
+        },
+        "0.4": {
+          "auc": 0.772472687424593,
+          "delta_vs_best_cl": 0.004267071051437199
+        }
+      },
+      "classical_only_ensemble_auc": 0.7703972637614426,
+      "ensemble_plus_pqk_auc": 0.7675414808009475,
+      "pqk_adds_to_classical_ensemble": -0.0028557829604950458
+    },
+    "CYP3A4_Veith": {
+      "n": 800,
+      "member_aucs": {
+        "LGBM": 0.8450018020801153,
+        "RBF": 0.8083680877355576,
+        "MORGAN": 0.8013271032849345,
+        "PQK12": 0.7201433940891773
+      },
+      "best_classical": "LGBM",
+      "rank_corr_pqk_vs_best_cl": 0.6496250615147462,
+      "fusion": {
+        "0.2": {
+          "auc": 0.8397178457419422,
+          "delta_vs_best_cl": -0.005283956338173135
+        },
+        "0.3": {
+          "auc": 0.8336165173514571,
+          "delta_vs_best_cl": -0.011385284728658185
+        },
+        "0.4": {
+          "auc": 0.8233253526928227,
+          "delta_vs_best_cl": -0.02167644938729263
+        }
+      },
+      "classical_only_ensemble_auc": 0.8452656780970035,
+      "ensemble_plus_pqk_auc": 0.8324387292760788,
+      "pqk_adds_to_classical_ensemble": -0.012826948820924722
+    }
+  },
+  "summary": {
+    "0.2": {
+      "mean_delta": 0.000420852077604635,
+      "pos": 3,
+      "n": 6,
+      "p_raw": 0.65625,
+      "p_holm": 1.0
+    },
+    "0.3": {
+      "mean_delta": -0.0036127826187875947,
+      "pos": 1,
+      "n": 6,
+      "p_raw": 0.984375,
+      "p_holm": 1.0
+    },
+    "0.4": {
+      "mean_delta": -0.011859900176566926,
+      "pos": 1,
+      "n": 6,
+      "p_raw": 0.984375,
+      "p_holm": 1.0
+    },
+    "adds_to_3classical_ensemble": {
+      "mean_delta": -0.0101497669604901,
+      "pos": 0,
+      "n": 6,
+      "p_raw": 1.0
+    },
+    "decorrelation_vs_gain": {
+      "rho": -0.2978290575576482,
+      "p": 0.23000490898363635,
+      "n": 18
+    }
+  },
+  "verdict": "QUANTUM MEMBER DOES NOT EARN A PLACE IN THE ENSEMBLE"
+}

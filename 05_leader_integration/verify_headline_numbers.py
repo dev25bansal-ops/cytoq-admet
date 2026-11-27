@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 779-cell total across twenty-four batteries ---------------
+    # ---- 5. the 785-cell total across twenty-five batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 779,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 785,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-four artifacts")
+          f"recomputes from all twenty-five artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -167,6 +167,16 @@ def main() -> int:
           f"n={gd['n']}; only {gd['positive_endpoints']}/{gd['n']} endpoints positive; "
           f"highest-g endpoint {gd['highest_g_endpoint']} delta "
           f"{next(e['delta'] for e in gd['endpoints'] if e['task'] == gd['highest_g_endpoint']):+.4f}")
+
+    # ---- 13. Ensemble fusion: a losing quantum member adds nothing ---------
+    ens = json.loads((L / "quantum_ensemble_diversity_results.json").read_text(encoding="utf-8"))
+    adds = ens["summary"]["adds_to_3classical_ensemble"]
+    rhos = [e["rank_corr_pqk_vs_best_cl"] for e in ens["endpoints"].values()]
+    check("Quantum member adds nothing to a classical ensemble",
+          adds["mean_delta"] < 0 and adds["pos"] == 0 and min(rhos) > 0,
+          f"delta {adds['mean_delta']:+.4f} ({adds['pos']}/{adds['n']}); "
+          f"rank corr with best classical {min(rhos):+.2f}..{max(rhos):+.2f} "
+          f"(positive = NOT decorrelated)")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

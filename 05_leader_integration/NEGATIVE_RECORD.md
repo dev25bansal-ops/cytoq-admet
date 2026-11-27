@@ -47,11 +47,12 @@ can re-run that one battery with their own choices.
 | Non-unitary LCU & Kraus channels | 10 | `quantum_nonunitary_results.json` |
 | Edge-aware quantum graph attention (QGAT) | 2 | `quantum_graph_attention_results.json` |
 | Geometric-difference scan (20 endpoints) | 20 | `quantum_geometric_difference_results.json` |
-| **Total** | **779** | |
+| Quantum-classical ensemble fusion / diversity | 6 | `quantum_ensemble_diversity_results.json` |
+| **Total** | **785** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 464 were added later, each with its own decision rule and
+verify. The remaining 470 were added later, each with its own decision rule and
 its own Holm correction within its battery.
 
 **Survivors after correction: zero.** One cell replicates as positive — the
@@ -62,7 +63,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-779 cells the following were varied **independently**:
+785 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
