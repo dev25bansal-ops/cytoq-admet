@@ -77,6 +77,24 @@ def main() -> int:
     #   [...document.querySelectorAll('section.slide')].map(e=>e.scrollHeight)
     # in the browser pane. The margin column makes staleness visible: a slide
     # whose real height has grown will show a shrinking margin before it fails.
+    # Staleness check: the heights above are transcribed from a browser
+    # measurement, so they go out of date whenever a slide's text changes. The
+    # markdown word count per slide is recorded alongside each measurement; if the
+    # count has moved since, the height for that slide is stale and must be
+    # re-measured. This is the guard against the guard drifting.
+    WORD_AT_MEASURE = {1: 264, 2: 333, 3: 252, 4: 309, 5: 268, 6: 284, 7: 510}
+    deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
+    if deck_md.is_file():
+        md = deck_md.read_text(encoding="utf-8")
+        parts = re.split(r"^## Slide ", md, flags=re.M)[1:]
+        for idx, sl in enumerate(parts, 1):
+            want = WORD_AT_MEASURE.get(idx)
+            have = len(sl.split())
+            if want is not None and abs(have - want) > 15:
+                print(f"STALE  slide {idx}: {want} words at measurement, {have} now "
+                      f"-- re-measure its height")
+                ok = False
+
     for i in range(1, n_slides + 1):
         h = heights.get(i)
         if h is None:
