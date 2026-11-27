@@ -25,7 +25,7 @@
 | Contribution | Status |
 | --- | --- |
 | TDC export, descriptor extraction, SQD benchmarks | Working — 30 endpoints, 70,319 molecules |
-| CUDA-Q GPU execution | Working — 3,072/3,072 SQD shots in-sector on an RTX 5060 |
+| CUDA-Q GPU execution | Working — 3,072 shots from 3 SQD circuits on an RTX 5060 (in-sector by construction, not a validation) |
 | Schema validation | 38/38 checks pass |
 | QRC as a controlled negative | **Holds** — random-width control (+0.0176) matches the quantum config (+0.0162) |
 | Quantum-chemical descriptors improve CYP450 | **Withdrawn** — coverage artifact |
@@ -201,7 +201,7 @@ runs four SCF calculations per molecule at 6-31G\*.
 
 | Path | Status |
 | --- | --- |
-| **CUDA-Q on a local RTX 5060** (WSL2) | Working — 12 Floquet QRC circuits + 3 CYP450 SQD circuits; 3,072/3,072 shots in the correct N⁺/N⁻ sector. See [`CUDAQ_GPU_TOOLCHAIN.md`](05_leader_integration/CUDAQ_GPU_TOOLCHAIN.md). |
+| **CUDA-Q on a local RTX 5060** (WSL2) | Working — 12 Floquet QRC circuits + 3 CYP450 SQD circuits. All 3,072 shots land in the target N+/N- sector, but the circuit uses only particle-number-conserving gates, so this confirms the gate set was applied correctly rather than validating the chemistry. See [`CUDAQ_GPU_TOOLCHAIN.md`](05_leader_integration/CUDAQ_GPU_TOOLCHAIN.md). |
 | qBraid `gpu-sv` simulator | Working — independent cross-check of the same circuits. |
 | qBraid physical QPU | Blocked — account has 0 credits (cheapest online QPU needs ~41). |
 | BlueQubit `quantum` | Available (~$0.72 per 12-qubit circuit); not used for reported results. |

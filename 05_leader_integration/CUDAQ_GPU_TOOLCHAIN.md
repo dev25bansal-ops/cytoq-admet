@@ -64,7 +64,7 @@ larger circuits), `cudaq:mqpu` (one virtual QPU per GPU), `cudaq:qpp-cpu`
 | Batch | Width | Circuits | Shots | Outcome |
 | --- | --- | --- | --- | --- |
 | Floquet QRC | 12 qubits | 12 | 1,024 | 116 features/molecule, real GPU counts |
-| CYP450 SQD `CAS(8e,6o)` | 12 qubits | 3 | 1,024 | **3,072 / 3,072 shots** in the N_α=N_β=4 sector (100% retention) |
+| CYP450 SQD `CAS(8e,6o)` | 12 qubits | 3 | 1,024 | 3,072 / 3,072 shots in the N_α=N_β=4 sector — **100% by construction**: the circuit applies only particle-number-conserving gates (Givens rotations, RZZ), so no shot can leave the sector. This confirms the gate set executed as intended; it does not validate the chemistry. |
 
 Artifacts: `04_pitch_roadmap/qbraid/qbraid_cudaq_gpu_live.json`,
 `04_pitch_roadmap/qbraid_runner/qbraid_cudaq_all.json`.
@@ -92,3 +92,22 @@ executes it in WSL. Two constraints shaped the design:
 For the hackathon pitch, CUDA-Q is the stronger story: it demonstrates the
 pipeline running on local NVIDIA hardware with unlimited shots, while the qBraid
 managed simulator provides an independent cross-check of the same circuits.
+### What "100% retention" does and does not prove
+
+Measured directly from the circuit, stripping the measurement:
+
+| Check | Result |
+| --- | --- |
+| Gate set | `rz`, `rxx`, `ryy`, `rzz`, `x`, `measure` — every two-qubit gate is particle-number conserving |
+| Probability mass in the N_α=N_β=4 sector | **1.0000000000** |
+| Distinct determinants with non-zero amplitude | **81 of 225** |
+
+So the retention figure is a property of the gate set, not an empirical outcome.
+It confirms that the transpiled circuit executed the intended gates on the target
+device — which is worth knowing, since a mis-transpiled `rxx` or a dropped `rzz`
+would show up here. It says nothing about whether the sampled distribution is a
+good approximation to the true ground-state sector, and nothing about chemistry.
+
+**A more informative figure, and one we have not computed**, would be the overlap
+between the sampled subspace and the exact CASCI ground state. Without that, "all
+shots in-sector" is a plumbing check.
