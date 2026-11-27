@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 785-cell total across twenty-five batteries ---------------
+    # ---- 5. the 857-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 785,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 857,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-five artifacts")
+          f"recomputes from all twenty-six artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -177,6 +177,17 @@ def main() -> int:
           f"delta {adds['mean_delta']:+.4f} ({adds['pos']}/{adds['n']}); "
           f"rank corr with best classical {min(rhos):+.2f}..{max(rhos):+.2f} "
           f"(positive = NOT decorrelated)")
+
+    # ---- 14. Property alignment: the one apparent win is a distribution artifact
+    pa = json.loads((L / "quantum_property_alignment_results.json").read_text(encoding="utf-8"))
+    ctrl = pa["post_hoc_diagnosis"]["decisive_control"]
+    check("Property alignment: apparent quantum win vanishes under rank transform",
+          ctrl["rank_transformed"]["classical"] > ctrl["rank_transformed"]["quantum"]
+          and ctrl["raw_zscored"]["classical"] < 0.1,
+          f"raw: quantum {ctrl['raw_zscored']['quantum']:.3f} vs classical "
+          f"{ctrl['raw_zscored']['classical']:.3f}; after rank transform: "
+          f"quantum {ctrl['rank_transformed']['quantum']:.3f} vs classical "
+          f"{ctrl['rank_transformed']['classical']:.3f}")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

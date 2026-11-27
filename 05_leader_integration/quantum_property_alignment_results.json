@@ -1,0 +1,835 @@
+{
+  "design": {
+    "nq": 8,
+    "depth": 3,
+    "alphas": [
+      0.25,
+      0.35,
+      0.5
+    ],
+    "n_perm": 20,
+    "n_molecules": 777,
+    "targets": [
+      "qm_homo_ev",
+      "qm_lumo_ev",
+      "qm_homo_lumo_gap_ev",
+      "qm_dipole_debye",
+      "qm_chemical_hardness_ev",
+      "qm_electrophilicity_ev",
+      "qm_mulliken_q_min",
+      "qm_mulliken_q_max",
+      "qm_mulliken_q_std",
+      "qm_fukui_f0_max",
+      "qm_fukui_f0_mean",
+      "qm_fukui_f0_std",
+      "qm_fukui_fminus_max",
+      "qm_fukui_fminus_mean",
+      "qm_fukui_fminus_std",
+      "qm_fukui_fplus_max",
+      "qm_fukui_fplus_mean",
+      "qm_fukui_fplus_std",
+      "qm_softspot_f0_weighted_sum",
+      "qm_softspot_f0_max",
+      "qm_softspot_fminus_weighted_sum",
+      "qm_softspot_fminus_max",
+      "qm_softspot_mulliken_span",
+      "qm_softspot_reactivity_x_inv_gap"
+    ],
+    "n_cells": 72
+  },
+  "cells": [
+    {
+      "target": "qm_homo_ev",
+      "alpha": 0.25,
+      "kta_q": 0.0988994377509689,
+      "kta_c": 0.184122453144112,
+      "kta_advantage": -0.08522301539314309,
+      "perm_p": 0.0,
+      "rho_q": 0.7204853636304915,
+      "rho_c": 0.9239751160232,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_homo_ev",
+      "alpha": 0.35,
+      "kta_q": 0.06129140448450862,
+      "kta_c": 0.17549551351197973,
+      "kta_advantage": -0.1142041090274711,
+      "perm_p": 0.0,
+      "rho_q": 0.6970681351824088,
+      "rho_c": 0.9330698834400877
+    },
+    {
+      "target": "qm_homo_ev",
+      "alpha": 0.5,
+      "kta_q": 0.05251796451181058,
+      "kta_c": 0.1600532932384893,
+      "kta_advantage": -0.10753532872667872,
+      "perm_p": 0.0,
+      "rho_q": 0.7630003036507217,
+      "rho_c": 0.9438099307324224
+    },
+    {
+      "target": "qm_lumo_ev",
+      "alpha": 0.25,
+      "kta_q": 0.12017946365049235,
+      "kta_c": 0.21051136450576333,
+      "kta_advantage": -0.09033190085527097,
+      "perm_p": 0.0,
+      "rho_q": 0.7581019955872274,
+      "rho_c": 0.9527141362213845
+    },
+    {
+      "target": "qm_lumo_ev",
+      "alpha": 0.35,
+      "kta_q": 0.13147399712195024,
+      "kta_c": 0.20413554708736675,
+      "kta_advantage": -0.07266154996541652,
+      "perm_p": 0.0,
+      "rho_q": 0.7489839750889822,
+      "rho_c": 0.9578974730425541
+    },
+    {
+      "target": "qm_lumo_ev",
+      "alpha": 0.5,
+      "kta_q": 0.14158134215951806,
+      "kta_c": 0.1901747485441826,
+      "kta_advantage": -0.04859340638466453,
+      "perm_p": 0.0,
+      "rho_q": 0.733502864183286,
+      "rho_c": 0.9613821951953667,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_homo_lumo_gap_ev",
+      "alpha": 0.25,
+      "kta_q": 0.14197732036433178,
+      "kta_c": 0.27242277990898056,
+      "kta_advantage": -0.13044545954464878,
+      "perm_p": 0.0,
+      "rho_q": 0.8207183537351824,
+      "rho_c": 0.9985810470055576
+    },
+    {
+      "target": "qm_homo_lumo_gap_ev",
+      "alpha": 0.35,
+      "kta_q": 0.14845248344830123,
+      "kta_c": 0.2668687889489861,
+      "kta_advantage": -0.11841630550068485,
+      "perm_p": 0.0,
+      "rho_q": 0.7891457237757473,
+      "rho_c": 0.9981430480178617
+    },
+    {
+      "target": "qm_homo_lumo_gap_ev",
+      "alpha": 0.5,
+      "kta_q": 0.16453827215067243,
+      "kta_c": 0.25323487381907833,
+      "kta_advantage": -0.0886966016684059,
+      "perm_p": 0.0,
+      "rho_q": 0.7818070142645617,
+      "rho_c": 0.9977332527159251,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_dipole_debye",
+      "alpha": 0.25,
+      "kta_q": 0.1848619410287453,
+      "kta_c": 0.2907334610890079,
+      "kta_advantage": -0.10587152006026257,
+      "perm_p": 0.0,
+      "rho_q": 0.8832200553499719,
+      "rho_c": 0.980583754947449,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_dipole_debye",
+      "alpha": 0.35,
+      "kta_q": 0.15944167053100144,
+      "kta_c": 0.29152969256878125,
+      "kta_advantage": -0.1320880220377798,
+      "perm_p": 0.0,
+      "rho_q": 0.866776175163079,
+      "rho_c": 0.9843783798524406
+    },
+    {
+      "target": "qm_dipole_debye",
+      "alpha": 0.5,
+      "kta_q": 0.09980429526033287,
+      "kta_c": 0.289956457493432,
+      "kta_advantage": -0.19015216223309916,
+      "perm_p": 0.0,
+      "rho_q": 0.8499789478500237,
+      "rho_c": 0.9851735751446256
+    },
+    {
+      "target": "qm_chemical_hardness_ev",
+      "alpha": 0.25,
+      "kta_q": 0.14197732036433172,
+      "kta_c": 0.2724227799089805,
+      "kta_advantage": -0.13044545954464878,
+      "perm_p": 0.0,
+      "rho_q": 0.8207183537351824,
+      "rho_c": 0.9985810470055576
+    },
+    {
+      "target": "qm_chemical_hardness_ev",
+      "alpha": 0.35,
+      "kta_q": 0.1484524834483012,
+      "kta_c": 0.2668687889489861,
+      "kta_advantage": -0.11841630550068488,
+      "perm_p": 0.0,
+      "rho_q": 0.7891457237757473,
+      "rho_c": 0.9981430480178617
+    },
+    {
+      "target": "qm_chemical_hardness_ev",
+      "alpha": 0.5,
+      "kta_q": 0.16453827215067243,
+      "kta_c": 0.25323487381907833,
+      "kta_advantage": -0.0886966016684059,
+      "perm_p": 0.0,
+      "rho_q": 0.7818070142645617,
+      "rho_c": 0.9977332527159251,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_electrophilicity_ev",
+      "alpha": 0.25,
+      "kta_q": 0.08234135749381029,
+      "kta_c": 0.04063349504784522,
+      "kta_advantage": 0.04170786244596507,
+      "perm_p": 0.0,
+      "rho_q": 0.2618454404509604,
+      "rho_c": -0.07410711136876653
+    },
+    {
+      "target": "qm_electrophilicity_ev",
+      "alpha": 0.35,
+      "kta_q": 0.09378358317840543,
+      "kta_c": 0.040886611162897935,
+      "kta_advantage": 0.0528969720155075,
+      "perm_p": 0.0,
+      "rho_q": 0.44254278920545936,
+      "rho_c": 0.056499907348823895,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_electrophilicity_ev",
+      "alpha": 0.5,
+      "kta_q": 0.06855301468081372,
+      "kta_c": 0.03930526170169998,
+      "kta_advantage": 0.029247752979113743,
+      "perm_p": 0.0,
+      "rho_q": 0.32969735126816524,
+      "rho_c": 0.2938623210271481
+    },
+    {
+      "target": "qm_mulliken_q_min",
+      "alpha": 0.25,
+      "kta_q": 0.35298074897071297,
+      "kta_c": 0.44372990472385504,
+      "kta_advantage": -0.09074915575314207,
+      "perm_p": 0.0,
+      "rho_q": 0.5791978857701187,
+      "rho_c": 0.9080436334211553,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_mulliken_q_min",
+      "alpha": 0.35,
+      "kta_q": 0.2573360523537806,
+      "kta_c": 0.4422329732959339,
+      "kta_advantage": -0.18489692094215332,
+      "perm_p": 0.0,
+      "rho_q": 0.5748614557383145,
+      "rho_c": 0.9104471922467191
+    },
+    {
+      "target": "qm_mulliken_q_min",
+      "alpha": 0.5,
+      "kta_q": 0.2087296757663088,
+      "kta_c": 0.434104446294575,
+      "kta_advantage": -0.2253747705282662,
+      "perm_p": 0.0,
+      "rho_q": 0.5834252625115989,
+      "rho_c": 0.9122968538638927
+    },
+    {
+      "target": "qm_mulliken_q_max",
+      "alpha": 0.25,
+      "kta_q": 0.4815315733992904,
+      "kta_c": 0.44438068160096744,
+      "kta_advantage": 0.03715089179832298,
+      "perm_p": 0.0,
+      "rho_q": 0.5353425517224941,
+      "rho_c": 0.7804375998626932,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_mulliken_q_max",
+      "alpha": 0.35,
+      "kta_q": 0.40869924372647287,
+      "kta_c": 0.4509792730254878,
+      "kta_advantage": -0.04228002929901492,
+      "perm_p": 0.0,
+      "rho_q": 0.5361485801000845,
+      "rho_c": 0.7799028082931045
+    },
+    {
+      "target": "qm_mulliken_q_max",
+      "alpha": 0.5,
+      "kta_q": 0.39251655772997635,
+      "kta_c": 0.4575563458859564,
+      "kta_advantage": -0.06503978815598005,
+      "perm_p": 0.0,
+      "rho_q": 0.4908538801160133,
+      "rho_c": 0.7705735417599625
+    },
+    {
+      "target": "qm_mulliken_q_std",
+      "alpha": 0.25,
+      "kta_q": 0.4412401288547192,
+      "kta_c": 0.454651494821921,
+      "kta_advantage": -0.013411365967201827,
+      "perm_p": 0.0,
+      "rho_q": 0.6990410707032184,
+      "rho_c": 0.9437816713071998,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_mulliken_q_std",
+      "alpha": 0.35,
+      "kta_q": 0.37101120211187777,
+      "kta_c": 0.4596925261056528,
+      "kta_advantage": -0.08868132399377504,
+      "perm_p": 0.0,
+      "rho_q": 0.6968624079537629,
+      "rho_c": 0.9448790804151092
+    },
+    {
+      "target": "qm_mulliken_q_std",
+      "alpha": 0.5,
+      "kta_q": 0.3306259230813197,
+      "kta_c": 0.4632521250757551,
+      "kta_advantage": -0.13262620199443537,
+      "perm_p": 0.0,
+      "rho_q": 0.6852145800092628,
+      "rho_c": 0.9451866173105415
+    },
+    {
+      "target": "qm_fukui_f0_max",
+      "alpha": 0.25,
+      "kta_q": 0.25441700291145214,
+      "kta_c": 0.32041291330933036,
+      "kta_advantage": -0.06599591039787822,
+      "perm_p": 0.0,
+      "rho_q": 0.8524731173808275,
+      "rho_c": 0.9626065337417977
+    },
+    {
+      "target": "qm_fukui_f0_max",
+      "alpha": 0.35,
+      "kta_q": 0.3342018797549086,
+      "kta_c": 0.33036845891301764,
+      "kta_advantage": 0.0038334208418909776,
+      "perm_p": 0.0,
+      "rho_q": 0.8609126636907083,
+      "rho_c": 0.9655314490204789
+    },
+    {
+      "target": "qm_fukui_f0_max",
+      "alpha": 0.5,
+      "kta_q": 0.3951223738191325,
+      "kta_c": 0.34064843082461344,
+      "kta_advantage": 0.054473942994519076,
+      "perm_p": 0.0,
+      "rho_q": 0.8258373402529184,
+      "rho_c": 0.9676049163819315,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_f0_mean",
+      "alpha": 0.25,
+      "kta_q": 0.2184165517908985,
+      "kta_c": 0.2977974305583883,
+      "kta_advantage": -0.07938087876748981,
+      "perm_p": 0.0,
+      "rho_q": 0.766642493031673,
+      "rho_c": 0.9832340735647062
+    },
+    {
+      "target": "qm_fukui_f0_mean",
+      "alpha": 0.35,
+      "kta_q": 0.251041708611686,
+      "kta_c": 0.2883991156254064,
+      "kta_advantage": -0.03735740701372037,
+      "perm_p": 0.0,
+      "rho_q": 0.8013678715652214,
+      "rho_c": 0.9838431763772129,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_f0_mean",
+      "alpha": 0.5,
+      "kta_q": 0.23008433567615483,
+      "kta_c": 0.26810642484881714,
+      "kta_advantage": -0.03802208917266231,
+      "perm_p": 0.0,
+      "rho_q": 0.7989903507671858,
+      "rho_c": 0.9818883892333596
+    },
+    {
+      "target": "qm_fukui_f0_std",
+      "alpha": 0.25,
+      "kta_q": 0.2079070039147287,
+      "kta_c": 0.2748697416695175,
+      "kta_advantage": -0.06696273775478881,
+      "perm_p": 0.0,
+      "rho_q": 0.8617285207646891,
+      "rho_c": 0.9523327110711396
+    },
+    {
+      "target": "qm_fukui_f0_std",
+      "alpha": 0.35,
+      "kta_q": 0.24004156873846513,
+      "kta_c": 0.27891756016065083,
+      "kta_advantage": -0.0388759914221857,
+      "perm_p": 0.0,
+      "rho_q": 0.8532732487972007,
+      "rho_c": 0.9575198690804309
+    },
+    {
+      "target": "qm_fukui_f0_std",
+      "alpha": 0.5,
+      "kta_q": 0.2723482140091813,
+      "kta_c": 0.28046898257430475,
+      "kta_advantage": -0.008120768565123448,
+      "perm_p": 0.0,
+      "rho_q": 0.8098701639568903,
+      "rho_c": 0.9615895858628951,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fminus_max",
+      "alpha": 0.25,
+      "kta_q": 0.2614302855481286,
+      "kta_c": 0.33621323121429897,
+      "kta_advantage": -0.07478294566617039,
+      "perm_p": 0.0,
+      "rho_q": 0.803032061628549,
+      "rho_c": 0.8802226012821691
+    },
+    {
+      "target": "qm_fukui_fminus_max",
+      "alpha": 0.35,
+      "kta_q": 0.3429349204017522,
+      "kta_c": 0.3440707720027336,
+      "kta_advantage": -0.0011358516009813968,
+      "perm_p": 0.0,
+      "rho_q": 0.8022478107034777,
+      "rho_c": 0.8874598482635248
+    },
+    {
+      "target": "qm_fukui_fminus_max",
+      "alpha": 0.5,
+      "kta_q": 0.4092347195476385,
+      "kta_c": 0.35112058757533404,
+      "kta_advantage": 0.05811413197230447,
+      "perm_p": 0.0,
+      "rho_q": 0.7904098582756706,
+      "rho_c": 0.8932735962542553,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fminus_mean",
+      "alpha": 0.25,
+      "kta_q": 0.2184165517908985,
+      "kta_c": 0.2977974305583883,
+      "kta_advantage": -0.07938087876748981,
+      "perm_p": 0.0,
+      "rho_q": 0.766642493031673,
+      "rho_c": 0.9832340735647062
+    },
+    {
+      "target": "qm_fukui_fminus_mean",
+      "alpha": 0.35,
+      "kta_q": 0.251041708611686,
+      "kta_c": 0.2883991156254064,
+      "kta_advantage": -0.03735740701372037,
+      "perm_p": 0.0,
+      "rho_q": 0.8013678715652214,
+      "rho_c": 0.9838431763772129,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fminus_mean",
+      "alpha": 0.5,
+      "kta_q": 0.23008433567615483,
+      "kta_c": 0.26810642484881714,
+      "kta_advantage": -0.03802208917266231,
+      "perm_p": 0.0,
+      "rho_q": 0.7989903507671858,
+      "rho_c": 0.9818883892333596
+    },
+    {
+      "target": "qm_fukui_fminus_std",
+      "alpha": 0.25,
+      "kta_q": 0.268300014900871,
+      "kta_c": 0.2986186630173248,
+      "kta_advantage": -0.030318648116453795,
+      "perm_p": 0.0,
+      "rho_q": 0.8904494062989023,
+      "rho_c": 0.9585977682632537
+    },
+    {
+      "target": "qm_fukui_fminus_std",
+      "alpha": 0.35,
+      "kta_q": 0.35548075495528253,
+      "kta_c": 0.30834138734166355,
+      "kta_advantage": 0.04713936761361898,
+      "perm_p": 0.0,
+      "rho_q": 0.8825993277959236,
+      "rho_c": 0.9664647985151598
+    },
+    {
+      "target": "qm_fukui_fminus_std",
+      "alpha": 0.5,
+      "kta_q": 0.418818598300329,
+      "kta_c": 0.3187432175146072,
+      "kta_advantage": 0.10007538078572181,
+      "perm_p": 0.0,
+      "rho_q": 0.859013375468334,
+      "rho_c": 0.9693562040926921,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fplus_max",
+      "alpha": 0.25,
+      "kta_q": 0.20872433705625168,
+      "kta_c": 0.26929085599590513,
+      "kta_advantage": -0.06056651893965345,
+      "perm_p": 0.0,
+      "rho_q": 0.8251776528993646,
+      "rho_c": 0.9247127503301502
+    },
+    {
+      "target": "qm_fukui_fplus_max",
+      "alpha": 0.35,
+      "kta_q": 0.22697055465542476,
+      "kta_c": 0.27568280360212716,
+      "kta_advantage": -0.0487122489467024,
+      "perm_p": 0.0,
+      "rho_q": 0.8071396555211576,
+      "rho_c": 0.9341680375203142,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fplus_max",
+      "alpha": 0.5,
+      "kta_q": 0.21926134961119317,
+      "kta_c": 0.2822120008949252,
+      "kta_advantage": -0.06295065128373203,
+      "perm_p": 0.0,
+      "rho_q": 0.7763053315178851,
+      "rho_c": 0.9421992277623698
+    },
+    {
+      "target": "qm_fukui_fplus_mean",
+      "alpha": 0.25,
+      "kta_q": 0.2184165517908985,
+      "kta_c": 0.2977974305583883,
+      "kta_advantage": -0.07938087876748981,
+      "perm_p": 0.0,
+      "rho_q": 0.766642493031673,
+      "rho_c": 0.9832340735647062
+    },
+    {
+      "target": "qm_fukui_fplus_mean",
+      "alpha": 0.35,
+      "kta_q": 0.251041708611686,
+      "kta_c": 0.2883991156254064,
+      "kta_advantage": -0.03735740701372037,
+      "perm_p": 0.0,
+      "rho_q": 0.8013678715652214,
+      "rho_c": 0.9838431763772129,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fplus_mean",
+      "alpha": 0.5,
+      "kta_q": 0.23008433567615483,
+      "kta_c": 0.26810642484881714,
+      "kta_advantage": -0.03802208917266231,
+      "perm_p": 0.0,
+      "rho_q": 0.7989903507671858,
+      "rho_c": 0.9818883892333596
+    },
+    {
+      "target": "qm_fukui_fplus_std",
+      "alpha": 0.25,
+      "kta_q": 0.2030345744476343,
+      "kta_c": 0.2674030923400957,
+      "kta_advantage": -0.0643685178924614,
+      "perm_p": 0.0,
+      "rho_q": 0.8421737040434781,
+      "rho_c": 0.954489432477545
+    },
+    {
+      "target": "qm_fukui_fplus_std",
+      "alpha": 0.35,
+      "kta_q": 0.218159359520603,
+      "kta_c": 0.26876730250923064,
+      "kta_advantage": -0.05060794298862764,
+      "perm_p": 0.0,
+      "rho_q": 0.8438352348247824,
+      "rho_c": 0.9607977535509173,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_fukui_fplus_std",
+      "alpha": 0.5,
+      "kta_q": 0.209702028645587,
+      "kta_c": 0.26655275859684285,
+      "kta_advantage": -0.05685072995125584,
+      "perm_p": 0.0,
+      "rho_q": 0.8094028117988685,
+      "rho_c": 0.9644086515540972
+    },
+    {
+      "target": "qm_softspot_f0_weighted_sum",
+      "alpha": 0.25,
+      "kta_q": 0.19126614671041126,
+      "kta_c": 0.27727006853175123,
+      "kta_advantage": -0.08600392182133998,
+      "perm_p": 0.0,
+      "rho_q": 0.8707952570599276,
+      "rho_c": 0.9489217546934572,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_f0_weighted_sum",
+      "alpha": 0.35,
+      "kta_q": 0.14111153976286092,
+      "kta_c": 0.2836058896069137,
+      "kta_advantage": -0.14249434984405276,
+      "perm_p": 0.0,
+      "rho_q": 0.8511198031204487,
+      "rho_c": 0.9501736705677256
+    },
+    {
+      "target": "qm_softspot_f0_weighted_sum",
+      "alpha": 0.5,
+      "kta_q": 0.10371208586843148,
+      "kta_c": 0.29258541169733326,
+      "kta_advantage": -0.1888733258289018,
+      "perm_p": 0.0,
+      "rho_q": 0.8443912360784415,
+      "rho_c": 0.9486233257254753
+    },
+    {
+      "target": "qm_softspot_f0_max",
+      "alpha": 0.25,
+      "kta_q": 0.19314924457137558,
+      "kta_c": 0.29276636217204993,
+      "kta_advantage": -0.09961711760067435,
+      "perm_p": 0.0,
+      "rho_q": 0.8735180716075138,
+      "rho_c": 0.9478492105976317,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_f0_max",
+      "alpha": 0.35,
+      "kta_q": 0.13989440349684806,
+      "kta_c": 0.29704368759357813,
+      "kta_advantage": -0.15714928409673007,
+      "perm_p": 0.0,
+      "rho_q": 0.8531708119487664,
+      "rho_c": 0.9517939236135678
+    },
+    {
+      "target": "qm_softspot_f0_max",
+      "alpha": 0.5,
+      "kta_q": 0.0979058332863948,
+      "kta_c": 0.3019375152229917,
+      "kta_advantage": -0.20403168193659693,
+      "perm_p": 0.0,
+      "rho_q": 0.8463036531723065,
+      "rho_c": 0.9558167778710475
+    },
+    {
+      "target": "qm_softspot_fminus_weighted_sum",
+      "alpha": 0.25,
+      "kta_q": 0.2154026721794779,
+      "kta_c": 0.28568903628153597,
+      "kta_advantage": -0.07028636410205807,
+      "perm_p": 0.0,
+      "rho_q": 0.9158783313663783,
+      "rho_c": 0.9760802947971202,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_fminus_weighted_sum",
+      "alpha": 0.35,
+      "kta_q": 0.167201678291393,
+      "kta_c": 0.29418684364860015,
+      "kta_advantage": -0.12698516535720714,
+      "perm_p": 0.0,
+      "rho_q": 0.8910247028260997,
+      "rho_c": 0.9760495589832668
+    },
+    {
+      "target": "qm_softspot_fminus_weighted_sum",
+      "alpha": 0.5,
+      "kta_q": 0.13193693178006202,
+      "kta_c": 0.307131171358307,
+      "kta_advantage": -0.17519423957824495,
+      "perm_p": 0.0,
+      "rho_q": 0.8825063455143785,
+      "rho_c": 0.9747150184530629
+    },
+    {
+      "target": "qm_softspot_fminus_max",
+      "alpha": 0.25,
+      "kta_q": 0.199691590961063,
+      "kta_c": 0.2727866954300033,
+      "kta_advantage": -0.07309510446894027,
+      "perm_p": 0.0,
+      "rho_q": 0.8903930049551404,
+      "rho_c": 0.9420494746123858,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_fminus_max",
+      "alpha": 0.35,
+      "kta_q": 0.15302505985517484,
+      "kta_c": 0.27987458094498724,
+      "kta_advantage": -0.1268495210898124,
+      "perm_p": 0.0,
+      "rho_q": 0.861831055513772,
+      "rho_c": 0.9431506321912643
+    },
+    {
+      "target": "qm_softspot_fminus_max",
+      "alpha": 0.5,
+      "kta_q": 0.11672424232929254,
+      "kta_c": 0.2902513988050441,
+      "kta_advantage": -0.17352715647575154,
+      "perm_p": 0.0,
+      "rho_q": 0.854207857281807,
+      "rho_c": 0.9407258688508525
+    },
+    {
+      "target": "qm_softspot_mulliken_span",
+      "alpha": 0.25,
+      "kta_q": 0.19850398613245906,
+      "kta_c": 0.2539944413627257,
+      "kta_advantage": -0.05549045523026663,
+      "perm_p": 0.0,
+      "rho_q": 0.8358080872038578,
+      "rho_c": 0.9030985767923912,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_mulliken_span",
+      "alpha": 0.35,
+      "kta_q": 0.16262648354168882,
+      "kta_c": 0.26098960670230487,
+      "kta_advantage": -0.09836312316061604,
+      "perm_p": 0.0,
+      "rho_q": 0.8415943642648955,
+      "rho_c": 0.9090393476750093
+    },
+    {
+      "target": "qm_softspot_mulliken_span",
+      "alpha": 0.5,
+      "kta_q": 0.11271609868065915,
+      "kta_c": 0.2714986718479098,
+      "kta_advantage": -0.15878257316725067,
+      "perm_p": 0.0,
+      "rho_q": 0.8256649488089105,
+      "rho_c": 0.9116783279897772
+    },
+    {
+      "target": "qm_softspot_reactivity_x_inv_gap",
+      "alpha": 0.25,
+      "kta_q": 0.226176989190678,
+      "kta_c": 0.29268141050023594,
+      "kta_advantage": -0.06650442130955794,
+      "perm_p": 0.0,
+      "rho_q": 0.8237179541982265,
+      "rho_c": 0.9247444365805391,
+      "perm_q_fdr": 0.0
+    },
+    {
+      "target": "qm_softspot_reactivity_x_inv_gap",
+      "alpha": 0.35,
+      "kta_q": 0.1910814374311688,
+      "kta_c": 0.3012925340761502,
+      "kta_advantage": -0.11021109664498141,
+      "perm_p": 0.0,
+      "rho_q": 0.8281227080329154,
+      "rho_c": 0.934202898040826
+    },
+    {
+      "target": "qm_softspot_reactivity_x_inv_gap",
+      "alpha": 0.5,
+      "kta_q": 0.13520166282152152,
+      "kta_c": 0.3148713562867075,
+      "kta_advantage": -0.17966969346518596,
+      "perm_p": 0.0,
+      "rho_q": 0.8260060291750684,
+      "rho_c": 0.9413412329849337
+    }
+  ],
+  "aligned_properties": [
+    "qm_chemical_hardness_ev",
+    "qm_dipole_debye",
+    "qm_electrophilicity_ev",
+    "qm_fukui_f0_max",
+    "qm_fukui_f0_mean",
+    "qm_fukui_f0_std",
+    "qm_fukui_fminus_max",
+    "qm_fukui_fminus_mean",
+    "qm_fukui_fminus_std",
+    "qm_fukui_fplus_max",
+    "qm_fukui_fplus_mean",
+    "qm_fukui_fplus_std",
+    "qm_homo_ev",
+    "qm_homo_lumo_gap_ev",
+    "qm_lumo_ev",
+    "qm_mulliken_q_max",
+    "qm_mulliken_q_min",
+    "qm_mulliken_q_std",
+    "qm_softspot_f0_max",
+    "qm_softspot_f0_weighted_sum",
+    "qm_softspot_fminus_max",
+    "qm_softspot_fminus_weighted_sum",
+    "qm_softspot_mulliken_span",
+    "qm_softspot_reactivity_x_inv_gap"
+  ],
+  "wins": [
+    "qm_electrophilicity_ev/a0.35"
+  ],
+  "verdict": "QUANTUM GEOMETRY TRACKS 1 REAL PROPERTIES AND WINS ON THEM",
+  "post_hoc_diagnosis": {
+    "apparent_win": "qm_electrophilicity_ev/a0.35 (rho_q=0.443 vs rho_c=0.056)",
+    "why_it_is_not_advantage": "qm_electrophilicity_ev is extremely right-skewed: median 0.0155, p95 0.189, max 22.197, so 95% of molecules sit in 1% of the range. A classical RBF kernel with fixed bandwidth cannot fit that tail and collapses to rho=0.056; the quantum kernel survives marginally better (0.443) by accident of its higher-dimensional geometry. This is a distribution artifact, not information the classical kernel lacks -- on the other 23 properties, most of them equally skewed, the classical kernel scores 0.78-1.00.",
+    "why_all_24_aligned": "Every property beat its permutation null because all 24 are deterministic functions of the same 24 QM descriptors the kernel is built from -- the kernel literally sees the inputs that generate the labels. Permutation controls test independence, not usefulness.",
+    "corrected_reading": "Zero properties show a quantum out-of-sample win that is not explained by target distribution. On well-behaved properties (mulliken, fukui, softspot) the classical kernel is decisively better (rho_c 0.90-1.00 vs rho_q 0.44-0.92).",
+    "decisive_control": {
+      "method": "rank-transform the target (removes heavy tail, preserves ordering), refit both kernels in-sample",
+      "raw_zscored": {
+        "quantum": 0.484,
+        "classical": 0.044
+      },
+      "rank_transformed": {
+        "quantum": 0.584,
+        "classical": 0.597
+      },
+      "conclusion": "The quantum advantage vanishes entirely once the target tail is removed: classical goes 0.044 -> 0.597 and ends AHEAD of quantum at 0.584. The kernel never lacked the information; it was fitting an ill-conditioned target. This is a distribution artifact of exactly the kind the project five-control gate exists to catch."
+    }
+  },
+  "verdict_corrected": "QUANTUM GEOMETRY ALIGNS WITH NO REAL PROPERTY beyond a target-distribution artifact"
+}

@@ -48,11 +48,12 @@ can re-run that one battery with their own choices.
 | Edge-aware quantum graph attention (QGAT) | 2 | `quantum_graph_attention_results.json` |
 | Geometric-difference scan (20 endpoints) | 20 | `quantum_geometric_difference_results.json` |
 | Quantum-classical ensemble fusion / diversity | 6 | `quantum_ensemble_diversity_results.json` |
-| **Total** | **785** | |
+| Property-alignment scan (24 QM properties x 3 bandwidths) | 72 | `quantum_property_alignment_results.json` |
+| **Total** | **857** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 470 were added later, each with its own decision rule and
+verify. The remaining 542 were added later, each with its own decision rule and
 its own Holm correction within its battery.
 
 **Survivors after correction: zero.** One cell replicates as positive — the
@@ -63,7 +64,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-785 cells the following were varied **independently**:
+857 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
