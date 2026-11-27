@@ -20,8 +20,9 @@ shown is the one to re-run.
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 17/17 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
-| 9 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
-| 10 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 77/77 tests |
+| 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | 17/17 from a fresh clone |
+| 10 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
+| 11 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 77/77 tests |
 
 ## Final verification (run before submitting)
 

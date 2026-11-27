@@ -1,0 +1,51 @@
+# Reproducibility audit — fresh clone
+
+**Run:** 2026-11-28. **Purpose:** prove that a judge who clones this repository
+and runs nothing else gets the same numbers we report. This is the check a
+reviewer performs first, and it is the one form of verification that cannot be
+satisfied by the working tree being in a good state.
+
+---
+
+## Method
+
+```bash
+git clone . /tmp/freshclone          # 583 tracked files, 47 JSON artifacts
+cd /tmp/freshclone
+python 05_leader_integration/verify_headline_numbers.py
+python 05_leader_integration/check_doc_claims.py
+python 05_leader_integration/check_deck_geometry.py
+python 05_leader_integration/verify_headline_claim.py
+python 05_leader_integration/schema_audit.py --root .
+```
+
+The interpreter used is the repository's Env B virtualenv. No environment
+variables, no network access, no files copied in from the working tree.
+
+## Result
+
+| Check | Working tree | Fresh clone |
+| --- | --- | --- |
+| `verify_headline_numbers.py` | 17/17 | **17/17** |
+| `check_doc_claims.py` | PASS | **PASS** |
+| `check_deck_geometry.py` | all slides fit | **all slides fit** |
+| `verify_headline_claim.py` | ALL CHECKS PASSED | **ALL CHECKS PASSED** |
+| `schema_audit.py --root .` | 38/38 | **38/38** |
+
+Every artifact is committed. No `.venv` is tracked (0 in the clone), so the
+clone is source + data only, as it should be.
+
+## What this establishes
+
+The claim "every headline number is recomputable from committed artifacts" is
+now demonstrated rather than asserted: the artifacts, the verifiers and the
+documents are all in the clone, and the verifiers pass there.
+
+## What it does not establish
+
+- The two virtualenvs are **not** in the repository, so re-running the *analysis*
+  (as opposed to re-verifying the artifacts) still needs the environments built
+  from the README. The verification path deliberately does not.
+- The verifiers read committed JSON; they do not re-run the batteries. A judge
+  who wants to check that `quantum_geometric_difference_results.json` came from
+  `quantum_geometric_difference_scan.py` must run that script (~10 s).
