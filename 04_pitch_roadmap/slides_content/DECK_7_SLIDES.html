@@ -46,7 +46,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <section class="slide"><h2>1 — Title &amp; Executive Hook</h2><h3>Headline</h3>
 <p><strong>CytoQ-ADMET:</strong> a falsification-first protocol for quantum advantage in ADMET prediction — proposed, gated, measured against ten alternatives</p>
 <h3>The proposal in one line</h3>
-<blockquote>Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has to come from <strong>correlated electronic structure</strong> — barriers and spin states a graph cannot express. We propose that path, ship the <strong>five-control gate</strong> any claim must pass, and report every cheaper avenue exhausted (<strong>1052 cells</strong>), plus one bounded positive that does not reach ADMET.</blockquote>
+<blockquote>Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has to come from <strong>correlated electronic structure</strong> — barriers and spin states a graph cannot express. We propose that path, ship the <strong>five-control gate</strong> any claim must pass, and report every cheaper avenue exhausted (<strong>1097 cells</strong>), plus one bounded positive that does not reach ADMET.</blockquote>
 <h3>What we tested and refuted — so the proposal rests on measurement, not hope</h3>
 <table>
 <thead><tr>
@@ -87,7 +87,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <p><strong>A sixth check, added after it caught three false readings:</strong> the quantum side must be tuned as hard as the classical side. Every battery used a fixed config (α=0.35, depth 3), never swept; sweeping 75 configs gains <strong>+0.036</strong> and <strong>+0.170</strong>, every fold picking a different one. Tuned, on six real ADMET endpoints it reaches its best-ever 0.58–0.87 AUROC and still loses on <strong>all six</strong>.</p>
 <h3>Three regimes, honestly separated</h3>
 <p><strong>NISQ today</strong> (12q, CUDA-Q): active-space SQD motifs, not Compound I barriers. <strong>2027</strong> (50–70q): heme–substrate fragments, shot count binding. <strong>FTQC:</strong> full <code>CAS(63,58)</code> Compound I.</p>
-<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors across 38 batteries and 1052 cells. <strong>One bounded positive, reported in full:</strong> both arms equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two) and ties on a saturated third — no ADMET transfer, but a passing positive control for the gate.</p></section>
+<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors across 39 batteries and 1097 cells. <strong>One bounded positive:</strong> both arms equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two) and ties on a saturated third — a positive control for the gate; Slide 7 shows the transfer test it fails.</p></section>
 <section class="slide"><h2>3 — CytoQ-ADMET Technical Architecture &amp; Reproducible Pipeline</h2><h3>Dual-Environment Engineering Contract (<code>SHARED_CONTRACT.md</code>)</h3>
 <ul><li><strong>Env A (Classical Data &amp; Anchor):</strong> Python 3.11 (<code>PyTDC 1.1.15</code>, <code>numpy&lt;2.0</code>, <code>rdkit</code>, <code>lightgbm</code>, <code>scikit-learn</code>) exports deduplicated <code>molecules_master.csv</code>, official 5-seed TDC scaffold splits, <code>classical_features.npz</code> (<code>2048</code> Morgan + <code>200</code> RDKit), and <code>classical_baselines.json</code>.</li><li><strong>Env B (Quantum &amp; Multi-Task Engine):</strong> Python 3.11 (<code>qiskit&gt;=2.0</code>, <code>qiskit-addon-sqd 0.14.1</code>, <code>pyscf</code>, <code>bloqade-analog 0.16.9</code>, <code>qbraid</code>, <code>torch</code>, <code>shap</code>, <code>numpy&gt;=2.1</code>).</li></ul>
 <h3>Three Complementary Feature Channels + Coupled Multi-Task Head</h3>
@@ -146,21 +146,22 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <h3>The one published claim we could replicate</h3>
 <p>Benson et al. (<code>arXiv:2603.03109</code>) report MI-guided Hamiltonian features beating classical baselines on 8 of 10 TDC ADMET tasks. Rebuilt from that description on 5 repeats × 5 stacked scaffold folds against matched <code>Morgan + RBF</code>: <strong>0 of 8 tasks improved, mean Δ = −0.016</strong>, including <code>CYP3A4</code> (ours <code>0.684</code> blended vs classical <code>0.699</code>). A reconstruction, not the authors&#x27; code — but the one public positive here does not transfer to a leakage-controlled split. ---</p></section>
 <section class="slide"><h2>7 — We Ran the Decisive Experiment (Criterion 3)</h2><h3>The hypothesis, and how we tested it</h3>
-<p>Slide 6 closed the model-level question. The remaining one: does a <em>different kind of molecule</em> behave differently?</p>
+<p>Slide 6 closed the model-level question. Two remain: does a different <em>kind</em> of molecule behave differently, and does the positive result travel?</p>
 <table>
 <thead><tr>
 <th>Step</th>
 <th>Result</th>
 </tr></thead><tbody>
-<tr><td>Screen 49,115 molecules for correlation hardness</td><td><strong>succeeded</strong> — sp3 fraction predicts it at <strong>ρ = 0.798 held out</strong></td></tr>
+<tr><td>Screen 49,115 molecules for correlation hardness</td><td><strong>succeeded</strong> — sp3 fraction predicts it at <strong>ρ = 0.798</strong> held out</td></tr>
 <tr><td>Compute real HF+MP2 on the top 373</td><td>correlation hardness is a <strong>saturation</strong> effect, not a heteroatom effect</td></tr>
-<tr><td>Measure C–H barriers, mean-field vs DFT, 26 molecules</td><td><strong>24 kcal/mol disagreement</strong>, stable across three bases</td></tr>
+<tr><td>C–H barriers, mean-field vs DFT, 26 molecules</td><td><strong>24 kcal/mol disagreement</strong>, stable across three bases</td></tr>
 <tr><td>Does that disagreement reach the ADMET prediction?</td><td><strong>No — ρ = 0.03, p = 0.86, n = 40</strong></td></tr>
+<tr><td>Does the synthetic QRC win transfer to real ADMET?</td><td><strong>No — 10/45 folds, 0/15 on DILI, its largest-headroom endpoint</strong></td></tr>
 </tbody></table>
 <h3>What this settles</h3>
-<p>The bottleneck is <strong>not</strong> the quantum chemistry: a property can be far more accurate and still irrelevant — C–H bond strength does not determine LD50, solubility, or half-life at a usable precision.</p>
+<p>The bottleneck is <strong>not</strong> the quantum chemistry: a property can be far more accurate and still irrelevant — C–H bond strength does not determine LD50, solubility, or half-life at usable precision.</p>
 <h3>The shot budget, stated honestly</h3>
-<p>Two runs appear here and should not be conflated: the <strong>qBraid <code>gpu-sv</code> benchmark</strong> used <strong>1,024 shots</strong> on the 225-determinant <code>CAS(8e,6o)</code> space (this is the pipeline validation); the <strong>CUDA-Q RTX 5060 run</strong> and the later ansatz audit used <strong>3,072</strong> (<code>CUDAQ_GPU_TOOLCHAIN.md</code> §5), which is where the 488.8 kcal/mol error was measured. Either way the scaling argument is unchanged — the proposed <code>CAS(14e,14o)</code> space needs <strong>10⁶–10⁸ shots</strong>, so at 1,024 the sampling covers <strong>0.0004 of the state vector</strong>. The benchmark validated the <em>pipeline</em>, not chemistry at that scale; the gap is <strong>three to five orders of magnitude</strong>.</p>
+<p>Two runs must not be conflated: the <strong>qBraid <code>gpu-sv</code> benchmark</strong> used <strong>1,024 shots</strong> on the 225-determinant <code>CAS(8e,6o)</code> space (pipeline validation); the <strong>CUDA-Q RTX 5060 run</strong> and the ansatz audit used <strong>3,072</strong> (<code>CUDAQ_GPU_TOOLCHAIN.md</code> §5), where the 488.8 kcal/mol error was measured. The scaling argument is unchanged — the proposed <code>CAS(14e,14o)</code> space needs <strong>10⁶–10⁸ shots</strong>, so 1,024 covers <strong>0.0004 of the state vector</strong>: a gap of <strong>three to five orders of magnitude</strong>.</p>
 <h3>What we would do with the prize money</h3>
 <p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits between UHF and B3LYP as it appears to, even the exact answer may not change the prediction.</p>
 <p><strong>The roadmap is a stop rule, not a promise.</strong> We spent the effort, and it closed.</p></section>

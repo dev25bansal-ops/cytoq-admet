@@ -7,7 +7,7 @@ committed JSON without trusting this document.
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
 **The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,052 cells, all but one battery are negative. One is positive —
+Of 1,097 cells, all but one battery are negative. One is positive —
 `quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
 below rather than left out, because a record that suppresses its only positive
 result is not a record anyone should believe. It is also bounded: the advantage is
@@ -67,19 +67,19 @@ can re-run that one battery with their own choices.
 | Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
 | Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
 | QRC fair tuning + replication (positive) | 56 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
-| **Total** | **1052** | |
+| **Total** | **1097** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 737 were added later. Their correction status is not
+verify. The remaining 782 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1052:
+correction across all 1097:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 11 | 207 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24) |
+| None — raw p reported | 12 | 252 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -104,7 +104,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1052 cells the following were varied **independently**:
+1097 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -358,6 +358,44 @@ are constructed with the interaction order the quantum kernel favours, which is
 precisely the `huang_geo` caveat: a check of expressiveness, not of external
 relevance. The honest summary is that the *gate* now has a positive control that
 passes it, which is what a gate needs to be credible — not that quantum wins ADMET.
+
+### The transfer test, which the advantage fails
+
+The positive above is bounded to synthetic targets. That bound was then tested
+rather than asserted. Same three arms, same 75-config nested protocol, but on
+**real molecules** — the committed 2048-bit Morgan + 200 RDKit matrix and real TDC
+labels — at the three endpoints with the largest *measured* headroom from the
+existing power analysis:
+
+| Endpoint | n | classical spread | MDE | headroom |
+| --- | ---: | ---: | ---: | --- |
+| DILI | 475 | 0.0697 | 0.0230 | largest |
+| PAMPA_NCATS | 2000 | 0.0741 | 0.0322 | large |
+| hERG | 642 | 0.0527 | 0.0224 | large |
+
+The 2,248-dim fingerprint is reduced to 7 dims by PCA **fitted on train only**, and
+all three arms consume the same 7 coordinates, so nothing advantages the quantum
+arm at the input. Selection is nested; 5-fold × 3 repeats per endpoint.
+
+| Endpoint | QRC | RFF | tanh-ELM | best classical | Δ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DILI | 0.8173 | 0.8395 | **0.8502** | 0.8502 | **−0.0393** |
+| PAMPA_NCATS | 0.6540 | **0.6658** | 0.6606 | 0.6658 | −0.0223 |
+| hERG | 0.8341 | 0.8293 | **0.8385** | 0.8385 | −0.0117 |
+
+**10 of 45 cells positive, mean −0.0244, p = 1.000. The advantage does not transfer.**
+
+The DILI result is the one to look at: it has the *largest* headroom of any endpoint
+measured here (0.0697 spread against a 0.0230 floor) and QRC loses **15 of 15 folds**.
+If the synthetic result were a general statement about nonlinear structure, DILI is
+exactly where it should have shown. It did not.
+
+So the honest summary of the whole session is narrower than the positive alone
+suggests: **an equally-tuned quantum reservoir can beat equally-tuned classical
+reservoirs on targets built with the interaction order it favours, and that
+advantage is worth nothing on real molecular descriptors.** The first half is a
+real measurement and the record keeps it; the second half is why the project's
+conclusion does not change.
 
 ## What would overturn this
 

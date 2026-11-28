@@ -17,7 +17,7 @@ ADMET prediction — proposed, gated, measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report every cheaper avenue exhausted (**1052 cells**), plus one
+> pass, and report every cheaper avenue exhausted (**1097 cells**), plus one
 > bounded positive that does not reach ADMET.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
@@ -92,11 +92,11 @@ its best-ever 0.58–0.87 AUROC and still loses on **all six**.
 **2027** (50–70q): heme–substrate fragments, shot count binding. **FTQC:** full
 `CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors across 38 batteries and
-1052 cells. **One bounded positive, reported in full:** both arms equally tuned, a
-7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets
-(replicated, 8/8 on two) and ties on a saturated third — no ADMET transfer, but a
-passing positive control for the gate.
+**Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
+1097 cells. **One bounded positive:** both arms equally tuned, a 7-qubit reservoir
+beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on
+two) and ties on a saturated third — a positive control for the gate; Slide 7
+shows the transfer test it fails.
 
 ---
 
@@ -235,32 +235,32 @@ positive here does not transfer to a leakage-controlled split.
 
 ### The hypothesis, and how we tested it
 
-Slide 6 closed the model-level question. The remaining one: does a *different kind
-of molecule* behave differently?
+Slide 6 closed the model-level question. Two remain: does a different *kind* of
+molecule behave differently, and does the positive result travel?
 
 | Step | Result |
 | --- | --- |
-| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798 held out** |
+| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798** held out |
 | Compute real HF+MP2 on the top 373 | correlation hardness is a **saturation** effect, not a heteroatom effect |
-| Measure C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across three bases |
+| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across three bases |
 | Does that disagreement reach the ADMET prediction? | **No — ρ = 0.03, p = 0.86, n = 40** |
+| Does the synthetic QRC win transfer to real ADMET? | **No — 10/45 folds, 0/15 on DILI, its largest-headroom endpoint** |
 
 ### What this settles
 
 The bottleneck is **not** the quantum chemistry: a property can be far more
 accurate and still irrelevant — C–H bond strength does not determine LD50,
-solubility, or half-life at a usable precision.
+solubility, or half-life at usable precision.
 
 ### The shot budget, stated honestly
 
-Two runs appear here and should not be conflated: the **qBraid `gpu-sv`
-benchmark** used **1,024 shots** on the 225-determinant `CAS(8e,6o)` space (this is
-the pipeline validation); the **CUDA-Q RTX 5060 run** and the later ansatz audit
-used **3,072** (`CUDAQ_GPU_TOOLCHAIN.md` §5), which is where the 488.8 kcal/mol
-error was measured. Either way the scaling argument is unchanged — the proposed
-`CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so at 1,024 the sampling covers
-**0.0004 of the state vector**. The benchmark validated the *pipeline*, not
-chemistry at that scale; the gap is **three to five orders of magnitude**.
+Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024
+shots** on the 225-determinant `CAS(8e,6o)` space (pipeline validation); the
+**CUDA-Q RTX 5060 run** and the ansatz audit used **3,072**
+(`CUDAQ_GPU_TOOLCHAIN.md` §5), where the 488.8 kcal/mol error was measured. The
+scaling argument is unchanged — the proposed `CAS(14e,14o)` space needs **10⁶–10⁸
+shots**, so 1,024 covers **0.0004 of the state vector**: a gap of **three to five
+orders of magnitude**.
 
 ### What we would do with the prize money
 
@@ -290,9 +290,8 @@ and the deck should not imply otherwise:
 Two things follow, and both are load-bearing rather than defensive:
 1. **The negative result is strengthened, not weakened.** A weaker classical anchor
    gives the quantum arm *more* room to show a gain. We measured that room: across
-   five classical model families AUC moves by **0.041** over the simplest model
-   (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
-   the noise floor. It had that room and still produced nothing across 1052 cells.
+   five classical families AUC moves by **0.046**, and on **9 of 14** endpoints it
+   exceeds the noise floor. It had that room and still produced nothing across 1097 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain

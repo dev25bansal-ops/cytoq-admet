@@ -15,7 +15,7 @@
 
 ## What we measured, and why it is credible
 
-> **1052 measured cells across 38 batteries.** Of these, 315
+> **1097 measured cells across 39 batteries.** Of these, 315
 > are the pre-registered signs from the original correction; the rest carry
 > their own per-battery corrections. After fixing a feature-coverage defect, no
 > quantum-derived feature block shows a gain that survives matched controls. The
@@ -73,7 +73,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-Complete counted record of all thirty-eight batteries (1052 cells, per-battery table,
+Complete counted record of all thirty-nine batteries (1097 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 

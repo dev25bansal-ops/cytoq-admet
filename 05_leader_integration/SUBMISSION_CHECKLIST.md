@@ -16,7 +16,7 @@ shown is the one to re-run.
 | 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 21,721 bytes, 8 pages |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | ~730 words, 7 slides + Q&A |
 | 4 | Repository README | `README.md` | headline matches 921-cell record |
-| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 38 batteries, 1052 cells |
+| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 39 batteries, 1097 cells |
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 21/21 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
@@ -53,7 +53,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 **Claims:**
 1. A reproducible hybrid pipeline for 6 coupled ADMET endpoints, schema-validated,
    with real CUDA-Q GPU execution and qBraid simulator cross-checks.
-2. A quantified negative: 1052 measured cells across 38 batteries, zero Holm
+2. A quantified negative: 1097 measured cells across 39 batteries, zero Holm
    survivors, with the **mechanisms measured** (sample-complexity wall; 2D graph
    sufficiency; `24.09 kcal/mol` barrier gaps uncorrelated with ADMET at `ρ=0.03`).
 3. A falsifiable proposal: correlated `CAS(14e,14o)` Compound I barriers, with a

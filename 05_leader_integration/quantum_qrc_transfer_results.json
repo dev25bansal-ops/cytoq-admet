@@ -1,0 +1,406 @@
+{
+  "design": {
+    "endpoints": [
+      "DILI",
+      "PAMPA_NCATS",
+      "hERG"
+    ],
+    "nq": 7,
+    "qrc_width": 42,
+    "alphas": [
+      0.15,
+      0.25,
+      0.4,
+      0.6,
+      0.85
+    ],
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "Cs": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "grid_per_arm": 75,
+    "folds": "5 splits x 3 repeats",
+    "input": "PCA to 7 dims fitted on TRAIN ONLY, shared by all arms",
+    "selection": "nested -- config chosen on inner split of train",
+    "endpoint_choice": "measured headroom from quantum_headroom_power_results.json (largest spread-minus-MDE among 14 endpoints)",
+    "decision_rule": "pooled QRC > better of RFF/tanh-ELM, sign p<0.05, positive in >= half the cells"
+  },
+  "cells": [
+    {
+      "endpoint": "DILI",
+      "fold": 0,
+      "q": 0.8080673758865248,
+      "rff": 0.8727836879432624,
+      "elm": 0.8625886524822696,
+      "delta_vs_best_classical": -0.06471631205673767
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 1,
+      "q": 0.7712765957446808,
+      "rff": 0.7699468085106383,
+      "elm": 0.787677304964539,
+      "delta_vs_best_classical": -0.016400709219858256
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 2,
+      "q": 0.8266843971631207,
+      "rff": 0.8537234042553191,
+      "elm": 0.8723404255319148,
+      "delta_vs_best_classical": -0.04565602836879412
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 3,
+      "q": 0.7943262411347518,
+      "rff": 0.8275709219858156,
+      "elm": 0.8231382978723404,
+      "delta_vs_best_classical": -0.0332446808510638
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 4,
+      "q": 0.8249113475177305,
+      "rff": 0.8927304964539007,
+      "elm": 0.8896276595744681,
+      "delta_vs_best_classical": -0.06781914893617014
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 5,
+      "q": 0.8665780141843971,
+      "rff": 0.8701241134751773,
+      "elm": 0.9055851063829787,
+      "delta_vs_best_classical": -0.03900709219858167
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 6,
+      "q": 0.8085106382978723,
+      "rff": 0.7779255319148937,
+      "elm": 0.8435283687943262,
+      "delta_vs_best_classical": -0.03501773049645396
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 7,
+      "q": 0.8156028368794326,
+      "rff": 0.8342198581560284,
+      "elm": 0.8599290780141844,
+      "delta_vs_best_classical": -0.04432624113475181
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 8,
+      "q": 0.7823581560283688,
+      "rff": 0.8413120567375887,
+      "elm": 0.8523936170212766,
+      "delta_vs_best_classical": -0.0700354609929078
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 9,
+      "q": 0.786790780141844,
+      "rff": 0.8289007092198581,
+      "elm": 0.7823581560283688,
+      "delta_vs_best_classical": -0.04210992907801414
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 10,
+      "q": 0.8643617021276596,
+      "rff": 0.8661347517730497,
+      "elm": 0.8900709219858156,
+      "delta_vs_best_classical": -0.025709219858155996
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 11,
+      "q": 0.7952127659574468,
+      "rff": 0.7934397163120568,
+      "elm": 0.8280141843971632,
+      "delta_vs_best_classical": -0.0328014184397164
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 12,
+      "q": 0.7832446808510638,
+      "rff": 0.8062943262411348,
+      "elm": 0.8085106382978723,
+      "delta_vs_best_classical": -0.025265957446808485
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 13,
+      "q": 0.9321808510638299,
+      "rff": 0.9428191489361701,
+      "elm": 0.910904255319149,
+      "delta_vs_best_classical": -0.010638297872340274
+    },
+    {
+      "endpoint": "DILI",
+      "fold": 14,
+      "q": 0.8000886524822695,
+      "rff": 0.8147163120567377,
+      "elm": 0.8364361702127661,
+      "delta_vs_best_classical": -0.036347517730496604
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 0,
+      "q": 0.6945743230079875,
+      "rff": 0.7101110461718294,
+      "elm": 0.6797194623027469,
+      "delta_vs_best_classical": -0.015536723163841915
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 1,
+      "q": 0.7704558737580364,
+      "rff": 0.7090882524839276,
+      "elm": 0.6968147282291058,
+      "delta_vs_best_classical": 0.061367621274108775
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 2,
+      "q": 0.6637931034482758,
+      "rff": 0.691652055328268,
+      "elm": 0.7119131112409897,
+      "delta_vs_best_classical": -0.04812000779271386
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 3,
+      "q": 0.6515682836547828,
+      "rff": 0.6757744009351256,
+      "elm": 0.6711474771089032,
+      "delta_vs_best_classical": -0.02420611728034283
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 4,
+      "q": 0.5840863576417721,
+      "rff": 0.6156401113661897,
+      "elm": 0.5633761539588727,
+      "delta_vs_best_classical": -0.0315537537244176
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 5,
+      "q": 0.6968147282291058,
+      "rff": 0.6697837521917007,
+      "elm": 0.6704169101889733,
+      "delta_vs_best_classical": 0.026397818040132526
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 6,
+      "q": 0.6874147671926749,
+      "rff": 0.7245762711864406,
+      "elm": 0.7082602766413404,
+      "delta_vs_best_classical": -0.03716150399376572
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 7,
+      "q": 0.5211864406779662,
+      "rff": 0.6046171829339568,
+      "elm": 0.5965809468147282,
+      "delta_vs_best_classical": -0.08343074225599068
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 8,
+      "q": 0.5986265341905319,
+      "rff": 0.6244398986947205,
+      "elm": 0.6381745567894019,
+      "delta_vs_best_classical": -0.039548022598870025
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 9,
+      "q": 0.7053192008987447,
+      "rff": 0.6050896302447125,
+      "elm": 0.6970155814975821,
+      "delta_vs_best_classical": 0.008303619401162532
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 10,
+      "q": 0.5906390025326319,
+      "rff": 0.6745567894019092,
+      "elm": 0.6577050457821937,
+      "delta_vs_best_classical": -0.08391778686927731
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 11,
+      "q": 0.6446035456847847,
+      "rff": 0.6338885641924801,
+      "elm": 0.5872783947009547,
+      "delta_vs_best_classical": 0.010714981492304654
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 12,
+      "q": 0.7323202805376972,
+      "rff": 0.6974478862263784,
+      "elm": 0.7038281706604325,
+      "delta_vs_best_classical": 0.028492109877264693
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 13,
+      "q": 0.612556010130528,
+      "rff": 0.6893629456458212,
+      "elm": 0.6423631404636665,
+      "delta_vs_best_classical": -0.07680693551529327
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "fold": 14,
+      "q": 0.6553021052117421,
+      "rff": 0.660235432032433,
+      "elm": 0.6849997557759,
+      "delta_vs_best_classical": -0.02969765056415785
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 0,
+      "q": 0.8384831460674157,
+      "rff": 0.8089887640449438,
+      "elm": 0.8713483146067417,
+      "delta_vs_best_classical": -0.03286516853932597
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 1,
+      "q": 0.863061797752809,
+      "rff": 0.8616573033707866,
+      "elm": 0.8515449438202246,
+      "delta_vs_best_classical": 0.001404494382022392
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 2,
+      "q": 0.825,
+      "rff": 0.8423295454545454,
+      "elm": 0.8215909090909091,
+      "delta_vs_best_classical": -0.01732954545454546
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 3,
+      "q": 0.8624999999999999,
+      "rff": 0.840625,
+      "elm": 0.8681818181818182,
+      "delta_vs_best_classical": -0.005681818181818232
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 4,
+      "q": 0.8460227272727272,
+      "rff": 0.8559659090909092,
+      "elm": 0.8196022727272726,
+      "delta_vs_best_classical": -0.00994318181818199
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 5,
+      "q": 0.8323033707865168,
+      "rff": 0.8151685393258427,
+      "elm": 0.8466292134831461,
+      "delta_vs_best_classical": -0.014325842696629287
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 6,
+      "q": 0.7817415730337078,
+      "rff": 0.7806179775280899,
+      "elm": 0.7775280898876403,
+      "delta_vs_best_classical": 0.0011235955056179137
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 7,
+      "q": 0.7372159090909091,
+      "rff": 0.8,
+      "elm": 0.7909090909090909,
+      "delta_vs_best_classical": -0.06278409090909098
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 8,
+      "q": 0.8673295454545455,
+      "rff": 0.8411931818181819,
+      "elm": 0.840625,
+      "delta_vs_best_classical": 0.026136363636363624
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 9,
+      "q": 0.881534090909091,
+      "rff": 0.8630681818181819,
+      "elm": 0.8698863636363636,
+      "delta_vs_best_classical": 0.011647727272727337
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 10,
+      "q": 0.8508426966292134,
+      "rff": 0.8474719101123595,
+      "elm": 0.827808988764045,
+      "delta_vs_best_classical": 0.003370786516853963
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 11,
+      "q": 0.8171348314606741,
+      "rff": 0.8382022471910112,
+      "elm": 0.8379213483146067,
+      "delta_vs_best_classical": -0.021067415730337102
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 12,
+      "q": 0.8041193181818183,
+      "rff": 0.7788352272727272,
+      "elm": 0.8214488636363636,
+      "delta_vs_best_classical": -0.017329545454545348
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 13,
+      "q": 0.8741477272727273,
+      "rff": 0.8011363636363635,
+      "elm": 0.8764204545454546,
+      "delta_vs_best_classical": -0.002272727272727315
+    },
+    {
+      "endpoint": "hERG",
+      "fold": 14,
+      "q": 0.8298295454545455,
+      "rff": 0.8647727272727272,
+      "elm": 0.856534090909091,
+      "delta_vs_best_classical": -0.03494318181818179
+    }
+  ],
+  "n": 45,
+  "pos": 10,
+  "delta_mean": -0.024414630864807718,
+  "p": 0.9999671266837709,
+  "transfers": false,
+  "verdict": "QRC advantage does NOT transfer to real ADMET",
+  "n_cells_total": 45,
+  "runtime_s": 108.1
+}
