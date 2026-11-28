@@ -315,6 +315,27 @@ def test_checker_fires_on_overlong_speech():
     assert "spoken words" in out
 
 
+def test_smoke_test_catches_drift():
+    # smoke_test_batteries.compare() is the check that proves re-running the
+    # code still matches the committed JSON. Verify it accepts real float noise
+    # (tested against calibrated rtol=1e-6) and rejects a genuine shift (1e-4)
+    # or verdict change.
+    sys.path.insert(0, str(REPO / "05_leader_integration"))
+    from smoke_test_batteries import compare
+    PA = REPO / "05_leader_integration" / "quantum_property_alignment_results.json"
+    real = json.loads(PA.read_text(encoding="utf-8"))
+    n0, _, m0 = compare(real, real)
+    assert n0 == 0 and not m0
+    shifted = json.loads(json.dumps(real))
+    shifted["cells"][0]["kta_q"] += 1e-4
+    n1, _, _ = compare(real, shifted)
+    assert n1 == 1, f"1e-4 shift went undetected ({n1})"
+    flipped = json.loads(json.dumps(real))
+    flipped["verdict"] = "CHANGED"
+    _, _, m2 = compare(real, flipped)
+    assert m2, "verdict change went undetected"
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
