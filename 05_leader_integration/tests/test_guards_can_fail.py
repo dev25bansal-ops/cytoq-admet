@@ -302,6 +302,19 @@ def test_checker_fires_on_preregistered_count_presented_as_total():
     assert "pre-registered" in out.lower() or "891-cell record" in out
 
 
+def test_checker_fires_on_overlong_speech():
+    # The spoken script shipped at 880 words against a declared ~730 / 5-minute
+    # budget, i.e. 6.07 minutes -- a judge with a timer would cut it off. Nothing
+    # checked it, so it drifted. The guard recomputes spoken words from the slide
+    # bodies (transitions and Q&A excluded) and fails past 105% of the budget.
+    def pad(s):
+        return s.replace("Thank you.", "Thank you. " + " ".join(["word"] * 130))
+    with _Corrupt(SCRIPT, pad):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "an over-budget spoken script went undetected"
+    assert "spoken words" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out

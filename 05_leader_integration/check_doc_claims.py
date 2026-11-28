@@ -642,6 +642,28 @@ def main() -> int:
         if "`measured`" in sc_txt:
             problems.append("SPEAKER_SCRIPT.md: contains unfilled `measured` placeholder")
 
+        # 9b. the spoken script must FIT the slot it declares. It shipped at 880
+        # words against a declared ~730-word / 5-minute target -- 6.07 minutes at
+        # its own stated 145 WPM, i.e. a judge with a hard timer would cut it off
+        # mid-proposal. Nothing checked this, so it drifted. Recompute spoken words
+        # (slide bodies only; transitions and Q&A are not read aloud) and fail if
+        # the total exceeds the declared budget by more than 5%.
+        import re as _re9
+        declared = _re9.search(r"Target Spoken Length:\*\*\s*~?(\d+)\s*words", sc_txt)
+        if declared:
+            budget = int(declared.group(1))
+            body_parts = _re9.split(r"## Slide \d+[^\n]*\n", sc_txt)[1:]
+            spoken = 0
+            for part in body_parts:
+                body = part.split("---")[0]
+                body = _re9.sub(r"> \*Transition:\*.*", "", body, flags=_re9.S)
+                spoken += len(body.split())
+            if spoken > budget * 1.05:
+                problems.append(
+                    f"SPEAKER_SCRIPT.md: {spoken} spoken words against a declared "
+                    f"budget of {budget} ({spoken / 140:.2f} min at 140wpm) -- the "
+                    f"talk will overrun its 5-minute slot")
+
     # 10. no battery may use Python's builtin hash() to seed its data.
     # PYTHONHASHSEED randomises string hashing per process, so `hash("k5_poly")`
     # returns a different value on every run and the generated dataset changes
