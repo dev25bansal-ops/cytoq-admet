@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 915-cell total across twenty-six batteries ---------------
+    # ---- 5. the 921-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 915,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 921,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all thirty-three artifacts")
+          f"recomputes from all thirty-four artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -293,6 +293,19 @@ def main() -> int:
           "; ".join(f"{k}: tuned Q {v['q_tuned']:.3f} vs tuned LGBM "
                     f"{v['lgbm_tuned']:.3f} ({v['gap']:+.3f})"
                     for k, v in ts_t.items()))
+
+    # ---- 19. The tuned quantum arm still wins ZERO real ADMET endpoints -----
+    # The strongest form of the negative: quantum tuned per fold over 27 configs
+    # on real data, against a tuned LightGBM on identical scaffold folds. Its
+    # best-ever real performance (0.58-0.87) and it still loses on all six.
+    ta = json.loads((L / "quantum_tuned_admet_results.json").read_text(encoding="utf-8"))
+    ta_e = ta["endpoints"]
+    check("Tuned quantum wins ZERO real ADMET endpoints",
+          len(ta["endpoints_won"]) == 0 and all(v["gap"] < 0 for v in ta_e.values()),
+          f"{len(ta_e)} endpoints, best quantum gain "
+          f"{max(v['gap'] for v in ta_e.values()):+.3f} "
+          f"(tightest: {max(ta_e, key=lambda k: ta_e[k]['gap'])}); "
+          f"{ta['config_diversity']} distinct configs chosen across folds")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

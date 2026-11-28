@@ -56,17 +56,18 @@ can re-run that one battery with their own choices.
 | Dequantization vs depth (invalidated positive) | 10 | `quantum_dequant_depth_results.json` |
 | Baseline-strength check (tuned classical) | 2 | `quantum_baseline_strength_results.json` |
 | Quantum-side tuning sweep (75 configs) | 2 | `quantum_tuning_sweep_results.json` |
-| **Total** | **915** | |
+| Tuned quantum on real ADMET (6 endpoints) | 6 | `quantum_tuned_admet_results.json` |
+| **Total** | **921** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 600 were added later. Their correction status is not
+verify. The remaining 606 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 915:
+correction across all 921:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
-| Holm–Bonferroni across cells | 25 | 767 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep batteries |
+| Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
 | None — raw p reported | 7 | 76 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
 
@@ -76,7 +77,7 @@ descriptive or secondary analyses; the per-atom SOM battery uses a scaffold
 split as its control instead of a multiple-comparison correction; the cliff-on-QM
 battery produced a single usable fold and is recorded as a data limit.
 
-**How the total should be read: 915 is the number of measured comparisons, not
+**How the total should be read: 921 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
 315. Both are stated so neither can be quoted as the other.
 
@@ -93,7 +94,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-915 cells the following were varied **independently**:
+921 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
