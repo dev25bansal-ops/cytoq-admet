@@ -76,6 +76,8 @@ FULL_RECORD_SPECS = [
     ("quantum_tuned_admet_results.json", ("n_cells",)),
     ("quantum_selective_generation_results.json", ("n_cells_total",)),
     ("quantum_solubility_sota_results.json", ("n_cells_total",)),
+    ("quantum_qrc_fair_tuning_results.json", ("n_cells_total",)),
+    ("quantum_qrc_replication_results.json", ("n_cells_total",)),
 ]
 
 
@@ -157,7 +159,15 @@ def main() -> int:
             scoped = any(w in window
                          for w in ("pursuit2", "kernel", "h1", "low-data",
                                    "representability", "all-in", "prior",
-                                   "across", "per task", "per endpoint"))
+                                   "per task", "per endpoint"))
+            # "across" is ambiguous and silently suppressed a real total: the deck
+            # read "315 pre-registered cells, zero survivors across 38 batteries",
+            # where "across" scopes the BATTERY count, not the cell count. Treat it
+            # as a scope word only when "batter" does not follow it nearby.
+            if "across" in window:
+                tail = window[window.index("across"):]
+                if "batter" not in tail[:24]:
+                    scoped = True
             if scoped:
                 continue
             # "4 of 29 cells" is a subset statement, not a total. Checked
@@ -641,6 +651,8 @@ def main() -> int:
             "quantum_official_split_results.json",
             "quantum_selective_generation_results.json",
             "quantum_solubility_sota_results.json",
+            "quantum_qrc_fair_tuning_results.json",
+            "quantum_qrc_replication_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}

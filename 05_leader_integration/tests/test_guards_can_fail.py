@@ -67,10 +67,14 @@ def test_checker_fires_on_count_drift():
     # form -- so when the deck was rewritten the test silently stopped corrupting
     # anything and passed for the wrong reason. Locate the real occurrence.
     def corrupt_count(s):
-        for needle in ("315 pre-registered cells", "315 cells"):
-            if needle in s:
-                return s.replace(needle, needle.replace("315", "999"), 1)
-        raise AssertionError("no 315-cell phrase found in the deck to corrupt")
+        # The phrasing wraps across a line break in the deck, so match the number
+        # with a flexible separator rather than a literal sentence. Matching a
+        # literal sentence is what let this test go stale twice before.
+        import re as _re
+        m = _re.search(r"315\s+pre-registered|\b315\s+cells", s)
+        if not m:
+            raise AssertionError("no 315-cell phrase found in the deck to corrupt")
+        return s[:m.start()] + m.group(0).replace("315", "999") + s[m.end():]
     with _Corrupt(DECK, corrupt_count):
         rc, out = _run(CHK)
     assert rc != 0, "count drift went undetected"
@@ -297,13 +301,18 @@ def test_checker_fires_on_preregistered_count_presented_as_total():
     # catch, in the test itself. It now derives the live total from the document.
     import re as _re
     real = DECK.read_text(encoding="utf-8")
-    m = _re.search(r"\*\*(\d+) cells across\s*\n?>?\s*(\d+) batteries", real)
-    assert m, "could not find the full-total headline in the deck"
-    full_cells, full_bats = m.group(1), m.group(2)
+    # The deck's phrasing drifts ("**1052 cells across\n38 batteries" became
+    # "...across 38 batteries and\n1052 cells"). Match the live full total as a
+    # number rather than a fixed sentence -- hardcoding the sentence is what made
+    # this test fail on a legitimate reword.
+    neg = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    mt = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg)
+    assert mt, "no Total row in NEGATIVE_RECORD.md"
+    full_cells = mt.group(1).replace(",", "")
+    assert f"{full_cells} cells" in real, "deck does not quote the live full total"
 
     def strip_full_total(s):
-        s = s.replace(f"{full_cells} cells across\n{full_bats} batteries",
-                      f"315 cells across\n{full_bats} batteries")
+        # remove EVERY occurrence so the doc no longer mentions the full total
         return s.replace(full_cells, "")
 
     with _Corrupt(DECK, strip_full_total):

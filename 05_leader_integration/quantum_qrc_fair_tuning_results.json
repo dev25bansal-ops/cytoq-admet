@@ -1,0 +1,255 @@
+{
+  "design": {
+    "nq": 7,
+    "n": 600,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ],
+    "kinds": [
+      "k5_poly",
+      "trig_pair"
+    ],
+    "alphas": [
+      0.15,
+      0.25,
+      0.4,
+      0.6,
+      0.85
+    ],
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "Cs": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "configs_per_arm_per_cell": 75,
+    "selection": "nested -- config chosen on an inner split of the training fold, scored once on the held-out fold",
+    "arms": {
+      "quantum": "RDM features of re-uploading statevectors",
+      "classical": "random Fourier features at gamma=alpha^2, width 42 (matched to the QRC feature count, which is 42 not 52)"
+    },
+    "decision_rule": "pooled tuned delta > 0, sign test p<0.05, positive in >= half the cells",
+    "motivation": "arXiv:2610.14454 claims a QRC advantage but flags that it matched readout size/cost, not tuning effort; arXiv:2607.09905 shows two such advantages vanish under equal tuning"
+  },
+  "cells": [
+    {
+      "kind": "k5_poly",
+      "seed": 11,
+      "q_tuned": 0.7215277777777778,
+      "c_tuned": 0.6646701388888888,
+      "q_fixed": 0.6413194444444444,
+      "c_fixed": 0.7054687499999999,
+      "e_tuned": 0.6498263888888889,
+      "delta_tuned": 0.05685763888888895,
+      "delta_vs_nonlinear": 0.07170138888888888,
+      "delta_fixed": -0.06414930555555542
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 22,
+      "q_tuned": 0.7300347222222221,
+      "c_tuned": 0.6557291666666667,
+      "q_fixed": 0.7108506944444445,
+      "c_fixed": 0.6122395833333334,
+      "e_tuned": 0.6634548611111111,
+      "delta_tuned": 0.0743055555555554,
+      "delta_vs_nonlinear": 0.06657986111111103,
+      "delta_fixed": 0.0986111111111111
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 33,
+      "q_tuned": 0.6944444444444444,
+      "c_tuned": 0.6766493055555556,
+      "q_fixed": 0.6747395833333333,
+      "c_fixed": 0.6453125,
+      "e_tuned": 0.6200520833333334,
+      "delta_tuned": 0.01779513888888884,
+      "delta_vs_nonlinear": 0.07439236111111103,
+      "delta_fixed": 0.029427083333333326
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 44,
+      "q_tuned": 0.6829861111111112,
+      "c_tuned": 0.6078125,
+      "q_fixed": 0.6079861111111111,
+      "c_fixed": 0.6276909722222224,
+      "e_tuned": 0.611111111111111,
+      "delta_tuned": 0.0751736111111112,
+      "delta_vs_nonlinear": 0.07187500000000013,
+      "delta_fixed": -0.01970486111111125
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 55,
+      "q_tuned": 0.7118923611111111,
+      "c_tuned": 0.6581597222222222,
+      "q_fixed": 0.7125868055555555,
+      "c_fixed": 0.6591145833333332,
+      "e_tuned": 0.6721354166666668,
+      "delta_tuned": 0.053732638888888906,
+      "delta_vs_nonlinear": 0.03975694444444433,
+      "delta_fixed": 0.053472222222222365
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 66,
+      "q_tuned": 0.7415798611111111,
+      "c_tuned": 0.6866319444444444,
+      "q_fixed": 0.6858506944444444,
+      "c_fixed": 0.6464409722222222,
+      "e_tuned": 0.6283854166666667,
+      "delta_tuned": 0.05494791666666665,
+      "delta_vs_nonlinear": 0.11319444444444438,
+      "delta_fixed": 0.039409722222222165
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 77,
+      "q_tuned": 0.7334201388888889,
+      "c_tuned": 0.6236111111111111,
+      "q_fixed": 0.6823784722222221,
+      "c_fixed": 0.6298611111111111,
+      "e_tuned": 0.6164930555555556,
+      "delta_tuned": 0.10980902777777779,
+      "delta_vs_nonlinear": 0.11692708333333335,
+      "delta_fixed": 0.05251736111111105
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 88,
+      "q_tuned": 0.724392361111111,
+      "c_tuned": 0.6595486111111111,
+      "q_fixed": 0.6606770833333333,
+      "c_fixed": 0.6551215277777777,
+      "e_tuned": 0.6614583333333334,
+      "delta_tuned": 0.06484374999999998,
+      "delta_vs_nonlinear": 0.06293402777777768,
+      "delta_fixed": 0.005555555555555647
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 11,
+      "q_tuned": 0.7277777777777777,
+      "c_tuned": 0.6963541666666666,
+      "q_fixed": 0.6190104166666666,
+      "c_fixed": 0.6709201388888888,
+      "e_tuned": 0.6802951388888889,
+      "delta_tuned": 0.03142361111111114,
+      "delta_vs_nonlinear": 0.04748263888888882,
+      "delta_fixed": -0.05190972222222223
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 22,
+      "q_tuned": 0.7083333333333334,
+      "c_tuned": 0.6817708333333334,
+      "q_fixed": 0.5699652777777777,
+      "c_fixed": 0.7091145833333333,
+      "e_tuned": 0.6645833333333333,
+      "delta_tuned": 0.026562499999999933,
+      "delta_vs_nonlinear": 0.04375000000000007,
+      "delta_fixed": -0.1391493055555556
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 33,
+      "q_tuned": 0.6710069444444444,
+      "c_tuned": 0.5399305555555556,
+      "q_fixed": 0.5411458333333332,
+      "c_fixed": 0.5953125,
+      "e_tuned": 0.5660590277777777,
+      "delta_tuned": 0.13107638888888884,
+      "delta_vs_nonlinear": 0.1049479166666667,
+      "delta_fixed": -0.05416666666666681
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 44,
+      "q_tuned": 0.6348090277777778,
+      "c_tuned": 0.6080729166666666,
+      "q_fixed": 0.5519097222222221,
+      "c_fixed": 0.6395833333333333,
+      "e_tuned": 0.5514756944444444,
+      "delta_tuned": 0.026736111111111183,
+      "delta_vs_nonlinear": 0.08333333333333337,
+      "delta_fixed": -0.08767361111111116
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 55,
+      "q_tuned": 0.6859375,
+      "c_tuned": 0.6461805555555555,
+      "q_fixed": 0.6363715277777777,
+      "c_fixed": 0.6384548611111112,
+      "e_tuned": 0.638888888888889,
+      "delta_tuned": 0.03975694444444444,
+      "delta_vs_nonlinear": 0.04704861111111103,
+      "delta_fixed": -0.002083333333333437
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 66,
+      "q_tuned": 0.7177083333333334,
+      "c_tuned": 0.673611111111111,
+      "q_fixed": 0.6502604166666666,
+      "c_fixed": 0.7568576388888888,
+      "e_tuned": 0.6706597222222223,
+      "delta_tuned": 0.04409722222222234,
+      "delta_vs_nonlinear": 0.04704861111111114,
+      "delta_fixed": -0.10659722222222223
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 77,
+      "q_tuned": 0.6906249999999999,
+      "c_tuned": 0.6107638888888889,
+      "q_fixed": 0.6301215277777776,
+      "c_fixed": 0.5316840277777778,
+      "e_tuned": 0.6551215277777777,
+      "delta_tuned": 0.07986111111111105,
+      "delta_vs_nonlinear": 0.035503472222222276,
+      "delta_fixed": 0.09843749999999984
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 88,
+      "q_tuned": 0.6585069444444444,
+      "c_tuned": 0.697048611111111,
+      "q_fixed": 0.6243923611111111,
+      "c_fixed": 0.6697916666666667,
+      "e_tuned": 0.6469618055555555,
+      "delta_tuned": -0.038541666666666696,
+      "delta_vs_nonlinear": 0.011545138888888862,
+      "delta_fixed": -0.0453993055555556
+    }
+  ],
+  "delta_fixed": -0.012087673611111141,
+  "delta_fixed_pos": 7,
+  "delta_fixed_p": 0.7727508544921875,
+  "delta_tuned": 0.05302734375,
+  "delta_tuned_pos": 15,
+  "delta_tuned_p": 0.0002593994140625,
+  "delta_vs_nonlinear": 0.06487630208333331,
+  "delta_vs_nonlinear_pos": 16,
+  "delta_vs_nonlinear_p": 1.52587890625e-05,
+  "tuning_shift": 0.06511501736111114,
+  "qrc_helps": true,
+  "verdict": "QRC ADVANTAGE SURVIVES EQUAL TUNING (p<0.05)",
+  "n_cells_total": 32,
+  "runtime_s": 73.9
+}

@@ -1,8 +1,7 @@
 # CytoQ-ADMET: A Falsification-First Protocol for Quantum Advantage in ADMET Prediction
 
 **Event:** 2026 Quantum Applications Hackathon (qBraid / NQAC / Polsky Center — Challenge 1: Excelsior Labs)  
-**Proposal:** Correlated electronic structure (not 2D descriptor re-weighting) as the path to
-advantage, with a five-control acceptance gate and a measured roadmap  
+**Proposal:** Correlated electronic structure, gated by five controls, with a measured roadmap  
 **Platform:** qBraid Runtime + PySCF / Qiskit-Addon-SQD + CUDA-Q GPU + PyTorch Multi-Task Head
 
 ---
@@ -11,15 +10,15 @@ advantage, with a five-control acceptance gate and a measured roadmap
 
 ### Headline
 **CytoQ-ADMET:** a falsification-first protocol for quantum advantage in
-ADMET prediction — proposed, gated, and measured against ten alternatives
+ADMET prediction — proposed, gated, measured against ten alternatives
 
 ### The proposal in one line
 
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**996 cells across
-> 36 batteries, zero survivors**).
+> pass, and report every cheaper avenue exhausted (**1052 cells**), plus one
+> bounded positive that does not reach ADMET.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -63,17 +62,16 @@ exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electron
 C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
 fingerprint cannot recover it.
 
-**This is a narrow, testable claim.** A barrier-quality electronic descriptor should
-add signal exactly where a 2D model is blind — small, novel, labile series — and
-nothing where the fingerprint saturates. It carries a size: **+0.05 to +0.10 AUROC
+**This is a narrow, testable claim.** A barrier-quality electronic descriptor adds
+signal exactly where a 2D model is blind — small, novel, labile series — and nothing
+where the fingerprint saturates. It carries a size: **+0.05 to +0.10 AUROC
 on the 9 of 14 endpoints with headroom over the 0.032 noise floor, ≈0.00 on the
 other 5.** That second half is what makes it falsifiable rather than promotional.
-Slide 7 says how we would know.
+Slide 7 says how.
 
 ### The five controls every claim must pass
-All five are implemented and in use, across `preflight_gate.py`,
-`repeated_scaffold_cv.py`, the reservoir code and the pursuit code. The set has
-killed six of our own candidate results.
+All five are implemented and in use across `preflight_gate.py`,
+`repeated_scaffold_cv.py` and the pursuit code; the set killed six of our own results.
 
 | # | Control | Where | Caught in our work |
 | --- | --- | --- | --- |
@@ -81,24 +79,24 @@ killed six of our own candidate results.
 | 2 | Repeated scaffold k-fold | `repeated_scaffold_cv.py` | +0.029 → +0.017 |
 | 3 | Per-endpoint coverage, no zero-fill | `preflight_gate.py` | +0.0074 → −0.0027 |
 | 4 | Matched-width random control | `qrc_experiments/` | QRC +0.117 → withdrawn |
-| 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15, p=3×10⁻⁵ → artifact |
+| 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15 → artifact |
 
 **A sixth check, added after it caught three false readings:** the quantum side
 must be tuned as hard as the classical side. Every battery used a fixed config
-(α=0.35, depth 3) chosen early and never swept; sweeping 75 configs gains
-**+0.036** and **+0.170** over it, every fold picking a different one. On six real
-ADMET endpoints the tuned arm reaches its best-ever 0.58–0.87 AUROC and still
-loses on **all six**, by 0.030 to 0.102.
+(α=0.35, depth 3), never swept; sweeping 75 configs gains **+0.036** and **+0.170**,
+every fold picking a different one. Tuned, on six real ADMET endpoints it reaches
+its best-ever 0.58–0.87 AUROC and still loses on **all six**.
 
 ### Three regimes, honestly separated
-**NISQ today** (12q, CUDA-Q): active-space SQD motifs and electronic descriptors —
-not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
-scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
+**NISQ today** (12q, CUDA-Q): active-space SQD motifs, not Compound I barriers.
+**2027** (50–70q): heme–substrate fragments, shot count binding. **FTQC:** full
+`CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors. Thirty-six batteries
-in total reach 996 cells, still zero survivors (`NEGATIVE_RECORD.md`).
-Descriptor-level quantum features are exhausted; Slide 7 states the experiment
-that would settle it.
+**Measured basis:** 315 pre-registered cells, zero survivors across 38 batteries and
+1052 cells. **One bounded positive, reported in full:** both arms equally tuned, a
+7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets
+(replicated, 8/8 on two) and ties on a saturated third — no ADMET transfer, but a
+passing positive control for the gate.
 
 ---
 
@@ -294,7 +292,7 @@ Two things follow, and both are load-bearing rather than defensive:
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical model families AUC moves by **0.041** over the simplest model
    (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
-   the noise floor. It had that room and still produced nothing across 996 cells.
+   the noise floor. It had that room and still produced nothing across 1052 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain

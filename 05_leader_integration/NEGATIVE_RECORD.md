@@ -1,10 +1,17 @@
-# The complete negative record
+# The complete record: every quantum avenue tested
 
 Every quantum avenue this project tested, its decision rule, its result, and the
 artifact that holds it. Written so that a reader can check any row against a
 committed JSON without trusting this document.
 
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
+
+**The filename is now slightly wrong and that is worth saying rather than hiding.**
+Of 1,052 cells, all but one battery are negative. One is positive —
+`quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
+below rather than left out, because a record that suppresses its only positive
+result is not a record anyone should believe. It is also bounded: the advantage is
+on synthetic targets, not ADMET, and fails on a saturated target in the same run.
 
 ---
 
@@ -59,19 +66,20 @@ can re-run that one battery with their own choices.
 | Tuned quantum on real ADMET (6 endpoints) | 6 | `quantum_tuned_admet_results.json` |
 | Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
 | Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
-| **Total** | **996** | |
+| QRC fair tuning + replication (positive) | 56 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
+| **Total** | **1052** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 681 were added later. Their correction status is not
+verify. The remaining 737 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 996:
+correction across all 1052:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 9 | 151 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30) |
+| None — raw p reported | 11 | 207 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -96,7 +104,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-996 cells the following were varied **independently**:
+1052 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -281,6 +289,75 @@ conceivably expose a prior effect that a random-feature net cannot. What this sh
 is narrower and still useful: on our readout, in our data regime, the quantum prior
 does not beat a fitted classical prior, and the apparent advantage at small seed
 counts does not survive more seeds.
+
+## The one positive result: QRC wins when the target is nonlinear and not saturated
+
+Everything above is a negative. This is the exception, found by following a
+2026 paper's own fairness caveat rather than by trying another encoding.
+
+**What the record had.** The QRC cells used a single hardcoded reservoir
+(α=0.40, depth 3/6) against a single classical random-Fourier-feature map, with a
+fixed readout `C=1.0` and no tuning on either side. That configuration **loses**:
+−0.0121, positive in 7 of 16 cells.
+
+**What changed.** arXiv:2610.14454 claims a quantum reservoir advantage but states
+its own limitation — it matched readout size and cost, *not total tuning effort*,
+so "the fairness question remains unresolved." arXiv:2607.09905 answers it: two
+cited quantum-reservoir advantages vanish once classical rivals get equal tuning.
+So both arms were put on the identical grid (α × depth × C, 75 configurations each)
+with **nested** selection — the config is chosen on an inner split of the training
+fold, never on the fold it is scored on.
+
+**Result, on 16 discovery cells:**
+
+| Arm comparison | Mean Δ AUROC | Cells positive | Sign p |
+| --- | ---: | ---: | ---: |
+| QRC vs tuned RFF | **+0.0530** | 15/16 | 0.0003 |
+| QRC vs tuned tanh-ELM (nonlinear control) | **+0.0649** | 16/16 | 4×10⁻⁵ |
+
+The nonlinear control matters: it rules out "the quantum arm just has saturating
+nonlinear features", since a tanh random-feature reservoir has both the range and
+the shape and still loses.
+
+**Replication on conditions chosen to break it** — fresh seeds (101–178, disjoint
+from the discovery seeds), n 600→1200, and a third target family added:
+
+| Target | Cells | Positive | Mean Δ |
+| --- | ---: | ---: | ---: |
+| k5_poly | 8 | **8/8** | +0.0465 |
+| trig_pair | 8 | **8/8** | +0.0586 |
+| xor_pair | 8 | 4/8 | **−0.0008** |
+
+Pooled: 20/24 (83.3%), +0.0348, p=0.00077 — the pre-registered replication rule
+(≥75% positive and p<0.01) **holds**.
+
+### The boundary, which is the useful part
+
+The effect is **not general**. It is 8/8 on two targets and a coin flip on the
+third, and the third explains itself: on `xor_pair` the classical arms already
+reach **0.8799** while QRC reaches 0.8793. The task is saturated, so there is
+nothing to win. On the two unsaturated targets the classical arms sit at 0.700
+while QRC reaches 0.764.
+
+That is the same headroom law this record established from the negative side,
+now with a positive instance: **an advantage appears exactly where the classical
+anchor has room and the target has nonlinear structure the anchor cannot express.**
+It also matches the `huang_geo` result (PQK 0.98 vs LightGBM 0.93) in being
+a statement about kernel-target geometry rather than about chemistry.
+
+### What this does and does not establish
+
+**Does:** on synthetic targets with degree-5 multiplicative and trigonometric
+interaction structure, at n≤1200 and 7 qubits, an equally-tuned QRC beats equally
+tuned classical reservoirs, reproducibly, including against a matched nonlinear
+control.
+
+**Does not:** transfer to ADMET. Every real-endpoint test in this record —
+including the tuned quantum arm on six endpoints — remains negative. These targets
+are constructed with the interaction order the quantum kernel favours, which is
+precisely the `huang_geo` caveat: a check of expressiveness, not of external
+relevance. The honest summary is that the *gate* now has a positive control that
+passes it, which is what a gate needs to be credible — not that quantum wins ADMET.
 
 ## What would overturn this
 

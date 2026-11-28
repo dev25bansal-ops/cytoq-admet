@@ -86,7 +86,7 @@ def main() -> int:
     # predicted effect size and trimming an equal amount of redundancy, so the
     # stored height is still an UPPER BOUND and the slide cannot overflow. A taller
     # edit must be re-measured in the browser pane before this table is updated.
-    WORD_AT_MEASURE = {1: 382, 2: 411, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
+    WORD_AT_MEASURE = {1: 382, 2: 410, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
     deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
     if deck_md.is_file():
         md = deck_md.read_text(encoding="utf-8")
