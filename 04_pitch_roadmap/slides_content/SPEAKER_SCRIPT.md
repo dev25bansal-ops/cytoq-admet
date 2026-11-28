@@ -16,7 +16,7 @@ Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in A
 
 ## Slide 2 — The Proposed Path to Advantage (`0:35 – 1:25` | 50s | 117w)
 
-Our proposal is to predict metabolic liability from correlated electronic structure rather than 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that, and we do not pretend otherwise. The claim is narrow and testable: a barrier-quality electronic descriptor should add signal where a 2D model is blind, and nothing where the fingerprint already saturates. We state it that way because it can fail.
+Our proposal is to predict metabolic liability from correlated electronic structure rather than 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that, and we do not pretend otherwise. The claim is narrow, testable, and carries a predicted size: a barrier-quality descriptor should clear the best classical anchor by five to ten AUROC points on the nine endpoints that have headroom, and move nothing on the other five. Both halves are falsifiable. We state it that way because it can fail.
 
 The gate is five controls: one shared target transform, repeated scaffold folds, per-endpoint coverage, a matched-width random control, and a learnability check. Six of our own results died there.
 

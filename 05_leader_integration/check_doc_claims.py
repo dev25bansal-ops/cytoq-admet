@@ -856,6 +856,33 @@ def main() -> int:
                     "treatment's implementation and cannot detect anything"
                 )
 
+    # ---- guard 15: the predicted effect size must match its power analysis ----
+    # Slide 2 now states a falsifiable predicted effect ("0.05-0.10 AUROC on the 9
+    # endpoints with headroom, ~0.00 on the other 5"). Those three numbers come from
+    # quantum_headroom_power_results.json. A prediction that drifts from the analysis
+    # it was derived from is worse than no prediction, because it reads as measured.
+    HP = L / "quantum_headroom_power_results.json"
+    if HP.is_file():
+        hp = json.loads(HP.read_text(encoding="utf-8"))
+        summ = hp.get("summary", {})
+        n_ep = int(summ.get("n_endpoints", 0))
+        n_ceiling = int(summ.get("endpoints_at_ceiling", 0))
+        n_head = n_ep - n_ceiling
+        rng = float(summ.get("mean_auc_range", 0.0))
+        mde = float(summ.get("mean_mde", 0.0))
+        deck_txt = (REPO / "04_pitch_roadmap" / "slides_content" /
+                    "DECK_7_SLIDES.md").read_text(encoding="utf-8")
+        for want, label in ((f"{rng:.3f}", "mean classical-family AUC range"),
+                            (f"{mde:.3f}", "mean minimum detectable effect"),
+                            (f"{n_head} of {n_ep}", "endpoints with headroom")):
+            if want not in deck_txt:
+                problems.append(
+                    f"DECK_7_SLIDES.md: slide 2's predicted effect size does not quote "
+                    f"{want} ({label}) as recomputed from "
+                    f"quantum_headroom_power_results.json"
+                )
+
+
     print("=" * 70)
     if problems:
         for p in problems:

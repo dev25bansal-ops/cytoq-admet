@@ -19,7 +19,7 @@ ADMET prediction — proposed, gated, and measured against ten alternatives
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
 > pass, and report that every cheaper avenue is already exhausted (**996 cells across
-> 35 batteries, zero survivors**).
+> 36 batteries, zero survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -60,20 +60,20 @@ Detail: `LITERATURE_POSITION.md`.
 rather than from 2D topology.** CYP450 oxidation runs through **Compound I**
 (`[Fe(IV)=O]•+`), whose near-degenerate doublet/quartet states need `CAS(63,58)` for
 exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electronic —
-C–H bond strengths, Fukui indices, spin delocalisation — and the classical route
-cannot recover it by re-weighting a fingerprint.
+C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
+fingerprint cannot recover it.
 
-**This is a narrow, testable claim.** It predicts that a barrier-quality electronic
-descriptor will add signal exactly where a 2D model is blind — small, novel,
-metabolically labile series — and will add nothing where the fingerprint already
-saturates. We state it in that form because it can fail, and we specify in Slide 7
-how we would know.
+**This is a narrow, testable claim.** A barrier-quality electronic descriptor should
+add signal exactly where a 2D model is blind — small, novel, labile series — and
+nothing where the fingerprint saturates. It carries a size: **+0.05 to +0.10 AUROC
+on the 9 of 14 endpoints with headroom over the 0.032 noise floor, ≈0.00 on the
+other 5.** That second half is what makes it falsifiable rather than promotional.
+Slide 7 says how we would know.
 
 ### The five controls every claim must pass
-All five are implemented and in use. They are not one script: `preflight_gate.py`
-runs endpoint distinctness, coverage and transform; repeated scaffold k-fold lives
-in `repeated_scaffold_cv.py`; the random-width and learnability checks sit in the
-reservoir and pursuit code. The set has killed six of our own candidate results.
+All five are implemented and in use, across `preflight_gate.py`,
+`repeated_scaffold_cv.py`, the reservoir code and the pursuit code. The set has
+killed six of our own candidate results.
 
 | # | Control | Where | Caught in our work |
 | --- | --- | --- | --- |
@@ -86,8 +86,8 @@ reservoir and pursuit code. The set has killed six of our own candidate results.
 **A sixth check, added after it caught three false readings:** the quantum side
 must be tuned as hard as the classical side. Every battery used a fixed config
 (α=0.35, depth 3) chosen early and never swept; sweeping 75 configs gains
-**+0.036** and **+0.170** over it, with every fold picking a different one. On six
-real ADMET endpoints the tuned arm reaches its best-ever 0.58–0.87 AUROC and still
+**+0.036** and **+0.170** over it, every fold picking a different one. On six real
+ADMET endpoints the tuned arm reaches its best-ever 0.58–0.87 AUROC and still
 loses on **all six**, by 0.030 to 0.102.
 
 ### Three regimes, honestly separated

@@ -492,3 +492,22 @@ def test_qpat_prior_verdict_matches_artifact():
         assert shown in rec, f"NEGATIVE_RECORD.md no longer quotes {shown} for {key}"
     why = (REPO / "05_leader_integration" / "WHY_WE_LOSE_AND_HOW_TO_FIX.md").read_text(encoding="utf-8")
     assert "DONE" in why and "QPAT" in why, "the plan doc no longer records QPAT as done"
+
+
+def test_checker_fires_on_predicted_effect_size_drift():
+    # Slide 2 now carries a falsifiable predicted effect size derived from
+    # quantum_headroom_power_results.json (0.046 family span, 0.032 MDE, 9 of 14
+    # endpoints with headroom). A prediction that drifts from its own analysis is
+    # worse than no prediction, because it reads as measured. Corrupt the deck's
+    # MDE figure and the guard must catch it.
+    def drift(s):
+        # "0.032" appears twice -- once in slide 2's predicted effect size and once
+        # in a later slide's MDE range. Replacing only the first leaves the number
+        # present, the guard legitimately passes, and the test fails for the wrong
+        # reason. Corrupt every occurrence so the number is genuinely gone.
+        assert "0.032" in s, "no MDE figure in the deck to corrupt"
+        return s.replace("0.032", "0.999")
+    with _Corrupt(DECK, drift):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "a drifted predicted effect size went undetected"
+    assert "0.032" in out or "headroom_power" in out
