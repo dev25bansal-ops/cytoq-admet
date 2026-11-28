@@ -185,6 +185,15 @@ python 05_leader_integration/schema_audit.py --root .
 
 Expect `38/38 checks passed`.
 
+### Run the demo first (~6 seconds)
+
+One command re-derives every headline number from the committed artifacts, checks
+each document against them, and re-measures the project's central negative live:
+
+```bash
+python 05_leader_integration/demo.py
+```
+
 ### Re-run the analysis from scratch
 
 Requires the two environments described below. **Budget about an hour**: the three
