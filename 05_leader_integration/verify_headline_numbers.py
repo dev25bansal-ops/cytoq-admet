@@ -250,13 +250,21 @@ def main() -> int:
     # the quantum component reproduces what classical terms already span.
     dq = json.loads((L / "quantum_fourier_dequant_results.json").read_text(encoding="utf-8"))
     dq_cells = dq["cells"]
-    dq_gaps = [v["quantum_minus_fourier"] for v in dq_cells.values()]
-    check("Quantum map is classically reproducible (Fourier surrogate)",
-          all(g < 0.02 for g in dq_gaps),
+    ctrl = dq.get("CORRECTION", {}).get("full_classical_control", {})
+    # Two distinct claims, both required: (a) a matched-complexity classical basis
+    # spans the circuit (dequantization => no expressiveness advantage in
+    # principle), and (b) full classical learners beat it outright. Checking only
+    # (a) is what produced the weak-baseline artifact in battery 31.
+    deq = all(v["quantum_minus_fourier"] < 0.02 for v in dq_cells.values())
+    beaten = bool(ctrl) and all(v["gap"] < 0 for v in ctrl.values())
+    check("Quantum map dequantized AND beaten by full classical",
+          deq and beaten,
           "; ".join(f"{k}: Q {v['mean_aucs']['Q_PQK12']:.3f} vs Fourier "
                     f"{v['mean_aucs']['C_Fourier']:.3f} ({v['quantum_minus_fourier']:+.4f})"
                     for k, v in dq_cells.items())
-          + f" -- {dq['n_dequantized']}/{len(dq_cells)} dequantized")
+          + ("; vs best full classical: "
+             + ", ".join(f"{k} {v['best_classical']:.3f} ({v['gap']:+.3f})"
+                         for k, v in ctrl.items()) if ctrl else "; NO full-classical control"))
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

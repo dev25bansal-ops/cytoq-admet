@@ -37,5 +37,30 @@
   },
   "verdict": "PARTIAL: Fourier surrogate does not fully match on every target",
   "n_dequantized": 1,
-  "n_cells": 2
+  "n_cells": 2,
+  "CORRECTION": {
+    "why": "The original verdict compared Q_PQK12 only against degree-matched Fourier and polynomial ridge bases. Those are the right test of DEQUANTIZATION (does a same-complexity classical model span the circuit?) but they are WEAK classical learners. Adding LightGBM and MLP on the identical inputs shows the quantum map is not merely reproducible by a matched basis -- it is beaten outright.",
+    "full_classical_control": {
+      "k5_poly": {
+        "q": 0.701,
+        "fourier": 0.688,
+        "poly": 0.699,
+        "lgbm": 0.754,
+        "mlp": 0.675,
+        "best_classical": 0.754,
+        "gap": -0.053
+      },
+      "trig_pair": {
+        "q": 0.597,
+        "fourier": 0.709,
+        "poly": 0.654,
+        "lgbm": 0.899,
+        "mlp": 0.804,
+        "best_classical": 0.899,
+        "gap": -0.303
+      }
+    },
+    "what_survives": "The dequantization point stands as a statement about circuit expressiveness: at depth 3 a 181-term classical basis spans the map (0.688 vs 0.701 on k5_poly), so no advantage is available in principle. It does NOT establish that the matched basis is a strong classical learner -- LightGBM is better than both."
+  },
+  "verdict_corrected": "DEQUANTIZED AND BEATEN: the matched Fourier basis spans the circuit at depth 3 (proving no expressiveness advantage), and full classical learners beat the circuit outright on both targets (-0.053, -0.303)"
 }

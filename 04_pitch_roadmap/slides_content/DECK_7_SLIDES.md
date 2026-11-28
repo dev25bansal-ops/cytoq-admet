@@ -47,8 +47,9 @@ contrastive pretraining beats a same-loss classical network in 3 of 4 benchmarks
 The map is also classically reproducible. Re-uploading expectation values are
 trigonometric polynomials ([arXiv:2610.00841](https://arxiv.org/abs/2610.00841)),
 so a 181-term Fourier basis should span them: it **matches** `PQK12` on one
-target (0.688 vs 0.701) and **beats** it on the other (0.709 vs 0.597). Not only
-"quantum loses" — it reproduces what classical terms already cover.
+target (0.688 vs 0.701) and **beats** it on the other (0.709 vs 0.597). Full
+classical learners go further still — **LightGBM 0.754 and 0.899** against the
+circuit's 0.701 and 0.597.
 Detail: `LITERATURE_POSITION.md`.
 
 ---

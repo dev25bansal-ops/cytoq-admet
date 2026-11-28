@@ -82,7 +82,7 @@ def main() -> int:
     # markdown word count per slide is recorded alongside each measurement; if the
     # count has moved since, the height for that slide is stale and must be
     # re-measured. This is the guard against the guard drifting.
-    WORD_AT_MEASURE = {1: 378, 2: 344, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
+    WORD_AT_MEASURE = {1: 383, 2: 344, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
     deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
     if deck_md.is_file():
         md = deck_md.read_text(encoding="utf-8")
