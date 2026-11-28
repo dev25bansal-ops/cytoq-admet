@@ -36,9 +36,14 @@
 
 ### Exhausted search for any quantum advantage
 
-Twenty-five batteries, every cell counted into a per-battery Holm correction.
-The 315-cell pre-registered core plus 606 later cells give **921 total, zero
-survivors** (`NEGATIVE_RECORD.md` recomputes this from the artifacts):
+Every cell is counted into a per-battery correction, stated explicitly per battery
+in the record rather than implied family-wide. The 315-cell pre-registered core plus
+782 later cells give **1097 total** (`NEGATIVE_RECORD.md` recomputes this from the
+artifacts), across 39 batteries. **Zero survive on ADMET.** One bounded positive
+exists off it -- an equally-tuned 7-qubit reservoir beats equally-tuned classical
+reservoirs on synthetic nonlinear targets, replicates on fresh seeds, and **fails
+its transfer test on real endpoints** (10/45 folds, 0/15 on DILI). It is a positive
+control for the gate, not an ADMET result:
 
 | Avenue | Outcome |
 | --- | --- |
