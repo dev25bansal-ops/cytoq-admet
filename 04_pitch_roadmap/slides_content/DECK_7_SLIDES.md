@@ -279,9 +279,9 @@ and the deck should not imply otherwise:
 Two things follow, and both are load-bearing rather than defensive:
 1. **The negative result is strengthened, not weakened.** A weaker classical anchor
    gives the quantum arm *more* room to show a gain. We measured that room: across
-   five classical model families AUC moves by 0.046 on average against a 0.032 noise
-   floor, and 9 of 14 endpoints had detectable headroom. It had that room and still
-   produced nothing across 891 cells.
+   five classical model families AUC moves by **0.041** over the simplest model
+   (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
+   the noise floor. It had that room and still produced nothing across 891 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain
