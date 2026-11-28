@@ -718,6 +718,40 @@ def main() -> int:
                 f"{name}: writes a committed artifact but does not pin BLAS "
                 "threads; its numbers will drift between runs")
 
+    # 12. the label-indexing bug shape: a call passing a bare arange(len(...)) as
+    # a positional argument into a function defined in the same file. In
+    # quantum_tuned_admet.py that produced y[arange(k)] -- the FIRST k labels of
+    # the full array rather than the training fold's -- and every endpoint scored
+    # at chance (0.47-0.53). The number was implausible, which is what caught it.
+    for pyf in sorted((REPO / "05_leader_integration").glob("quantum_*.py")):
+        try:
+            src = pyf.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        # local functions defined in this file
+        local_fns = set(re.findall(r"^def\s+([A-Za-z_]\w*)\s*\(", src, re.M))
+        if not local_fns:
+            continue
+        for ln, line in enumerate(src.splitlines(), 1):
+            code = line.split("#", 1)[0]
+            # NOTE: the first version used r"([A-Za-z_]\w*)\s*\(([^)]*)\)" to
+            # capture the args, but [^)]* stops at the inner ')' of
+            # arange(len(x)), so the match never saw the pattern at all. A guard
+            # with a 0% catch rate looks identical to a clean tree. Verified by
+            # reinstating the bug shape in quantum_atom_som.py: it passed.
+            # Take everything after the opening paren to end of line instead;
+            # a false positive is acceptable, a blind guard is not.
+            for m in re.finditer(r"\b([A-Za-z_]\w*)\s*\((.*)$", code):
+                fname, args = m.group(1), m.group(2)
+                if fname not in local_fns:
+                    continue
+                if re.search(r"arange\s*\(\s*len\s*\(", args):
+                    problems.append(
+                        f"{pyf.name}:{ln}: passes a bare arange(len(...)) into "
+                        f"locally-defined {fname}() -- this is the shape that fed "
+                        "the wrong labels in quantum_tuned_admet.py (see INDEX_AUDIT.md)"
+                    )
+
     print("=" * 70)
     if problems:
         for p in problems:

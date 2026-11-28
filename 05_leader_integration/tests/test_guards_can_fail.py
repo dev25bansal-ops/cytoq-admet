@@ -347,6 +347,33 @@ def test_smoke_test_catches_drift():
     assert m2, "verdict change went undetected"
 
 
+def test_checker_fires_on_label_index_bug_shape():
+    # quantum_tuned_admet.py once passed arange(len(tr)) into a helper that
+    # re-indexed -- y[arange(k)] selected the FIRST k labels, not the fold's, and
+    # every endpoint scored at chance. Guard 12 scans for that call shape.
+    #
+    # Writing this test exposed a second-order version of the same defect: the
+    # first two attempts to verify the guard used str.replace() with anchors that
+    # did not exist in the target file, so nothing was injected and the guard
+    # "passed". A test that cannot fail proves nothing. This version asserts the
+    # injection landed before running the checker.
+    ATOM = REPO / "05_leader_integration" / "quantum_atom_som.py"
+    def inject(s):
+        assert "def sign_p(pos, n):" in s, "anchor 1 missing"
+        assert "    rs = np.random.default_rng(fk)" in s, "anchor 2 missing"
+        s = s.replace("def sign_p(pos, n):",
+                      "def bad_shape(a, b):\n    return a\n\n\ndef sign_p(pos, n):", 1)
+        s = s.replace("    rs = np.random.default_rng(fk)",
+                      "    bad_shape(np.arange(len(y[tr])), y[tr])\n"
+                      "    rs = np.random.default_rng(fk)", 1)
+        assert "bad_shape(np.arange" in s, "injection did not land"
+        return s
+    with _Corrupt(ATOM, inject):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "the label-index bug shape went undetected"
+    assert "bad_shape" in out or "arange(len" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
