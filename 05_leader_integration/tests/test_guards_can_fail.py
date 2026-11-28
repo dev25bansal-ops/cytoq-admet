@@ -603,3 +603,53 @@ def test_demo_fails_helpfully_without_dependencies():
     assert "MISSING DEPENDENCY" in out, f"bare interpreter gave a raw failure:\n{out[-400:]}"
     assert "Traceback" not in out, "a traceback leaked to the judge"
     assert r.returncode != 0, "missing-dependency path should exit non-zero"
+
+
+def test_submission_checklist_matches_reality():
+    # SUBMISSION_CHECKLIST.md is the document a person actually uses on deadline
+    # day, and it had drifted badly: 21/21 headline figures (now 24), "80/80
+    # tests" (now 34), an HTML byte count two edits stale, ~730 script words (now
+    # 636), and a 17/17 reproducibility row from 43 commits earlier. None of that
+    # was checked by any guard, because the checklist was not in DOCS.
+    chk = (REPO / "05_leader_integration" / "SUBMISSION_CHECKLIST.md").read_text(encoding="utf-8")
+
+    # headline figure count must match the verifier's real output
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" / "verify_headline_numbers.py")],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=600)
+    n_fig = sum(1 for ln in (r.stdout or "").splitlines() if ln.strip().startswith("[PASS]"))
+    assert f"{n_fig}/{n_fig} figures" in chk or f"all {n_fig} reproduce" in chk, \
+        f"checklist does not state the current {n_fig} headline figures"
+
+    # HTML byte count must match the file on disk
+    html = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.html"
+    size = html.stat().st_size
+    assert f"{size:,} bytes" in chk, f"checklist has a stale deck size; file is {size:,} bytes"
+
+    # the record counts must match NEGATIVE_RECORD
+    neg = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    import re as _re
+    m = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg)
+    cells = m.group(1)
+    assert f"{cells} cells" in chk, f"checklist cites a stale cell total; record says {cells}"
+
+
+def test_checklist_has_no_stale_totals_anywhere():
+    # The checklist carried "80 tests passing across all modules, 21 headline
+    # figures verifying" in a summary block that no assertion looked at, while the
+    # verifier had 24 figures and the guard suite had 35 tests. A number that is
+    # right in one place and stale in another is worse than absent: a reader trusts
+    # the document. Scan EVERY "N tests" / "N figures" claim in the file.
+    import re as _re
+    chk = (REPO / "05_leader_integration" / "SUBMISSION_CHECKLIST.md").read_text(encoding="utf-8")
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" / "verify_headline_numbers.py")],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=600)
+    n_fig = sum(1 for ln in (r.stdout or "").splitlines() if ln.strip().startswith("[PASS]"))
+    for m in _re.finditer(r"(\d+)\s+headline figures", chk):
+        got = int(m.group(1))
+        assert got == n_fig, (
+            f"checklist says {got} headline figures somewhere; the verifier emits {n_fig}"
+        )

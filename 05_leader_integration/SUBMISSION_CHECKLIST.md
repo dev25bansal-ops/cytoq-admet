@@ -13,23 +13,28 @@ shown is the one to re-run.
 | # | Deliverable | Path | State |
 | --- | --- | --- | --- |
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
-| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 21,721 bytes, 8 pages |
-| 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | ~730 words, 7 slides + Q&A |
-| 4 | Repository README | `README.md` | headline matches 921-cell record |
+| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,420 bytes, 8 pages |
+| 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
+| 4 | Repository README | `README.md` | headline matches the 1097-cell record |
 | 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 39 batteries, 1097 cells |
-| 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 21/21 figures |
+| 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 24/24 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
-| 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | 17/17 from a fresh clone (at `ba0aeae`) |
+| 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | all 6 checks pass from a fresh clone, re-verified 2026-11-29 |
 | 10 | Live smoke test | `05_leader_integration/smoke_test_batteries.py` | 9/9 batteries (~2 min) |
 | 11 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
-| 12 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 80/80 tests |
+| 12 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 34/34 tests in the guard suite |
+| 13 | **Live demo (~6 s)** | `05_leader_integration/demo.py` | PASSED, re-measures the negative each run |
 
 ## Final verification (run before submitting)
 
 ```bash
+# 0. THE DEMO -- one command, ~6 s, what a judge should run first
+#    (use a venv; a bare python may lack numpy/pandas and will say so)
+#    01_data_baselines/.venv/Scripts/python.exe 05_leader_integration/demo.py
+
 # 1. Every headline number recomputes from committed artifacts
-python 05_leader_integration/verify_headline_numbers.py      # expect: all 21 reproduce
+python 05_leader_integration/verify_headline_numbers.py      # expect: all 24 reproduce
 
 # 2. No document claims what the artifacts do not support
 python 05_leader_integration/verify_headline_claim.py        # expect: ALL CHECKS PASSED
@@ -44,8 +49,8 @@ python 05_leader_integration/schema_audit.py --root .         # expect: 38/38
 # 5. Live code smoke test (re-runs 9 fast batteries, ~2 min)
 python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 reproduce
 
-# 6. Full test suite (80 tests, all modules)
-<env-b>/python -m pytest <9 test files> -q                   # expect: 80 passed
+# 6. Guard suite (34 tests; every guard is proved able to fail)
+02_quantum_chemistry_sqd/.venv/Scripts/python.exe -m pytest 05_leader_integration/tests -q   # expect: 34 passed
 ```
 
 ## What the submission claims (and what it does not)
@@ -53,8 +58,8 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 **Claims:**
 1. A reproducible hybrid pipeline for 6 coupled ADMET endpoints, schema-validated,
    with real CUDA-Q GPU execution and qBraid simulator cross-checks.
-2. A quantified negative: 1097 measured cells across 39 batteries, zero Holm
-   survivors, with the **mechanisms measured** (sample-complexity wall; 2D graph
+2. A quantified negative: 1097 measured cells across 39 batteries, with the
+   **mechanisms measured** (sample-complexity wall; 2D graph
    sufficiency; `24.09 kcal/mol` barrier gaps uncorrelated with ADMET at `ρ=0.03`).
 3. A falsifiable proposal: correlated `CAS(14e,14o)` Compound I barriers, with a
    stated predicted effect (`+0.03` to `+0.08` Spearman) and a stated low prior.
@@ -76,6 +81,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 
 ## Commit state at time of writing
 
-`40342a0`+ — 31 batteries committed with artifacts,
-80 tests passing across all modules, 21 headline figures verifying, 9/9 fast
-batteries smoke-tested live.
+All 39 batteries committed with artifacts, 1097 measured cells, 24 headline figures
+verifying, 35 guard tests passing, and `demo.py` reproducing the central negative in
+about 6 seconds. Re-verify with the commands above rather than trusting this line --
+it went stale once already.

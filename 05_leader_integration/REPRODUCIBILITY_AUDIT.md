@@ -24,13 +24,19 @@ variables, no network access, no files copied in from the working tree.
 
 ## Result
 
+**Re-verified 2026-11-29**, 43 commits after the original audit. The earlier table
+said 17/17 because the headline verifier had 17 checks then; it has 24 now, so the
+old row was stale in a way that would have understated the work while looking
+authoritative. The table below is the current measurement.
+
 | Check | Working tree | Fresh clone |
 | --- | --- | --- |
-| `verify_headline_numbers.py` | 17/17 | **17/17** |
+| `verify_headline_numbers.py` | 24/24 | **24/24** |
 | `check_doc_claims.py` | PASS | **PASS** |
 | `check_deck_geometry.py` | all slides fit | **all slides fit** |
 | `verify_headline_claim.py` | ALL CHECKS PASSED | **ALL CHECKS PASSED** |
 | `schema_audit.py --root .` | 38/38 | **38/38** |
+| `demo.py` (~6 s end to end) | PASSED | **PASSED in 5.9 s** |
 
 Every artifact is committed. No `.venv` is tracked (0 in the clone), so the
 clone is source + data only, as it should be.
