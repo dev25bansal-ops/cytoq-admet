@@ -15,7 +15,7 @@
 
 ## What we measured, and why it is credible
 
-> **899 measured cells across 29 batteries, zero Holm survivors.** Of these, 315
+> **901 measured cells across 30 batteries, zero Holm survivors.** Of these, 315
 > are the pre-registered signs from the original correction; the rest carry
 > their own per-battery corrections. After fixing a feature-coverage defect, no
 > quantum-derived feature block shows a gain that survives matched controls. The
@@ -37,7 +37,7 @@
 ### Exhausted search for any quantum advantage
 
 Twenty-five batteries, every cell counted into a per-battery Holm correction.
-The 315-cell pre-registered core plus 584 later cells give **899 total, zero
+The 315-cell pre-registered core plus 586 later cells give **901 total, zero
 survivors** (`NEGATIVE_RECORD.md` recomputes this from the artifacts):
 
 | Avenue | Outcome |
@@ -73,7 +73,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-Complete counted record of all twenty-nine batteries (899 cells, per-battery table,
+Complete counted record of all thirty batteries (901 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 
@@ -151,10 +151,10 @@ them, so failures 4 and 5 cannot recur silently.
 
 ```bash
 python 05_leader_integration/verify_headline_claim.py
-python 05_leader_integration/verify_headline_numbers.py   # recompute all 20 figures
+python 05_leader_integration/verify_headline_numbers.py   # recompute all 21 figures
 python 05_leader_integration/check_doc_claims.py
 python 05_leader_integration/check_deck_geometry.py
-python 05_leader_integration/smoke_test_batteries.py      # re-run 8 fast batteries (~2 min)
+python 05_leader_integration/smoke_test_batteries.py      # re-run 9 fast batteries (~2 min)
 pytest 05_leader_integration/tests/test_headline_claim.py -v
 ```
 

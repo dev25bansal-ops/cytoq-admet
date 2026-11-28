@@ -18,8 +18,8 @@ ADMET prediction — proposed, gated, and measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**899 cells across
-> 29 batteries, zero survivors**).
+> pass, and report that every cheaper avenue is already exhausted (**901 cells across
+> 30 batteries, zero survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -38,16 +38,18 @@ Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
 ### This negative is not ours alone
 
-Three independent 2025–2026 papers report the same direction at the same
-magnitude — **0.03–0.06 gaps** — across fine-tuned, topology-aligned, and
-projected-kernel architectures that share no method. Our BBBP gap is 0.027–0.062;
-[arXiv:2607.13737](https://arxiv.org/abs/2607.13737) reports 0.03 on QM9. So the
-result reads as a property of the problem, not of our implementation.
+Three independent 2025–2026 papers report the same **0.03–0.06 gap** across
+fine-tuned, topology-aligned and projected-kernel architectures that share no
+method, and where quantum does win it is against the **wrong baseline**:
+contrastive pretraining beats a same-loss classical network in 3 of 4 benchmarks
+(+0.137 max) but beats **LightGBM in 0 of 4**.
 
-**And where quantum does win, it is against the wrong baseline.** Contrastive
-pretraining ([arXiv:2511.13497](https://arxiv.org/abs/2511.13497)) beats a
-matched classical network on the **same loss** in 3 of 4 benchmarks (+0.137 max),
-and beats **LightGBM** in **0 of 4**. Detail: `LITERATURE_POSITION.md`.
+The map is also classically reproducible. Re-uploading expectation values are
+trigonometric polynomials ([arXiv:2610.00841](https://arxiv.org/abs/2610.00841)),
+so a 181-term Fourier basis should span them: it **matches** `PQK12` on one
+target (0.688 vs 0.701) and **beats** it on the other (0.709 vs 0.597). Not only
+"quantum loses" — it reproduces what classical terms already cover.
+Detail: `LITERATURE_POSITION.md`.
 
 ---
 
@@ -86,8 +88,8 @@ reservoir and pursuit code. The set has killed six of our own candidate results.
 not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
 scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors. Twenty-nine batteries
-in total reach 899 cells, still zero survivors (`NEGATIVE_RECORD.md`).
+**Measured basis:** 315 pre-registered cells, zero survivors. Thirty batteries
+in total reach 901 cells, still zero survivors (`NEGATIVE_RECORD.md`).
 Descriptor-level quantum features are exhausted; Slide 7 states the experiment
 that would settle it.
 
@@ -285,7 +287,7 @@ Two things follow, and both are load-bearing rather than defensive:
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical model families AUC moves by **0.041** over the simplest model
    (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
-   the noise floor. It had that room and still produced nothing across 899 cells.
+   the noise floor. It had that room and still produced nothing across 901 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain

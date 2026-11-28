@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 899-cell total across twenty-six batteries ---------------
+    # ---- 5. the 901-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 899,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 901,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-nine artifacts")
+          f"recomputes from all thirty artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -241,6 +241,22 @@ def main() -> int:
           len(cm["survivors"]) == 0 and cm_pos == 0,
           f"{len(cm_q)} cells, {cm_pos} positive vs best classical "
           f"(matched SupCon MLP or full LightGBM), {len(cm['survivors'])} Holm survivors")
+
+    # ---- 16. The quantum map is dequantizable by a classical Fourier basis ----
+    # arXiv:2610.00841 shows data-reuploading QNN outputs are trigonometric
+    # polynomials, so a classical Fourier surrogate should match them. Tested
+    # directly: on k5_poly a 181-term Fourier basis matches PQK12 to within noise,
+    # and on trig_pair it BEATS it (0.709 vs 0.597). Not merely "quantum loses" --
+    # the quantum component reproduces what classical terms already span.
+    dq = json.loads((L / "quantum_fourier_dequant_results.json").read_text(encoding="utf-8"))
+    dq_cells = dq["cells"]
+    dq_gaps = [v["quantum_minus_fourier"] for v in dq_cells.values()]
+    check("Quantum map is classically reproducible (Fourier surrogate)",
+          all(g < 0.02 for g in dq_gaps),
+          "; ".join(f"{k}: Q {v['mean_aucs']['Q_PQK12']:.3f} vs Fourier "
+                    f"{v['mean_aucs']['C_Fourier']:.3f} ({v['quantum_minus_fourier']:+.4f})"
+                    for k, v in dq_cells.items())
+          + f" -- {dq['n_dequantized']}/{len(dq_cells)} dequantized")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

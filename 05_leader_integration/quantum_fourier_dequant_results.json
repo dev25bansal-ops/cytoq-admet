@@ -1,0 +1,41 @@
+{
+  "design": {
+    "nq": 8,
+    "alpha": 0.35,
+    "depth": 3,
+    "degree": 6,
+    "n_cells": 2,
+    "reference": "arXiv:2610.00841"
+  },
+  "cells": {
+    "k5_poly": {
+      "n": 1000,
+      "n_folds": 5,
+      "n_fourier_terms": 181,
+      "n_poly_terms": 3003,
+      "mean_aucs": {
+        "Q_PQK12": 0.701375,
+        "C_Fourier": 0.687625,
+        "C_Poly": 0.69921875
+      },
+      "quantum_minus_fourier": 0.013749999999999929,
+      "dequantized": true
+    },
+    "trig_pair": {
+      "n": 1000,
+      "n_folds": 5,
+      "n_fourier_terms": 181,
+      "n_poly_terms": 3003,
+      "mean_aucs": {
+        "Q_PQK12": 0.5967812499999999,
+        "C_Fourier": 0.7091249999999999,
+        "C_Poly": 0.6536250000000001
+      },
+      "quantum_minus_fourier": -0.11234374999999996,
+      "dequantized": false
+    }
+  },
+  "verdict": "PARTIAL: Fourier surrogate does not fully match on every target",
+  "n_dequantized": 1,
+  "n_cells": 2
+}
