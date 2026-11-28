@@ -75,7 +75,7 @@ not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-c
 scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
 **Measured basis:** 315 pre-registered cells, zero survivors. Twenty-six batteries
-in total reach 857 cells, still zero survivors (`NEGATIVE_RECORD.md`).
+in total reach 858 cells, still zero survivors (`NEGATIVE_RECORD.md`).
 Descriptor-level quantum features are exhausted; Slide 7 states the experiment
 that would settle it.
 

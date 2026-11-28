@@ -127,12 +127,12 @@ def main() -> int:
             if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
                 continue
             # Two totals are legitimate: the pre-registered 315 and the full
-            # 857 across all twenty-six batteries (NEGATIVE_RECORD.md). Any other
+            # 858 across all twenty-six batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 857):
+            if n not in (total, 858):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 857 (all batteries) "
+                                f"{total} (pre-registered) and 858 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear

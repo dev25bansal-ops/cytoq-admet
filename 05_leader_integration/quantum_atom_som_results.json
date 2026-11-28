@@ -30,29 +30,29 @@
     "pqk_atom": [
       0.6851316749144247,
       0.6605383718811487,
-      0.6529102984242362,
+      0.6529110494694408,
       0.6637170830894277,
       0.6514242024142485
     ],
     "logreg_atom": [
-      0.5159221619188601,
-      0.5247106136201986,
-      0.5061170352465768,
-      0.5139761649868437,
-      0.5302930262634361
+      0.5159220980308359,
+      0.5247108709996738,
+      0.5061165915684135,
+      0.5139764624913236,
+      0.5303085572540944
     ]
   },
   "summary": {
     "lgbm_atom": 0.9286997252111681,
     "rbf_atom": 0.7523729305385342,
-    "pqk_atom": 0.6627443261446972,
-    "logreg_atom": 0.5182038004071832
+    "pqk_atom": 0.662744476353738,
+    "logreg_atom": 0.5182069160688683
   },
-  "pqk_delta": -0.08962860439383695,
+  "pqk_delta": -0.08962845418479604,
   "pqk_pos": 0,
   "pqk_n": 5,
   "pqk_p": 1.0,
   "verdict": "PQK does NOT help on atom-level SOM",
-  "interpretation": "LGBM reaches PR-AUC 0.929 on 145,788 atoms with zero per-fold variance, which means the SMARTS soft-spot label is largely recoverable from hybridisation, ring flags and atomic number alone -- i.e. the label is close to a deterministic function of the same local environment the rules match. There is no residual signal for a quantum kernel to find. PQK 0.663 is below a plain RBF kernel on identical features (0.752), consistent with encoding bandwidth costing accuracy when the target is not periodic.",
-  "n_folds_cells": 5
+  "n_folds_cells": 5,
+  "interpretation": "LGBM reaches PR-AUC 0.929 on 145,788 atoms with zero per-fold variance, which means the SMARTS soft-spot label is largely recoverable from hybridisation, ring flags and atomic number alone -- i.e. the label is close to a deterministic function of the same local environment the rules match. There is no residual signal for a quantum kernel to find. PQK 0.663 is below a plain RBF kernel on identical features (0.752), consistent with encoding bandwidth costing accuracy when the target is not periodic."
 }

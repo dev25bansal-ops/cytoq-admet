@@ -304,6 +304,16 @@ def main() -> int:
                    "qm_source": "qc_sqd_features.npz qc_mask=1 (real PySCF)"},
         "per_task": results, "pooled": summary, "verdict": verdict,
         "endpoints_positive": consistent,
+        "data_limit_note": (
+            "Only 1 of 6 endpoints produced a usable cliff fold (CYP3A4_Veith, "
+            "7 molecules). The 777-molecule real-QM set is too small to contain cliff pairs; "
+            "this is a data limit, not a test of the hypothesis. The +0.25 delta is n=7 and "
+            "must not be quoted as evidence."
+        ),
+        "to_make_testable": (
+            "Expand the PySCF set until each endpoint holds >=50 cliff pairs; "
+            "roughly a 10x larger run than the 777 molecules computed here."
+        ),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0

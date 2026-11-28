@@ -5,99 +5,787 @@
     "triples": 4,
     "t_quench": 1.6,
     "cv": "5 repeats x 5 stacked-scaffold folds",
-    "mi_estimator": "mutual_info_classif on train fold only; pair/triple surrogate = product/parity bit MI",
-    "note": "Run interrupted by a 560 s wall clock after 8 of 10 planned tasks (AMES, Caco2_Wang missing). 8 completed tasks are internally consistent; the two missing tasks are NOT reported as results."
+    "mi_estimator": "mutual_info_classif on train fold only; pair/triple surrogate = product/parity bit MI"
   },
   "tasks": {
     "Bioavailability_Ma": {
       "n": 640,
       "arms": {
-        "ham_only": 0.537,
-        "mkl_base": 0.728,
-        "mkl_plus_ham": 0.707
+        "ham_only": 0.5365210123771287,
+        "mkl_base": 0.7280595438292846,
+        "mkl_plus_ham": 0.7070615913408179
       },
-      "ham_delta_vs_base": -0.021
+      "ham_delta_vs_base": -0.020997952488466698,
+      "ham_only_auc": 0.5365210123771287,
+      "meta": {
+        "bit_support": [
+          1019,
+          807,
+          1257,
+          1108,
+          852,
+          610,
+          653
+        ],
+        "pairs": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "triples": [
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            4,
+            6
+          ]
+        ],
+        "top_mi_bits": [
+          0.0177,
+          0.0161,
+          0.0143,
+          0.0137,
+          0.0137,
+          0.0124,
+          0.0123
+        ]
+      }
     },
     "CYP2C9_Substrate_CarbonMangels": {
       "n": 666,
       "arms": {
-        "ham_only": 0.513,
-        "mkl_base": 0.663,
-        "mkl_plus_ham": 0.657
+        "ham_only": 0.5125287638208947,
+        "mkl_base": 0.6627866951435414,
+        "mkl_plus_ham": 0.6572678734346247
       },
-      "ham_delta_vs_base": -0.0055
+      "ham_delta_vs_base": -0.00551882170891671,
+      "ham_only_auc": 0.5125287638208947,
+      "meta": {
+        "bit_support": [
+          679,
+          1019,
+          1989,
+          381,
+          1199,
+          1088,
+          1407
+        ],
+        "pairs": [
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "triples": [
+          [
+            2,
+            3,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "top_mi_bits": [
+          0.0148,
+          0.0142,
+          0.014,
+          0.0133,
+          0.013,
+          0.0118,
+          0.0112
+        ]
+      }
     },
     "CYP2D6_Substrate_CarbonMangels": {
       "n": 664,
       "arms": {
-        "ham_only": 0.485,
-        "mkl_base": 0.792,
-        "mkl_plus_ham": 0.782
+        "ham_only": 0.4848473637931993,
+        "mkl_base": 0.792349314546944,
+        "mkl_plus_ham": 0.7824680575266038
       },
-      "ham_delta_vs_base": -0.0099
+      "ham_delta_vs_base": -0.009881257020340262,
+      "ham_only_auc": 0.4848473637931993,
+      "meta": {
+        "bit_support": [
+          650,
+          430,
+          1091,
+          1647,
+          693,
+          1236,
+          1750
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            4,
+            5
+          ]
+        ],
+        "top_mi_bits": [
+          0.0271,
+          0.0203,
+          0.0188,
+          0.0178,
+          0.0177,
+          0.0177,
+          0.0172
+        ]
+      }
     },
     "CYP3A4_Substrate_CarbonMangels": {
       "n": 667,
       "arms": {
-        "ham_only": 0.552,
-        "mkl_base": 0.699,
-        "mkl_plus_ham": 0.684
+        "ham_only": 0.5516261409176699,
+        "mkl_base": 0.699450643597013,
+        "mkl_plus_ham": 0.683859528278935
       },
-      "ham_delta_vs_base": -0.0156
+      "ham_delta_vs_base": -0.015591115318077997,
+      "ham_only_auc": 0.5516261409176699,
+      "meta": {
+        "bit_support": [
+          926,
+          1060,
+          1019,
+          1047,
+          1162,
+          1844,
+          1027
+        ],
+        "pairs": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "top_mi_bits": [
+          0.0182,
+          0.0178,
+          0.0155,
+          0.0136,
+          0.0122,
+          0.0121,
+          0.0119
+        ]
+      }
     },
     "DILI": {
       "n": 475,
       "arms": {
-        "ham_only": 0.618,
-        "mkl_base": 0.874,
-        "mkl_plus_ham": 0.843
+        "ham_only": 0.6182122974718598,
+        "mkl_base": 0.873730066537802,
+        "mkl_plus_ham": 0.8430325029061808
       },
-      "ham_delta_vs_base": -0.0307
+      "ham_delta_vs_base": -0.03069756363162124,
+      "ham_only_auc": 0.6182122974718598,
+      "meta": {
+        "bit_support": [
+          926,
+          1162,
+          650,
+          456,
+          1873,
+          378,
+          1380
+        ],
+        "pairs": [
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "triples": [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            3,
+            6
+          ]
+        ],
+        "top_mi_bits": [
+          0.046,
+          0.0436,
+          0.0418,
+          0.0384,
+          0.0365,
+          0.0343,
+          0.0315
+        ]
+      }
     },
     "HIA_Hou": {
       "n": 578,
       "arms": {
-        "ham_only": 0.548,
-        "mkl_base": 0.963,
-        "mkl_plus_ham": 0.943
+        "ham_only": 0.548101962652713,
+        "mkl_base": 0.9633341231709849,
+        "mkl_plus_ham": 0.9432135437599427
       },
-      "ham_delta_vs_base": -0.0201
+      "ham_delta_vs_base": -0.020120579411042172,
+      "ham_only_auc": 0.548101962652713,
+      "meta": {
+        "bit_support": [
+          1380,
+          1750,
+          1323,
+          610,
+          1921,
+          1599,
+          387
+        ],
+        "pairs": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "triples": [
+          [
+            2,
+            5,
+            6
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            3,
+            5,
+            6
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "top_mi_bits": [
+          0.0488,
+          0.0428,
+          0.0428,
+          0.0409,
+          0.0408,
+          0.0371,
+          0.0369
+        ]
+      }
     },
     "Carcinogens_Lagunin": {
       "n": 278,
       "arms": {
-        "ham_only": 0.695,
-        "mkl_base": 0.848,
-        "mkl_plus_ham": 0.839
+        "ham_only": 0.6948132884748255,
+        "mkl_base": 0.8484312803535825,
+        "mkl_plus_ham": 0.8391711955819521
       },
-      "ham_delta_vs_base": -0.0093
+      "ham_delta_vs_base": -0.009260084771630428,
+      "ham_only_auc": 0.6948132884748255,
+      "meta": {
+        "bit_support": [
+          926,
+          592,
+          626,
+          350,
+          1019,
+          319,
+          618
+        ],
+        "pairs": [
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "triples": [
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "top_mi_bits": [
+          0.1598,
+          0.1445,
+          0.1401,
+          0.1271,
+          0.1123,
+          0.1061,
+          0.098
+        ]
+      }
     },
     "Skin_Reaction": {
       "n": 404,
       "arms": {
-        "ham_only": 0.553,
-        "mkl_base": 0.709,
-        "mkl_plus_ham": 0.693
+        "ham_only": 0.5527013056218899,
+        "mkl_base": 0.7092816804088341,
+        "mkl_plus_ham": 0.6927104030059631
       },
-      "ham_delta_vs_base": -0.0164
+      "ham_delta_vs_base": -0.01657127740287101,
+      "ham_only_auc": 0.5527013056218899,
+      "meta": {
+        "bit_support": [
+          1917,
+          695,
+          1309,
+          117,
+          833,
+          1452,
+          1444
+        ],
+        "pairs": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "triples": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "top_mi_bits": [
+          0.0409,
+          0.0372,
+          0.032,
+          0.0259,
+          0.0239,
+          0.0227,
+          0.0224
+        ]
+      }
+    },
+    "AMES": {
+      "n": 1200,
+      "arms": {
+        "ham_only": 0.6561577088801753,
+        "mkl_base": 0.8101779905912566,
+        "mkl_plus_ham": 0.7813566153323172
+      },
+      "ham_delta_vs_base": -0.028821375258939463,
+      "ham_only_auc": 0.6561577088801753,
+      "meta": {
+        "bit_support": [
+          725,
+          1357,
+          1195,
+          1984,
+          1963,
+          838,
+          979
+        ],
+        "pairs": [
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "triples": [
+          [
+            2,
+            3,
+            6
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            3,
+            5,
+            6
+          ]
+        ],
+        "top_mi_bits": [
+          0.0381,
+          0.0316,
+          0.0285,
+          0.0267,
+          0.0249,
+          0.024,
+          0.0213
+        ]
+      }
     }
   },
-  "task_order_completed": [
-    "Bioavailability_Ma",
-    "CYP2C9_Substrate_CarbonMangels",
-    "CYP2D6_Substrate_CarbonMangels",
-    "CYP3A4_Substrate_CarbonMangels",
-    "DILI",
-    "HIA_Hou",
-    "Carcinogens_Lagunin",
-    "Skin_Reaction"
-  ],
   "summary": {
-    "n_tasks": 8,
+    "n_tasks": 9,
     "positive": 0,
-    "mean_delta": -0.0160625,
-    "worst": "DILI",
-    "best": "CYP2C9_Substrate_CarbonMangels"
-  },
-  "reported_claim": "arXiv:2603.03109v1 (Benson et al. 2026): +quantum features on 8/10 TDC ADMET tasks, CYP3A4 AUROC 0.673 +- 0.004"
+    "mean_delta": -0.01749555855687844
+  }
 }

@@ -259,6 +259,15 @@ def main() -> int:
         "summary": summary,
         "pqk_delta": float(deltas.mean()), "pqk_pos": pos, "pqk_n": int(len(deltas)),
         "pqk_p": float(p_raw), "verdict": verdict,
+        "n_folds_cells": int(len(per_fold["pqk_atom"])),
+        "interpretation": (
+            "LGBM reaches PR-AUC 0.929 on 145,788 atoms with zero per-fold variance, "
+            "which means the SMARTS soft-spot label is largely recoverable from hybridisation, ring "
+            "flags and atomic number alone -- i.e. the label is close to a deterministic function of "
+            "the same local environment the rules match. There is no residual signal for a quantum "
+            "kernel to find. PQK 0.663 is below a plain RBF kernel on identical features (0.752), "
+            "consistent with encoding bandwidth costing accuracy when the target is not periodic."
+        ),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0

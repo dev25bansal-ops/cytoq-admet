@@ -12,12 +12,12 @@
       "n_folds": 5,
       "mean_aucs": {
         "GATv2_Matched": 0.861438820546646,
-        "QGAT_4q": 0.8544741954112007,
+        "QGAT_4q": 0.8544784228472608,
         "LGBM_Full": 0.9160032767671424
       },
-      "delta_vs_gatv2": -0.006964625135445201,
+      "delta_vs_gatv2": -0.006960397699385168,
       "pos_vs_gatv2": 3,
-      "delta_vs_best_cl": -0.06299177423271199,
+      "delta_vs_best_cl": -0.06298754679665194,
       "pos_vs_best_cl": 0,
       "p_raw": 1.0,
       "p_holm": 1.0

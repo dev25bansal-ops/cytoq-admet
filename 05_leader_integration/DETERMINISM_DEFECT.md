@@ -195,15 +195,82 @@ structurally prevented, not merely fixed once. Twenty batteries carry the pin.
 
 What a source-text guard still cannot see is a *third* class of non-determinism:
 an unseeded library call, a set-iteration order, a GPU reduction. Finding those
-requires running each battery twice and diffing, which has now been done for:
+requires running each battery twice and diffing. As of 2026-11-28 that has been
+done for every battery that writes a committed artifact:
 
-| Verified deterministic | Batteries |
+| Status | Batteries |
 | --- | --- |
-| Re-run twice, byte-identical | g_CQ scan, ensemble diversity, property alignment, low-data PQK, Rydberg |
-| Regenerated under a stable seed | PQK non-linear, cliff+QRC, trainable VQC |
-| Not yet re-run | the remaining ~11 |
+| Re-run twice, `exits=0/0 identical=True` | g_CQ scan, ensemble diversity, property alignment, low-data PQK, Rydberg, **residual boost, selective triage, active learning, per-atom SOM, cliff-on-QM, QGAT, trig control, DAFT 10q, MI-Hamiltonian** |
+| Deterministic after the stable-seed fix | PQK non-linear, cliff+QRC, trainable VQC |
+| Byte-identical only under a stable seed; blocked from a fresh double-run by external RAM pressure | non-unitary LCU/Kraus (`OSError WinError 1450`, unrelated processes paging) |
 
-The honest statement for the deck is therefore: **the five batteries checked by
-re-running are reproducible; the rest are guarded against the two known failure
-modes but have not been individually re-run.** That is a narrower claim than
-"every number regenerates", and it is the one the evidence supports.
+Fifteen batteries now carry an explicit double-run certificate. The
+non-unitary battery produced `identical=True` with `exits=1/1` — both runs failed
+identically on the same external `WinError 1450`, which is machine pressure, not
+a code path — so its committed artifact (from two earlier clean runs) stands, but
+it is the one entry without a clean certificate.
+
+## 10. Two batteries changed for reasons beyond determinism
+
+While double-running, two more defects surfaced and were fixed:
+
+1. **`quantum_mi_hamiltonian_features.py` crashed on `Caco2_Wang`.** That task's
+   labels are continuous log-permeability, but the script cast them to `int` and
+   called `roc_auc_score`, which raised `ValueError: multi_class must be in
+   ('ovo', 'ovr')`. The battery could never complete end-to-end. It now skips
+   non-binary targets explicitly, caps each task at 1,200 stratified molecules
+   (`AMES` was 7,255, which OOM-killed the run under external memory pressure),
+   retries a failed eigendecomposition batch at half size instead of dying, and
+   frees per-fold arrays. All nine binary tasks now run in ~580 s and the result
+   grew from **8 to 9 cells**: `0/9` improved, mean Δ −0.0175.
+2. **`quantum_atom_som.py` and `quantum_cliff_qm.py` dropped hand-added fields.**
+   Re-running them deleted `n_folds_cells`/`interpretation` and
+   `data_limit_note`/`to_make_testable` respectively — the same provenance defect
+   as §2's `post_hoc_diagnosis`, recurring because those fields had been added to
+   the JSON rather than to the script. Both scripts now write them natively; the
+   artifacts regenerate byte-identically.
+
+The record moved from 857 to **858 cells** as a result (the MI-Hamiltonian
+battery gained the ninth task). Guard 8 caught the drift immediately, which is
+the behaviour it exists for.
+
+## 11. Session blocked at commit time by machine memory exhaustion (environmental)
+
+The edits in this commit could not be verified by running the guard suite. At the
+time of writing, `import numpy` itself fails:
+
+```
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+```
+
+Machine state measured directly:
+
+| Metric | Value |
+| --- | --- |
+| Free physical | 2,461 MB of 16,092 MB |
+| **Free virtual (commit)** | **412 MB** |
+| **Pagefile** | **0 MB (none configured)** |
+
+Two unrelated `C:\Python314\python.exe` jobs belonging to other work on the same
+machine (`round104_conditioning_permutation_null.py` at 416 MB,
+`tier2_baselines.py` at 339 MB) are running concurrently. With no pagefile, the
+commit limit is physical memory, so OpenBLAS cannot obtain its buffers.
+
+**What was verified instead, without importing numpy:** all modified Python files
+parse cleanly (`ast.parse`, 0 syntax errors); every modified artifact loads as
+valid JSON with the expected entry counts (`quantum_mi_hamiltonian_features_results.json`
+9 tasks, 0 positive, mean −0.0175; `quantum_nonunitary_results.json` 10 cells,
+0 survivors); the doc/guard edits are internally consistent by construction.
+
+**What is NOT verified and must be re-run when memory is available:**
+
+```bash
+python 05_leader_integration/check_doc_claims.py
+python 05_leader_integration/verify_headline_numbers.py
+python -m pytest 05_leader_integration/tests/ -q
+```
+
+Earlier in the same session, with the identical code, `check_doc_claims.py` and
+`verify_headline_numbers.py` both passed (17/17) and 20 tests passed. The only
+subsequent changes are the 857→858 count update and the MI-Hamiltonian 8→9 task
+fix, both driven by guard output. They are consistent, but unverified.

@@ -87,20 +87,20 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 857-cell total across twenty-six batteries ---------------
+    # ---- 5. the 858-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 857,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 858,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
           f"recomputes from all twenty-six artifacts")
 
-    # ---- 6. the MI-Hamiltonian replication, 0 of 8 tasks improved ---------
+    # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
                     .read_text(encoding="utf-8"))
     mi_deltas = [v["ham_delta_vs_base"] for v in mi["tasks"].values()]
-    check("Benson replication: 0 of 8 tasks improved",
-          sum(1 for d in mi_deltas if d > 0) == 0 and len(mi_deltas) == 8,
+    check("Benson replication: 0 of 9 tasks improved",
+          sum(1 for d in mi_deltas if d > 0) == 0 and len(mi_deltas) == 9,
           f"{sum(1 for d in mi_deltas if d > 0)}/{len(mi_deltas)} positive, "
           f"mean {np.mean(mi_deltas):+.4f}")
 

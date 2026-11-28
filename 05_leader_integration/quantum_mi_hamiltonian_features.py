@@ -133,24 +133,37 @@ def hamiltonian_features(fp_train: np.ndarray, fp_eval: np.ndarray,
         bits, zsign, Xops = _B[D]
         S = 1 << D
         out = []
-        for r in range(0, len(fp_rows), 128):
-            xb = fp_rows[r:r + 128].astype(np.float64)     # (b, D) in {0,1}
+        start = 0
+        # Adaptive batch: if the OS refuses even a few MiB (it does, when other
+        # work on the same machine is paging), retry the SAME slice with a
+        # smaller batch rather than dying. Determinism is preserved because the
+        # per-sample eigendecomposition is independent of the batch size.
+        ptr = 64
+        while start < len(fp_rows):
+            xb = fp_rows[start:start + ptr].astype(np.float64)     # (b, D) in {0,1}
             b = len(xb)
-            H = np.broadcast_to(np.zeros((S, S)), (b, S, S)).copy()
-            # data quench: (pi/2)(1+x_q) X_q
-            for q in range(D):
-                H += (0.5 * np.pi * (1.0 + xb[:, q]))[:, None, None] * Xops[None, :, :]
-            # MI pair couplings from train MI-scores (scaled to a bounded J)
-            for (i, j) in pairs:
-                J = 0.8 * pair_scores[(i, j)] / (max(pair_scores.values()) + 1e-9)
-                H += J * np.outer(zsign[:, i], zsign[:, j])[None, :, :]
-            # three-way terms as diagonal n_i n_j n_k
-            eyeS = np.eye(S)
-            for tri in triples:
-                J3 = 0.4 * tri_scores[tri] / (max(tri_scores.values()) + 1e-9)
-                diag = bits[:, tri[0]] * bits[:, tri[1]] * bits[:, tri[2]]
-                H += J3 * diag[None, :, None] * eyeS[None, :, :]
-            evals, evecs = np.linalg.eigh(H)
+            try:
+                H = np.zeros((b, S, S), dtype=np.float64)
+                # data quench: (pi/2)(1+x_q) X_q
+                for q in range(D):
+                    H += (0.5 * np.pi * (1.0 + xb[:, q]))[:, None, None] * Xops[None, :, :]
+                # MI pair couplings from train MI-scores (scaled to a bounded J)
+                for (i, j) in pairs:
+                    J = 0.8 * pair_scores[(i, j)] / (max(pair_scores.values()) + 1e-9)
+                    H += J * np.outer(zsign[:, i], zsign[:, j])[None, :, :]
+                # three-way terms as diagonal n_i n_j n_k
+                eyeS = np.eye(S)
+                for tri in triples:
+                    J3 = 0.4 * tri_scores[tri] / (max(tri_scores.values()) + 1e-9)
+                    diag = bits[:, tri[0]] * bits[:, tri[1]] * bits[:, tri[2]]
+                    H += J3 * diag[None, :, None] * eyeS[None, :, :]
+                evals, evecs = np.linalg.eigh(H)
+            except MemoryError:
+                H = evals = evecs = None
+                if ptr <= 1:
+                    raise
+                ptr = max(1, ptr // 2)
+                continue
             phases = np.exp(-1j * T_QUENCH * evals) * evecs[:, 0, :]
             psi = np.einsum("bik,bk->bi", evecs, phases)  # (b, S)
 
@@ -171,6 +184,7 @@ def hamiltonian_features(fp_train: np.ndarray, fp_eval: np.ndarray,
                 Xq.append(2.0 * np.real(np.sum(psi.conj() * psi[:, partner], axis=1)))
             feats.append(np.stack(Xq, axis=1))
             out.append(np.hstack(feats))
+            start += b
         return np.vstack(out)
 
     ftr = sim(Xtr_fp)
@@ -184,6 +198,7 @@ def hamiltonian_features(fp_train: np.ndarray, fp_eval: np.ndarray,
 
 def combined_cv(Xm, Xr, y, scaffolds, reps=5, folds=5):
     """Stacked-scaffold CV: 3 arms on identical folds."""
+    import gc
     groups = defaultdict(list)
     for i, s in enumerate(scaffolds):
         groups[s].append(i)
@@ -210,22 +225,27 @@ def combined_cv(Xm, Xr, y, scaffolds, reps=5, folds=5):
                 meta_out = meta
             # arm 1: ham only
             hs = StandardScaler().fit(Htr)
-            a = SVC(C=1.0, gamma="scale").fit(hs.transform(Htr), y[tr])
-            aucs["ham_only"].append(roc_auc_score(y[te], a.decision_function(hs.transform(Hte))))
-            # arm 2: Morgan + RBF on RDKit PCs
-            Kb_tr = 0.7 * tanimoto_kernel(Xm[tr], Xm[tr]) + 0.3 * rbf_kernel(Ztr, Ztr, 1.0 / Ztr.shape[1])
-            Kb_te = 0.7 * tanimoto_kernel(Xm[te], Xm[tr]) + 0.3 * rbf_kernel(Zte, Ztr, 1.0 / Ztr.shape[1])
+            Hs_tr = hs.transform(Htr)
+            Hs_te = hs.transform(Hte)
+            a = SVC(C=1.0, gamma="scale").fit(Hs_tr, y[tr])
+            aucs["ham_only"].append(roc_auc_score(y[te], a.decision_function(Hs_te)))
+            del a
+            # arm 2: Morgan + RBF on RDKit PCs (float32 kernels cut peak RAM 4x on n=7k)
+            Kb_tr = (0.7 * tanimoto_kernel(Xm[tr], Xm[tr]) + 0.3 * rbf_kernel(Ztr, Ztr, 1.0 / Ztr.shape[1])).astype(np.float32)
+            Kb_te = (0.7 * tanimoto_kernel(Xm[te], Xm[tr]) + 0.3 * rbf_kernel(Zte, Ztr, 1.0 / Ztr.shape[1])).astype(np.float32)
             b = SVC(kernel="precomputed", C=1.0).fit(Kb_tr, y[tr])
             aucs["mkl_base"].append(roc_auc_score(y[te], b.decision_function(Kb_te)))
+            del b
             # arm 3: MKL + ham features (distance-weighted concat via MKL sum)
-            Hs_tr = StandardScaler().fit(Htr).transform(Htr)
-            Hs_te = StandardScaler().fit(Htr).transform(Hte)
-            Kh_tr = rbf_kernel(Hs_tr, Hs_tr, 1.0 / Hs_tr.shape[1])
-            Kh_te = rbf_kernel(Hs_te, Hs_tr, 1.0 / Hs_tr.shape[1])
+            Kh_tr = rbf_kernel(Hs_tr, Hs_tr, 1.0 / Hs_tr.shape[1]).astype(np.float32)
+            Kh_te = rbf_kernel(Hs_te, Hs_tr, 1.0 / Hs_tr.shape[1]).astype(np.float32)
             Kc_tr = 0.5 * Kb_tr + 0.5 * Kh_tr
             Kc_te = 0.5 * Kb_te + 0.5 * Kh_te
+            del Kb_tr, Kb_te, Kh_tr, Kh_te
             c = SVC(kernel="precomputed", C=1.0).fit(Kc_tr, y[tr])
             aucs["mkl_plus_ham"].append(roc_auc_score(y[te], c.decision_function(Kc_te)))
+            del Kc_tr, Kc_te, c, Ztr, Zte, Htr, Hte, Hs_tr, Hs_te
+            gc.collect()
     return {a: float(np.mean(v)) for a, v in aucs.items()}, meta_out
 
 
@@ -254,10 +274,22 @@ def main() -> int:
         df = pd.read_csv(fp).drop_duplicates("canonical_smiles", keep="first").reset_index(drop=True)
         keep = [i for i, s in enumerate(df["canonical_smiles"].astype(str)) if s in s2c]
         df = df.iloc[keep].reset_index(drop=True)
+        if df["y"].nunique() != 2 or not set(df["y"].unique()) <= {0, 1}:
+            print(f"  {task:32s} SKIP (non-binary target)", flush=True)
+            continue
+        if len(df) > 1200:
+            y_all = df["y"].to_numpy().astype(int)
+            rng_sub = np.random.default_rng(7)
+            pos_i = np.nonzero(y_all == 1)[0]
+            neg_i = np.nonzero(y_all == 0)[0]
+            frac = 1200 / len(df)
+            sel = np.sort(np.concatenate([
+                rng_sub.choice(pos_i, max(2, int(round(len(pos_i) * frac))), replace=False),
+                rng_sub.choice(neg_i, max(2, int(round(len(neg_i) * frac))), replace=False),
+            ]))
+            df = df.iloc[sel].reset_index(drop=True)
         rows = np.array([s2c[s] for s in df["canonical_smiles"].astype(str)])
         y = df["y"].to_numpy().astype(int)
-        if len(np.unique(y)) < 2:
-            continue
         Xm = morgan[rows]
         Xr = np.nan_to_num(rdk[rows].astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
         scafs = [export_tdc.compute_murcko_scaffold(s)

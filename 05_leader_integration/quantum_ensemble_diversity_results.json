@@ -22,29 +22,29 @@
       "n": 800,
       "member_aucs": {
         "LGBM": 0.7574856336324227,
-        "RBF": 0.7240712269381995,
+        "RBF": 0.7240775279766106,
         "MORGAN": 0.7614489867930236,
         "PQK12": 0.5872378768020969
       },
       "best_classical": "MORGAN",
-      "rank_corr_pqk_vs_best_cl": 0.15361592961341705,
+      "rank_corr_pqk_vs_best_cl": 0.15361607023864585,
       "fusion": {
         "0.2": {
-          "auc": 0.7645270440568606,
-          "delta_vs_best_cl": 0.0030780572638369197
+          "auc": 0.7645144419800383,
+          "delta_vs_best_cl": 0.0030654551870146207
         },
         "0.3": {
-          "auc": 0.7584244883556811,
-          "delta_vs_best_cl": -0.0030244984373425376
+          "auc": 0.758430789394092,
+          "delta_vs_best_cl": -0.00301819739893161
         },
         "0.4": {
-          "auc": 0.7463075914910777,
-          "delta_vs_best_cl": -0.015141395301945915
+          "auc": 0.7463264946063111,
+          "delta_vs_best_cl": -0.015122492186712577
         }
       },
       "classical_only_ensemble_auc": 0.7709509527170078,
-      "ensemble_plus_pqk_auc": 0.7625957757838492,
-      "pqk_adds_to_classical_ensemble": -0.00835517693315857
+      "ensemble_plus_pqk_auc": 0.7626209799374938,
+      "pqk_adds_to_classical_ensemble": -0.008329972779513972
     },
     "BBB_Martins": {
       "n": 800,
@@ -52,55 +52,55 @@
         "LGBM": 0.8889410374078709,
         "RBF": 0.8341416353775553,
         "MORGAN": 0.878667779168405,
-        "PQK12": 0.8009491030454735
+        "PQK12": 0.8009577944653039
       },
       "best_classical": "LGBM",
-      "rank_corr_pqk_vs_best_cl": 0.5846774111564261,
+      "rank_corr_pqk_vs_best_cl": 0.5845441453192939,
       "fusion": {
         "0.2": {
-          "auc": 0.8901665276039493,
-          "delta_vs_best_cl": 0.001225490196078427
+          "auc": 0.8901708733138646,
+          "delta_vs_best_cl": 0.0012298359059936814
         },
         "0.3": {
-          "auc": 0.8871158392434988,
-          "delta_vs_best_cl": -0.0018251981643720994
+          "auc": 0.8871375677930747,
+          "delta_vs_best_cl": -0.0018034696147961604
         },
         "0.4": {
-          "auc": 0.8806233486302322,
-          "delta_vs_best_cl": -0.008317688777638721
+          "auc": 0.8806146572104019,
+          "delta_vs_best_cl": -0.008326380197469008
         }
       },
       "classical_only_ensemble_auc": 0.8893364970101515,
-      "ensemble_plus_pqk_auc": 0.8840868794326241,
-      "pqk_adds_to_classical_ensemble": -0.005249617577527399
+      "ensemble_plus_pqk_auc": 0.8840738423028787,
+      "pqk_adds_to_classical_ensemble": -0.005262654707272829
     },
     "Bioavailability_Ma": {
       "n": 640,
       "member_aucs": {
         "LGBM": 0.7140600966820478,
-        "RBF": 0.6928147659854977,
+        "RBF": 0.6928971654581412,
         "MORGAN": 0.704199626455724,
-        "PQK12": 0.6288865084596793
+        "PQK12": 0.628735442759833
       },
       "best_classical": "LGBM",
-      "rank_corr_pqk_vs_best_cl": 0.409083111483335,
+      "rank_corr_pqk_vs_best_cl": 0.4086683765556022,
       "fusion": {
         "0.2": {
-          "auc": 0.7131193693693694,
-          "delta_vs_best_cl": -0.0009407273126784688
+          "auc": 0.713160569105691,
+          "delta_vs_best_cl": -0.0008995275763568067
         },
         "0.3": {
-          "auc": 0.710475719622061,
-          "delta_vs_best_cl": -0.0035843770599868208
+          "auc": 0.7104276532630192,
+          "delta_vs_best_cl": -0.003632443419028686
         },
         "0.4": {
-          "auc": 0.7045566908371786,
-          "delta_vs_best_cl": -0.009503405844869195
+          "auc": 0.7045360909690178,
+          "delta_vs_best_cl": -0.009524005713030026
         }
       },
-      "classical_only_ensemble_auc": 0.7353054273785982,
-      "ensemble_plus_pqk_auc": 0.7244286969896726,
-      "pqk_adds_to_classical_ensemble": -0.01087673038892556
+      "classical_only_ensemble_auc": 0.7354015600966821,
+      "ensemble_plus_pqk_auc": 0.7244492968578335,
+      "pqk_adds_to_classical_ensemble": -0.01095226323884857
     },
     "DILI": {
       "n": 475,
@@ -134,7 +134,7 @@
       "n": 664,
       "member_aucs": {
         "LGBM": 0.7481708599448766,
-        "RBF": 0.7091086193728346,
+        "RBF": 0.7091307572252414,
         "MORGAN": 0.7682056163731558,
         "PQK12": 0.6879448324718019
       },
@@ -154,8 +154,8 @@
           "delta_vs_best_cl": 0.004267071051437199
         }
       },
-      "classical_only_ensemble_auc": 0.7703972637614426,
-      "ensemble_plus_pqk_auc": 0.7675414808009475,
+      "classical_only_ensemble_auc": 0.770408332687646,
+      "ensemble_plus_pqk_auc": 0.7675525497271509,
       "pqk_adds_to_classical_ensemble": -0.0028557829604950458
     },
     "CYP3A4_Veith": {
@@ -189,28 +189,28 @@
   },
   "summary": {
     "0.2": {
-      "mean_delta": 0.000420852077604635,
+      "mean_delta": 0.00042634263917373794,
       "pos": 3,
       "n": 6,
       "p_raw": 0.65625,
       "p_holm": 1.0
     },
     "0.3": {
-      "mean_delta": -0.0036127826187875947,
+      "mean_delta": -0.0036161220806300944,
       "pos": 1,
       "n": 6,
       "p_raw": 0.984375,
       "p_holm": 1.0
     },
     "0.4": {
-      "mean_delta": -0.011859900176566926,
+      "mean_delta": -0.011861631538693221,
       "pos": 1,
       "n": 6,
       "p_raw": 0.984375,
       "p_holm": 1.0
     },
     "adds_to_3classical_ensemble": {
-      "mean_delta": -0.0101497669604901,
+      "mean_delta": -0.010160327931494073,
       "pos": 0,
       "n": 6,
       "p_raw": 1.0
