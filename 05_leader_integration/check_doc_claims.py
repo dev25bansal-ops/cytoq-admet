@@ -752,6 +752,44 @@ def main() -> int:
                         "the wrong labels in quantum_tuned_admet.py (see INDEX_AUDIT.md)"
                     )
 
+    # ---- guard 13: the label-verification table must match its artifact ----
+    # DATA_INTEGRITY_AUDIT.md §7 quotes per-endpoint overlap and exact-match counts
+    # from label_verification.json. Those numbers were hard to obtain and easy to
+    # mistype, and the section already had to be corrected twice by hand (once for
+    # a miscounted endpoint total, once for claiming 12 distinct endpoints when
+    # hERG/hERG_Karim is one). Check the table against the artifact.
+    LAB = L / "label_verification.json"
+    AUD = L / "DATA_INTEGRITY_AUDIT.md"
+    if LAB.is_file() and AUD.is_file():
+        lab = json.loads(LAB.read_text(encoding="utf-8"))
+        aud = AUD.read_text(encoding="utf-8")
+        for row in lab.get("per_endpoint", []):
+            ep = row["endpoint"]
+            n_cmp, n_ex = row["overlap"], row["exact_match"]
+            # allow either plain or thousands-separated formatting
+            pat = re.compile(
+                rf"\|\s*`{re.escape(ep)}`\s*\|[^|]*\|\s*{n_cmp:,}\s*\|\s*{n_ex:,}\s*\|"
+            )
+            if not pat.search(aud):
+                problems.append(
+                    f"DATA_INTEGRITY_AUDIT.md: §7 row for {ep} does not show "
+                    f"overlap={n_cmp:,} exact={n_ex:,} as recorded in "
+                    f"label_verification.json"
+                )
+        tot = lab.get("totals", {})
+        if "unexplained" in tot and tot["unexplained"] != 0:
+            problems.append(
+                f"label_verification.json records {tot['unexplained']} unexplained "
+                "label disagreements; §7 claims zero"
+            )
+        if tot:
+            want = f"| **Total** | | **{tot['compared']:,}** | **{tot['exact_matches']:,}** |"
+            if want not in aud:
+                problems.append(
+                    "DATA_INTEGRITY_AUDIT.md: §7 totals row does not match "
+                    f"label_verification.json (expected '{want}')"
+                )
+
     print("=" * 70)
     if problems:
         for p in problems:

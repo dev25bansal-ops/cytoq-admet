@@ -378,3 +378,24 @@ def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out
     assert "ALL CHECKS PASSED" in out
+
+
+def test_checker_fires_on_label_verification_drift():
+    # DATA_INTEGRITY_AUDIT.md §7 quotes per-endpoint overlap/exact counts from
+    # label_verification.json. Getting those numbers required four separate
+    # corrections (duplicate-row means, >=0.5 binarisation, salt stripping,
+    # within-split aggregation), and the prose was twice wrong by hand -- once
+    # miscounting the endpoint total, once claiming 12 distinct endpoints when
+    # hERG/hERG_Karim is one endpoint. Guard 13 compares the table to the
+    # artifact so neither can drift again.
+    AUD = REPO / "05_leader_integration" / "DATA_INTEGRITY_AUDIT.md"
+
+    def drift(s):
+        assert "| `LD50_Zhu` | regression | 7,342 | 7,342 |" in s, \
+            "anchor row missing from DATA_INTEGRITY_AUDIT.md"
+        return s.replace("| `LD50_Zhu` | regression | 7,342 | 7,342 |",
+                         "| `LD50_Zhu` | regression | 7,342 | 7,300 |", 1)
+    with _Corrupt(AUD, drift):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "label-verification count drift went undetected"
+    assert "LD50_Zhu" in out

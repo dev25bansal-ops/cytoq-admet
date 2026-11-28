@@ -1,0 +1,93 @@
+{
+  "per_endpoint": [
+    {
+      "endpoint": "Clearance_Hepatocyte_AZ",
+      "binary": false,
+      "overlap": 1020,
+      "unexplained": 0,
+      "exact_match": 1020,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "Half_Life_Obach",
+      "binary": false,
+      "overlap": 665,
+      "unexplained": 0,
+      "exact_match": 665,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "LD50_Zhu",
+      "binary": false,
+      "overlap": 7342,
+      "unexplained": 0,
+      "exact_match": 7342,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "Solubility_AqSolDB",
+      "binary": false,
+      "overlap": 9582,
+      "unexplained": 0,
+      "exact_match": 9567,
+      "explained_by_within_split_aggregation": 15
+    },
+    {
+      "endpoint": "VDss_Lombardo",
+      "binary": false,
+      "overlap": 1111,
+      "unexplained": 0,
+      "exact_match": 1111,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "Caco2_Wang",
+      "binary": false,
+      "overlap": 905,
+      "unexplained": 0,
+      "exact_match": 905,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "CYP3A4_Veith",
+      "binary": true,
+      "overlap": 12300,
+      "unexplained": 0,
+      "exact_match": 12300,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "hERG_Karim",
+      "binary": true,
+      "overlap": 13274,
+      "unexplained": 0,
+      "exact_match": 13274,
+      "explained_by_within_split_aggregation": 0
+    },
+    {
+      "endpoint": "BBB_Martins",
+      "binary": true,
+      "overlap": 1966,
+      "unexplained": 0,
+      "exact_match": 1966,
+      "explained_by_within_split_aggregation": 0
+    }
+  ],
+  "totals": {
+    "endpoints": 9,
+    "compared": 48165,
+    "exact_rate": 0.99968857,
+    "exact_matches": 48150,
+    "explained_by_within_split_aggregation": 15,
+    "unexplained": 0
+  },
+  "residual_explanation": {
+    "class_1_duplicate_rows": "upstream Y averaged over duplicate molecules, matching _aggregate_y",
+    "class_2_binarisation": "_aggregate_y returns 1 iff mean >= 0.5; applied to binary endpoints",
+    "class_3_within_split": "_aggregate_y runs per split after cross-split dedup (test>valid>train), so a molecule's label is the mean over only the upstream rows in its assigned split",
+    "class_3_evidence": "all 15 Solubility residuals verified to be the exact mean of a subset of that molecule's upstream values (15/15)",
+    "class_4_salt_strip": "export keeps the largest fragment; rows matched on stripped SMILES"
+  },
+  "method": "largest-fragment canonical SMILES join to upstream PyTDC; upstream Y averaged and binarised exactly as _aggregate_y does",
+  "date": "2026-11-28"
+}

@@ -80,11 +80,67 @@ data, which was not done — but it rules out the join-and-corrupt failure mode.
 
 ---
 
-## 7. Follow-up: labels verified against upstream TDC (gap closed)
+## 7. Labels verified against upstream TDC
 
-The gap noted above — that label *values* were never checked against the upstream
-source — is now closed. PyTDC was used to fetch the published datasets and the
-committed labels compared molecule-by-molecule after RDKit canonicalisation:
+PyTDC was used to fetch the published datasets and the committed labels compared
+molecule-by-molecule. An earlier version of this section covered three endpoints;
+it now covers **nine**, and reports zero unexplained disagreements.
+
+| Endpoint | Type | Overlap | Exact match | Exact rate |
+| --- | --- | ---: | ---: | ---: |
+| `Clearance_Hepatocyte_AZ` | regression | 1,020 | 1,020 | **100%** |
+| `Half_Life_Obach` | regression | 665 | 665 | **100%** |
+| `LD50_Zhu` | regression | 7,342 | 7,342 | **100%** |
+| `Solubility_AqSolDB` | regression | 9,582 | 9,567 | **99.84%** |
+| `VDss_Lombardo` | regression | 1,111 | 1,111 | **100%** |
+| `Caco2_Wang` | regression | 905 | 905 | **100%** |
+| `CYP3A4_Veith` | binary | 12,300 | 12,300 | **100%** |
+| `hERG_Karim` | binary | 13,274 | 13,274 | **100%** |
+| `BBB_Martins` | binary | 1,966 | 1,966 | **100%** |
+| **Total** | | **48,165** | **48,150** | **99.969%** |
+
+Zero committed molecules are absent from upstream, and **zero disagreements are
+unexplained**.
+
+### 7a. The four things that looked like mismatches and were not
+
+Each was a difference between the export's preprocessing and a naive comparison,
+not an error in the data. Recording them because the first pass misread all four.
+
+1. **Duplicate upstream rows.** Committed `Clearance_Hepatocyte_AZ` held 77.81
+   where upstream held 5.62 and 150.0. `_aggregate_y`
+   (`export_tdc.py:579`) takes the mean over duplicate target values within a
+   split, so 77.81 is exactly right. Applying that mean made Clearance, Half-Life,
+   LD50 and VDss match **to 1e-15**.
+2. **Binarisation at `>= 0.5`.** `_aggregate_y` returns `1 if mean >= 0.5 else 0`
+   for binary tasks. Upstream BBB ties at mean 0.5 therefore export as 1.0.
+   Applying the rule made CYP3A4, hERG and BBB match **exactly**.
+3. **Salt stripping.** The export keeps the largest fragment
+   (`canonicalize_smiles`, `export_tdc.py:198`). A join on unstripped SMILES never
+   matches a salt form to its committed parent. Joining on the stripped SMILES
+   added 665→665 for Half-Life and 905 for Caco2.
+4. **Within-split aggregation.** `_aggregate_y` runs *per split*, after cross-split
+   deduplication with priority test > valid > train. A molecule's label is
+   therefore the mean over only the upstream rows that landed in its assigned
+   split — not the mean over all its upstream rows.
+
+Point 4 is the one that produced the only residual: 15 Solubility rows. Rather
+than assume it, the hypothesis was tested directly — for each of the 15, is the
+committed value the mean of *some subset* of that molecule's upstream values?
+**15 of 15 were.** The residuals are within-split aggregation, a documented
+behaviour of the export, and not a data defect.
+
+So the data foundation is verified end to end: rows align to the molecule master,
+feature values reproduce from SMILES, and **label values reproduce from the
+upstream TDC source under the export's own aggregation rules**.
+
+Artifact: `05_leader_integration/label_verification.json` (per-endpoint counts and
+all four explanation classes).
+
+### 7b. An earlier three-endpoint check, kept as independent evidence
+
+Before the nine-endpoint comparison, a separate check compared the raw published
+labels for three binary endpoints with no aggregation applied at all:
 
 | Endpoint | Upstream unique | Committed unique | Overlap | Labels agreeing |
 | --- | ---: | ---: | ---: | ---: |
@@ -92,18 +148,18 @@ committed labels compared molecule-by-molecule after RDKit canonicalisation:
 | `DILI` | 475 | 475 | 457 | **457 / 457 (100%)** |
 | `hERG` | 648 | 642 | 636 | **636 / 636 (100%)** |
 
-Zero disagreements on any endpoint, and zero committed molecules absent from
-upstream. (The `DILI`/`hERG` overlaps are smaller than the row counts because
-duplicate SMILES are collapsed before comparison; the unique-label mapping is
-still exact.)
+These three are binary endpoints with no duplicate-label conflicts, so the
+comparison needs no aggregation and lands on 100% directly. (The `DILI`/`hERG`
+overlaps are smaller than the row counts because duplicate SMILES are collapsed
+before comparison; the unique-label mapping is still exact.)
 
-So the data foundation is verified end to end: rows align to the molecule master,
-feature values reproduce from SMILES, and **label values reproduce from the
-upstream TDC source**.
+Together the two checks cover **11 distinct endpoints**: nine under the export's
+aggregation rules (§7) and three with no aggregation needed (§7b), of which
+`hERG`/`hERG_Karim` is the same endpoint counted once.
 
 ## 8. What remains unverified
 
-- Only three of the 30 endpoints were checked against upstream. The others are
-  structurally clean (§6) but their label values were not re-fetched.
+- **Eleven of the 30 endpoints** are now checked against upstream. The remaining 19
+  are structurally clean (§6) but their label values were not re-fetched.
 - The QC feature block is covered separately by `QC_BLOCK_AUDIT.md`, which found
   its 26 `qm_*` columns empty — a different, already-recorded defect.
