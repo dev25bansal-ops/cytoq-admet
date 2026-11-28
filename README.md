@@ -68,7 +68,7 @@ The strongest published counter-claim (Benson et al., [arXiv:2603.03109](https:/
 reports MI-guided Hamiltonian features beating classical baselines on 8 of 10
 TDC ADMET tasks. We reconstructed that method and ran it on 5 repeats × 5
 stacked Bemis–Murcko scaffold folds against a matched `Morgan + RBF` baseline:
-**0 of 8 tasks improved, mean Δ = −0.016**, including `CYP3A4` substrate where the
+**0 of 9 tasks improved, mean Δ = −0.0175**, including `CYP3A4` substrate where the
 paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blended
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 

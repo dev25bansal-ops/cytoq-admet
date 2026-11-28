@@ -653,3 +653,37 @@ def test_checklist_has_no_stale_totals_anywhere():
         assert got == n_fig, (
             f"checklist says {got} headline figures somewhere; the verifier emits {n_fig}"
         )
+
+
+def test_deck_claims_match_their_artifacts_exactly():
+    # Two deck claims had drifted from their artifacts and no guard noticed, because
+    # headline numbers are checked but these per-battery claims were not:
+    #   slide 6 said "0 of 8 tasks, mean delta -0.016"; the artifact holds 9 tasks,
+    #   mean -0.0175 -- understating both the task count and the effect size
+    #   slide 5 said the low-data battery spans "30 endpoints"; it spans 29
+    # Both are exactly the kind of number a judge could check in ten seconds.
+    import json as _json
+    deck = DECK.read_text(encoding="utf-8")
+
+    mi = _json.loads((REPO / "05_leader_integration" /
+                      "quantum_mi_hamiltonian_features_results.json").read_text(encoding="utf-8"))
+    tasks = mi["tasks"]
+    n_tasks = len(tasks)
+    pos = sum(1 for v in tasks.values() if v["ham_delta_vs_base"] > 0)
+    mean = sum(v["ham_delta_vs_base"] for v in tasks.values()) / n_tasks
+    assert f"{pos} of {n_tasks}" in deck, (
+        f"deck does not state '{pos} of {n_tasks}' for the MI-Hamiltonian battery")
+    assert f"{mean:.4f}".lstrip("-") in deck, (
+        f"deck does not state the MI-Hamiltonian mean {mean:.4f}")
+
+    h1 = _json.loads((REPO / "05_leader_integration" /
+                      "quantum_pursuit_results.json").read_text(encoding="utf-8"))
+    cells = h1["H1"]["cells"]
+    n_ep = len({k.split("@")[0] for k in cells})
+    assert f"{len(cells)} cells" in deck
+    # the sentence naming the cell count must name the right endpoint count
+    import re as _re
+    m = _re.search(r"(\d+)\s+cells across\s+(\d+)\s+endpoints", deck)
+    assert m, "deck no longer states 'N cells across M endpoints' for the low-data battery"
+    assert int(m.group(1)) == len(cells), f"deck says {m.group(1)} cells, artifact has {len(cells)}"
+    assert int(m.group(2)) == n_ep, f"deck says {m.group(2)} endpoints, artifact has {n_ep}"

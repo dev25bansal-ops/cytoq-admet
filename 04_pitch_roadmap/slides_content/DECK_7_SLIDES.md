@@ -173,7 +173,7 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
 - **The claim we withdrew:** an early learning-curve run reported +0.023 mean at
   25% training data. It came from non-independent splits and mismatched
   preprocessing, so it is **not a finding** and is not reported as one.
-- **The test that replaced it:** 116 cells across 30 endpoints at n = 40, 80,
+- **The test that replaced it:** 116 cells across 29 endpoints at n = 40, 80,
   160, 320, 640, with 12 repeats x 5 scaffold folds per cell. The quantum delta is
   **negative at every n**, and its magnitude is *largest* at the smallest sample
   (−0.0037 at n=40 vs −0.0028 at n=640). Only 4 of 29 cells at n=40 had a
@@ -225,8 +225,8 @@ Full analysis: `03_quantum_reservoir_mtl/qrc_experiments/QRC_DIAGNOSIS.md`.
 
 Benson et al. (`arXiv:2603.03109`) report MI-guided Hamiltonian features beating
 classical baselines on 8 of 10 TDC ADMET tasks. Rebuilt from that description on
-5 repeats × 5 stacked scaffold folds against matched `Morgan + RBF`: **0 of 8
-tasks improved, mean Δ = −0.016**, including `CYP3A4` (ours `0.684` blended vs
+5 repeats × 5 stacked scaffold folds against matched `Morgan + RBF`: **0 of 9
+tasks improved, mean Δ = −0.0175**, including `CYP3A4` (ours `0.684` blended vs
 classical `0.699`). A reconstruction, not the authors' code — but the one public
 positive here does not transfer to a leakage-controlled split.
 ---
