@@ -286,6 +286,22 @@ def test_checker_fires_on_speaker_placeholder():
     assert "measured" in out
 
 
+def test_checker_fires_on_preregistered_count_presented_as_total():
+    # The slide-1 headline read "**315 cells, zero survivors**" for several ticks.
+    # 315 IS a legitimate total (the pre-registered subset), so the stale-count
+    # check passed it -- the doc was quoting the subset as if it were the record.
+    # The guard now requires the full total to appear whenever 315 is quoted.
+    def strip_full_total(s):
+        s = s.replace("891 cells across\n28 batteries, zero survivors",
+                      "315 cells across\n28 batteries, zero survivors")
+        s = s.replace("891", "")
+        return s
+    with _Corrupt(DECK, strip_full_total):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "a pre-registered count quoted as the total went undetected"
+    assert "pre-registered" in out.lower() or "891-cell record" in out
+
+
 def test_verifier_passes_on_clean_tree():
     rc, out = _run(VER)
     assert rc == 0, out

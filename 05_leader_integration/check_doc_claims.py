@@ -134,6 +134,18 @@ def main() -> int:
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
                                 f"{total} (pre-registered) and 891 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
+            # A bare 315 must not stand alone as if it were the whole record. The
+            # slide-1 headline read "**315 cells, zero survivors**" through several
+            # ticks because 315 IS a legitimate total, so the check above passed it.
+            # Require the substring total to appear in the same document whenever
+            # 315 is quoted as a headline (a bare "315" with no 891 nearby means the
+            # doc is quoting the pre-registered subset as the full count).
+            elif n == total and str(891) not in text:
+                ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
+                problems.append(
+                    f"{doc.name}: quotes the pre-registered {total} cells but never "
+                    f"mentions the full 891-cell record -- a reader would take {total} "
+                    f"as the total. ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
     for doc in DOCS:

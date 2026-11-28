@@ -18,8 +18,8 @@ ADMET prediction — proposed, gated, and measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**315 cells, zero
-> survivors**).
+> pass, and report that every cheaper avenue is already exhausted (**891 cells across
+> 28 batteries, zero survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -273,11 +273,14 @@ and the deck should not imply otherwise:
 
 Two things follow, and both are load-bearing rather than defensive:
 1. **The negative result is strengthened, not weakened.** A weaker classical anchor
-   gives the quantum arm *more* room to show a gain. It had that room and still
-   produced nothing across 315 cells.
+   gives the quantum arm *more* room to show a gain. We measured that room: across
+   five classical model families AUC moves by 0.046 on average against a 0.032 noise
+   floor, and 9 of 14 endpoints had detectable headroom. It had that room and still
+   produced nothing across 891 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
-   inside the headroom above our anchor. We are not asking for a gain on top of a
-   model that is already at the state of the art.
+   *above* the measured minimum detectable effect (0.014–0.032), so the proposed
+   experiment would be detectable at comparable scale. We are not asking for a gain
+   on top of a model that is already at the state of the art.
 
 - **CYP450 FTQC Resource Scaling:** Blunt et al. (2022), sparse qubitization for CYP450 Compound I `CAS(63,58)`.
 - **Trapped-Ion CYP450 SQD:** Maekawa et al. (2026), CYP450 `CAS(8e,6o)` on trapped-ion hardware.
