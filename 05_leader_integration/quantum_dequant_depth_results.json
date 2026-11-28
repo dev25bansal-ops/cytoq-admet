@@ -1,0 +1,158 @@
+{
+  "design": {
+    "nq": 8,
+    "alpha": 0.35,
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "n_cells": 10,
+    "reference": "arXiv:2610.00841 + arXiv:2609.14252"
+  },
+  "targets": {
+    "k5_poly": {
+      "per_depth": [
+        {
+          "depth": 1,
+          "q_auc": 0.7422067901234568,
+          "fourier_auc": 0.6320216049382716,
+          "gap": 0.11018518518518516,
+          "n_terms": 369
+        },
+        {
+          "depth": 2,
+          "q_auc": 0.7685956790123457,
+          "fourier_auc": 0.5963348765432099,
+          "gap": 0.17226080246913578,
+          "n_terms": 1409
+        },
+        {
+          "depth": 3,
+          "q_auc": 0.7015817901234568,
+          "fourier_auc": 0.6121141975308643,
+          "gap": 0.08946759259259252,
+          "n_terms": 3001
+        },
+        {
+          "depth": 4,
+          "q_auc": 0.7399305555555555,
+          "fourier_auc": 0.6203317901234568,
+          "gap": 0.11959876543209869,
+          "n_terms": 3000
+        },
+        {
+          "depth": 6,
+          "q_auc": 0.6268904320987655,
+          "fourier_auc": 0.5755401234567902,
+          "gap": 0.05135030864197532,
+          "n_terms": 3001
+        }
+      ],
+      "gap_slope_per_layer": -0.015375271104437751,
+      "gap_at_max_depth": 0.05135030864197532,
+      "depth_buys_expressiveness": false
+    },
+    "trig_pair": {
+      "per_depth": [
+        {
+          "depth": 1,
+          "q_auc": 0.6314043209876543,
+          "fourier_auc": 0.6817129629629629,
+          "gap": -0.0503086419753086,
+          "n_terms": 369
+        },
+        {
+          "depth": 2,
+          "q_auc": 0.6400077160493828,
+          "fourier_auc": 0.5748456790123457,
+          "gap": 0.06516203703703705,
+          "n_terms": 1409
+        },
+        {
+          "depth": 3,
+          "q_auc": 0.5546682098765433,
+          "fourier_auc": 0.5781635802469136,
+          "gap": -0.023495370370370305,
+          "n_terms": 3001
+        },
+        {
+          "depth": 4,
+          "q_auc": 0.6410879629629629,
+          "fourier_auc": 0.5316358024691359,
+          "gap": 0.109452160493827,
+          "n_terms": 3000
+        },
+        {
+          "depth": 6,
+          "q_auc": 0.6272376543209878,
+          "fourier_auc": 0.5060570987654321,
+          "gap": 0.12118055555555562,
+          "n_terms": 3001
+        }
+      ],
+      "gap_slope_per_layer": 0.0313547922922923,
+      "gap_at_max_depth": 0.12118055555555562,
+      "depth_buys_expressiveness": true
+    }
+  },
+  "verdict": "DEPTH OPENS A GAP: the quantum map exceeds its matched Fourier basis at higher depth",
+  "depth_opened_gap": [
+    "trig_pair"
+  ],
+  "INVALIDATED": {
+    "why": "The 'DEPTH OPENS A GAP' verdict compared PQK12 against degree-matched Fourier and polynomial ridge bases only. Against full classical learners on the same inputs (LightGBM, MLP, RBF-SVC) the quantum map loses at every depth: k5_poly -0.018 to -0.085, trig_pair -0.249 to -0.334. The gap grew because the matched bases weaken with degree, not because the circuit gains.",
+    "full_classical_control": {
+      "k5_poly": {
+        "L1": {
+          "q": 0.742,
+          "lgbm": 0.787,
+          "mlp": 0.697,
+          "rbf": 0.697,
+          "gap": -0.045
+        },
+        "L2": {
+          "q": 0.769,
+          "lgbm": 0.787,
+          "mlp": 0.697,
+          "rbf": 0.697,
+          "gap": -0.018
+        },
+        "L3": {
+          "q": 0.702,
+          "lgbm": 0.787,
+          "mlp": 0.697,
+          "rbf": 0.697,
+          "gap": -0.085
+        }
+      },
+      "trig_pair": {
+        "L1": {
+          "q": 0.631,
+          "lgbm": 0.889,
+          "mlp": 0.782,
+          "rbf": 0.741,
+          "gap": -0.257
+        },
+        "L2": {
+          "q": 0.64,
+          "lgbm": 0.889,
+          "mlp": 0.782,
+          "rbf": 0.741,
+          "gap": -0.249
+        },
+        "L3": {
+          "q": 0.555,
+          "lgbm": 0.889,
+          "mlp": 0.782,
+          "rbf": 0.741,
+          "gap": -0.334
+        }
+      }
+    },
+    "lesson": "A matched-degree surrogate is the right test of DEQUANTIZATION (does a same-complexity classical model span the circuit?) but the WRONG test of ADVANTAGE (is the circuit better than the best classical model?). Conflating them produced the only false positive in 31 batteries."
+  },
+  "verdict_corrected": "DEQUANTIZED AND OUTPERFORMED: a degree-matched Fourier basis sometimes trails the circuit, but full classical learners beat it at every depth on both targets (0/6 cells positive vs best classical)"
+}

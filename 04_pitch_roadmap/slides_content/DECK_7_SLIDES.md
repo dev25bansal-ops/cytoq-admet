@@ -18,8 +18,8 @@ ADMET prediction — proposed, gated, and measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**901 cells across
-> 30 batteries, zero survivors**).
+> pass, and report that every cheaper avenue is already exhausted (**911 cells across
+> 31 batteries, zero survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -88,8 +88,8 @@ reservoir and pursuit code. The set has killed six of our own candidate results.
 not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
 scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors. Thirty batteries
-in total reach 901 cells, still zero survivors (`NEGATIVE_RECORD.md`).
+**Measured basis:** 315 pre-registered cells, zero survivors. Thirty-one batteries
+in total reach 911 cells, still zero survivors (`NEGATIVE_RECORD.md`).
 Descriptor-level quantum features are exhausted; Slide 7 states the experiment
 that would settle it.
 
@@ -287,7 +287,7 @@ Two things follow, and both are load-bearing rather than defensive:
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical model families AUC moves by **0.041** over the simplest model
    (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
-   the noise floor. It had that room and still produced nothing across 901 cells.
+   the noise floor. It had that room and still produced nothing across 911 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain

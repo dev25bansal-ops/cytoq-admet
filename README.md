@@ -15,7 +15,7 @@
 
 ## What we measured, and why it is credible
 
-> **901 measured cells across 30 batteries, zero Holm survivors.** Of these, 315
+> **911 measured cells across 31 batteries, zero Holm survivors.** Of these, 315
 > are the pre-registered signs from the original correction; the rest carry
 > their own per-battery corrections. After fixing a feature-coverage defect, no
 > quantum-derived feature block shows a gain that survives matched controls. The
@@ -37,7 +37,7 @@
 ### Exhausted search for any quantum advantage
 
 Twenty-five batteries, every cell counted into a per-battery Holm correction.
-The 315-cell pre-registered core plus 586 later cells give **901 total, zero
+The 315-cell pre-registered core plus 596 later cells give **911 total, zero
 survivors** (`NEGATIVE_RECORD.md` recomputes this from the artifacts):
 
 | Avenue | Outcome |
@@ -73,7 +73,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-Complete counted record of all thirty batteries (901 cells, per-battery table,
+Complete counted record of all thirty-one batteries (911 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 
