@@ -9,8 +9,8 @@
 | Era 3: FTQC CYP450 CAS(63,58) (IQMP) | 4,280 | 58 | 3.1e+10 Toffoli (1.2e+11 T) | 31,000,000,000 | 271.25 |
 
 ## Era 1 -- 12-Qubit NISQ (Today, 2026 on qBraid)
-- **Floquet QRC (12Q):** 136 CX gates (T=4), 2,048 shots/circuit, 9,027,584 total shots across 1102 TDC molecules (~0.31 hrs at 10 kHz).
-- **CYP450 CAS(8e,6o) SQD (12Q):** 104 2Q gates, sector dim = 225, 32,768 shots (23,593 retained at 72%), ~9.18 s.
+- **Floquet QRC (12Q):** 136 CX gates (T=4), 2,048 shots/circuit, 9,027,584 total shots across 1102 TDC molecules (~0.31 hrs at 10 kHz). *(Audit note: QRC gain was reproduced by a matched random-width control; see `QRC_DIAGNOSIS.md`.)*
+- **CYP450 CAS(8e,6o) SQD (12Q):** 104 2Q gates, sector dim = 225, 32,768 shots (23,593 retained at 72%), ~9.18 s. *(Audit note: sector retention is 1.0 by gate construction; at 3,072 shots the rotated XX+YY circuit has 488.8 kcal/mol error while uniform random sampling over the 225-state sector hits 0.00 kcal/mol — see `05_leader_integration/CUDAQ_GPU_TOOLCHAIN.md` and `sqd_ansatz_audit.py`.)*
 
 ## Era 2 -- 50-70 Qubit GQE-SQD / BS-UHF SQD (2027)
 - **CAS(24e,24o) [48Q]:** 673 2Q gates, 600,000 shots, ~84.0 s.

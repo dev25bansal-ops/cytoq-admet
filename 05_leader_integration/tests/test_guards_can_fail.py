@@ -287,19 +287,30 @@ def test_checker_fires_on_speaker_placeholder():
 
 
 def test_checker_fires_on_preregistered_count_presented_as_total():
-    # The slide-1 headline read "**315 cells, zero survivors**" for several ticks.
-    # 315 IS a legitimate total (the pre-registered subset), so the stale-count
-    # check passed it -- the doc was quoting the subset as if it were the record.
-    # The guard now requires the full total to appear whenever 315 is quoted.
+    # The slide-1 headline once read "**315 cells, zero survivors**" -- quoting the
+    # pre-registered subset as if it were the whole record. The guard now requires
+    # the full total to appear wherever 315 is quoted.
+    #
+    # This test previously hard-coded "891 cells across 28 batteries", so when the
+    # record grew to 899/29 the corruption silently became a no-op and the test
+    # passed for the wrong reason -- the exact staleness these tests exist to
+    # catch, in the test itself. It now derives the live total from the document.
+    import re as _re
+    real = DECK.read_text(encoding="utf-8")
+    m = _re.search(r"\*\*(\d+) cells across\s*\n?>?\s*(\d+) batteries", real)
+    assert m, "could not find the full-total headline in the deck"
+    full_cells, full_bats = m.group(1), m.group(2)
+
     def strip_full_total(s):
-        s = s.replace("891 cells across\n28 batteries, zero survivors",
-                      "315 cells across\n28 batteries, zero survivors")
-        s = s.replace("891", "")
-        return s
+        s = s.replace(f"{full_cells} cells across\n{full_bats} batteries",
+                      f"315 cells across\n{full_bats} batteries")
+        return s.replace(full_cells, "")
+
     with _Corrupt(DECK, strip_full_total):
         rc, out = _RUN_CHECKER()
-    assert rc != 0, "a pre-registered count quoted as the total went undetected"
-    assert "pre-registered" in out.lower() or "891-cell record" in out
+    assert rc != 0, (f"a pre-registered count quoted as the total went undetected "
+                     f"(stripped {full_cells})")
+    assert "pre-registered" in out.lower() or f"{full_cells}-cell record" in out
 
 
 def test_checker_fires_on_overlong_speech():

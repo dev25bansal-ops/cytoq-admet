@@ -46,6 +46,7 @@ SAMPLE = [
     ("quantum_active_learning.py", "quantum_active_learning_results.json", 60),
     ("quantum_ensemble_diversity.py", "quantum_ensemble_diversity_results.json", 60),
     ("quantum_atom_som.py", "quantum_atom_som_results.json", 60),
+    ("quantum_contrastive_metric_learning.py", "quantum_contrastive_metric_results.json", 360),
 ]
 
 EXACT_KEYS = ("verdict", "survivors", "aligned_properties", "wins",

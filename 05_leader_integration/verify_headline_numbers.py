@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 891-cell total across twenty-six batteries ---------------
+    # ---- 5. the 899-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 891,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 899,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-eight artifacts")
+          f"recomputes from all twenty-nine artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -229,6 +229,18 @@ def main() -> int:
               f"after rank transform: quantum {rnk['quantum']:.3f} vs classical "
               f"{rnk['classical']:.3f}"
               + ("" if ctl is None else "; independent control agrees"))
+
+    # ---- 15. Contrastive / metric learning and Bargmann invariants ---------
+    # arXiv:2511.13497v1 automated supervised contrastive pretraining and
+    # arXiv:2609.01797v1 argued pairwise fidelity misses phase structure. Both
+    # were tested against matched classical contrastive MLP and LightGBM.
+    cm = json.loads((L / "quantum_contrastive_metric_results.json").read_text(encoding="utf-8"))
+    cm_q = [v for k, v in cm["cells"].items() if k.split("/")[1] in ("Q_SupCon_VQC", "Q_Bargmann")]
+    cm_pos = sum(1 for v in cm_q if v["delta_vs_best_cl"] > 0)
+    check("Quantum contrastive / Bargmann beats matched classical? NO",
+          len(cm["survivors"]) == 0 and cm_pos == 0,
+          f"{len(cm_q)} cells, {cm_pos} positive vs best classical "
+          f"(matched SupCon MLP or full LightGBM), {len(cm['survivors'])} Holm survivors")
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

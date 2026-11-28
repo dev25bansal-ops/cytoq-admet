@@ -127,24 +127,24 @@ def main() -> int:
             if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
                 continue
             # Two totals are legitimate: the pre-registered 315 and the full
-            # 891 across all twenty-eight batteries (NEGATIVE_RECORD.md). Any other
+            # 899 across all twenty-nine batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 891):
+            if n not in (total, 899):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 891 (all batteries) "
+                                f"{total} (pre-registered) and 899 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
             # A bare 315 must not stand alone as if it were the whole record. The
             # slide-1 headline read "**315 cells, zero survivors**" through several
             # ticks because 315 IS a legitimate total, so the check above passed it.
             # Require the substring total to appear in the same document whenever
-            # 315 is quoted as a headline (a bare "315" with no 891 nearby means the
+            # 315 is quoted as a headline (a bare "315" with no 899 nearby means the
             # doc is quoting the pre-registered subset as the full count).
-            elif n == total and str(891) not in text:
+            elif n == total and str(899) not in text:
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(
                     f"{doc.name}: quotes the pre-registered {total} cells but never "
-                    f"mentions the full 891-cell record -- a reader would take {total} "
+                    f"mentions the full 899-cell record -- a reader would take {total} "
                     f"as the total. ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -563,6 +563,7 @@ def main() -> int:
             ("quantum_property_alignment_results.json", ("design", "n_cells")),
             ("quantum_headroom_power_results.json", ("n_endpoint_cells",)),
             ("quantum_official_split_results.json", ("design", "n_endpoint_cells")),
+            ("quantum_contrastive_metric_results.json", ("cells",)),
         ]
         actual_total = 0
         for fname, path in SPECS:
@@ -700,7 +701,7 @@ def main() -> int:
         "quantum_daft_bbb_nonlinear.py", "quantum_nonunitary_lcu_channel.py",
         "quantum_graph_attention_qgat.py", "quantum_geometric_difference_scan.py",
         "quantum_ensemble_diversity.py", "quantum_property_alignment.py",
-        "quantum_property_alignment_control.py", "quantum_cliff_qm.py",
+        "quantum_property_alignment_control.py", "quantum_cliff_qm.py", "quantum_contrastive_metric_learning.py",
     }
     for name in sorted(ARTIFACT_BATTERIES):
         fp = REPO / "05_leader_integration" / name
