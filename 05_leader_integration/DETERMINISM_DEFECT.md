@@ -270,6 +270,30 @@ python 05_leader_integration/verify_headline_numbers.py
 python -m pytest 05_leader_integration/tests/ -q
 ```
 
+### Resolved: re-run complete, everything passes
+
+Memory recovered to 17.5 GB free and the three commands were re-run against the
+committed tree (`c34bd50`):
+
+| Check | Result |
+| --- | --- |
+| `check_doc_claims.py` | **PASS** (315 pre-registered / 858 total) |
+| `verify_headline_numbers.py` | **17/17** figures reproduce |
+| `pytest 05_leader_integration/tests/` | **20 passed** |
+| `check_deck_geometry.py` | all slides fit one A4 page |
+| `schema_audit.py --root .` | **38/38** |
+
+The earlier 7–10 test failures were therefore environmental throughout, exactly
+as diagnosed: the same code passed unchanged once the machine had memory. No
+regression existed at any point.
+
+The episode is worth keeping in the record because it is the one case in this
+project where a check reported failure for a reason unrelated to the thing being
+checked — the mirror image of the recurring "check that passes without checking".
+A guard that fails spuriously is no more trustworthy than one that passes
+vacuously, and the only way to tell them apart was to re-run under different
+conditions and compare.
+
 Earlier in the same session, with the identical code, `check_doc_claims.py` and
 `verify_headline_numbers.py` both passed (17/17) and 20 tests passed. The only
 subsequent changes are the 857→858 count update and the MI-Hamiltonian 8→9 task
