@@ -158,17 +158,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <h3>What this settles</h3>
 <p>The bottleneck is <strong>not</strong> the quantum chemistry: a property can be far more accurate and still irrelevant — C–H bond strength does not determine LD50, solubility, or half-life at a usable precision.</p>
 <h3>The shot budget, stated honestly</h3>
-<p>Our validated SQD benchmark ran <strong>1,024 shots on a 225-determinant active space</strong> (<code>CAS(8e,6o)</code>). The earlier proposal in this deck was <code>CAS(14e,14o)</code>:</p>
-<table>
-<thead><tr>
-<th></th>
-<th>Valid determinants</th>
-<th>Shots</th>
-</tr></thead><tbody>
-<tr><td>shipped benchmark</td><td>225</td><td>1,024</td></tr>
-<tr><td>proposed space</td><td><strong>11,778,624</strong></td><td><strong>10⁶–10⁸ needed</strong></td></tr>
-</tbody></table>
-<p>At 1,024 shots the proposed space is sampled to <strong>0.0004 of its state vector.</strong> The benchmark validated the <em>pipeline</em>, not chemistry at that scale — and the gap is <strong>three to five orders of magnitude</strong>, not a matter of engineering.</p>
+<p>Two runs appear here and should not be conflated: the <strong>qBraid <code>gpu-sv</code> benchmark</strong> used <strong>1,024 shots</strong> on the 225-determinant <code>CAS(8e,6o)</code> space (this is the pipeline validation); the <strong>CUDA-Q RTX 5060 run</strong> and the later ansatz audit used <strong>3,072</strong> (<code>CUDAQ_GPU_TOOLCHAIN.md</code> §5), which is where the 488.8 kcal/mol error was measured. Either way the scaling argument is unchanged — the proposed <code>CAS(14e,14o)</code> space needs <strong>10⁶–10⁸ shots</strong>, so at 1,024 the sampling covers <strong>0.0004 of the state vector</strong>. The benchmark validated the <em>pipeline</em>, not chemistry at that scale; the gap is <strong>three to five orders of magnitude</strong>.</p>
 <h3>What we would do with the prize money</h3>
 <p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — measured unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule; CCSD(T) is two orders more). If the reference value sits between UHF and B3LYP as it appears to, even the exact answer may not change the prediction.</p>
 <p><strong>The roadmap is a stop rule, not a promise.</strong> We spent the effort, and it closed.</p></section>

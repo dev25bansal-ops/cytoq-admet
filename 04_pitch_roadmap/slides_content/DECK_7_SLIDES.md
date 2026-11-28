@@ -242,17 +242,14 @@ solubility, or half-life at a usable precision.
 
 ### The shot budget, stated honestly
 
-Our validated SQD benchmark ran **1,024 shots on a 225-determinant active space**
-(`CAS(8e,6o)`). The earlier proposal in this deck was `CAS(14e,14o)`:
-
-| | Valid determinants | Shots |
-| --- | ---: | ---: |
-| shipped benchmark | 225 | 1,024 |
-| proposed space | **11,778,624** | **10⁶–10⁸ needed** |
-
-At 1,024 shots the proposed space is sampled to **0.0004 of its state vector.** The
-benchmark validated the *pipeline*, not chemistry at that scale — and the gap is
-**three to five orders of magnitude**, not a matter of engineering.
+Two runs appear here and should not be conflated: the **qBraid `gpu-sv`
+benchmark** used **1,024 shots** on the 225-determinant `CAS(8e,6o)` space (this is
+the pipeline validation); the **CUDA-Q RTX 5060 run** and the later ansatz audit
+used **3,072** (`CUDAQ_GPU_TOOLCHAIN.md` §5), which is where the 488.8 kcal/mol
+error was measured. Either way the scaling argument is unchanged — the proposed
+`CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so at 1,024 the sampling covers
+**0.0004 of the state vector**. The benchmark validated the *pipeline*, not
+chemistry at that scale; the gap is **three to five orders of magnitude**.
 
 ### What we would do with the prize money
 
