@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 913-cell total across twenty-six batteries ---------------
+    # ---- 5. the 915-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 913,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 915,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all thirty-two artifacts")
+          f"recomputes from all thirty-three artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -279,6 +279,20 @@ def main() -> int:
           "; ".join(f"{k}: Q {v['means']['q_pqk12']:.3f} vs tuned best "
                     f"{v['best_tuned_classical']:.3f} ({v['quantum_minus_best_tuned']:+.3f})"
                     for k, v in bs_t.items()))
+
+    # ---- 18. The gap is not a tuning artifact: both sides swept -------------
+    # Every battery used a fixed quantum config (alpha=0.35, depth=3) chosen early
+    # and never swept, while the classical side was tuned. That asymmetry is the
+    # same defect class as batteries 30-32. This check requires that with BOTH
+    # sides tuned by inner CV over 75 quantum configs, classical still wins.
+    ts = json.loads((L / "quantum_tuning_sweep_results.json").read_text(encoding="utf-8"))
+    ts_t = ts["targets"]
+    check("Gap survives tuning BOTH arms (75 quantum configs)",
+          len(ts["quantum_won"]) == 0
+          and all(v["gap"] < 0 for v in ts_t.values()),
+          "; ".join(f"{k}: tuned Q {v['q_tuned']:.3f} vs tuned LGBM "
+                    f"{v['lgbm_tuned']:.3f} ({v['gap']:+.3f})"
+                    for k, v in ts_t.items()))
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

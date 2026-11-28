@@ -46,7 +46,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <section class="slide"><h2>1 — Title &amp; Executive Hook</h2><h3>Headline</h3>
 <p><strong>CytoQ-ADMET:</strong> a falsification-first protocol for quantum advantage in ADMET prediction — proposed, gated, and measured against ten alternatives</p>
 <h3>The proposal in one line</h3>
-<blockquote>Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has to come from <strong>correlated electronic structure</strong> — barriers and spin states a graph cannot express. We propose that path, ship the <strong>five-control gate</strong> any claim must pass, and report that every cheaper avenue is already exhausted (<strong>911 cells across 31 batteries, zero survivors</strong>).</blockquote>
+<blockquote>Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has to come from <strong>correlated electronic structure</strong> — barriers and spin states a graph cannot express. We propose that path, ship the <strong>five-control gate</strong> any claim must pass, and report that every cheaper avenue is already exhausted (<strong>915 cells across 33 batteries, zero survivors</strong>).</blockquote>
 <h3>What we tested and refuted — so the proposal rests on measurement, not hope</h3>
 <table>
 <thead><tr>
@@ -84,9 +84,10 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <tr><td>4</td><td>Matched-width random control</td><td><code>qrc_experiments/</code></td><td>QRC +0.117 → withdrawn</td></tr>
 <tr><td>5</td><td>Learnability gate before comparing</td><td><code>quantum_pursuit2.py</code></td><td>15/15, p=3×10⁻⁵ → artifact</td></tr>
 </tbody></table>
+<p><strong>A sixth check, added after it caught three false readings:</strong> the quantum side must be tuned as hard as the classical side. Every battery used a fixed quantum configuration (α=0.35, depth 3) chosen early and never swept. Sweeping 75 configs by inner CV gains <strong>+0.036</strong> and <strong>+0.170</strong> over that setting, with every fold picking a <em>different</em> configuration — so the fixed choice was suboptimal. The classical model still wins both: 0.780 vs 0.737 and 0.851 vs 0.767.</p>
 <h3>Three regimes, honestly separated</h3>
 <p><strong>NISQ today</strong> (12q, CUDA-Q): active-space SQD motifs and electronic descriptors — not Compound I barriers. <strong>2027</strong> (50–70q): heme–substrate fragments; shot-count scaling still binds. <strong>FTQC:</strong> full <code>CAS(63,58)</code> Compound I.</p>
-<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors. Thirty-one batteries in total reach 911 cells, still zero survivors (<code>NEGATIVE_RECORD.md</code>). Descriptor-level quantum features are exhausted; Slide 7 states the experiment that would settle it.</p></section>
+<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors. Thirty-three batteries in total reach 915 cells, still zero survivors (<code>NEGATIVE_RECORD.md</code>). Descriptor-level quantum features are exhausted; Slide 7 states the experiment that would settle it.</p></section>
 <section class="slide"><h2>3 — CytoQ-ADMET Technical Architecture &amp; Reproducible Pipeline</h2><h3>Dual-Environment Engineering Contract (<code>SHARED_CONTRACT.md</code>)</h3>
 <ul><li><strong>Env A (Classical Data &amp; Anchor):</strong> Python 3.11 (<code>PyTDC 1.1.15</code>, <code>numpy&lt;2.0</code>, <code>rdkit</code>, <code>lightgbm</code>, <code>scikit-learn</code>) exports deduplicated <code>molecules_master.csv</code>, official 5-seed TDC scaffold splits, <code>classical_features.npz</code> (<code>2048</code> Morgan + <code>200</code> RDKit), and <code>classical_baselines.json</code>.</li><li><strong>Env B (Quantum &amp; Multi-Task Engine):</strong> Python 3.11 (<code>qiskit&gt;=2.0</code>, <code>qiskit-addon-sqd 0.14.1</code>, <code>pyscf</code>, <code>bloqade-analog 0.16.9</code>, <code>qbraid</code>, <code>torch</code>, <code>shap</code>, <code>numpy&gt;=2.1</code>).</li></ul>
 <h3>Three Complementary Feature Channels + Coupled Multi-Task Head</h3>

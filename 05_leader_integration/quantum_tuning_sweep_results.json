@@ -1,0 +1,129 @@
+{
+  "design": {
+    "nq": 8,
+    "alphas": [
+      0.15,
+      0.25,
+      0.35,
+      0.5,
+      0.7
+    ],
+    "depths": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "Cs": [
+      0.5,
+      1.0,
+      4.0
+    ],
+    "n_quantum_configs": 75,
+    "n_cells": 2,
+    "tuning": "inner 3-fold CV on each training fold, both arms",
+    "reference": "arXiv:2610.42029, 2610.23692"
+  },
+  "targets": {
+    "k5_poly": {
+      "n": 700,
+      "n_folds": 4,
+      "q_tuned": 0.737295918367347,
+      "lgbm_tuned": 0.780204081632653,
+      "gap": -0.042908163265306,
+      "quantum_beats_classical": false,
+      "quantum_configs_chosen": [
+        [
+          0.15,
+          6,
+          0.5
+        ],
+        [
+          0.25,
+          4,
+          4.0
+        ],
+        [
+          0.15,
+          6,
+          1.0
+        ],
+        [
+          0.15,
+          6,
+          1.0
+        ]
+      ],
+      "lgbm_configs_chosen": [
+        [
+          7,
+          150
+        ],
+        [
+          7,
+          150
+        ],
+        [
+          7,
+          150
+        ],
+        [
+          7,
+          300
+        ]
+      ]
+    },
+    "trig_pair": {
+      "n": 700,
+      "n_folds": 4,
+      "q_tuned": 0.767295918367347,
+      "lgbm_tuned": 0.8511224489795919,
+      "gap": -0.08382653061224488,
+      "quantum_beats_classical": false,
+      "quantum_configs_chosen": [
+        [
+          0.25,
+          2,
+          1.0
+        ],
+        [
+          0.25,
+          2,
+          4.0
+        ],
+        [
+          0.25,
+          2,
+          4.0
+        ],
+        [
+          0.25,
+          2,
+          4.0
+        ]
+      ],
+      "lgbm_configs_chosen": [
+        [
+          7,
+          150
+        ],
+        [
+          15,
+          300
+        ],
+        [
+          15,
+          150
+        ],
+        [
+          15,
+          300
+        ]
+      ]
+    }
+  },
+  "verdict": "TUNING DOES NOT CLOSE THE GAP: with both sides tuned, the classical model still wins on every target",
+  "quantum_won": [],
+  "n_cells": 2
+}
