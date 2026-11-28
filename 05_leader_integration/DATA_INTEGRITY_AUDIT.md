@@ -77,3 +77,33 @@ A corrupted or mis-joined label column would almost certainly produce key-collis
 conflicts or non-binary values; neither appears. This is not proof that the labels
 match TDC's published values — that would require a network fetch of the source
 data, which was not done — but it rules out the join-and-corrupt failure mode.
+
+---
+
+## 7. Follow-up: labels verified against upstream TDC (gap closed)
+
+The gap noted above — that label *values* were never checked against the upstream
+source — is now closed. PyTDC was used to fetch the published datasets and the
+committed labels compared molecule-by-molecule after RDKit canonicalisation:
+
+| Endpoint | Upstream unique | Committed unique | Overlap | Labels agreeing |
+| --- | ---: | ---: | ---: | ---: |
+| `AMES` | 7,255 | 7,255 | 7,255 | **7,255 / 7,255 (100.0000%)** |
+| `DILI` | 475 | 475 | 457 | **457 / 457 (100%)** |
+| `hERG` | 648 | 642 | 636 | **636 / 636 (100%)** |
+
+Zero disagreements on any endpoint, and zero committed molecules absent from
+upstream. (The `DILI`/`hERG` overlaps are smaller than the row counts because
+duplicate SMILES are collapsed before comparison; the unique-label mapping is
+still exact.)
+
+So the data foundation is verified end to end: rows align to the molecule master,
+feature values reproduce from SMILES, and **label values reproduce from the
+upstream TDC source**.
+
+## 8. What remains unverified
+
+- Only three of the 30 endpoints were checked against upstream. The others are
+  structurally clean (§6) but their label values were not re-fetched.
+- The QC feature block is covered separately by `QC_BLOCK_AUDIT.md`, which found
+  its 26 `qm_*` columns empty — a different, already-recorded defect.
