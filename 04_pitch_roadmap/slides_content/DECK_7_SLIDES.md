@@ -43,7 +43,11 @@ magnitude — **0.03–0.06 gaps** — across fine-tuned, topology-aligned, and
 projected-kernel architectures that share no method. Our BBBP gap is 0.027–0.062;
 [arXiv:2607.13737](https://arxiv.org/abs/2607.13737) reports 0.03 on QM9. So the
 result reads as a property of the problem, not of our implementation.
-Detail: `LITERATURE_POSITION.md`.
+
+**And where quantum does win, it is against the wrong baseline.** Contrastive
+pretraining ([arXiv:2511.13497](https://arxiv.org/abs/2511.13497)) beats a
+matched classical network on the **same loss** in 3 of 4 benchmarks (+0.137 max),
+and beats **LightGBM** in **0 of 4**. Detail: `LITERATURE_POSITION.md`.
 
 ---
 
