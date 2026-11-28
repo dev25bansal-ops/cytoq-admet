@@ -39,7 +39,22 @@ published works to our question.
 | --- | --- | --- |
 | **arXiv:2611.34889**, "The Price of Quantum Advantage in Computational Chemistry" | Comparing classical chemistry workloads against fault-tolerant resource estimates, classical stays cheaper for **6 of 7 systems** even at an optimistic \$7,000 per QPU-hour; only FeMoco is uncertain. | We are on the right side of the literature: the cost argument for near-term quantum chemistry is weak. Use this to justify *why* our roadmap targets a specific system (Compound I) rather than everything. |
 | **arXiv:2611.33454**, realistic quantum speedups for ML training | Provable asymptotic advantage does not survive data access, computation, and readout; crossover confined to "very large problem sizes, long computation times, and highly restrictive output requirements." | Corroborates our KTA finding: the wall is sample complexity, not representation. Cite alongside our measured IQP alignment plateau. |
-| **arXiv:2611.33806**, QPAT | A **quantum generative prior** (QCBM) attached to LSTM/CNN/Transformer backbones improved predictive performance *and* seed stability across 6 benchmarks; unstructured random priors did **not** reproduce the gains. | **This is the most actionable lead.** It is a structurally different way to use a quantum component — as a prior over the *model*, not as an extra feature block. Our nine attempts all added descriptors or replaced the kernel; none tested a quantum prior. |
+| **arXiv:2611.33806**, QPAT | A **quantum generative prior** (QCBM) attached to LSTM/CNN/Transformer backbones improved predictive performance *and* seed stability across 6 benchmarks; unstructured random priors did **not** reproduce the gains. | **Tested — see §2a.** This was flagged here as the most actionable lead. It has since been tested at 8 seeds and re-tested at 40, and the effect does not survive. |
+
+### 2a. Status of the QPAT lead (updated after testing)
+
+`quantum_prior_test.py` implements the QPAT hypothesis directly: the QCBM prior
+enters as a distribution over first-layer weights, with an unstructured random
+prior and a fitted classical Gaussian prior as matched controls on identical
+folds. At the pre-registered 8 seeds, `Q − C` was positive on 3 of 3 endpoints.
+At 40 seeds the effect shrank to −0.0003 and −0.0045 on two of the three. The
+3-of-3 pattern was seed noise.
+
+This does not fully close QPAT: our readout is a random-feature MLP, not the
+LSTM/CNN/Transformer backbones the paper used, so a stronger architecture could
+in principle surface an effect ours cannot. That limitation is recorded with the
+result in `NEGATIVE_RECORD.md`. Action #2 below is therefore **done**, not
+outstanding.
 
 ### The gap in our own search that QPAT exposes
 
@@ -75,9 +90,9 @@ refutation; the winners open with a claim and then bound it.
 | # | Action | Why it wins | Effort |
 | --- | --- | --- | --- |
 | **1** | **Write the advantage proposal slide**: correlated electronic structure (Compound I barriers) as the only path, with a *predicted* effect size and the gate it must pass | Directly answers criterion 1; turns our negative results into the justification for a specific proposal | ~1 h |
-| **2** | **Test the QPAT-style quantum prior** under our existing gate | Only structurally new quantum hypothesis left; cheap; if it fails we have a 10th documented negative and a stronger story; if it survives we have the result we have been looking for | ~2–3 h |
+| **2** | ~~Test the QPAT-style quantum prior~~ **DONE** — tested at 8 seeds (Q−C positive 3/3) and re-tested at 40 seeds, where the effect vanished (−0.0003, −0.0045, +0.0117 at 19/40). See §2a and the QPAT section of `NEGATIVE_RECORD.md`. | The structurally new hypothesis was worth testing and was tested; it did not survive | done |
 | **3** | **Live demo** — a single command that reproduces one honest number (e.g. the alignment plateau) in under 30 s | Criteria 2 and 3 both reward demonstrable, runnable work | ~1 h |
-| **4** | Rehearse the 5-minute script against the revised deck | The script currently overshoots (891 words ≈ 6.3 min for a 5:00 slot) | ~30 min |
+| **4** | Rehearse the 5-minute script against the revised deck | Done — the script was rewritten from 880 words (≈6.1 min) to within its declared budget, and guard 9b now fails the build past 105% of it | done |
 
 ### What not to do
 - **More ADMET feature engineering.** Exhausted across nine attempts; another round cannot

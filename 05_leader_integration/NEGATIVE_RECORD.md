@@ -245,6 +245,43 @@ a real control gives *near*-identical numbers, never bit-identical ones. The
 quantum arm now uses a fidelity kernel over actual statevectors, the control uses
 RBF over RDM features, and an assertion fails if the two matrices coincide.
 
+## The quantum prior at 8 seeds and at 40: an effect that evaporates
+
+QPAT (arXiv:2611.33806) reports that a Quantum Circuit Born Machine used as a
+*training prior* — not as a feature block — improves both accuracy and seed
+stability, while unstructured random priors do not. That is a structurally
+different hypothesis from everything else in this record, which had only ever
+asked whether quantum-derived **features** help. `quantum_prior_test.py` tests it
+directly: the prior enters as a distribution over the first-layer weights, with
+three arms on identical folds — `R` unstructured Gaussian, `C` fitted classical
+Gaussian, `Q` QCBM fitted to the same PCA cloud.
+
+At the pre-registered **8 seeds**, `Q − C` was positive on **3 of 3** endpoints
+(+0.0094, +0.0005, +0.0193). Zero cells survived Holm, but the sign pattern is
+the one QPAT predicts, and it would be easy to file that as "suggestive, needs
+more seeds."
+
+So it was re-run at **40 seeds**. The effect did not strengthen — it shrank and
+partly reversed:
+
+| Endpoint | Q−C at 8 seeds | Q−C at 40 seeds | seeds positive at 40 |
+| --- | ---: | ---: | ---: |
+| CYP3A4_Substrate | +0.0094 | **−0.0003** | 23/40 |
+| CYP2C9_Substrate | +0.0005 | **−0.0045** | 15/40 |
+| Half_Life_Obach | +0.0193 | +0.0117 | 19/40 |
+
+The 3-of-3 positivity at n=8 was seed noise. Note also that CYP2C9 needed to be
+positive in **all eight** seeds to clear Holm at n=8 (minimum attainable raw
+p = 0.0039 against a 0.0056 threshold), so the design could in principle have
+detected an effect — it just did not have one to detect.
+
+**One thing this record does not claim.** These are nonparametric MLP readouts, not
+the LSTM/CNN/Transformer backbones QPAT uses, so a *stronger* architecture could
+conceivably expose a prior effect that a random-feature net cannot. What this shows
+is narrower and still useful: on our readout, in our data regime, the quantum prior
+does not beat a fitted classical prior, and the apparent advantage at small seed
+counts does not survive more seeds.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:

@@ -75,11 +75,16 @@ OUT = REPO / "05_leader_integration" / "quantum_prior_results.json"
 
 N_QUBITS = 6          # matches the 6 PCA dims used to build the data distribution
 N_HIDDEN = 64
-N_SEEDS = 8
+# Seed count is overridable so the small-effect test can be scaled rather than
+# re-run at n=8 that cannot resolve it. The first pass found Q-C positive on 3 of
+# 3 endpoints with effect sizes +0.0005 to +0.019, which is a POWER problem, not a
+# null -- at n=8 the sign test cannot reach p<0.05 even at 8/8 on three endpoints.
+import os as _os
+N_SEEDS = int(_os.environ.get("QPRIOR_SEEDS", "8"))
 N_FOLDS = 5
 EPOCHS = 60
 LR = 0.01
-SEED_LIST = list(range(8))
+SEED_LIST = list(range(N_SEEDS))
 
 
 # ------------------------------------------------------------------ QCBM

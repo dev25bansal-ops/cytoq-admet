@@ -470,3 +470,25 @@ def test_checker_fires_on_control_sharing_treatment_implementation():
         rc, out = _RUN_CHECKER()
     assert rc != 0, "a control reusing its treatment's implementation went undetected"
     assert "Krtr" in out and "same scope" in out
+
+
+def test_qpat_prior_verdict_matches_artifact():
+    # The QPAT lead was "the only structurally new quantum hypothesis left" and it
+    # has now been tested. Three documents describe its outcome, and the tempting
+    # error is to keep reporting the 8-seed 3-of-3 positivity as if it were the
+    # result. This pins the 40-seed numbers in the record to the artifact.
+    import json as _json
+    art = _json.loads((REPO / "05_leader_integration" / "quantum_prior_results.json")
+                      .read_text(encoding="utf-8"))
+    n_seeds = len(art["pre_registered"]["seeds"])
+    assert n_seeds >= 40, f"prior artifact only has {n_seeds} seeds; the n=40 rerun is the record"
+    assert art["holm_significant_positive"] == [], "prior artifact now has Holm survivors"
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    for key, want in (("Q_minus_C/CYP3A4_Substrate_CarbonMangels", -0.0003),
+                      ("Q_minus_C/CYP2C9_Substrate_CarbonMangels", -0.0045)):
+        got = art["cells"][key]["mean"]
+        assert abs(got - want) < 5e-4, f"{key} moved to {got:+.4f}; update the record"
+        shown = f"{abs(want):.4f}"
+        assert shown in rec, f"NEGATIVE_RECORD.md no longer quotes {shown} for {key}"
+    why = (REPO / "05_leader_integration" / "WHY_WE_LOSE_AND_HOW_TO_FIX.md").read_text(encoding="utf-8")
+    assert "DONE" in why and "QPAT" in why, "the plan doc no longer records QPAT as done"
