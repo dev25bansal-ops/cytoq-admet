@@ -1,0 +1,11 @@
+{
+  "source": "quantum_qrc_fair_tuning_results.json",
+  "cells": 16,
+  "mean_delta": 0.053,
+  "median": 0.0543,
+  "best_cell": 0.1311,
+  "worst_cell": -0.0385,
+  "selection_inflation_if_best_reported": 0.078,
+  "reported_statistic": "mean over cells; no seed or cell was selected",
+  "note": "arXiv:2611.32942 measures +0.021 from best-of-30 seed selection alone; our own best-cell-minus-mean gap is larger than our reported effect, which is why the record reports the mean and states the protocol."
+}

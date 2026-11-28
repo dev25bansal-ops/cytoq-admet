@@ -790,3 +790,37 @@ def test_qc_block_column_claims_match_the_artifact():
     assert n_qm == 26 and n_empty_qm == 26, (
         f"artifact now has {n_qm} qm_* columns of which {n_empty_qm} are empty; "
         f"the deck's claim is stale")
+
+
+def test_reported_statistic_is_a_mean_not_a_best_cell():
+    # arXiv:2611.32942 measures +0.021 from best-of-30 seed selection alone and
+    # concludes comparator choice and selection each exceed any real quantum-
+    # classical difference. Our own QRC positive has a best-cell-minus-mean gap of
+    # +0.078 -- larger than its entire reported effect of +0.053. If a future edit
+    # swapped the reported statistic to the best cell, the record would be
+    # describing a manufactured advantage without knowing it.
+    import json as _json
+    import numpy as _np
+    art = _json.loads((REPO / "05_leader_integration" /
+                       "quantum_qrc_fair_tuning_results.json").read_text(encoding="utf-8"))
+    per = [c["delta_tuned"] for c in art["cells"]]
+    mean, best = float(_np.mean(per)), float(max(per))
+    # the artifact rounds to 4 dp, so compare at that scale -- the point is that the
+    # reported value is the MEAN and not the best cell, not that it is bit-exact
+    assert abs(art["delta_tuned"] - mean) < 1e-4, (
+        f"artifact reports {art['delta_tuned']:+.4f} but the mean over cells is "
+        f"{mean:+.4f} -- the reported statistic is no longer a mean")
+    assert best - mean > 0.05, (
+        "the selection-inflation gap has collapsed; re-check seed_selection_audit.json")
+
+    audit = _json.loads((REPO / "05_leader_integration" /
+                         "seed_selection_audit.json").read_text(encoding="utf-8"))
+    assert abs(audit["mean_delta"] - mean) < 1e-4
+    assert abs(audit["best_cell"] - best) < 1e-4
+    assert "no seed or cell was selected" in audit["reported_statistic"], (
+        "the record no longer commits to reporting an unselected statistic")
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "2611.32942" in rec, "the manufacturing-routes citation left the record"
+    assert f"{best - mean:+.4f}".replace("+", "+") in rec or "0.0780" in rec, \
+        "the record no longer states the measured selection-inflation gap"

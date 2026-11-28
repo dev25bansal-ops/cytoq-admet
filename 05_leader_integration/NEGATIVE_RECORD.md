@@ -426,6 +426,56 @@ Artifact: `demo.py` — one command, ~6 s, no network, which re-derives the head
 figures, checks every document against them, and re-measures the central negative
 live rather than printing a stored number.
 
+## The best citation in this record: a paper that measured how advantages get manufactured
+
+arXiv:2611.32942 (24 Nov 2026), *"Quantum kernels on breast data: concentration,
+surrogates, and two ways an advantage gets manufactured"*, is the closest published
+work to what this project actually does. Its finding, in its own words:
+
+> **"Comparator choice and selection each produce effects larger than any
+> quantum-classical difference we measured."**
+
+The magnitudes are worth stating because they justify every control in this record:
+
+| Route to a fake advantage | Measured effect |
+| --- | ---: |
+| Comparator choice (tuned RBF-SVM → random forest on identical input) | **0.1717** swing (+0.1736 → +0.0019) |
+| Best-of-30 seed selection | **+0.0210** |
+| Residual quantum-classical difference | **+0.0019**, not significant |
+
+The comparator swing is **ninety times** the surviving residual. Their conclusion:
+all three active arms are negative, and the two manufacturing routes dwarf anything
+real.
+
+### Why this belongs here rather than in a literature note
+
+It is independent confirmation that batteries 30, 31, 37 and 38 were measuring the
+right thing. Battery 30's apparent depth advantage vanished against a full classical
+learner; battery 31's "depth opens a gap" did not survive tuning both arms; battery
+37 only found its positive *after* equalising tuning on both sides; battery 38 then
+killed it on real data. Every one of those is the comparator-choice effect this paper
+quantifies.
+
+### And what it says about our own reported numbers
+
+The seed-selection route prompted a direct check of our QRC positive, which no
+earlier round had done. Across its 16 cells:
+
+| Statistic | Value |
+| --- | ---: |
+| mean delta (what we report) | **+0.0530** |
+| median | +0.0543 |
+| **best single cell** | **+0.1311** |
+| worst cell | −0.0385 |
+| inflation if the best cell were reported | **+0.0780** |
+
+**Our best-cell-minus-mean gap (+0.078) is larger than our entire reported effect.**
+Had this project reported its best cell, as is common practice, the QRC result would
+have read 2.5× stronger than it is and would have been a manufactured advantage of
+exactly the kind 2611.32942 describes. The record reports the mean and states that no
+seed or cell was selected; `seed_selection_audit.json` now records that as a
+measured commitment rather than an implicit one.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:
