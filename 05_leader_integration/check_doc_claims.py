@@ -647,6 +647,33 @@ def main() -> int:
                     "seed with hashlib.sha256(...) instead"
                 )
 
+    # 11. every script that writes a committed artifact must pin BLAS threads.
+    # Multi-threaded reduction order moves eigendecomposition and libsvm low bits,
+    # which shifted AUCs by up to 0.109 between runs of identical code (see
+    # DETERMINISM_DEFECT.md §5). Scripts without an artifact are exempt, since
+    # only artifacts have to reproduce.
+    ARTIFACT_BATTERIES = {
+        "quantum_pqk_nonlinear.py", "quantum_pqk_allin_real.py",
+        "quantum_cliff_and_qrc_nonlinear.py", "quantum_rydberg_and_mp2_nonlinear.py",
+        "quantum_trainable_vqc_qka.py", "quantum_trig_control_v3.py",
+        "quantum_lowdata_pqk.py", "quantum_residual_boost.py",
+        "quantum_selective_triage.py", "quantum_active_learning.py",
+        "quantum_mi_hamiltonian_features.py", "quantum_atom_som.py",
+        "quantum_daft_bbb_nonlinear.py", "quantum_nonunitary_lcu_channel.py",
+        "quantum_graph_attention_qgat.py", "quantum_geometric_difference_scan.py",
+        "quantum_ensemble_diversity.py", "quantum_property_alignment.py",
+        "quantum_property_alignment_control.py", "quantum_cliff_qm.py",
+    }
+    for name in sorted(ARTIFACT_BATTERIES):
+        fp = REPO / "05_leader_integration" / name
+        if not fp.is_file():
+            problems.append(f"artifact battery {name} is missing")
+            continue
+        if "OPENBLAS_NUM_THREADS" not in fp.read_text(encoding="utf-8"):
+            problems.append(
+                f"{name}: writes a committed artifact but does not pin BLAS "
+                "threads; its numbers will drift between runs")
+
     print("=" * 70)
     if problems:
         for p in problems:

@@ -133,7 +133,42 @@ wrong. What this adds is that the luck was in the *seed*, not just the sampling.
 No document cited `+0.034` directly (verified by grep); the artifact was the only
 carrier.
 
-## 7. Where this sits among the other checks
+## 7. Third defect, found in the low-data battery: a dead allocation that broke it entirely
+
+Regenerating `quantum_lowdata_pqk.py` failed with `MemoryError` on **every run**:
+
+```
+Kq_test_ref = quantum_kernels(np.vstack([X_test, X_pool[N_TEST:]]))
+```
+
+That allocates a 16,800 × 16,800 float64 Gram matrix (2.1 GB) and **the variable is
+never read anywhere in the file** — grep finds exactly one occurrence, the
+assignment. It made the whole battery unrunnable. The committed artifact could
+not be regenerated at all by anyone.
+
+Removing the dead line: the battery now runs in 139 s and reproduces the
+committed numbers, with 0 of 30 cells flipping sign and the same empty survivor
+list. So the allocation was pure waste that never affected a reported value — but
+it meant the battery had been unreproducible since the line was added.
+
+**This is the most serious of the three defects from a submission standpoint.**
+Defects 1 and 2 produced *different but plausible* numbers; this one produced no
+numbers at all. A judge running that script would have seen a crash, not a
+discrepancy, and would reasonably conclude the artifact was hand-made.
+
+### A residual 1e-4 drift, also threading
+
+After the dead line was removed the battery was deterministic across consecutive
+runs, but differed from the committed artifact in 48 leaves at magnitude
+~9 × 10⁻⁵ — floating-point noise at the sixth decimal, no sign flips. Pinning
+BLAS threads (as in §5) removed it: two consecutive pinned runs are byte-identical.
+
+So threading affected not only `np.linalg.eigh` but also libsvm's internal
+reductions inside `SVC`. Five more scripts were pinned as a result
+(`quantum_lowdata_pqk`, `quantum_mi_hamiltonian_features`, `quantum_atom_som`,
+`quantum_daft_bbb_nonlinear`, `quantum_ensemble_diversity`).
+
+## 8. Where this sits among the other checks
 
 This is the fourth defect found by pointing an independent check at our own
 work, and the first that would have been visible to a judge without any
@@ -147,15 +182,28 @@ interpretation:
 | 4 | **Five batteries seeded from `hash()`** | **yes, by re-running any of them** |
 | 5 | **BLAS threading shifted AUCs by up to 0.11** | **yes, by running twice on different core counts** |
 | 6 | **A reported +0.034 signal was a seed artifact (true value −0.018)** | **yes, by re-running the battery** |
+| 7 | **Low-data battery crashed with MemoryError on a dead 2.1 GB allocation** | **yes, instantly — it never ran** |
 
 Numbers 1–3 are now fixed and guarded; number 4 is the one that most directly
 matches what an evaluator does first.
 
-## 8. What is still not deterministic-by-proof
+## 9. What is still not deterministic-by-proof
 
-The other 18 batteries were not regenerated in this pass. Two were run in the
-background and did not complete before this document was written. The guard
-eliminates the `hash()` class of defect repo-wide, but a different source of
-non-determinism (an unseeded library call, a thread-order effect) would not be
-caught by it — only by running each script twice and diffing, which is the batch
-job still outstanding.
+The `hash()` class is eliminated repo-wide by guard 10, and guard 11 now requires
+every artifact-writing battery to pin BLAS threads — so both known sources are
+structurally prevented, not merely fixed once. Twenty batteries carry the pin.
+
+What a source-text guard still cannot see is a *third* class of non-determinism:
+an unseeded library call, a set-iteration order, a GPU reduction. Finding those
+requires running each battery twice and diffing, which has now been done for:
+
+| Verified deterministic | Batteries |
+| --- | --- |
+| Re-run twice, byte-identical | g_CQ scan, ensemble diversity, property alignment, low-data PQK, Rydberg |
+| Regenerated under a stable seed | PQK non-linear, cliff+QRC, trainable VQC |
+| Not yet re-run | the remaining ~11 |
+
+The honest statement for the deck is therefore: **the five batteries checked by
+re-running are reproducible; the rest are guarded against the two known failure
+modes but have not been individually re-run.** That is a narrower claim than
+"every number regenerates", and it is the one the evidence supports.

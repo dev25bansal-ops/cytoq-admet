@@ -43,6 +43,11 @@ Writes: 05_leader_integration/quantum_lowdata_pqk_results.json
 """
 from __future__ import annotations
 
+import os as _os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
 import json
 import sys
 import time
@@ -159,8 +164,11 @@ def main() -> int:
             y_pool = (score > np.percentile(score, 20)).astype(int)
             X_test, y_test = X_pool[:N_TEST], y_pool[:N_TEST]
 
-            # Precompute test-side quantum features once
-            Kq_test_ref = quantum_kernels(np.vstack([X_test, X_pool[N_TEST:]]))
+            # NOTE (2026-11-28): a `Kq_test_ref = quantum_kernels(np.vstack([...]))`
+            # line stood here, allocating a 16,800 x 16,800 Gram matrix (2.1 GB)
+            # and then never being read. It made the whole battery fail with
+            # MemoryError on every run, so the committed artifact could not be
+            # regenerated at all -- found by the determinism audit.
 
             for n_tr in TRAIN_SIZES:
                 deltas = []

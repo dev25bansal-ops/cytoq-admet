@@ -9,6 +9,11 @@ boost was a prediction, not a test, and the trig-ADMET enrichment had no
 principled feature choice; both can return once the core control is settled.
 """
 from __future__ import annotations
+
+import os as _os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
 import json, sys, time
 from collections import defaultdict
 from pathlib import Path
