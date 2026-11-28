@@ -41,6 +41,14 @@ Writes: 05_leader_integration/quantum_geometric_difference_results.json
 """
 from __future__ import annotations
 
+# BLAS thread count must be pinned before numpy loads: multi-threaded reduction
+# order changes eigendecomposition low bits, which shifted AUCs by up to 0.11
+# between runs of identical code (see DETERMINISM_DEFECT.md).
+import os as _os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
 import json
 import sys
 import time

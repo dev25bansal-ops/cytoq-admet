@@ -23,6 +23,15 @@ Writes: 05_leader_integration/quantum_cliff_and_qrc_results.json
 """
 from __future__ import annotations
 
+# BLAS thread count must be pinned before numpy loads: multi-threaded reduction
+# order changes eigendecomposition low bits, which shifted AUCs by up to 0.11
+# between runs of identical code (see DETERMINISM_DEFECT.md).
+import os as _os
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+           "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    _os.environ.setdefault(_v, "1")
+
+import hashlib
 import json
 import sys
 import time
@@ -248,7 +257,7 @@ def run_part_b_qrc_and_oos_geo() -> dict:
 
     for kind in ("k5_poly", "trig_pair", "huang_geo_oos"):
         for dseed in (11, 22):
-            rng = np.random.default_rng(dseed + (hash(kind) % 1000))
+            rng = np.random.default_rng(dseed + (int(hashlib.sha256(kind.encode()).hexdigest(), 16) % 1000))
             X = rng.normal(size=(n, nq))
             Xs = np.pi * X / np.abs(X).max(axis=0)
 

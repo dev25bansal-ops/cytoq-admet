@@ -626,6 +626,27 @@ def main() -> int:
         if "`measured`" in sc_txt:
             problems.append("SPEAKER_SCRIPT.md: contains unfilled `measured` placeholder")
 
+    # 10. no battery may use Python's builtin hash() to seed its data.
+    # PYTHONHASHSEED randomises string hashing per process, so `hash("k5_poly")`
+    # returns a different value on every run and the generated dataset changes
+    # with it. Five batteries shipped with this pattern; regenerating
+    # quantum_pqk_allin_real_results.json differed in 264 of 558 leaves (0.003 to
+    # 0.03 AUC shifts in every cell) even though no sign or Holm decision moved.
+    # A battery whose data depends on the interpreter's hash seed is not
+    # reproducible, so this is a build-breaking defect rather than a nit.
+    for pyf in sorted((REPO / "05_leader_integration").glob("quantum_*.py")):
+        try:
+            src = pyf.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        for ln, line in enumerate(src.splitlines(), 1):
+            code = line.split("#", 1)[0]
+            if "hash(" in code and "hashlib" not in code:
+                problems.append(
+                    f"{pyf.name}:{ln}: uses builtin hash() (process-randomised) — "
+                    "seed with hashlib.sha256(...) instead"
+                )
+
     print("=" * 70)
     if problems:
         for p in problems:

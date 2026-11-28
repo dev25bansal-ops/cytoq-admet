@@ -38,6 +38,7 @@ Writes: 05_leader_integration/quantum_pqk_nonlinear_results.json
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from itertools import combinations
@@ -272,7 +273,7 @@ def main() -> int:
 
     for kind in targets:
         for dseed in data_seeds:
-            rng = np.random.default_rng(dseed + hash(kind) % 1000)
+            rng = np.random.default_rng(dseed + int(hashlib.sha256(kind.encode()).hexdigest(), 16) % 1000)
             X = rng.normal(size=(n, N_QUBITS))
             Xs = np.pi * X / np.abs(X).max(axis=0)
             score, support = make_target(np.random.default_rng(99 + dseed), X, kind)

@@ -26,6 +26,7 @@ Writes: 05_leader_integration/quantum_trainable_vqc_qka_results.json
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
@@ -273,7 +274,7 @@ def run_part_a_nonlinear() -> dict:
 
     for kind in ("k5_poly", "trig_pair"):
         for dseed in (11, 22):
-            rng = np.random.default_rng(dseed + (hash(kind) % 1000))
+            rng = np.random.default_rng(dseed + (int(hashlib.sha256(kind.encode()).hexdigest(), 16) % 1000))
             X = rng.normal(size=(n, nq))
             Xs = np.pi * X / np.abs(X).max(axis=0)
             trng = np.random.default_rng(99 + dseed)
