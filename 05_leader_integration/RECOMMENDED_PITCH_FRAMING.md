@@ -12,8 +12,8 @@
 >
 > **Current framing:** `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` and
 > `EVERY_ATTEMPT_VERDICT.md`. The submission proposes correlated electronic
-> structure as the path to advantage and reports 858 measured cells across 26
-> batteries (315 pre-registered plus 543 later, each with its own correction)
+> structure as the path to advantage and reports 872 measured cells across 27
+> batteries (315 pre-registered plus 557 later, each with its own correction)
 > with zero survivors — it does **not** claim any of the numbers below.
 >
 > Kept only as a record of the framing we considered and rejected.

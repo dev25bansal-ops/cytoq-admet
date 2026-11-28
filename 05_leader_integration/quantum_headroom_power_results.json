@@ -1,0 +1,280 @@
+{
+  "design": {
+    "tasks": [
+      "AMES",
+      "BBB_Martins",
+      "Bioavailability_Ma",
+      "Carcinogens_Lagunin",
+      "CYP2C9_Substrate_CarbonMangels",
+      "CYP2D6_Substrate_CarbonMangels",
+      "CYP3A4_Substrate_CarbonMangels",
+      "DILI",
+      "HIA_Hou",
+      "Skin_Reaction",
+      "Pgp_Broccatelli",
+      "hERG",
+      "PAMPA_NCATS",
+      "CYP3A4_Veith"
+    ],
+    "max_n": 2000,
+    "folds": 5,
+    "reps": 3,
+    "arms": [
+      "1_rdkit_logreg",
+      "2_rdkit_lgbm",
+      "3_morgan_rdkit_lgbm",
+      "4_tanimoto_svc",
+      "5_rf_morgan_rdkit"
+    ],
+    "z_power": 2.8,
+    "note": "headroom = best-arm AUC - simplest-arm AUC; MDE = 2.8*sd/np.sqrt(n_folds)"
+  },
+  "endpoints": [
+    {
+      "task": "AMES",
+      "n": 2000,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.7717116724440045,
+        "2_rdkit_lgbm": 0.8015144483360425,
+        "3_morgan_rdkit_lgbm": 0.8069662139438517,
+        "4_tanimoto_svc": 0.7858229944298017,
+        "5_rf_morgan_rdkit": 0.7952399731670295
+      },
+      "arm_sd_best": 0.02066731039493254,
+      "best_arm": "3_morgan_rdkit_lgbm",
+      "auc_range_across_arms": 0.03525454149984719,
+      "headroom_from_simplest": 0.03525454149984719,
+      "min_detectable_effect": 0.014941574474488321,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "BBB_Martins",
+      "n": 1966,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.8768310899510721,
+        "2_rdkit_lgbm": 0.9114759090592057,
+        "3_morgan_rdkit_lgbm": 0.9179775021259612,
+        "4_tanimoto_svc": 0.8914475535405175,
+        "5_rf_morgan_rdkit": 0.9142223437926128
+      },
+      "arm_sd_best": 0.023113628901694792,
+      "best_arm": "3_morgan_rdkit_lgbm",
+      "auc_range_across_arms": 0.041146412174889124,
+      "headroom_from_simplest": 0.041146412174889124,
+      "min_detectable_effect": 0.016710157297247372,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "Bioavailability_Ma",
+      "n": 640,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.6856700700581918,
+        "2_rdkit_lgbm": 0.7219595740271999,
+        "3_morgan_rdkit_lgbm": 0.722589818614604,
+        "4_tanimoto_svc": 0.7188775630240885,
+        "5_rf_morgan_rdkit": 0.7382720032398288
+      },
+      "arm_sd_best": 0.057144512332987465,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.05260193318163697,
+      "headroom_from_simplest": 0.05260193318163697,
+      "min_detectable_effect": 0.04131301899065689,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "Carcinogens_Lagunin",
+      "n": 278,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.802750982144255,
+        "2_rdkit_lgbm": 0.7883636342737596,
+        "3_morgan_rdkit_lgbm": 0.7844132820061454,
+        "4_tanimoto_svc": 0.8526114885173587,
+        "5_rf_morgan_rdkit": 0.8557218946752125
+      },
+      "arm_sd_best": 0.08694245422786097,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.07130861266906718,
+      "headroom_from_simplest": 0.05297091253095754,
+      "min_detectable_effect": 0.0628556464298758,
+      "headroom_exceeds_mde": false
+    },
+    {
+      "task": "CYP2C9_Substrate_CarbonMangels",
+      "n": 666,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.6652866135408455,
+        "2_rdkit_lgbm": 0.6496891515821009,
+        "3_morgan_rdkit_lgbm": 0.6548267554723505,
+        "4_tanimoto_svc": 0.6587526018193963,
+        "5_rf_morgan_rdkit": 0.6625102085284617
+      },
+      "arm_sd_best": 0.05815501519529953,
+      "best_arm": "1_rdkit_logreg",
+      "auc_range_across_arms": 0.015597461958744563,
+      "headroom_from_simplest": 0.0,
+      "min_detectable_effect": 0.04204356899863574,
+      "headroom_exceeds_mde": false
+    },
+    {
+      "task": "CYP2D6_Substrate_CarbonMangels",
+      "n": 664,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.7652976722167419,
+        "2_rdkit_lgbm": 0.755834527572757,
+        "3_morgan_rdkit_lgbm": 0.7562725798046759,
+        "4_tanimoto_svc": 0.7654167320726059,
+        "5_rf_morgan_rdkit": 0.7861832447487187
+      },
+      "arm_sd_best": 0.04797455732607725,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.03034871717596166,
+      "headroom_from_simplest": 0.02088557253197676,
+      "min_detectable_effect": 0.034683536825573104,
+      "headroom_exceeds_mde": false
+    },
+    {
+      "task": "CYP3A4_Substrate_CarbonMangels",
+      "n": 667,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.6307096402584619,
+        "2_rdkit_lgbm": 0.6638129228020121,
+        "3_morgan_rdkit_lgbm": 0.6641000472664564,
+        "4_tanimoto_svc": 0.6761295373293594,
+        "5_rf_morgan_rdkit": 0.688075760688488
+      },
+      "arm_sd_best": 0.043771493357451244,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.05736612043002609,
+      "headroom_from_simplest": 0.05736612043002609,
+      "min_detectable_effect": 0.031644902764913614,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "DILI",
+      "n": 475,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.8092547597714904,
+        "2_rdkit_lgbm": 0.8592637681119544,
+        "3_morgan_rdkit_lgbm": 0.8600157354080323,
+        "4_tanimoto_svc": 0.8555235929775372,
+        "5_rf_morgan_rdkit": 0.8789101201494692
+      },
+      "arm_sd_best": 0.031795571538808,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.06965536037797881,
+      "headroom_from_simplest": 0.06965536037797881,
+      "min_detectable_effect": 0.02298682755655065,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "HIA_Hou",
+      "n": 578,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.9541200442899662,
+        "2_rdkit_lgbm": 0.9699826542935879,
+        "3_morgan_rdkit_lgbm": 0.968427616221126,
+        "4_tanimoto_svc": 0.9287169281328729,
+        "5_rf_morgan_rdkit": 0.961173133385597
+      },
+      "arm_sd_best": 0.024508102899622575,
+      "best_arm": "2_rdkit_lgbm",
+      "auc_range_across_arms": 0.041265726160715,
+      "headroom_from_simplest": 0.015862610003621658,
+      "min_detectable_effect": 0.01771830188377684,
+      "headroom_exceeds_mde": false
+    },
+    {
+      "task": "Skin_Reaction",
+      "n": 404,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.6999983407987762,
+        "2_rdkit_lgbm": 0.699992520085358,
+        "3_morgan_rdkit_lgbm": 0.7026194722905164,
+        "4_tanimoto_svc": 0.7107853624428054,
+        "5_rf_morgan_rdkit": 0.7228806584076009
+      },
+      "arm_sd_best": 0.1134752314833892,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.0228881383222429,
+      "headroom_from_simplest": 0.022882317608824643,
+      "min_detectable_effect": 0.08203770059187693,
+      "headroom_exceeds_mde": false
+    },
+    {
+      "task": "Pgp_Broccatelli",
+      "n": 1212,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.9062445560836173,
+        "2_rdkit_lgbm": 0.9334014397082079,
+        "3_morgan_rdkit_lgbm": 0.9337869648749751,
+        "4_tanimoto_svc": 0.9211665295877078,
+        "5_rf_morgan_rdkit": 0.9321529768516187
+      },
+      "arm_sd_best": 0.022724492595971195,
+      "best_arm": "3_morgan_rdkit_lgbm",
+      "auc_range_across_arms": 0.02754240879135783,
+      "headroom_from_simplest": 0.02754240879135783,
+      "min_detectable_effect": 0.016428828523372567,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "hERG",
+      "n": 642,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.8155898830858503,
+        "2_rdkit_lgbm": 0.8496804088805334,
+        "3_morgan_rdkit_lgbm": 0.845662010016841,
+        "4_tanimoto_svc": 0.8199819073150519,
+        "5_rf_morgan_rdkit": 0.8682500694755985
+      },
+      "arm_sd_best": 0.031000050848760924,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.05266018638974812,
+      "headroom_from_simplest": 0.05266018638974812,
+      "min_detectable_effect": 0.02241170039151571,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "PAMPA_NCATS",
+      "n": 2000,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.6876709404800606,
+        "2_rdkit_lgbm": 0.745329509108204,
+        "3_morgan_rdkit_lgbm": 0.7592062796760075,
+        "4_tanimoto_svc": 0.7235872570557172,
+        "5_rf_morgan_rdkit": 0.7617422008187036
+      },
+      "arm_sd_best": 0.04455854742625482,
+      "best_arm": "5_rf_morgan_rdkit",
+      "auc_range_across_arms": 0.07407126033864297,
+      "headroom_from_simplest": 0.07407126033864297,
+      "min_detectable_effect": 0.03221390892777461,
+      "headroom_exceeds_mde": true
+    },
+    {
+      "task": "CYP3A4_Veith",
+      "n": 2000,
+      "arm_aucs": {
+        "1_rdkit_logreg": 0.8308428724722535,
+        "2_rdkit_lgbm": 0.867054970547525,
+        "3_morgan_rdkit_lgbm": 0.8822834444065655,
+        "4_tanimoto_svc": 0.8556257585477073,
+        "5_rf_morgan_rdkit": 0.8574381160270634
+      },
+      "arm_sd_best": 0.019596136370516777,
+      "best_arm": "3_morgan_rdkit_lgbm",
+      "auc_range_across_arms": 0.05144057193431195,
+      "headroom_from_simplest": 0.05144057193431195,
+      "min_detectable_effect": 0.014167161831763905,
+      "headroom_exceeds_mde": true
+    }
+  ],
+  "summary": {
+    "n_endpoints": 14,
+    "mean_auc_range": 0.04593910367179788,
+    "mean_mde": 0.032296916820573,
+    "endpoints_at_ceiling": 5,
+    "typical_quantum_delta_detectable": false
+  },
+  "n_endpoint_cells": 14
+}

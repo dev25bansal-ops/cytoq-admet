@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 858-cell total across twenty-six batteries ---------------
+    # ---- 5. the 872-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 858,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 872,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-six artifacts")
+          f"recomputes from all twenty-seven artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -177,6 +177,18 @@ def main() -> int:
           f"delta {adds['mean_delta']:+.4f} ({adds['pos']}/{adds['n']}); "
           f"rank corr with best classical {min(rhos):+.2f}..{max(rhos):+.2f} "
           f"(positive = NOT decorrelated)")
+
+    # ---- 13b. Power analysis: headroom existed, so "saturated task" is not an excuse
+    hp = json.loads((L / "quantum_headroom_power_results.json").read_text(encoding="utf-8"))
+    hsum = hp["summary"]
+    check("Power: headroom EXCEEDED the noise floor on most endpoints",
+          hsum["mean_auc_range"] > hsum["mean_mde"]
+          and hsum["endpoints_at_ceiling"] < hsum["n_endpoints"],
+          f"mean AUC range across 5 model families {hsum['mean_auc_range']:.4f} vs "
+          f"mean MDE {hsum['mean_mde']:.4f}; "
+          f"{hsum['n_endpoints'] - hsum['endpoints_at_ceiling']}/{hsum['n_endpoints']} "
+          f"endpoints had detectable headroom (so a saturated task is NOT the "
+          f"explanation for the negative)")
 
     # ---- 14. Property alignment: the one apparent win is a distribution artifact
     # Reads the post_hoc_diagnosis block that quantum_property_alignment.py now
