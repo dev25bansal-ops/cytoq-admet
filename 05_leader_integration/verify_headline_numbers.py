@@ -179,28 +179,31 @@ def main() -> int:
           f"(positive = NOT decorrelated)")
 
     # ---- 14. Property alignment: the one apparent win is a distribution artifact
-    # Checks the REGENERATED control (quantum_property_alignment_control.json,
-    # produced by committed code) rather than the hand-inserted field in the
-    # alignment results -- an independent audit flagged that the original block
-    # had no generating script.
+    # Reads the post_hoc_diagnosis block that quantum_property_alignment.py now
+    # WRITES (previously it was hand-inserted, which an independent audit flagged
+    # as having no generating script). The standalone re-derivation in
+    # quantum_property_alignment_control.py cross-checks the same four numbers.
     pa = json.loads((L / "quantum_property_alignment_results.json").read_text(encoding="utf-8"))
+    diag = pa.get("post_hoc_diagnosis")
     ctrl_path = L / "quantum_property_alignment_control.json"
-    if not ctrl_path.is_file():
-        check("Property alignment control has a generating script", False,
-              "quantum_property_alignment_control.json missing; run "
-              "quantum_property_alignment_control.py")
+    ctl = (json.loads(ctrl_path.read_text(encoding="utf-8"))
+           if ctrl_path.is_file() else None)
+    if not diag:
+        check("Property alignment control is written by the alignment script", False,
+              "results artifact has no post_hoc_diagnosis block")
     else:
-        ctl = json.loads(ctrl_path.read_text(encoding="utf-8"))
-        m = ctl["measured"]
+        raw, rnk = diag["raw_zscored"], diag["rank_transformed"]
+        agree = (ctl is None
+                 or abs(ctl["measured"]["raw_classical"] - raw["classical"]) < 0.01)
         check("Property alignment: apparent quantum win vanishes under rank transform",
-              ctl["conclusion_holds"]
-              and m["rank_classical"] > m["rank_quantum"]
-              and m["raw_classical"] < 0.1,
-              f"raw: quantum {m['raw_quantum']:.3f} vs classical "
-              f"{m['raw_classical']:.3f}; after rank transform: "
-              f"quantum {m['rank_quantum']:.3f} vs classical "
-              f"{m['rank_classical']:.3f} "
-              f"(regenerated, all_within_tolerance={ctl['all_within_tolerance']})")
+              bool(diag["conclusion_holds"])
+              and rnk["classical"] > rnk["quantum"]
+              and raw["classical"] < 0.1
+              and agree,
+              f"raw: quantum {raw['quantum']:.3f} vs classical {raw['classical']:.3f}; "
+              f"after rank transform: quantum {rnk['quantum']:.3f} vs classical "
+              f"{rnk['classical']:.3f}"
+              + ("" if ctl is None else "; independent control agrees"))
 
     # ---- report -----------------------------------------------------------
     width = max(len(n) for n, _, _ in checks)

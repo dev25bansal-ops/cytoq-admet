@@ -223,6 +223,44 @@ def main() -> int:
         verdict = "QUANTUM GEOMETRY ALIGNS WITH NO REAL ELECTRONIC-STRUCTURE PROPERTY"
     print(f"\nVERDICT: {verdict}")
 
+    # ---- post-hoc control: is the one apparent win a target-distribution artifact?
+    # Computed here rather than hand-inserted so the artifact is fully regenerable
+    # (an independent audit flagged the hand-inserted version on 2026-11-28; the
+    # standalone re-derivation lives in quantum_property_alignment_control.py).
+    diagnosis = None
+    if wins:
+        from scipy.stats import rankdata
+        w = wins[0]
+        j = names.index(w["target"])
+        y = X_qm[:, j].astype(np.float64)
+        Kq = q_kernels[w["alpha"]]
+        Kc = cl_kernels[w["alpha"]]
+
+        def _in_sample(K, t):
+            m = KernelRidge(alpha=0.1, kernel="precomputed").fit(K, t)
+            return float(spearmanr(t, m.predict(K)).statistic)
+
+        raw = (y - y.mean()) / (y.std() + 1e-12)
+        rnk = rankdata(y) / len(y)
+        d = {
+            "raw_zscored": {"quantum": _in_sample(Kq, raw),
+                            "classical": _in_sample(Kc, raw)},
+            "rank_transformed": {"quantum": _in_sample(Kq, rnk),
+                                 "classical": _in_sample(Kc, rnk)},
+            "distribution": {"n": int(len(y)), "median": float(np.median(y)),
+                             "p95": float(np.percentile(y, 95)),
+                             "max": float(y.max())},
+        }
+        d["conclusion_holds"] = (d["raw_zscored"]["classical"] < 0.1
+                                 and d["rank_transformed"]["classical"]
+                                 > d["rank_transformed"]["quantum"])
+        diagnosis = {"apparent_win": f"{w['target']}/a{w['alpha']}", **d}
+        print(f"\npost-hoc control on {w['target']}: "
+              f"raw classical {d['raw_zscored']['classical']:.3f} -> "
+              f"rank-transformed {d['rank_transformed']['classical']:.3f} "
+              f"(quantum {d['rank_transformed']['quantum']:.3f}); "
+              f"distribution artifact = {d['conclusion_holds']}")
+
     OUT.write_text(json.dumps({
         "design": {"nq": NQ, "depth": DEPTH, "alphas": list(ALPHAS),
                    "n_perm": N_PERM, "n_molecules": len(smis),
@@ -232,6 +270,7 @@ def main() -> int:
         "aligned_properties": aligned_props,
         "wins": [f"{r['target']}/a{r['alpha']}" for r in wins],
         "verdict": verdict,
+        "post_hoc_diagnosis": diagnosis,
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0

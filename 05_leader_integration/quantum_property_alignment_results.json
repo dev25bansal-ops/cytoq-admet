@@ -814,22 +814,21 @@
   ],
   "verdict": "QUANTUM GEOMETRY TRACKS 1 REAL PROPERTIES AND WINS ON THEM",
   "post_hoc_diagnosis": {
-    "apparent_win": "qm_electrophilicity_ev/a0.35 (rho_q=0.443 vs rho_c=0.056)",
-    "why_it_is_not_advantage": "qm_electrophilicity_ev is extremely right-skewed: median 0.0155, p95 0.189, max 22.197, so 95% of molecules sit in 1% of the range. A classical RBF kernel with fixed bandwidth cannot fit that tail and collapses to rho=0.056; the quantum kernel survives marginally better (0.443) by accident of its higher-dimensional geometry. This is a distribution artifact, not information the classical kernel lacks -- on the other 23 properties, most of them equally skewed, the classical kernel scores 0.78-1.00.",
-    "why_all_24_aligned": "Every property beat its permutation null because all 24 are deterministic functions of the same 24 QM descriptors the kernel is built from -- the kernel literally sees the inputs that generate the labels. Permutation controls test independence, not usefulness.",
-    "corrected_reading": "Zero properties show a quantum out-of-sample win that is not explained by target distribution. On well-behaved properties (mulliken, fukui, softspot) the classical kernel is decisively better (rho_c 0.90-1.00 vs rho_q 0.44-0.92).",
-    "decisive_control": {
-      "method": "rank-transform the target (removes heavy tail, preserves ordering), refit both kernels in-sample",
-      "raw_zscored": {
-        "quantum": 0.484,
-        "classical": 0.044
-      },
-      "rank_transformed": {
-        "quantum": 0.584,
-        "classical": 0.597
-      },
-      "conclusion": "The quantum advantage vanishes entirely once the target tail is removed: classical goes 0.044 -> 0.597 and ends AHEAD of quantum at 0.584. The kernel never lacked the information; it was fitting an ill-conditioned target. This is a distribution artifact of exactly the kind the project five-control gate exists to catch."
-    }
-  },
-  "verdict_corrected": "QUANTUM GEOMETRY ALIGNS WITH NO REAL PROPERTY beyond a target-distribution artifact"
+    "apparent_win": "qm_electrophilicity_ev/a0.35",
+    "raw_zscored": {
+      "quantum": 0.48403673975454653,
+      "classical": 0.044058706741239274
+    },
+    "rank_transformed": {
+      "quantum": 0.5839161556504467,
+      "classical": 0.597352746850534
+    },
+    "distribution": {
+      "n": 777,
+      "median": 0.015469381585717201,
+      "p95": 0.18911014795303333,
+      "max": 22.197145462036133
+    },
+    "conclusion_holds": true
+  }
 }

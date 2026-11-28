@@ -205,6 +205,10 @@ def main() -> int:
         "positive_endpoints": int(pos),
         "highest_g_endpoint": top["task"],
         "verdict": verdict,
+        # consumed by check_doc_claims.py guard 8; written by the script so that
+        # re-running it regenerates the artifact byte-for-byte instead of
+        # dropping a hand-added field (found by the provenance diff, 2026-11-28)
+        "n_endpoint_cells": len(rows),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0
