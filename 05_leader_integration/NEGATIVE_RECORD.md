@@ -152,6 +152,25 @@ Stated so the negative is falsifiable rather than rhetorical:
   Every feature tested — including the genuine electronic structure — was either
   a function of the 2D graph or too coarse to matter at 0.1 kcal/mol signal size.
 
+### One escape hatch this record now closes on itself
+
+A natural objection to a negative of this shape is that the labels were wrong, so
+the headroom was never really there or was never really measured. That is now
+checked, not assumed. Labels reproduce from upstream TDC on **11 distinct
+endpoints** — 48,150 of 48,165 committed values exact, with all 15 residuals
+proven to be the within-split mean of a subset of the molecule's own upstream
+values (`DATA_INTEGRITY_AUDIT.md` §7, `label_verification.json`).
+
+This cuts both ways and the honest reading is the second one:
+
+- It **strengthens** the negative, because "the classical anchor is near its
+  ceiling" rests on labels that are confirmed to be the published ones.
+- It **removes** a defence. Label noise is no longer available as the reason no
+  method separated from the pack. The separation did not happen on correct labels.
+
+The verification does not create headroom. It confirms the measured ceiling was
+measured on the real targets.
+
 ## What this costs to check
 
 Each battery re-runs in 20 s to 18 min. The two slow ones are
