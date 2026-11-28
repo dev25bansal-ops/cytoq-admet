@@ -6,7 +6,7 @@
 
 ---
 
-## Slide 1 — Title & Executive Hook (`0:00 – 0:35` | 35s | 82w)
+## Slide 1 — Title & Executive Hook (`0:00 – 0:36` | 36s | 88w)
 
 Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. Promising hits fail on Cytochrome P450 metabolism, clearance, and half-life, and classical ML treats these as 2D graph matching — missing the open-shell electronic physics that governs heme catalysis. Our proposal is that advantage, if it exists, must come from that electronic structure, not from re-weighting the same fingerprint. We ship the acceptance gate any such claim must pass, validated across 1097 cells in 39 batteries with zero surviving wins.
 
@@ -14,9 +14,9 @@ Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in A
 
 ---
 
-## Slide 2 — The Proposed Path to Advantage (`0:35 – 1:25` | 50s | 117w)
+## Slide 2 — The Proposed Path to Advantage (`0:36 – 1:27` | 51s | 124w)
 
-Our proposal is to predict metabolic liability from correlated electronic structure rather than 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that, and we do not pretend otherwise. The claim is narrow, testable, and carries a predicted size: a barrier-quality descriptor should clear the best classical anchor by five to ten AUROC points on the nine endpoints that have headroom, and move nothing on the other five. Both halves are falsifiable. We state it that way because it can fail.
+Our proposal is to predict metabolic liability from correlated electronic structure, not 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that, and we do not pretend otherwise. The claim carries a predicted size: a barrier-quality descriptor should clear the best classical anchor by five to ten AUROC points on the nine endpoints with headroom, and move nothing on the other five. Both halves are falsifiable — we state it that way because it can fail.
 
 The gate is five controls: one shared target transform, repeated scaffold folds, per-endpoint coverage, a matched-width random control, and a learnability check. Six of our own results died there.
 
@@ -24,15 +24,15 @@ The gate is five controls: one shared target transform, repeated scaffold folds,
 
 ---
 
-## Slide 3 — Architecture (`1:25 – 2:10` | 45s | 105w)
+## Slide 3 — Architecture (`1:27 – 1:54` | 27s | 65w)
 
-We built a strict dual-environment pipeline separating classical TDC exports from the quantum stack. Three channels feed one coupled multi-task head: a classical anchor of Morgan fingerprints plus RDKit descriptors; a reactivity block with explicit availability masks — where our audit found the large 68,845-row matrix carries classical descriptors while genuine PySCF values cover 777 molecules; and neutral-atom Rydberg and Floquet reservoirs. We also reconstructed Benson's MI-Hamiltonian method and, on our folds, it improved zero of nine tasks.
+We built a dual-environment pipeline separating classical TDC exports from the quantum stack. Three channels feed one multi-task head: a Morgan-plus-RDKit classical anchor; a reactivity block with explicit availability masks — our audit found the large matrix carries classical descriptors while genuine PySCF values cover 777 molecules; and Rydberg and Floquet reservoirs. We also reconstructed Benson's MI-Hamiltonian method: it improved zero of nine tasks.
 
 > *Transition:* Let us look at what this delivers across six coupled endpoints.
 
 ---
 
-## Slide 4 — Real-World Impact (`2:10 – 2:55` | 45s | 105w)
+## Slide 4 — Real-World Impact (`1:54 – 2:26` | 32s | 78w)
 
 CYP3A4, CYP2C9 and CYP2D6 substrate liabilities drive hepatocyte clearance, microsome clearance and systemic half-life. Training all six TDC scaffold-split tasks jointly turns isolated alerts into one metabolic stability decision surface. On TDC leaderboards classical SOTA remains challenging — 0.667 AUROC on CYP3A4, 0.474 AUPRC on CYP2C9. Across 20 independent scaffold folds with matched preprocessing, adding the reactivity block moves half-life by 0.004 Spearman, CYP2C9 by 0.011 AUPRC, CYP3A4 by −0.001 AUROC. No task shows a reliable gain.
 
@@ -40,15 +40,15 @@ CYP3A4, CYP2C9 and CYP2D6 substrate liabilities drive hepatocyte clearance, micr
 
 ---
 
-## Slide 5 — Low Data & Interpretability (`2:55 – 3:40` | 45s | 105w)
+## Slide 5 — Low Data & Interpretability (`2:26 – 3:00` | 33s | 80w)
 
-Here is what we measured and what we withdrew. We first saw descriptors improve half-life by 0.029 across five splits. That comparison had two defects: one arm used a different target transform, and the five splits shared a single fixed test set. Corrected with repeated scaffold folds, the effect falls to 0.004 with six of ten repeats positive — we report that as null. We also tested the low-data hypothesis directly: 116 cells from forty to six-forty samples, negative at every size. A small-data quantum advantage is not where the win is.
+Here is what we measured and what we withdrew. We first saw descriptors improve half-life by 0.029 across five splits. That comparison had two defects: one arm used a different target transform, and the splits shared one fixed test set. Corrected with repeated scaffold folds the effect falls to 0.004, six of ten repeats positive — we report that as null. We tested the low-data hypothesis directly too: 116 cells from forty to six-forty samples, negative at every size.
 
 > *Transition:* Any quantum proposal must survive a hardware cost audit.
 
 ---
 
-## Slide 6 — Hardware Reality Check (`3:40 – 4:20` | 40s | 93w)
+## Slide 6 — Hardware Reality Check (`3:00 – 3:34` | 34s | 83w)
 
 We execute twelve-qubit circuits on qBraid's simulator and on CUDA-Q over a local RTX 5060 — three thousand seventy-two of three thousand seventy-two shots in the target particle-number sector, which confirms the gates reached hardware cleanly. Auditing the SQD metric honestly: the shipped ansatz carries 488.8 kilocalorie error at that shot count, where uniform random sampling over the same 225-state sector hits zero. Our earlier "exact energy" claim was a full-support tautology and is retracted. Our reservoir gain matched its random-width control.
 
@@ -56,9 +56,9 @@ We execute twelve-qubit circuits on qBraid's simulator and on CUDA-Q over a loca
 
 ---
 
-## Slide 7 — The Decisive Experiment & Proposal (`4:20 – 5:00` | 40s | 93w)
+## Slide 7 — The Decisive Experiment & Proposal (`3:34 – 4:26` | 52s | 125w)
 
-Rather than guess, we searched for the hardest correlated molecules across 49,115 compounds. An sp3-fraction predictor tracks MP2 correlation energy at 0.798 held out, and real C–H barriers disagree by 24 kilocalories across 26 endpoint molecules — every one positive. Yet that gap correlates with ADMET prediction error at only 0.029, p equals 0.86, n equals 40. A property can be accurate and still irrelevant. We also measured whether there was room to win: across five classical families AUC moves by 0.041 over the simplest model, exceeding the noise floor on nine of fourteen endpoints. So saturation is not our explanation — and the proposal is testable: a predicted 0.03 to 0.08 effect sits above the measured minimum detectable effect of 0.014 to 0.032. With prize compute we would run full Compound I barrier calculations, gated by the same five controls. Either they clear the bar, or the question closes permanently. Thank you.
+Rather than guess where advantage could live, we measured. Across 49,115 compounds an sp3 predictor tracks MP2 correlation at 0.798 held out, and real C-H barriers disagree by 24 kilocalories — yet that gap reaches ADMET error at only 0.029. Accurate and irrelevant. We then found our one positive: equally tuned, a seven-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets, eight of eight on two targets. Then we tested whether it travels. On the three real endpoints with most headroom it wins ten of forty-five folds, and zero of fifteen on DILI. It does not travel. That is the gate working. The proposal stands: Compound I barriers, same five controls, and either they clear the bar or the question closes. Thank you.
 
 ---
 

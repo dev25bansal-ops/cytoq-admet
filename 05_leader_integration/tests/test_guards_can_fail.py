@@ -539,3 +539,34 @@ def test_demo_runs_and_agrees_with_the_record():
     assert "DEMO RESULT: PASSED" in out
     assert "reproduced live" in out, "demo no longer re-measures the negative"
     assert elapsed < 60, f"demo took {elapsed:.1f}s; a judge will not wait"
+
+
+def test_checker_fires_on_slow_pace_overrun():
+    # The word-count guard alone let a 704-word script through: it fit the declared
+    # word budget but was 5.42 min at a 130 wpm technical pace, over a 5-minute
+    # slot. Guard 9b now checks the slow pace explicitly. Prove it fires on a
+    # script that is still inside the word budget.
+    import re as _re
+    real = SCRIPT.read_text(encoding="utf-8")
+    m = _re.search(r"Target Spoken Length:\*\*\s*~?(\d+)\s*words", real)
+    budget = int(m.group(1)) if m else 730
+    # count slide BODIES only, exactly as the guard does -- including the Q&A
+    # appendix makes the current count meaningless and the test computes negative room
+    _body = real.split("## Q&A Backup Notes")[0]
+    spoken_now = sum(len(_re.sub(r"> \*Transition:\*.*", "",
+                                 part.split("---")[0]).split())
+                     for part in _re.split(r"## Slide \d+[^\n]*\n", _body)[1:])
+    room = budget - spoken_now - 5          # stay strictly inside the word budget
+    assert room > 20, f"no room to add words inside the budget ({room})"
+
+    def pad(s):
+        return s.replace("Thank you.", "Thank you. " + " ".join(["word"] * room), 1)
+    with _Corrupt(SCRIPT, pad):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "a slow-pace overrun inside the word budget went undetected"
+    assert "technical pace" in out or "word budget" in out
+
+
+def test_checker_passes_clean_after_pace_check():
+    rc, out = _RUN_CHECKER()
+    assert rc == 0, out[-600:]

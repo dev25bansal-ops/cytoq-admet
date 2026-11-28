@@ -716,6 +716,21 @@ def main() -> int:
                     f"SPEAKER_SCRIPT.md: {spoken} spoken words against a declared "
                     f"budget of {budget} ({spoken / 140:.2f} min at 140wpm) -- the "
                     f"talk will overrun its 5-minute slot")
+            # The word budget alone is not enough. A script can sit inside its
+            # declared word count and still overrun when delivered at a normal
+            # technical pace: 643 words is 4.43 min at 145 wpm but 4.95 min at
+            # 130 wpm. This script shipped at 704 words once, which was 5.42 min
+            # at 130 -- inside the word budget, over the slot. Check the SLOW
+            # pace explicitly, because that is the case a live judge with a timer
+            # actually creates.
+            SLOW_WPM = 130
+            slow_min = spoken / SLOW_WPM
+            if slow_min > 5.0:
+                problems.append(
+                    f"SPEAKER_SCRIPT.md: {spoken} words is {slow_min:.2f} min at the "
+                    f"{SLOW_WPM}wpm technical pace -- over the 5-minute slot even "
+                    f"though it fits the word budget. Cut about "
+                    f"{int((slow_min - 5.0) * SLOW_WPM) + 5} words.")
 
     # 10. no battery may use Python's builtin hash() to seed its data.
     # PYTHONHASHSEED randomises string hashing per process, so `hash("k5_poly")`
