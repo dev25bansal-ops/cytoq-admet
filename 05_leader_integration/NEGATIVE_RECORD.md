@@ -54,17 +54,18 @@ can re-run that one battery with their own choices.
 | Quantum contrastive & Bargmann invariants | 8 | `quantum_contrastive_metric_results.json` |
 | Fourier dequantization of the quantum map | 2 | `quantum_fourier_dequant_results.json` |
 | Dequantization vs depth (invalidated positive) | 10 | `quantum_dequant_depth_results.json` |
-| **Total** | **911** | |
+| Baseline-strength check (tuned classical) | 2 | `quantum_baseline_strength_results.json` |
+| **Total** | **913** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 596 were added later. Their correction status is not
+verify. The remaining 598 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 911:
+correction across all 913:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
-| Holm–Bonferroni across cells | 23 | 763 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth batteries |
+| Holm–Bonferroni across cells | 24 | 765 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
 | None — raw p reported | 7 | 76 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
 
@@ -74,7 +75,7 @@ descriptive or secondary analyses; the per-atom SOM battery uses a scaffold
 split as its control instead of a multiple-comparison correction; the cliff-on-QM
 battery produced a single usable fold and is recorded as a data limit.
 
-**How the total should be read: 911 is the number of measured comparisons, not
+**How the total should be read: 913 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
 315. Both are stated so neither can be quoted as the other.
 
@@ -91,7 +92,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-911 cells the following were varied **independently**:
+913 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable

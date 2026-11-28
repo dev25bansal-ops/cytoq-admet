@@ -1,0 +1,145 @@
+{
+  "design": {
+    "nq": 8,
+    "alpha": 0.35,
+    "depth": 3,
+    "n_cells": 2,
+    "tuning": "inner 3-fold CV per training fold",
+    "rationale": "closes the BASELINE_AUDIT.md gap: verify the classical arm is STRONG, not merely present"
+  },
+  "targets": {
+    "k5_poly": {
+      "n": 1000,
+      "means": {
+        "q_pqk12": 0.701375,
+        "lgbm_tuned": 0.7955937500000001,
+        "rbf_tuned": 0.7162499999999999,
+        "fourier_tuned": 0.5951562499999999
+      },
+      "best_tuned_classical": 0.7955937500000001,
+      "quantum_minus_best_tuned": -0.09421875000000013,
+      "classical_still_wins": true,
+      "configs": {
+        "lgbm": [
+          [
+            7,
+            150
+          ],
+          [
+            7,
+            150
+          ],
+          [
+            7,
+            150
+          ],
+          [
+            7,
+            150
+          ],
+          [
+            7,
+            150
+          ]
+        ],
+        "rbf": [
+          [
+            2.0,
+            4.0
+          ],
+          [
+            2.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0
+          ],
+          [
+            2.0,
+            0.5
+          ]
+        ],
+        "fourier": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "trig_pair": {
+      "n": 1000,
+      "means": {
+        "q_pqk12": 0.5967812499999999,
+        "lgbm_tuned": 0.8985312499999999,
+        "rbf_tuned": 0.78553125,
+        "fourier_tuned": 0.6305625000000001
+      },
+      "best_tuned_classical": 0.8985312499999999,
+      "quantum_minus_best_tuned": -0.30174999999999996,
+      "classical_still_wins": true,
+      "configs": {
+        "lgbm": [
+          [
+            31,
+            300
+          ],
+          [
+            7,
+            300
+          ],
+          [
+            15,
+            150
+          ],
+          [
+            31,
+            300
+          ],
+          [
+            15,
+            150
+          ]
+        ],
+        "rbf": [
+          [
+            2.0,
+            4.0
+          ],
+          [
+            2.0,
+            4.0
+          ],
+          [
+            2.0,
+            4.0
+          ],
+          [
+            2.0,
+            4.0
+          ],
+          [
+            2.0,
+            4.0
+          ]
+        ],
+        "fourier": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "verdict": "ROBUST: tuned classical models still meet or beat the quantum map on both targets -- the dequantization conclusion is not a baseline artifact",
+  "robust": true,
+  "n_cells": 2
+}
