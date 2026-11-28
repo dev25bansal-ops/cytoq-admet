@@ -35,6 +35,49 @@ except Exception:
     pass
 L = REPO / "05_leader_integration"
 
+# Guard 8 and guard 1 both need the canonical per-artifact cell list; it lives at
+# module scope so the full-record total is derived once rather than hardcoded.
+FULL_RECORD_SPECS = [
+    ("quantum_pursuit_results.json", ("H1", "cells")),
+    ("quantum_pursuit2_results.json", ("cells",)),
+    ("quantum_kernel_results.json", ("cells",)),
+    ("quantum_representability_results.json", ("aggregate",)),
+    ("quantum_nonlinear_allin_results.json", ("aggregate",)),
+    ("quantum_prior_results.json", ("cells",)),
+    ("quantum_pqk_nonlinear_results.json", ("cells",)),
+    ("quantum_pqk_allin_real_results.json", ("part_a_non_oracle_nonlinear",)),
+    ("quantum_rydberg_and_mp2_results.json", ("part_a_rydberg_nonlinear",)),
+    ("quantum_trainable_vqc_qka_results.json", ("part_a_trainable_nonlinear",)),
+    ("quantum_trig_control_results.json", ("cells",)),
+    ("quantum_lowdata_pqk_results.json", ("cells",)),
+    ("quantum_residual_boost_results.json", ("cells",)),
+    ("quantum_cliff_and_qrc_results.json", ("part_b_qrc_and_oos_geo",)),
+    ("quantum_cliff_and_qrc_results.json", ("part_a_activity_cliffs",)),
+    ("quantum_mi_hamiltonian_features_results.json", ("tasks",)),
+    ("quantum_selective_triage_results.json", ("per_task",)),
+    ("quantum_active_learning_results.json", ("cells",)),
+    ("quantum_cliff_qm_results.json", ("per_task",)),
+    # one cell per fold (the decision unit), not per arm. The artifact
+    # stores that as the fold count, so read it as a scalar.
+    ("quantum_atom_som_results.json", ("n_folds_cells",)),
+    ("quantum_daft_bbb_results.json", ("cells",)),
+    ("quantum_nonunitary_results.json", ("cells",)),
+    ("quantum_graph_attention_results.json", ("cells",)),
+    ("quantum_geometric_difference_results.json", ("n_endpoint_cells",)),
+    ("quantum_ensemble_diversity_results.json", ("design", "n_endpoint_cells")),
+    ("quantum_property_alignment_results.json", ("design", "n_cells")),
+    ("quantum_headroom_power_results.json", ("n_endpoint_cells",)),
+    ("quantum_official_split_results.json", ("design", "n_endpoint_cells")),
+    ("quantum_contrastive_metric_results.json", ("cells",)),
+    ("quantum_fourier_dequant_results.json", ("n_cells",)),
+    ("quantum_dequant_depth_results.json", ("design", "n_cells")),
+    ("quantum_baseline_strength_results.json", ("n_cells",)),
+    ("quantum_tuning_sweep_results.json", ("n_cells",)),
+    ("quantum_tuned_admet_results.json", ("n_cells",)),
+    ("quantum_selective_generation_results.json", ("n_cells_total",)),
+]
+
+
 # artifact -> key path holding a dict of cells
 CELL_SOURCES = {
     "H1 low-data": (L / "quantum_pursuit_results.json", ("H1", "cells")),
@@ -43,6 +86,10 @@ CELL_SOURCES = {
     "representability": (L / "quantum_representability_results.json", ("aggregate",)),
     "all-in": (L / "quantum_nonlinear_allin_results.json", ("aggregate",)),
     "quantum prior": (L / "quantum_prior_results.json", ("cells",)),
+    # NOTE: the selective-generation battery is deliberately NOT here. This dict is
+    # the PRE-REGISTERED corpus, which the deck quotes as 315; adding a post-hoc
+    # battery inflates it to 360 and breaks the pre-registered claim. The battery
+    # contributes to the full-record total via FULL_RECORD_SPECS instead.
 }
 
 DOCS = [
@@ -64,7 +111,10 @@ def main() -> int:
         if not path.is_file():
             print(f"MISSING artifact for {name}: {path.name}")
             return 1
-        counts[name] = len(_get(json.loads(path.read_text(encoding="utf-8")), keys))
+        node = _get(json.loads(path.read_text(encoding="utf-8")), keys)
+        # An integer field is a literal cell count; a container is len(), matching
+        # the same rule the NEGATIVE_RECORD total check already uses.
+        counts[name] = int(node) if isinstance(node, int) else len(node)
     total = sum(counts.values())
 
     print("cells per artifact:")
@@ -129,23 +179,41 @@ def main() -> int:
             # Two totals are legitimate: the pre-registered 315 and the full
             # 921 across all thirty-four batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 921):
+            # The full-record total is derived from SPECS, not hardcoded. It WAS
+            # hardcoded as 921 in three places here, so when the record grew to 966
+            # this check fired on every correct document and on nothing incorrect --
+            # a guard that had silently inverted. It also made `str(921) not in text`
+            # true for a doc that correctly said 966.
+            full_total = 0
+            for _f, _p in FULL_RECORD_SPECS:
+                _fp = L / _f
+                if not _fp.is_file():
+                    continue
+                _node = json.loads(_fp.read_text(encoding="utf-8"))
+                try:
+                    for _k in _p:
+                        _node = _node[_k]
+                except (KeyError, TypeError):
+                    continue
+                full_total += int(_node) if isinstance(_node, int) else len(_node)
+
+            if n not in (total, full_total):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 921 (all batteries) "
-                                f"-- ...{ctx.strip()}...")
+                                f"{total} (pre-registered) and {full_total} (all "
+                                f"batteries) -- ...{ctx.strip()}...")
             # A bare 315 must not stand alone as if it were the whole record. The
             # slide-1 headline read "**315 cells, zero survivors**" through several
             # ticks because 315 IS a legitimate total, so the check above passed it.
-            # Require the substring total to appear in the same document whenever
-            # 315 is quoted as a headline (a bare "315" with no 921 nearby means the
-            # doc is quoting the pre-registered subset as the full count).
-            elif n == total and str(921) not in text:
+            # Require the full-record total to appear in the same document whenever
+            # 315 is quoted as a headline (a bare "315" with no full total nearby
+            # means the doc is quoting the pre-registered subset as the full count).
+            elif n == total and str(full_total) not in text:
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(
                     f"{doc.name}: quotes the pre-registered {total} cells but never "
-                    f"mentions the full 921-cell record -- a reader would take {total} "
-                    f"as the total. ...{ctx.strip()}...")
+                    f"mentions the full {full_total}-cell record -- a reader would "
+                    f"take {total} as the total. ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
     for doc in DOCS:
@@ -532,46 +600,8 @@ def main() -> int:
     # the deck carried for five ticks.
     neg = L / "NEGATIVE_RECORD.md"
     if neg.is_file():
-        SPECS = [
-            ("quantum_pursuit_results.json", ("H1", "cells")),
-            ("quantum_pursuit2_results.json", ("cells",)),
-            ("quantum_kernel_results.json", ("cells",)),
-            ("quantum_representability_results.json", ("aggregate",)),
-            ("quantum_nonlinear_allin_results.json", ("aggregate",)),
-            ("quantum_prior_results.json", ("cells",)),
-            ("quantum_pqk_nonlinear_results.json", ("cells",)),
-            ("quantum_pqk_allin_real_results.json", ("part_a_non_oracle_nonlinear",)),
-            ("quantum_rydberg_and_mp2_results.json", ("part_a_rydberg_nonlinear",)),
-            ("quantum_trainable_vqc_qka_results.json", ("part_a_trainable_nonlinear",)),
-            ("quantum_trig_control_results.json", ("cells",)),
-            ("quantum_lowdata_pqk_results.json", ("cells",)),
-            ("quantum_residual_boost_results.json", ("cells",)),
-            ("quantum_cliff_and_qrc_results.json", ("part_b_qrc_and_oos_geo",)),
-            ("quantum_cliff_and_qrc_results.json", ("part_a_activity_cliffs",)),
-            ("quantum_mi_hamiltonian_features_results.json", ("tasks",)),
-            ("quantum_selective_triage_results.json", ("per_task",)),
-            ("quantum_active_learning_results.json", ("cells",)),
-            ("quantum_cliff_qm_results.json", ("per_task",)),
-            # one cell per fold (the decision unit), not per arm. The artifact
-            # stores that as the fold count, so read it as a scalar.
-            ("quantum_atom_som_results.json", ("n_folds_cells",)),
-            ("quantum_daft_bbb_results.json", ("cells",)),
-            ("quantum_nonunitary_results.json", ("cells",)),
-            ("quantum_graph_attention_results.json", ("cells",)),
-            ("quantum_geometric_difference_results.json", ("n_endpoint_cells",)),
-            ("quantum_ensemble_diversity_results.json", ("design", "n_endpoint_cells")),
-            ("quantum_property_alignment_results.json", ("design", "n_cells")),
-            ("quantum_headroom_power_results.json", ("n_endpoint_cells",)),
-            ("quantum_official_split_results.json", ("design", "n_endpoint_cells")),
-            ("quantum_contrastive_metric_results.json", ("cells",)),
-            ("quantum_fourier_dequant_results.json", ("n_cells",)),
-            ("quantum_dequant_depth_results.json", ("design", "n_cells")),
-            ("quantum_baseline_strength_results.json", ("n_cells",)),
-            ("quantum_tuning_sweep_results.json", ("n_cells",)),
-            ("quantum_tuned_admet_results.json", ("n_cells",)),
-        ]
         actual_total = 0
-        for fname, path in SPECS:
+        for fname, path in FULL_RECORD_SPECS:
             fp = L / fname
             if not fp.is_file():
                 problems.append(f"NEGATIVE_RECORD.md cites {fname} which is missing")
@@ -608,10 +638,11 @@ def main() -> int:
             "quantum_geometric_difference_results.json",
             "quantum_headroom_power_results.json",
             "quantum_official_split_results.json",
+            "quantum_selective_generation_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}
-        for fname, path in SPECS:
+        for fname, path in FULL_RECORD_SPECS:
             fp = L / fname
             if not fp.is_file():
                 continue

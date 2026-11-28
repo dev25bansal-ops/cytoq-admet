@@ -1,0 +1,343 @@
+{
+  "design": {
+    "endpoints": [
+      "CYP2C9_Substrate_CarbonMangels",
+      "PAMPA_NCATS",
+      "Bioavailability_Ma"
+    ],
+    "nq": 7,
+    "depth": 3,
+    "alpha": 0.35,
+    "n_folds": 3,
+    "pool": 400,
+    "budget_frac": 0.1,
+    "top_k": 5,
+    "task_shape": "selective generation (candidate selection), not scoring",
+    "primary_metric": "hit yield = fraction of accepted candidates that are potent",
+    "secondary_metric": "precision@5",
+    "threshold": "median label of the training splits",
+    "split_protocol": "each TDC split held out whole in turn",
+    "decision_rule": "pooled pqk > max(classical_scorer, rbf_select), raw sign test p<0.05, positive in >= half the folds",
+    "endpoint_selection": "CYP2C9/PAMPA/Bioavailability chosen because a LogisticRegression on Morgan+RDKit reaches only 0.596/0.688/0.691 test AUC on them -- the three hardest of 12 binary endpoints measured",
+    "note": "classical_oracle ranks by the real BINARY label; beating it is a protocol red flag, not a win"
+  },
+  "results": [
+    {
+      "endpoint": "CYP2C9_Substrate_CarbonMangels",
+      "folds": [
+        {
+          "held_out_split": "test",
+          "pool": 135,
+          "accepted": 14,
+          "pool_potent_rate": 0.2814814814814815,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.21428571428571427,
+          "classical_scorer_p5": 0.2,
+          "classical_random": 0.42857142857142855,
+          "classical_random_p5": 0.6,
+          "pqk_select": 0.5,
+          "pqk_select_p5": 0.2,
+          "rbf_select": 0.5,
+          "rbf_select_p5": 0.4
+        },
+        {
+          "held_out_split": "train",
+          "pool": 400,
+          "accepted": 40,
+          "pool_potent_rate": 0.1875,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.4,
+          "classical_scorer_p5": 0.6,
+          "classical_random": 0.125,
+          "classical_random_p5": 0.2,
+          "pqk_select": 0.15,
+          "pqk_select_p5": 0.2,
+          "rbf_select": 0.35,
+          "rbf_select_p5": 0.0
+        },
+        {
+          "held_out_split": "valid",
+          "pool": 65,
+          "accepted": 6,
+          "pool_potent_rate": 0.27692307692307694,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.8333333333333334,
+          "classical_scorer_p5": 0.8,
+          "classical_random": 0.3333333333333333,
+          "classical_random_p5": 0.4,
+          "pqk_select": 0.8333333333333334,
+          "pqk_select_p5": 0.8,
+          "rbf_select": 0.8333333333333334,
+          "rbf_select_p5": 0.8
+        }
+      ],
+      "per_fold": {
+        "classical_oracle": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classical_scorer": [
+          0.21428571428571427,
+          0.4,
+          0.8333333333333334
+        ],
+        "classical_random": [
+          0.42857142857142855,
+          0.125,
+          0.3333333333333333
+        ],
+        "pqk_select": [
+          0.5,
+          0.15,
+          0.8333333333333334
+        ],
+        "rbf_select": [
+          0.5,
+          0.35,
+          0.8333333333333334
+        ]
+      },
+      "summary": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 0.4825396825396826,
+        "classical_random": 0.29563492063492064,
+        "pqk_select": 0.49444444444444446,
+        "rbf_select": 0.5611111111111111
+      },
+      "summary_precision_at_5": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 0.5333333333333333,
+        "classical_random": 0.4000000000000001,
+        "pqk_select": 0.4000000000000001,
+        "rbf_select": 0.4000000000000001
+      },
+      "baseline_pool_rate": 0.2486348528015195,
+      "pqk_delta_vs_best_control": -0.08333333333333333,
+      "pqk_pos": 0,
+      "pqk_n": 3,
+      "pqk_p_raw": 1.0,
+      "pqk_beats_label_oracle": false,
+      "n_cells": 15,
+      "threshold": 0.5,
+      "n": 666
+    },
+    {
+      "endpoint": "PAMPA_NCATS",
+      "folds": [
+        {
+          "held_out_split": "test",
+          "pool": 400,
+          "accepted": 40,
+          "pool_potent_rate": 0.84,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.95,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.825,
+          "classical_random_p5": 0.6,
+          "pqk_select": 0.975,
+          "pqk_select_p5": 1.0,
+          "rbf_select": 1.0,
+          "rbf_select_p5": 1.0
+        },
+        {
+          "held_out_split": "train",
+          "pool": 400,
+          "accepted": 40,
+          "pool_potent_rate": 0.875,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.975,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.875,
+          "classical_random_p5": 1.0,
+          "pqk_select": 0.95,
+          "pqk_select_p5": 1.0,
+          "rbf_select": 0.95,
+          "rbf_select_p5": 1.0
+        },
+        {
+          "held_out_split": "valid",
+          "pool": 203,
+          "accepted": 20,
+          "pool_potent_rate": 0.8817733990147784,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 1.0,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.85,
+          "classical_random_p5": 0.8,
+          "pqk_select": 0.95,
+          "pqk_select_p5": 1.0,
+          "rbf_select": 1.0,
+          "rbf_select_p5": 1.0
+        }
+      ],
+      "per_fold": {
+        "classical_oracle": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classical_scorer": [
+          0.95,
+          0.975,
+          1.0
+        ],
+        "classical_random": [
+          0.825,
+          0.875,
+          0.85
+        ],
+        "pqk_select": [
+          0.975,
+          0.95,
+          0.95
+        ],
+        "rbf_select": [
+          1.0,
+          0.95,
+          1.0
+        ]
+      },
+      "summary": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 0.975,
+        "classical_random": 0.85,
+        "pqk_select": 0.9583333333333334,
+        "rbf_select": 0.9833333333333334
+      },
+      "summary_precision_at_5": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 1.0,
+        "classical_random": 0.8000000000000002,
+        "pqk_select": 1.0,
+        "rbf_select": 1.0
+      },
+      "baseline_pool_rate": 0.8655911330049261,
+      "pqk_delta_vs_best_control": -0.03333333333333336,
+      "pqk_pos": 0,
+      "pqk_n": 3,
+      "pqk_p_raw": 1.0,
+      "pqk_beats_label_oracle": false,
+      "n_cells": 15,
+      "threshold": 0.5,
+      "n": 2034
+    },
+    {
+      "endpoint": "Bioavailability_Ma",
+      "folds": [
+        {
+          "held_out_split": "test",
+          "pool": 128,
+          "accepted": 13,
+          "pool_potent_rate": 0.7578125,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 1.0,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.6923076923076923,
+          "classical_random_p5": 0.6,
+          "pqk_select": 0.9230769230769231,
+          "pqk_select_p5": 0.8,
+          "rbf_select": 0.9230769230769231,
+          "rbf_select_p5": 0.8
+        },
+        {
+          "held_out_split": "train",
+          "pool": 400,
+          "accepted": 40,
+          "pool_potent_rate": 0.785,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 0.9,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.75,
+          "classical_random_p5": 1.0,
+          "pqk_select": 0.9,
+          "pqk_select_p5": 0.8,
+          "rbf_select": 0.925,
+          "rbf_select_p5": 0.8
+        },
+        {
+          "held_out_split": "valid",
+          "pool": 64,
+          "accepted": 6,
+          "pool_potent_rate": 0.671875,
+          "classical_oracle": 1.0,
+          "classical_oracle_p5": 1.0,
+          "classical_scorer": 1.0,
+          "classical_scorer_p5": 1.0,
+          "classical_random": 0.8333333333333334,
+          "classical_random_p5": 0.8,
+          "pqk_select": 0.8333333333333334,
+          "pqk_select_p5": 0.8,
+          "rbf_select": 1.0,
+          "rbf_select_p5": 1.0
+        }
+      ],
+      "per_fold": {
+        "classical_oracle": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "classical_scorer": [
+          1.0,
+          0.9,
+          1.0
+        ],
+        "classical_random": [
+          0.6923076923076923,
+          0.75,
+          0.8333333333333334
+        ],
+        "pqk_select": [
+          0.9230769230769231,
+          0.9,
+          0.8333333333333334
+        ],
+        "rbf_select": [
+          0.9230769230769231,
+          0.925,
+          1.0
+        ]
+      },
+      "summary": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 0.9666666666666667,
+        "classical_random": 0.7585470085470085,
+        "pqk_select": 0.8854700854700855,
+        "rbf_select": 0.9493589743589744
+      },
+      "summary_precision_at_5": {
+        "classical_oracle": 1.0,
+        "classical_scorer": 1.0,
+        "classical_random": 0.8000000000000002,
+        "pqk_select": 0.8000000000000002,
+        "rbf_select": 0.8666666666666667
+      },
+      "baseline_pool_rate": 0.7382291666666667,
+      "pqk_delta_vs_best_control": -0.0895299145299145,
+      "pqk_pos": 0,
+      "pqk_n": 3,
+      "pqk_p_raw": 1.0,
+      "pqk_beats_label_oracle": false,
+      "n_cells": 15,
+      "threshold": 0.5,
+      "n": 640
+    }
+  ],
+  "pooled_delta": -0.06873219373219373,
+  "pooled_pos": 0,
+  "pooled_n": 9,
+  "pooled_p": 1.0,
+  "pqk_helps": false,
+  "verdict": "PQK does not select better on a hard endpoint",
+  "n_cells_total": 45,
+  "runtime_s": 10.4
+}

@@ -87,13 +87,30 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 921-cell total across twenty-six batteries ---------------
+    # ---- 5. the full-record cell total is a real recount -----------------
+    # This compared against a hardcoded 921, so when the record grew to 966 the
+    # check failed on a CORRECT document. A verifier that only ever accepts one
+    # frozen number is not verifying anything. Recompute from the artifacts.
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 921,
-          f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all thirty-four artifacts")
+    sys.path.insert(0, str(L))
+    from check_doc_claims import FULL_RECORD_SPECS  # canonical artifact list
+    recounted = 0
+    for fname, path in FULL_RECORD_SPECS:
+        fp = L / fname
+        if not fp.is_file():
+            continue
+        node = json.loads(fp.read_text(encoding="utf-8"))
+        try:
+            for k in path:
+                node = node[k]
+        except (KeyError, TypeError):
+            continue
+        recounted += int(node) if isinstance(node, int) else len(node)
+    check("NEGATIVE_RECORD total is a real recount", cited_total == recounted,
+          f"document states {cited_total}; recomputed {recounted} from "
+          f"{len(FULL_RECORD_SPECS)} artifact entries")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")

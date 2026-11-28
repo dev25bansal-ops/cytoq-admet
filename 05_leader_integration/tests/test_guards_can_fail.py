@@ -399,3 +399,42 @@ def test_checker_fires_on_label_verification_drift():
         rc, out = _RUN_CHECKER()
     assert rc != 0, "label-verification count drift went undetected"
     assert "LD50_Zhu" in out
+
+
+def test_verifier_recount_rejects_wrong_total():
+    # verify_headline_numbers.py compared the record's Total row against a
+    # hardcoded 921. When the record grew to 966 that made the check fail on a
+    # CORRECT document -- a verifier that only accepts one frozen number verifies
+    # nothing. It now recomputes from FULL_RECORD_SPECS. Prove it still fails on a
+    # genuinely wrong total.
+    REC = REPO / "05_leader_integration" / "NEGATIVE_RECORD.md"
+    # VER points at verify_headline_claim.py; the recount check lives in
+    # verify_headline_numbers.py (VERH). Running VER here would test a script that
+    # never looks at the record's Total row, so the corruption could not fire --
+    # the same stale-target mistake these tests exist to catch.
+    VERH = REPO / "05_leader_integration" / "verify_headline_numbers.py"
+    import re as _re
+    def drift(s):
+        m = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", s)
+        assert m, "no Total row to corrupt"
+        return s.replace(m.group(0), "**Total** | **7**", 1)
+    with _Corrupt(REC, drift):
+        rc, out = _run(VERH)
+    assert rc != 0, "a fabricated record total went undetected"
+    assert "recount" in out.lower() or "states 7" in out
+
+
+def test_checker_fires_on_full_total_drift_in_deck():
+    # The deck must agree with the recomputed full-record total (966). Corrupt the
+    # deck to a stale 921 and the guard must fire -- this is the direction that
+    # used to be INVERTED when 921 was hardcoded.
+    def drift(s):
+        assert "966 cells" in s, "no full total in the deck to corrupt"
+        # Corrupt EVERY occurrence. Replacing only the first hits the Q&A line,
+        # which carries no nearby 315, so neither guard branch fires and the test
+        # would pass for the wrong reason -- the deck still said 966 elsewhere.
+        return s.replace("966 cells", "921 cells")
+    with _Corrupt(DECK, drift):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "a stale full-record total in the deck went undetected"
+    assert "921" in out or "cells" in out

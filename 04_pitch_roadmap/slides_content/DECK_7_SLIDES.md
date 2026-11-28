@@ -18,8 +18,8 @@ ADMET prediction — proposed, gated, and measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report that every cheaper avenue is already exhausted (**921 cells across
-> 34 batteries, zero survivors**).
+> pass, and report that every cheaper avenue is already exhausted (**966 cells across
+> 35 batteries, zero survivors**).
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -95,8 +95,8 @@ loses on **all six**, by 0.030 to 0.102.
 not Compound I barriers. **2027** (50–70q): heme–substrate fragments; shot-count
 scaling still binds. **FTQC:** full `CAS(63,58)` Compound I.
 
-**Measured basis:** 315 pre-registered cells, zero survivors. Thirty-four batteries
-in total reach 921 cells, still zero survivors (`NEGATIVE_RECORD.md`).
+**Measured basis:** 315 pre-registered cells, zero survivors. Thirty-five batteries
+in total reach 966 cells, still zero survivors (`NEGATIVE_RECORD.md`).
 Descriptor-level quantum features are exhausted; Slide 7 states the experiment
 that would settle it.
 
@@ -294,7 +294,7 @@ Two things follow, and both are load-bearing rather than defensive:
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical model families AUC moves by **0.041** over the simplest model
    (range across families 0.046), and on **9 of 14** endpoints that headroom exceeds
-   the noise floor. It had that room and still produced nothing across 921 cells.
+   the noise floor. It had that room and still produced nothing across 966 cells.
 2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
    *above* the measured minimum detectable effect (0.014–0.032), so the proposed
    experiment would be detectable at comparable scale. We are not asking for a gain

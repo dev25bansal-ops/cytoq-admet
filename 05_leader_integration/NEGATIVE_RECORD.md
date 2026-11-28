@@ -57,25 +57,26 @@ can re-run that one battery with their own choices.
 | Baseline-strength check (tuned classical) | 2 | `quantum_baseline_strength_results.json` |
 | Quantum-side tuning sweep (75 configs) | 2 | `quantum_tuning_sweep_results.json` |
 | Tuned quantum on real ADMET (6 endpoints) | 6 | `quantum_tuned_admet_results.json` |
-| **Total** | **921** | |
+| Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
+| **Total** | **966** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 606 were added later. Their correction status is not
+verify. The remaining 651 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 921:
+correction across all 966:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 7 | 76 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
+| None — raw p reported | 8 | 121 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45) |
 
-The five uncorrected batteries each report a raw p-value and label it as raw in
-their artifact. Three of them (MI-Hamiltonian, selective triage, `g_CQ`) are
-descriptive or secondary analyses; the per-atom SOM battery uses a scaffold
-split as its control instead of a multiple-comparison correction; the cliff-on-QM
-battery produced a single usable fold and is recorded as a data limit.
+Each uncorrected battery reports a raw p-value and labels it as raw in its
+artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
+generation) are descriptive or secondary analyses; the per-atom SOM battery uses
+a scaffold split as its control instead of a multiple-comparison correction; the
+cliff-on-QM battery produced a single usable fold and is recorded as a data limit.
 
 **How the total should be read: 921 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
@@ -94,7 +95,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-921 cells the following were varied **independently**:
+966 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -134,6 +135,62 @@ Four results in the record are positive and each has a specific reading:
    0.50 on cliff subsets versus 0.55-0.63 for 2D descriptors. This is a negative
    about the *feature*, and it is the one that most constrains the project's
    original hypothesis.
+
+## Selective generation: the shape that was missing, and why it also fails
+
+Every other battery in this record is a *scoring* task. This one is the only
+**selective-generation** test, and it was built to close two gaps at once:
+
+1. **The classical control was always a scorer on the same features.** Here the
+   primary control is a **label oracle** — it ranks candidates by the real binary
+   label, so it holds *strictly more information* than any feature-based arm. A
+   quantum arm cannot win by being a better scorer; it has to land a larger share
+   of the rare class per candidate generated.
+2. **No battery had ever been asked to produce a molecule.** This measures *yield*
+   — the fraction of accepted candidates that are potent — not ranking.
+
+Endpoints were chosen by measurement, not convenience: a LogisticRegression on
+Morgan+RDKit reaches only **0.596 / 0.688 / 0.691** test AUC on
+CYP2C9_Substrate, PAMPA_NCATS and Bioavailability_Ma, the three lowest of twelve
+binary endpoints probed. Two sit at or below their majority-class rate.
+
+| Endpoint | label oracle | LGBM scorer | RBF (same features) | **PQK** | random |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CYP2C9_Substrate | 1.000 | 0.483 | 0.561 | **0.494** | 0.296 |
+| PAMPA_NCATS | 1.000 | 0.975 | 0.983 | **0.958** | 0.850 |
+| Bioavailability_Ma | 1.000 | 0.967 | 0.949 | **0.885** | 0.759 |
+
+**PQK wins 0 of 9 folds. Pooled delta vs the best control: −0.0687, p = 1.000.**
+
+Three readings, and the third is the one that matters:
+
+- **The oracle is at exactly 1.000 in all 9 folds**, which is the sanity check: a
+  control holding the true labels should be perfect, and it is. No arm beat it, so
+  the protocol is not leaking.
+- **PQK beats random on 8 of 9 folds.** It is not noise — it carries real signal.
+- **PQK loses to a plain RBF kernel on the identical RDM features on all three
+  endpoints** (−0.067, −0.025, −0.064). So the little signal present is a property
+  of the feature map, not of the quantum encoding. This is the same
+  dequantization result as batteries 30/31, now in a generation setting rather
+  than a scoring one.
+
+Even where a classical scorer collapses — CYP2C9, scorer 0.483 against a 0.249
+base rate — the RBF control on the same features does *better* than PQK (0.561 vs
+0.494). The failure is not "quantum can't help"; it is "the quantum encoding
+subtracts from a feature map that already works."
+
+### A data property that will silently break any future binary battery
+
+Thresholding a binary endpoint at its median is wrong when the majority class is
+0: the median is 0.0, so `y >= median` marks **every** molecule positive and the
+task degenerates. Measured on this export, **12 of 20 binary endpoints have a zero
+median**, including three of the hardest (CYP2C9, DILI, hERG_Karim).
+
+This battery hit it: the first run reported a verdict from a subset that had
+quietly dropped CYP2C9 entirely, because its single class made every fold skip.
+The fix is `binarise()` in `quantum_selective_generation.py`, plus an explicit
+guard that rejects a degenerate pool rather than silently omitting it. Any future
+battery that thresholds a binary label must do the same.
 
 ## What would overturn this
 
