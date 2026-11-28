@@ -42,6 +42,10 @@ SAMPLE = [
     ("quantum_geometric_difference_scan.py", "quantum_geometric_difference_results.json", 60),
     ("quantum_property_alignment.py", "quantum_property_alignment_results.json", 60),
     ("quantum_property_alignment_control.py", "quantum_property_alignment_control.json", 30),
+    ("quantum_residual_boost.py", "quantum_residual_boost_results.json", 60),
+    ("quantum_active_learning.py", "quantum_active_learning_results.json", 60),
+    ("quantum_ensemble_diversity.py", "quantum_ensemble_diversity_results.json", 60),
+    ("quantum_atom_som.py", "quantum_atom_som_results.json", 60),
 ]
 
 EXACT_KEYS = ("verdict", "survivors", "aligned_properties", "wins",

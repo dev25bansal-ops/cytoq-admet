@@ -17,18 +17,19 @@ shown is the one to re-run.
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | ~730 words, 7 slides + Q&A |
 | 4 | Repository README | `README.md` | headline matches 891-cell record |
 | 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 28 batteries, 891 cells |
-| 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 17/17 figures |
+| 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 19/19 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
-| 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | 17/17 from a fresh clone |
-| 10 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
-| 11 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 77/77 tests |
+| 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | 17/17 from a fresh clone (at `ba0aeae`) |
+| 10 | Live smoke test | `05_leader_integration/smoke_test_batteries.py` | 7/7 batteries (~2 min) |
+| 11 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
+| 12 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 80/80 tests |
 
 ## Final verification (run before submitting)
 
 ```bash
 # 1. Every headline number recomputes from committed artifacts
-python 05_leader_integration/verify_headline_numbers.py      # expect: all 16 reproduce
+python 05_leader_integration/verify_headline_numbers.py      # expect: all 19 reproduce
 
 # 2. No document claims what the artifacts do not support
 python 05_leader_integration/verify_headline_claim.py        # expect: ALL CHECKS PASSED
@@ -40,8 +41,11 @@ python 05_leader_integration/check_deck_geometry.py          # expect: all slide
 # 4. Data contract
 python 05_leader_integration/schema_audit.py --root .         # expect: 38/38
 
-# 5. Full test suite (77 tests, all modules)
-<env-b>/python -m pytest <9 test files> -q                   # expect: 77 passed
+# 5. Live code smoke test (re-runs 7 fast batteries, ~2 min)
+python 05_leader_integration/smoke_test_batteries.py         # expect: all 7 reproduce
+
+# 6. Full test suite (80 tests, all modules)
+<env-b>/python -m pytest <9 test files> -q                   # expect: 80 passed
 ```
 
 ## What the submission claims (and what it does not)
@@ -72,5 +76,6 @@ python 05_leader_integration/schema_audit.py --root .         # expect: 38/38
 
 ## Commit state at time of writing
 
-`722c050` — working tree clean, 26 batteries committed with artifacts,
-77 tests passing, 17 headline figures verifying.
+`40342a0`+ — 28 batteries committed with artifacts,
+80 tests passing across all modules, 19 headline figures verifying, 7/7 fast
+batteries smoke-tested live.

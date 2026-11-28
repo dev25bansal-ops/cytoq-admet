@@ -151,13 +151,14 @@ them, so failures 4 and 5 cannot recur silently.
 
 ```bash
 python 05_leader_integration/verify_headline_claim.py
-python 05_leader_integration/verify_headline_numbers.py   # recompute all 14 figures
+python 05_leader_integration/verify_headline_numbers.py   # recompute all 19 figures
 python 05_leader_integration/check_doc_claims.py
 python 05_leader_integration/check_deck_geometry.py
+python 05_leader_integration/smoke_test_batteries.py      # re-run 7 fast batteries (~2 min)
 pytest 05_leader_integration/tests/test_headline_claim.py -v
 ```
 
-### Full test suite (77 tests across all modules)
+### Full test suite (80 tests across all modules)
 
 ```bash
 # Env B has pytest; it can run every module's tests including Env A's
@@ -173,7 +174,7 @@ pytest 05_leader_integration/tests/test_headline_claim.py -v
   05_leader_integration/tests/ -q
 ```
 
-Expect `77 passed`. (Env A's venv has no pytest, so those two files are run with
+Expect `80 passed`. (Env A's venv has no pytest, so those two files are run with
 the Env B interpreter; they are written to be numpy-version-agnostic.)
 
 ### Validate artifacts against the data contract
