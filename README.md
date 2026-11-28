@@ -188,11 +188,22 @@ Expect `38/38 checks passed`.
 ### Run the demo first (~6 seconds)
 
 One command re-derives every headline number from the committed artifacts, checks
-each document against them, and re-measures the project's central negative live:
+each document against them, and re-measures the project's central negative live.
 
-```bash
-python 05_leader_integration/demo.py
+**Use one of the project's two environments.** A bare `python` may lack numpy and
+pandas, and the demo will say so clearly rather than fail silently:
+
+```powershell
+01_data_baselines/.venv/Scripts/python.exe 05_leader_integration/demo.py
 ```
+
+```powershell
+02_quantum_chemistry_sqd/.venv/Scripts/python.exe 05_leader_integration/demo.py
+```
+
+Either works and both give the same result. Verified on four interpreters: the two
+venvs and a system Python 3.14 with the scientific stack; the two bare interpreters
+without it print the setup message above.
 
 ### Re-run the analysis from scratch
 

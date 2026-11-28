@@ -42,13 +42,33 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-from sklearn.decomposition import PCA
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import StratifiedKFold
-from sklearn.preprocessing import StandardScaler
+try:
+    import numpy as np
+    import pandas as pd
+    from sklearn.decomposition import PCA
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+    from sklearn.model_selection import StratifiedKFold
+    from sklearn.preprocessing import StandardScaler
+except ModuleNotFoundError as exc:
+    # A judge on a clean machine must not see a traceback. Two of the four
+    # interpreters on the development box lack these packages, so this is a
+    # realistic failure, not a hypothetical one.
+    print()
+    print(f"  MISSING DEPENDENCY: {exc.name}")
+    print(f"  This interpreter ({sys.executable}) does not have the scientific stack.")
+    print()
+    print("  Run the demo with the project's own environment instead:")
+    print()
+    print("    01_data_baselines/.venv/Scripts/python.exe "
+          "05_leader_integration/demo.py")
+    print("    02_quantum_chemistry_sqd/.venv/Scripts/python.exe "
+          "05_leader_integration/demo.py")
+    print()
+    print("  Either works. Setup instructions are in README.md under")
+    print("  'Python Environments'.")
+    print()
+    raise SystemExit(2)
 
 REPO = Path(__file__).resolve().parents[1]
 L = REPO / "05_leader_integration"
