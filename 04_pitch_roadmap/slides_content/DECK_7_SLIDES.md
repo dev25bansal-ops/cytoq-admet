@@ -36,6 +36,14 @@ Nothing in that table is a claim of advantage. Its purpose is the opposite: it i
 evidence that the gate works, and therefore that the gate is worth shipping to
 Excelsior Labs as the acceptance test for any future quantum-ADMET claim.
 
+### This negative is not ours alone
+
+Three independent 2025–2026 papers report the same direction at the same
+magnitude — **0.03–0.06 gaps** — across fine-tuned, topology-aligned, and
+projected-kernel architectures that share no method. Our BBBP gap is 0.027–0.062;
+[arXiv:2607.13737](https://arxiv.org/abs/2607.13737) reports 0.03 on QM9. So the
+result reads as a property of the problem, not of our implementation.
+Detail: `LITERATURE_POSITION.md`.
 
 ---
 
