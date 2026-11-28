@@ -8,7 +8,7 @@
 
 ## Slide 1 — Title & Executive Hook (`0:00 – 0:35` | 35s | 82w)
 
-Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. Promising hits fail on Cytochrome P450 metabolism, clearance, and half-life, and classical ML treats these as 2D graph matching — missing the open-shell electronic physics that governs heme catalysis. Our proposal is that advantage, if it exists, must come from that electronic structure, not from re-weighting the same fingerprint. We ship the acceptance gate any such claim must pass, validated across 966 cells in 35 batteries with zero surviving wins.
+Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. Promising hits fail on Cytochrome P450 metabolism, clearance, and half-life, and classical ML treats these as 2D graph matching — missing the open-shell electronic physics that governs heme catalysis. Our proposal is that advantage, if it exists, must come from that electronic structure, not from re-weighting the same fingerprint. We ship the acceptance gate any such claim must pass, validated across 996 cells in 36 batteries with zero surviving wins.
 
 > *Transition:* Let me start with what we measured, and why it is credible.
 
@@ -67,9 +67,9 @@ Rather than guess, we searched for the hardest correlated molecules across 49,11
 - **Q: Why not just use DFT descriptors without a QPU?**  
   - *A:* For most of what we tested, you should — that is our finding. At the descriptor level, genuine PySCF HF/STO-3G values (777 molecules) and MP2 correlation energies (324 molecules) both scored below the classical anchor (`−0.018` and `−0.034` to `−0.047`), while the large matrix held RDKit/SMARTS descriptors (`QC_BLOCK_AUDIT.md`). Do not cite the ablation ladder: Ablation 2's apparent +0.106 is the withdrawn result.
 - **Q: Your baseline is below published SOTA — doesn't that invalidate the comparison?**  
-  - *A:* It strengthens it. A weaker anchor gives a quantum arm more room, and we measured that room at 0.046 AUC against a 0.032 noise floor. It had that room and still produced nothing across 966 cells. The limitation to admit is that our absolute numbers are not competitive; the controlled comparison is what the negative rests on.
+  - *A:* It strengthens it. A weaker anchor gives a quantum arm more room, and we measured that room at 0.046 AUC against a 0.032 noise floor. It had that room and still produced nothing across 996 cells. The limitation to admit is that our absolute numbers are not competitive; the controlled comparison is what the negative rests on.
 - **Q: So what is your claim, if nothing worked?**  
-  - *A:* Two things. A measurement: across 966 cells in 35 batteries no quantum component survived matched controls, and the mechanisms are named — sample-complexity wall, 2D graph sufficiency, and barriers uncorrelated with ADMET at 0.029. And a gate: five controls that caught six of our own false positives before submission.
+  - *A:* Two things. A measurement: across 996 cells in 36 batteries no quantum component survived matched controls, and the mechanisms are named — sample-complexity wall, 2D graph sufficiency, and barriers uncorrelated with ADMET at 0.029. And a gate: five controls that caught six of our own false positives before submission.
 - **Q: How do you handle missing features when quantum chemistry fails?**  
   - *A:* An explicit binary `qc_mask` alongside imputed values, and guard 7 in `check_doc_claims.py` verifies whether `qm_*` columns are actually populated — 777 real rows against zero in the large matrix.
 - **Q: What happens to shot counts at 50–70 qubits?**  

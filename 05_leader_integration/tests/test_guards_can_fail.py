@@ -428,13 +428,45 @@ def test_checker_fires_on_full_total_drift_in_deck():
     # The deck must agree with the recomputed full-record total (966). Corrupt the
     # deck to a stale 921 and the guard must fire -- this is the direction that
     # used to be INVERTED when 921 was hardcoded.
+    # Derive the live totals from the artifacts rather than hardcoding them.
+    # This test carried "966 cells" and went stale the moment the record grew to
+    # 996 -- the same failure mode it was written to detect.
+    import re as _re
+    real = DECK.read_text(encoding="utf-8")
+    neg = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    m = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg)
+    assert m, "no Total row in NEGATIVE_RECORD.md"
+    full_total = m.group(1).replace(",", "")
+    assert f"{full_total} cells" in real, (
+        f"deck does not carry the live full total {full_total}; nothing to corrupt")
+
     def drift(s):
-        assert "966 cells" in s, "no full total in the deck to corrupt"
-        # Corrupt EVERY occurrence. Replacing only the first hits the Q&A line,
-        # which carries no nearby 315, so neither guard branch fires and the test
-        # would pass for the wrong reason -- the deck still said 966 elsewhere.
-        return s.replace("966 cells", "921 cells")
+        return s.replace(f"{full_total} cells", "921 cells")
     with _Corrupt(DECK, drift):
         rc, out = _RUN_CHECKER()
     assert rc != 0, "a stale full-record total in the deck went undetected"
     assert "921" in out or "cells" in out
+
+
+def test_checker_fires_on_control_sharing_treatment_implementation():
+    # quantum_solubility_sota.py built the PQK kernel and its "matched RBF" control
+    # with the same call on the same array. Both arms were one model, all six folds
+    # reported bit-identical RMSE, and it read as a clean null -- the answer the
+    # record expected, so it nearly shipped. Guard 14 flags two distinct variables
+    # bound to one identical kernel call in the same scope.
+    #
+    # The first version of guard 14 also flagged two legitimate batteries (same call
+    # in different functions / different loop arms). Those were false positives and
+    # the guard was narrowed to same-scope bindings only. This test pins the real shape.
+    TGT = REPO / "05_leader_integration" / "quantum_solubility_sota.py"
+
+    def inject(s):
+        assert "Ktr = fidelity_kernel(str_tr, str_tr)" in s, "anchor missing"
+        return s.replace(
+            "Ktr = fidelity_kernel(str_tr, str_tr)",
+            "Ktr = fidelity_kernel(str_tr, str_tr)\n"
+            "            Krtr = fidelity_kernel(str_tr, str_tr)", 1)
+    with _Corrupt(TGT, inject):
+        rc, out = _RUN_CHECKER()
+    assert rc != 0, "a control reusing its treatment's implementation went undetected"
+    assert "Krtr" in out and "same scope" in out

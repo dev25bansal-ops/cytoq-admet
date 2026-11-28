@@ -75,6 +75,7 @@ FULL_RECORD_SPECS = [
     ("quantum_tuning_sweep_results.json", ("n_cells",)),
     ("quantum_tuned_admet_results.json", ("n_cells",)),
     ("quantum_selective_generation_results.json", ("n_cells_total",)),
+    ("quantum_solubility_sota_results.json", ("n_cells_total",)),
 ]
 
 
@@ -639,6 +640,7 @@ def main() -> int:
             "quantum_headroom_power_results.json",
             "quantum_official_split_results.json",
             "quantum_selective_generation_results.json",
+            "quantum_solubility_sota_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}
@@ -819,6 +821,39 @@ def main() -> int:
                 problems.append(
                     "DATA_INTEGRITY_AUDIT.md: §7 totals row does not match "
                     f"label_verification.json (expected '{want}')"
+                )
+
+    # ---- guard 14: a control that IS its treatment, not merely similar ----
+    # quantum_solubility_sota.py built the "PQK" kernel and the "matched RBF" control
+    # with distinct variable names but the SAME call expression on the same array, so
+    # both arms were one model; every fold reported a bit-identical RMSE and the output
+    # read as a clean null. The narrow, non-noisy formulation: flag only when two
+    # DIFFERENT variables are bound to textually identical kernel calls AT THE SAME
+    # INDENTATION (same scope). Bindings in different functions are a different
+    # comparison and are legitimate -- an earlier version of this guard flagged two
+    # real batteries for exactly that reason and was wrong both times.
+    for pyf in sorted((REPO / "05_leader_integration").glob("quantum_*.py")):
+        try:
+            src = pyf.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        binds: dict[tuple[str, int], list[str]] = {}
+        for ln, line in enumerate(src.splitlines(), 1):
+            code = line.split("#", 1)[0]
+            if not code.strip():
+                continue
+            indent = len(code) - len(code.lstrip())
+            m = re.match(r"\s*([A-Za-z_]\w*)\s*=\s*(\w+_kernel\s*\(.*)$", code)
+            if not m:
+                continue
+            var, call = m.group(1), re.sub(r"\s+", "", m.group(2))
+            binds.setdefault((call, indent), []).append(f"{var}@{ln}")
+        for (call, _ind), sites in binds.items():
+            if len(sites) > 1:
+                problems.append(
+                    f"{pyf.name}: {', '.join(sites)} are bound to the same kernel call "
+                    f"at the same scope '{call[:60]}' -- the control shares its "
+                    "treatment's implementation and cannot detect anything"
                 )
 
     print("=" * 70)

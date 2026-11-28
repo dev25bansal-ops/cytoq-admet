@@ -58,19 +58,20 @@ can re-run that one battery with their own choices.
 | Quantum-side tuning sweep (75 configs) | 2 | `quantum_tuning_sweep_results.json` |
 | Tuned quantum on real ADMET (6 endpoints) | 6 | `quantum_tuned_admet_results.json` |
 | Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
-| **Total** | **966** | |
+| Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
+| **Total** | **996** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 651 were added later. Their correction status is not
+verify. The remaining 681 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 966:
+correction across all 996:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 8 | 121 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45) |
+| None — raw p reported | 9 | 151 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -95,7 +96,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-966 cells the following were varied **independently**:
+996 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -191,6 +192,58 @@ quietly dropped CYP2C9 entirely, because its single class made every fold skip.
 The fix is `binarise()` in `quantum_selective_generation.py`, plus an explicit
 guard that rejects a degenerate pool rather than silently omitting it. Any future
 battery that thresholds a binary label must do the same.
+
+## Against a published SOTA anchor: our classical model is not the weak one
+
+This battery was built to test the most promising remaining hypothesis, and it
+**disconfirmed it**. Recording the disconfirmation because it is worth more than
+another null.
+
+**The hypothesis.** arXiv:2611.33408 reports MACE predicting crystalline
+solubility to 1.53 log units against 0.17–0.6 for experiment. That is a published
+statement that a strong classical model is *not* at its ceiling on a
+solubility-like task. If our LightGBM anchor were much worse than 1.53, then every
+"the classical anchor is near its ceiling" conclusion would be a claim about *our*
+anchor, not about classical methods — and the whole negative would be weaker than
+it reads.
+
+**The measurement.** On `Solubility_AqSolDB`, in the endpoint's own log10 units so
+the comparison needs no conversion:
+
+| Model | RMSE (log units) |
+| --- | ---: |
+| tuned LightGBM (ours) | **1.1464** |
+| MACE, published | 1.53 |
+| experiment | 0.17–0.6 |
+
+**Our classical anchor is 0.38 log units BETTER than the published SOTA reference,
+not worse.** The hypothesis is refuted: the anchor was not the weak link, and the
+"near its ceiling" claim survives a comparison against an outside number rather
+than only against ourselves.
+
+**The quantum arm, same battery.** With a genuine fidelity kernel (not the RBF
+duplicate — see below), PQK wins **1 of 12** cells against the better of tuned
+LightGBM and a matched RBF, pooled RMSE delta **−0.3065**, p = 0.9998. The
+residual-correction arm, which asks whether the quantum kernel recovers structure
+the classical model missed, is neutral-to-worse in every fold. So the gap that
+does remain between 1.15 and the 0.17–0.6 experimental range was not reachable
+from here either.
+
+### A defect this battery nearly published as a result
+
+The first run reported PQK and matched-RBF RMSE identical to the last digit in all
+six folds. That is not a coincidence — both kernels were built with the same
+`rbf_kernel(ftr, ftr, ...)` call on the same array, so the two arms were the same
+model. The dequantization control shared its implementation with the thing it was
+supposed to control.
+
+It is worth naming because the output *looked* like a clean null: two arms agreeing
+to 4 decimal places reads as "quantum adds nothing", which is the conclusion the
+record already expected. An expected answer is the easiest kind to accept without
+checking. The tell was the difference being exactly `0.00e+00` rather than small —
+a real control gives *near*-identical numbers, never bit-identical ones. The
+quantum arm now uses a fidelity kernel over actual statevectors, the control uses
+RBF over RDM features, and an assertion fails if the two matrices coincide.
 
 ## What would overturn this
 

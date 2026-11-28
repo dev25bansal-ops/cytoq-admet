@@ -1,0 +1,150 @@
+{
+  "design": {
+    "endpoints": [
+      "Solubility_AqSolDB",
+      "Lipophilicity_AstraZeneca"
+    ],
+    "nq": 8,
+    "depth": 3,
+    "alpha": 0.35,
+    "n_folds": 3,
+    "metric": "RMSE in the endpoint's native units",
+    "arms": [
+      "tuned_lgbm",
+      "pqk_kernel_ridge",
+      "matched_rbf_kernel_ridge",
+      "pqk_residual",
+      "rbf_residual"
+    ],
+    "sota_reference_log_units": 1.53,
+    "sota_note": "arXiv:2611.33408 -- MACE hydration free energies + sublimation, overall error 1.53 log units vs 0.17-0.6 experimental",
+    "decision_rule": "pqk RMSE < min(tuned LGBM, matched RBF), raw sign test p<0.05, positive in >= half the folds",
+    "note": "the SOTA comparison locates our anchor; it is not a win condition and we do not claim to beat MACE"
+  },
+  "results": [
+    {
+      "endpoint": "Solubility_AqSolDB",
+      "folds": [
+        {
+          "held_out": "train",
+          "n_train": 2957,
+          "n_test": 6625,
+          "lgbm_cfg": [
+            31,
+            0.05
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 1.1918033473400806,
+          "rmse_pqk": 2.4029964213426633,
+          "rmse_rbf": 2.4022674943832185,
+          "rmse_pqk_residual": 1.1916812196470756,
+          "rmse_rbf_residual": 1.1917739999497206
+        },
+        {
+          "held_out": "valid",
+          "n_train": 8591,
+          "n_test": 991,
+          "lgbm_cfg": [
+            63,
+            0.03
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 1.1397816791098787,
+          "rmse_pqk": 1.521308821172022,
+          "rmse_rbf": 1.5460145194820476,
+          "rmse_pqk_residual": 1.1421206464447597,
+          "rmse_rbf_residual": 1.1392596185355264
+        },
+        {
+          "held_out": "test",
+          "n_train": 7616,
+          "n_test": 1966,
+          "lgbm_cfg": [
+            63,
+            0.05
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 1.1077115146815413,
+          "rmse_pqk": 1.5283388840705856,
+          "rmse_rbf": 1.4795828381048939,
+          "rmse_pqk_residual": 1.1107575936775307,
+          "rmse_rbf_residual": 1.1080228307993742
+        }
+      ],
+      "summary": {
+        "rmse_lgbm": 1.1464321803771667,
+        "rmse_pqk": 1.8175480421950903,
+        "rmse_rbf": 1.8092882839900533,
+        "rmse_pqk_residual": 1.1481864865897886,
+        "rmse_rbf_residual": 1.1463521497615403
+      }
+    },
+    {
+      "endpoint": "Lipophilicity_AstraZeneca",
+      "folds": [
+        {
+          "held_out": "train",
+          "n_train": 1260,
+          "n_test": 2940,
+          "lgbm_cfg": [
+            31,
+            0.03
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 0.7893964267895062,
+          "rmse_pqk": 1.648852142412245,
+          "rmse_rbf": 1.2477550670617477,
+          "rmse_pqk_residual": 0.8025543565867644,
+          "rmse_rbf_residual": 0.7918306991153539
+        },
+        {
+          "held_out": "valid",
+          "n_train": 3780,
+          "n_test": 420,
+          "lgbm_cfg": [
+            31,
+            0.05
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 0.6486350316252416,
+          "rmse_pqk": 1.0700362247938082,
+          "rmse_rbf": 1.046874766774704,
+          "rmse_pqk_residual": 0.6487528780239215,
+          "rmse_rbf_residual": 0.6482318947864487
+        },
+        {
+          "held_out": "test",
+          "n_train": 3360,
+          "n_test": 840,
+          "lgbm_cfg": [
+            31,
+            0.05
+          ],
+          "lambda": 0.001,
+          "rmse_lgbm": 0.6966180268695921,
+          "rmse_pqk": 1.0587941679208115,
+          "rmse_rbf": 1.1123994562765875,
+          "rmse_pqk_residual": 0.6996969277308187,
+          "rmse_rbf_residual": 0.6971364282508228
+        }
+      ],
+      "summary": {
+        "rmse_lgbm": 0.7115498284281133,
+        "rmse_pqk": 1.259227511708955,
+        "rmse_rbf": 1.1356764300376798,
+        "rmse_pqk_residual": 0.7170013874471682,
+        "rmse_rbf_residual": 0.7123996740508751
+      }
+    }
+  ],
+  "sota_delta_vs_our_classical": -0.3835678196228334,
+  "pooled_delta": -0.3064998525826104,
+  "pooled_pos": 1,
+  "pooled_n": 12,
+  "pooled_p": 0.999755859375,
+  "pqk_helps": false,
+  "verdict": "Quantum does not recover the SOTA gap either",
+  "n_cells_total": 30,
+  "runtime_s": 230.8,
+  "known_defect_fixed": "The first run built the 'PQK' and 'matched RBF' kernels with the same rbf_kernel(ftr, ftr, ...) call on the same array, so both arms were the same model and every fold reported a bit-identical RMSE (difference exactly 0.00e+00). The quantum arm now uses a fidelity kernel over the actual statevectors and the control uses RBF over RDM features; an assertion fails if the two matrices coincide."
+}
