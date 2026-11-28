@@ -87,13 +87,13 @@ def main() -> int:
           abs(model["heldout_rho"] - 0.798) < 0.002,
           f"rho {model['heldout_rho']:+.3f} on {model['test_n']} unseen molecules")
 
-    # ---- 5. the 872-cell total across twenty-six batteries ---------------
+    # ---- 5. the 891-cell total across twenty-six batteries ---------------
     neg_txt = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
     m = re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg_txt)
     cited_total = int(m.group(1).replace(",", "")) if m else -1
-    check("NEGATIVE_RECORD total is a real recount", cited_total == 872,
+    check("NEGATIVE_RECORD total is a real recount", cited_total == 891,
           f"document states {cited_total}; guard 8 in check_doc_claims.py "
-          f"recomputes from all twenty-seven artifacts")
+          f"recomputes from all twenty-eight artifacts")
 
     # ---- 6. the MI-Hamiltonian replication, 0 of 9 tasks improved ---------
     mi = json.loads((L / "quantum_mi_hamiltonian_features_results.json")
@@ -177,6 +177,19 @@ def main() -> int:
           f"delta {adds['mean_delta']:+.4f} ({adds['pos']}/{adds['n']}); "
           f"rank corr with best classical {min(rhos):+.2f}..{max(rhos):+.2f} "
           f"(positive = NOT decorrelated)")
+
+    # ---- 13c. The negative holds on the official TDC leaderboard split too
+    off = json.loads((L / "quantum_official_split_results.json").read_text(encoding="utf-8"))
+    osum = off["summary"]
+    check("Official TDC split agrees with scaffold CV (no protocol artifact)",
+          len(osum["sign_flips"]) == 0
+          and osum["official_positive"] == 0
+          and osum["scaffold_positive"] == 0,
+          f"{osum['n']} endpoints: quantum positive on "
+          f"{osum['official_positive']} (official) / {osum['scaffold_positive']} (scaffold); "
+          f"mean delta {osum['official_mean_delta']:+.4f} vs "
+          f"{osum['scaffold_mean_delta']:+.4f}; "
+          f"{len(osum['sign_flips'])} sign flips")
 
     # ---- 13b. Power analysis: headroom existed, so "saturated task" is not an excuse
     hp = json.loads((L / "quantum_headroom_power_results.json").read_text(encoding="utf-8"))

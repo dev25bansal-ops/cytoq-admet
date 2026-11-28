@@ -127,12 +127,12 @@ def main() -> int:
             if re.match(r"cells\s*\(", text[m.end():m.end() + 16].lstrip()):
                 continue
             # Two totals are legitimate: the pre-registered 315 and the full
-            # 872 across all twenty-seven batteries (NEGATIVE_RECORD.md). Any other
+            # 891 across all twenty-eight batteries (NEGATIVE_RECORD.md). Any other
             # number is drift.
-            if n not in (total, 872):
+            if n not in (total, 891):
                 ctx = text[max(0, m.start() - 60):m.end() + 40].replace("\n", " ")
                 problems.append(f"{doc.name}: cites '{n} cells' but the totals are "
-                                f"{total} (pre-registered) and 872 (all batteries) "
+                                f"{total} (pre-registered) and 891 (all batteries) "
                                 f"-- ...{ctx.strip()}...")
 
     # 2. the retracted QRC figure must not appear
@@ -550,6 +550,7 @@ def main() -> int:
             ("quantum_ensemble_diversity_results.json", ("design", "n_endpoint_cells")),
             ("quantum_property_alignment_results.json", ("design", "n_cells")),
             ("quantum_headroom_power_results.json", ("n_endpoint_cells",)),
+            ("quantum_official_split_results.json", ("design", "n_endpoint_cells")),
         ]
         actual_total = 0
         for fname, path in SPECS:
@@ -588,6 +589,7 @@ def main() -> int:
             "quantum_atom_som_results.json",
             "quantum_geometric_difference_results.json",
             "quantum_headroom_power_results.json",
+            "quantum_official_split_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}

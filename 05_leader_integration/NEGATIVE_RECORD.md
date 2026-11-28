@@ -46,23 +46,24 @@ can re-run that one battery with their own choices.
 | Discretization-aware 10q BBBP & nonlinear (DAFT) | 8 | `quantum_daft_bbb_results.json` |
 | Non-unitary LCU & Kraus channels | 10 | `quantum_nonunitary_results.json` |
 | Classical headroom / power analysis | 14 | `quantum_headroom_power_results.json` |
+| Official TDC split vs scaffold CV | 19 | `quantum_official_split_results.json` |
 | Edge-aware quantum graph attention (QGAT) | 2 | `quantum_graph_attention_results.json` |
 | Geometric-difference scan (20 endpoints) | 20 | `quantum_geometric_difference_results.json` |
 | Quantum-classical ensemble fusion / diversity | 6 | `quantum_ensemble_diversity_results.json` |
 | Property-alignment scan (24 QM properties x 3 bandwidths) | 72 | `quantum_property_alignment_results.json` |
-| **Total** | **872** | |
+| **Total** | **891** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 557 were added later. Their correction status is not
+verify. The remaining 576 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 872:
+correction across all 891:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 20 | 743 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 6 | 57 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
+| None — raw p reported | 7 | 76 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20) |
 
 The five uncorrected batteries each report a raw p-value and label it as raw in
 their artifact. Three of them (MI-Hamiltonian, selective triage, `g_CQ`) are
@@ -70,7 +71,7 @@ descriptive or secondary analyses; the per-atom SOM battery uses a scaffold
 split as its control instead of a multiple-comparison correction; the cliff-on-QM
 battery produced a single usable fold and is recorded as a data limit.
 
-**How the total should be read: 872 is the number of measured comparisons, not
+**How the total should be read: 891 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
 315. Both are stated so neither can be quoted as the other.
 
@@ -87,7 +88,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-872 cells the following were varied **independently**:
+891 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable

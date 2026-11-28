@@ -79,3 +79,40 @@ established before this measurement.
 None of these weaken the conclusion that a real quantum signal would have been
 detectable on at least nine endpoints. All of them are reasons to state the
 result with the specific numbers rather than as a general principle.
+
+---
+
+## Addendum: the split protocol is not the explanation either
+
+A related objection is that the negative is an artifact of using repeated
+Bemis–Murcko scaffold CV rather than the official TDC leaderboard split that
+every published number uses. `quantum_official_split.py` tests exactly that:
+same three arms (LightGBM, Tanimoto SVC, PQK12), trained on the official `train`
+rows, scored on the official `test` rows, and then the same arms under scaffold
+CV on the pooled data.
+
+| Protocol | Endpoints quantum-positive | Mean Δ |
+| --- | ---: | ---: |
+| Official TDC train/test | **0 / 19** | **−0.1234** |
+| Repeated scaffold CV | **0 / 19** | **−0.1082** |
+| Sign discrepancies between protocols | **0** | — |
+
+**Zero sign flips across 19 endpoints.** Every endpoint is negative under both
+protocols; the official split is slightly *harsher* on quantum (mean −0.123 vs
+−0.108), which is the expected direction if the official test set shares
+scaffolds with training — the classical models exploit that similarity and the
+quantum kernel does not.
+
+So both of the methodological objections to the negative are now measured and
+both fail:
+
+1. **"The task was saturated."** Refuted: five classical model families span
+   0.046 AUC against a 0.032 noise floor, with detectable headroom on 9 of 14
+   endpoints.
+2. **"Your split protocol produced the negative."** Refuted: zero sign flips
+   across 19 endpoints between the official TDC split and scaffold CV.
+
+What remains is the substantive scientific claim, which is the one the deck
+makes: the signal these endpoints carry is already present in 2D graph
+descriptors, and no alternative encoding of it — quantum, non-unitary,
+graph-attentional, kernel-aligned, or ensembled — added independent information.

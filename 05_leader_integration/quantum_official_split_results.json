@@ -1,0 +1,406 @@
+{
+  "design": {
+    "n_qubits": 8,
+    "alpha": 0.35,
+    "depth": 3,
+    "max_n": 2500,
+    "folds": 5,
+    "reps": 3,
+    "n_endpoint_cells": 19,
+    "protocols": [
+      "official TDC train/test",
+      "repeated scaffold CV"
+    ]
+  },
+  "endpoints": [
+    {
+      "task": "AMES",
+      "n_train": 2500,
+      "n_test": 1453,
+      "official": {
+        "lgbm": 0.8374322798430976,
+        "morgan": 0.7963083908077634,
+        "quantum": 0.6553048931624773,
+        "best_classical": 0.8374322798430976,
+        "delta": -0.18212738668062034
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8218773555233194,
+        "morgan": 0.7949175659204148,
+        "quantum": 0.6836872465602541,
+        "best_classical": 0.8218773555233194,
+        "delta": -0.13819010896306527
+      },
+      "same_sign": true
+    },
+    {
+      "task": "B3DB_Classification",
+      "n_train": 2500,
+      "n_test": 1235,
+      "official": {
+        "lgbm": 0.8979939358998997,
+        "morgan": 0.8859658253795399,
+        "quantum": 0.8079372451049474,
+        "best_classical": 0.8979939358998997,
+        "delta": -0.09005669079495238
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8988720838445822,
+        "morgan": 0.8752451859511917,
+        "quantum": 0.7846393757909443,
+        "best_classical": 0.8988720838445822,
+        "delta": -0.11423270805363783
+      },
+      "same_sign": true
+    },
+    {
+      "task": "BBB_Martins",
+      "n_train": 1377,
+      "n_test": 394,
+      "official": {
+        "lgbm": 0.9084326381992718,
+        "morgan": 0.8802962595167162,
+        "quantum": 0.7752399867593512,
+        "best_classical": 0.9084326381992718,
+        "delta": -0.13319265143992054
+      },
+      "scaffold_cv": {
+        "lgbm": 0.9092261537877946,
+        "morgan": 0.88624386291335,
+        "quantum": 0.8006423642204358,
+        "best_classical": 0.9092261537877946,
+        "delta": -0.10858378956735881
+      },
+      "same_sign": true
+    },
+    {
+      "task": "Bioavailability_Ma",
+      "n_train": 448,
+      "n_test": 128,
+      "official": {
+        "lgbm": 0.7169936814100433,
+        "morgan": 0.7076820751579647,
+        "quantum": 0.6627868307283007,
+        "best_classical": 0.7169936814100433,
+        "delta": -0.05420685068174258
+      },
+      "scaffold_cv": {
+        "lgbm": 0.712039509939004,
+        "morgan": 0.7131202551016015,
+        "quantum": 0.6245761038233051,
+        "best_classical": 0.7131202551016015,
+        "delta": -0.0885441512782964
+      },
+      "same_sign": true
+    },
+    {
+      "task": "Carcinogens_Lagunin",
+      "n_train": 195,
+      "n_test": 56,
+      "official": {
+        "lgbm": 0.710204081632653,
+        "morgan": 0.8421768707482993,
+        "quantum": 0.4571428571428572,
+        "best_classical": 0.8421768707482993,
+        "delta": -0.3850340136054421
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8632106060746793,
+        "morgan": 0.8874769073851406,
+        "quantum": 0.7022440732085595,
+        "best_classical": 0.8874769073851406,
+        "delta": -0.1852328341765811
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP2C9_Substrate_CarbonMangels",
+      "n_train": 466,
+      "n_test": 135,
+      "official": {
+        "lgbm": 0.553174172544764,
+        "morgan": 0.550732501356484,
+        "quantum": 0.4858925664677156,
+        "best_classical": 0.553174172544764,
+        "delta": -0.06728160607704836
+      },
+      "scaffold_cv": {
+        "lgbm": 0.6047990305204792,
+        "morgan": 0.6067991960693616,
+        "quantum": 0.5007612103036736,
+        "best_classical": 0.6067991960693616,
+        "delta": -0.10603798576568801
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP2C9_Veith",
+      "n_train": 2500,
+      "n_test": 2413,
+      "official": {
+        "lgbm": 0.8647981864145617,
+        "morgan": 0.8473006622181303,
+        "quantum": 0.7972649093998272,
+        "best_classical": 0.8647981864145617,
+        "delta": -0.06753327701473455
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8691395999888398,
+        "morgan": 0.8410256340478577,
+        "quantum": 0.7700665123158664,
+        "best_classical": 0.8691395999888398,
+        "delta": -0.0990730876729734
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP2D6_Substrate_CarbonMangels",
+      "n_train": 464,
+      "n_test": 134,
+      "official": {
+        "lgbm": 0.8024533605928955,
+        "morgan": 0.8111423460260669,
+        "quantum": 0.7510861231791465,
+        "best_classical": 0.8111423460260669,
+        "delta": -0.06005622284692047
+      },
+      "scaffold_cv": {
+        "lgbm": 0.7771289775268809,
+        "morgan": 0.781037639655039,
+        "quantum": 0.7217056758787821,
+        "best_classical": 0.781037639655039,
+        "delta": -0.059331963776256935
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP2D6_Veith",
+      "n_train": 2500,
+      "n_test": 2620,
+      "official": {
+        "lgbm": 0.8428562673215079,
+        "morgan": 0.8258567783968853,
+        "quantum": 0.6810967552946163,
+        "best_classical": 0.8428562673215079,
+        "delta": -0.16175951202689154
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8328464215453532,
+        "morgan": 0.822113401459809,
+        "quantum": 0.7289744648100205,
+        "best_classical": 0.8328464215453532,
+        "delta": -0.10387195673533267
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP3A4_Substrate_CarbonMangels",
+      "n_train": 466,
+      "n_test": 134,
+      "official": {
+        "lgbm": 0.6486950549450549,
+        "morgan": 0.6454899267399268,
+        "quantum": 0.5726877289377289,
+        "best_classical": 0.6486950549450549,
+        "delta": -0.07600732600732596
+      },
+      "scaffold_cv": {
+        "lgbm": 0.6588774314204987,
+        "morgan": 0.6656384282475006,
+        "quantum": 0.6032185639923255,
+        "best_classical": 0.6656384282475006,
+        "delta": -0.062419864255175095
+      },
+      "same_sign": true
+    },
+    {
+      "task": "CYP3A4_Veith",
+      "n_train": 2500,
+      "n_test": 2463,
+      "official": {
+        "lgbm": 0.8756250242646637,
+        "morgan": 0.8578117490504986,
+        "quantum": 0.7349435252506455,
+        "best_classical": 0.8756250242646637,
+        "delta": -0.14068149901401816
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8687782308014571,
+        "morgan": 0.8465828307591682,
+        "quantum": 0.7508328072300636,
+        "best_classical": 0.8687782308014571,
+        "delta": -0.11794542357139348
+      },
+      "same_sign": true
+    },
+    {
+      "task": "DILI",
+      "n_train": 325,
+      "n_test": 96,
+      "official": {
+        "lgbm": 0.9243478260869565,
+        "morgan": 0.8952173913043477,
+        "quantum": 0.8647826086956522,
+        "best_classical": 0.9243478260869565,
+        "delta": -0.05956521739130438
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8653463369040487,
+        "morgan": 0.8575819184799098,
+        "quantum": 0.8121686432176161,
+        "best_classical": 0.8653463369040487,
+        "delta": -0.05317769368643266
+      },
+      "same_sign": true
+    },
+    {
+      "task": "hERG_Karim",
+      "n_train": 2500,
+      "n_test": 2661,
+      "official": {
+        "lgbm": 0.8189334796668388,
+        "morgan": 0.7766971992806901,
+        "quantum": 0.671352899223159,
+        "best_classical": 0.8189334796668388,
+        "delta": -0.14758058044367983
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8088270084386244,
+        "morgan": 0.7768345700512495,
+        "quantum": 0.6763391489580907,
+        "best_classical": 0.8088270084386244,
+        "delta": -0.13248785948053377
+      },
+      "same_sign": true
+    },
+    {
+      "task": "hERG",
+      "n_train": 451,
+      "n_test": 127,
+      "official": {
+        "lgbm": 0.7973684210526316,
+        "morgan": 0.7888157894736842,
+        "quantum": 0.7753289473684211,
+        "best_classical": 0.7973684210526316,
+        "delta": -0.022039473684210553
+      },
+      "scaffold_cv": {
+        "lgbm": 0.8387339965574478,
+        "morgan": 0.832078467952367,
+        "quantum": 0.8089440934465942,
+        "best_classical": 0.8387339965574478,
+        "delta": -0.02978990311085361
+      },
+      "same_sign": true
+    },
+    {
+      "task": "HIA_Hou",
+      "n_train": 403,
+      "n_test": 117,
+      "official": {
+        "lgbm": 0.9806584362139917,
+        "morgan": 0.9613168724279836,
+        "quantum": 0.8958847736625515,
+        "best_classical": 0.9806584362139917,
+        "delta": -0.08477366255144025
+      },
+      "scaffold_cv": {
+        "lgbm": 0.9644453405073234,
+        "morgan": 0.9050123438082054,
+        "quantum": 0.8727133355755635,
+        "best_classical": 0.9644453405073234,
+        "delta": -0.09173200493175993
+      },
+      "same_sign": true
+    },
+    {
+      "task": "HLM",
+      "n_train": 2500,
+      "n_test": 1203,
+      "official": {
+        "lgbm": 0.8027565294243135,
+        "morgan": 0.7771630146588242,
+        "quantum": 0.5941898028220522,
+        "best_classical": 0.8027565294243135,
+        "delta": -0.20856672660226128
+      },
+      "scaffold_cv": {
+        "lgbm": 0.7804911503828331,
+        "morgan": 0.7758986566885627,
+        "quantum": 0.6043887638704284,
+        "best_classical": 0.7804911503828331,
+        "delta": -0.17610238651240473
+      },
+      "same_sign": true
+    },
+    {
+      "task": "PAMPA_NCATS",
+      "n_train": 1423,
+      "n_test": 408,
+      "official": {
+        "lgbm": 0.7936709414802818,
+        "morgan": 0.7274040355407712,
+        "quantum": 0.5882610408368713,
+        "best_classical": 0.7936709414802818,
+        "delta": -0.20540990064341058
+      },
+      "scaffold_cv": {
+        "lgbm": 0.7506426863739113,
+        "morgan": 0.715434060140814,
+        "quantum": 0.587887322560917,
+        "best_classical": 0.7506426863739113,
+        "delta": -0.16275536381299427
+      },
+      "same_sign": true
+    },
+    {
+      "task": "Pgp_Broccatelli",
+      "n_train": 846,
+      "n_test": 245,
+      "official": {
+        "lgbm": 0.9212876566249001,
+        "morgan": 0.923287123433751,
+        "quantum": 0.854238869634764,
+        "best_classical": 0.923287123433751,
+        "delta": -0.06904825379898694
+      },
+      "scaffold_cv": {
+        "lgbm": 0.9336589712739162,
+        "morgan": 0.9133846354493098,
+        "quantum": 0.8668288062097198,
+        "best_classical": 0.9336589712739162,
+        "delta": -0.06683016506419637
+      },
+      "same_sign": true
+    },
+    {
+      "task": "RLM",
+      "n_train": 2500,
+      "n_test": 1119,
+      "official": {
+        "lgbm": 0.787795751882433,
+        "morgan": 0.7687466532687235,
+        "quantum": 0.65835575505563,
+        "best_classical": 0.787795751882433,
+        "delta": -0.12943999682680296
+      },
+      "scaffold_cv": {
+        "lgbm": 0.7974852213922566,
+        "morgan": 0.7833659337850355,
+        "quantum": 0.6388112444058381,
+        "best_classical": 0.7974852213922566,
+        "delta": -0.1586739769864185
+      },
+      "same_sign": true
+    }
+  ],
+  "summary": {
+    "n": 19,
+    "official_positive": 0,
+    "scaffold_positive": 0,
+    "official_mean_delta": -0.12338741305956391,
+    "scaffold_mean_delta": -0.10815859091586066,
+    "sign_flips": []
+  },
+  "verdict": "SAME CONCLUSION UNDER BOTH PROTOCOLS"
+}
