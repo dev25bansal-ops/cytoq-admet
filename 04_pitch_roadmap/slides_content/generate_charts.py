@@ -24,15 +24,14 @@ import numpy as np
 # Paths & Canonical Schema (SHARED_CONTRACT.md)
 # ---------------------------------------------------------------------------
 
-DEFAULT_BASELINES_JSON = Path(
-    r"E:\qbraid_hackathon\01_data_baselines\artifacts\classical_baselines.json"
-)
-DEFAULT_ABLATION_JSON = Path(
-    r"E:\qbraid_hackathon\03_quantum_reservoir_mtl\artifacts\ablation_results.json"
-)
-DEFAULT_OUT_DIR = Path(
-    r"E:\qbraid_hackathon\04_pitch_roadmap\slides_content\charts"
-)
+# Repo-relative defaults; see the note in extract_qc_features.py on why absolute paths
+# were removed.
+_REPO = Path(__file__).resolve().parents[2]
+DEFAULT_BASELINES_JSON = (_REPO / "01_data_baselines" / "artifacts" /
+                          "classical_baselines.json")
+DEFAULT_ABLATION_JSON = (_REPO / "03_quantum_reservoir_mtl" / "artifacts" /
+                         "ablation_results.json")
+DEFAULT_OUT_DIR = _REPO / "04_pitch_roadmap" / "slides_content" / "charts"
 
 MOCK_WATERMARK = "MOCK PREVIEW — Replace with live Team 1/3 JSON"
 

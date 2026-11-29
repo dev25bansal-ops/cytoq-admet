@@ -29,12 +29,12 @@ from scipy import linalg
 HARTREE_TO_EV = 27.211386245988
 AU_TO_DEBYE = 2.541746473
 
-DEFAULT_MOLECULES_CSV = Path(
-    r"E:\qbraid_hackathon\01_data_baselines\artifacts\molecules_master.csv"
-)
-DEFAULT_OUTPUT_NPZ = Path(
-    r"E:\qbraid_hackathon\02_quantum_chemistry_sqd\artifacts\qc_sqd_features.npz"
-)
+# Repo-relative defaults. An earlier version hardcoded an absolute E:\... path, which
+# only works on the machine that wrote it -- and after the repository was made public it
+# also published the author's directory layout.
+_REPO = Path(__file__).resolve().parents[2]
+DEFAULT_MOLECULES_CSV = _REPO / "01_data_baselines" / "artifacts" / "molecules_master.csv"
+DEFAULT_OUTPUT_NPZ = _REPO / "02_quantum_chemistry_sqd" / "artifacts" / "qc_sqd_features.npz"
 
 # Representative CYP450 probe substrates spanning CYP3A4, CYP2C9, CYP2D6, CYP1A2
 BENCHMARK_CYP_SUBSTRATES: List[Tuple[str, str, str]] = [

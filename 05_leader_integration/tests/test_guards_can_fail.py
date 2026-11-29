@@ -2174,3 +2174,26 @@ def test_documented_test_count_matches_reality():
         "the checklist's test count is stale")
     assert f"expect: {live} passed" in chk, (
         "the checklist's expected pass count is stale")
+
+
+def test_no_functional_absolute_paths():
+    # The repository was made public so a judge can view it. That makes two things worth
+    # checking that no prior guard covered: whether anything sensitive is now readable,
+    # and whether any script defaults to a path that exists only on the author's machine.
+    #
+    # The second is a real reproducibility defect and two were found: extract_qc_features
+    # and generate_charts both defaulted to E:\qbraid_hackathon\..., which fails anywhere
+    # else. Both are now repo-relative.
+    #
+    # The audit's first version flagged two MORE .py files that were false positives --
+    # the path sat in a docstring usage example. It now tokenises rather than guessing by
+    # file extension, which is the same lesson as the stale mutation anchors.
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" /
+                            "public_exposure_audit.py")],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=600)
+    out = (r.stdout or "") + (r.stderr or "")
+    assert r.returncode == 0, f"functional absolute path or credential found:\n{out}"
+    assert "DEFECT" not in out, out
+    assert "github token         none" in out and "private key          none" in out
