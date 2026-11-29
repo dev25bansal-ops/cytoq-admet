@@ -866,3 +866,52 @@ def test_predicted_effect_clears_the_selection_confound():
         "the spoken version no longer frames the number as a bar")
     assert "selection inflation" in script, (
         "the script no longer explains why the bar is where it is")
+
+
+def test_null_correlation_claims_state_their_detection_floor():
+    # The deck reported "No -- rho = 0.03, p = 0.86, n = 40" as evidence that C-H
+    # barrier gaps do not reach ADMET prediction. At n = 40 with 80% power the
+    # smallest detectable correlation is |r| >= 0.43, so a null there rules out a
+    # LARGE coupling and nothing smaller. Presenting it as a finding is the same
+    # error this project criticises elsewhere: an underpowered null reported as
+    # evidence of absence. arXiv:2611.22434 reports the same shape (r = 0.080 at
+    # "power 0.00").
+    #
+    # The first version of this guard grep'd the whole deck for "0.43" and passed
+    # even when the TABLE ROW was reverted to the bare null, because the figure also
+    # appears in the surrounding prose. Proven blind by mutation. It now checks the
+    # specific row and the specific caveat sentence.
+    import math as _math
+    import re as _re
+    from statistics import NormalDist
+    deck = DECK.read_text(encoding="utf-8")
+
+    n, alpha, power = 40, 0.05, 0.80
+    z = (NormalDist().inv_cdf(1 - alpha / 2) + NormalDist().inv_cdf(power)) / _math.sqrt(n - 3)
+    floor = _math.tanh(z)
+    assert 0.42 < floor < 0.44, f"detection floor moved to {floor:.3f}; re-derive the claim"
+
+    # 1. the table row must carry the floor, not a bare "No"
+    # the cell contains an escaped pipe ("\|r\|"), so match to END OF LINE, not to
+    # the next unescaped pipe -- the escaped one broke the previous pattern
+    row = _re.search(r"^\|.*Does that disagreement reach the ADMET prediction\?.*$",
+                     deck, _re.M)
+    assert row, "the barrier-to-ADMET table row is gone"
+    cell = row.group(0)
+    assert "0.43" in cell, (
+        "the table row reports the n=40 correlation as a decisive null again, "
+        f"without its detection floor. Row reads: {cell.strip()[:80]}")
+    assert "Not detectable" in cell or "uninformative" in cell.lower(), (
+        "the table row presents the underpowered null as a finding")
+
+    # 2. the caveat paragraph must state what the null does and does not exclude
+    assert "uninformative null" in deck, (
+        "the deck no longer calls the n=40 null uninformative")
+    assert "rules out a large coupling" in deck or "not any coupling" in deck, (
+        "the deck no longer states that the null excludes only a large coupling")
+
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    rrow = _re.search(r"^.*Does that disagreement reach the ADMET prediction\?.*$",
+                      readme, _re.M)
+    assert rrow and "0.43" in rrow.group(0), (
+        "README repeats the barrier null without its detection floor")

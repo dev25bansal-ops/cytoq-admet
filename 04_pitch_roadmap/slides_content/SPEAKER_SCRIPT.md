@@ -16,7 +16,7 @@ Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in A
 
 ## Slide 2 — The Proposed Path to Advantage (`0:36 – 1:27` | 51s | 124w)
 
-Our proposal is to predict metabolic liability from correlated electronic structure, not 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that, and we do not pretend otherwise. The claim carries a bar, not a forecast: nine AUROC points over the best classical anchor on the nine endpoints with headroom, and nothing on the other five. That bar sits above the eight-point gap we measured for selection inflation, so clearing it cannot come from tuning harder or a lucky cell. Every effect we measured sits below it, ours included.
+Our proposal predicts metabolic liability from correlated electronic structure, not 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that; we do not pretend otherwise. The claim carries a bar, not a forecast: nine AUROC points over the best classical anchor on the nine endpoints with headroom, and nothing on the other five. That bar sits above the eight-point gap we measured for selection inflation, so clearing it cannot come from tuning harder or a lucky cell. Every effect we measured sits below it, ours included.
 
 The gate is five controls: one shared target transform, repeated scaffold folds, per-endpoint coverage, a matched-width random control, and a learnability check. Six of our own results died there.
 
@@ -42,7 +42,7 @@ CYP3A4, CYP2C9 and CYP2D6 substrate liabilities drive hepatocyte clearance, micr
 
 ## Slide 5 — Low Data & Interpretability (`2:26 – 3:00` | 33s | 80w)
 
-Here is what we measured and what we withdrew. We first saw descriptors improve half-life by 0.029 across five splits. That comparison had two defects: one arm used a different target transform, and the splits shared one fixed test set. Corrected with repeated scaffold folds the effect falls to 0.004, six of ten repeats positive — we report that as null. We tested the low-data hypothesis directly too: 116 cells from forty to six-forty samples, negative at every size.
+Here is what we measured and withdrew. We first saw descriptors improve half-life by 0.029 across five splits — a comparison with two defects: one arm used a different target transform, and the splits shared one test set. Corrected with repeated scaffold folds the effect falls to 0.004, six of ten repeats positive: null. The low-data hypothesis, tested directly at 116 cells from forty to six-forty samples, is negative at every size.
 
 > *Transition:* Any quantum proposal must survive a hardware cost audit.
 
@@ -58,7 +58,7 @@ We execute twelve-qubit circuits on qBraid's simulator and on CUDA-Q over a loca
 
 ## Slide 7 — The Decisive Experiment & Proposal (`3:34 – 4:26` | 52s | 125w)
 
-Rather than guess where advantage could live, we measured. Across 49,115 compounds an sp3 predictor tracks MP2 correlation at 0.798 held out, and real C-H barriers disagree by 24 kilocalories — yet that gap reaches ADMET error at only 0.029. Accurate and irrelevant. We then found our one positive: equally tuned, a seven-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets, eight of eight on two targets. Then we tested whether it travels. On the three real endpoints with most headroom it wins ten of forty-five folds, and zero of fifteen on DILI. It does not travel. That is the gate working. The proposal stands: Compound I barriers, same five controls, and either they clear the bar or the question closes. Thank you.
+Rather than guess where advantage could live, we measured. Across 49,115 compounds an sp3 predictor tracks MP2 at 0.798 held out, and real C-H barriers disagree by 24 kilocalories — yet that gap reaches ADMET error at only 0.029 — and at forty molecules we could only detect 0.43, so it excludes a large coupling, not any coupling. We then found our one positive: equally tuned, a seven-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets, eight of eight on two targets. Then we tested transfer. On the three real endpoints with most headroom it wins ten of forty-five folds, zero of fifteen on DILI. It does not travel — the gate working. The proposal stands: Compound I barriers, same five controls, and either they clear the bar or the question closes. Thank you.
 
 ---
 
@@ -69,7 +69,7 @@ Rather than guess where advantage could live, we measured. Across 49,115 compoun
 - **Q: Your baseline is below published SOTA — doesn't that invalidate the comparison?**  
   - *A:* It strengthens it. A weaker anchor gives a quantum arm more room, and we measured that room at 0.046 AUC against a 0.032 noise floor. It had that room and still produced nothing across 1097 cells. The limitation to admit is that our absolute numbers are not competitive; the controlled comparison is what the negative rests on.
 - **Q: So what is your claim, if nothing worked?**  
-  - *A:* Two things. A measurement: across 1097 cells in 39 batteries no quantum component survived matched controls **on ADMET**, and the mechanisms are named — sample-complexity wall, 2D graph sufficiency, and barriers uncorrelated with ADMET at 0.029. One bounded positive exists off that ground: equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets, replicates 20 of 24 on fresh seeds, and then **fails when moved to real endpoints** — 10 of 45 folds, zero of 15 on DILI. We report it because a gate that has never passed anything is not a gate — and we report that it does not travel. And second, the gate itself: five controls that caught six of our own false positives before submission.
+  - *A:* Two things. A measurement: across 1097 cells in 39 batteries no quantum component survived matched controls **on ADMET**, and the mechanisms are named — sample-complexity wall, 2D graph sufficiency, and barriers uncorrelated with ADMET at 0.029 — with the caveat that n = 40 detects only |r| ≥ 0.43, so that null rules out a large coupling, not any coupling. One bounded positive exists off that ground: equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets, replicates 20 of 24 on fresh seeds, and then **fails when moved to real endpoints** — 10 of 45 folds, zero of 15 on DILI. We report it because a gate that has never passed anything is not a gate — and we report that it does not travel. And second, the gate itself: five controls that caught six of our own false positives before submission.
 - **Q: How do you handle missing features when quantum chemistry fails?**  
   - *A:* An explicit binary `qc_mask` alongside imputed values, and guard 7 in `check_doc_claims.py` verifies whether `qm_*` columns are actually populated — 777 real rows against zero in the large matrix.
 - **Q: What happens to shot counts at 50–70 qubits?**  

@@ -93,7 +93,7 @@ where correlated physics dominates.
 | Screen 49,115 molecules for correlation hardness | **sp3 fraction predicts it, ρ = 0.798 held out** on 187 molecules |
 | Real HF+MP2 on the top 373 | hardness is a **saturation** effect, not a heteroatom effect |
 | C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol**, stable across STO-3G / 6-31G\* / cc-pVDZ |
-| Does that disagreement reach the ADMET prediction? | **No — ρ = 0.03, p = 0.86, n = 40** |
+| Does that disagreement reach the ADMET prediction? | **Not detectable — ρ = 0.03 at n = 40, floor \|r\| ≥ 0.43** |
 
 A property can be computed far more accurately and still be irrelevant to the
 endpoint. Molecules where correlated and mean-field theory disagree by 24 kcal/mol
