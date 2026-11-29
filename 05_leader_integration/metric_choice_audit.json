@@ -1,0 +1,44 @@
+{
+  "audited": "2026-11-29",
+  "question": "Is AUROC the right metric for the 7 binary endpoints with 22-87% class imbalance, and does the choice change any conclusion?",
+  "why_it_matters": "AUROC is valid under imbalance but is insensitive to minority-class performance. AUPRC is the standard alternative and is what TDC reports for several of these endpoints.",
+  "tested": "CYP2D6_Substrate, CYP2C9_Substrate, BBB_Martins, HIA_Hou -- the four imbalanced endpoints in the tuned-ADMET battery -- scored under BOTH metrics on identical folds",
+  "results": {
+    "BBB_Martins": {
+      "pos": 0.77,
+      "q_auc": 0.789,
+      "c_auc": 0.898,
+      "q_ap": 0.906,
+      "c_ap": 0.96,
+      "rank_flips": false
+    },
+    "CYP2C9_Substrate": {
+      "pos": 0.21,
+      "q_auc": 0.548,
+      "c_auc": 0.637,
+      "q_ap": 0.257,
+      "c_ap": 0.331,
+      "rank_flips": false
+    },
+    "CYP2D6_Substrate": {
+      "pos": 0.29,
+      "q_auc": 0.726,
+      "c_auc": 0.72,
+      "q_ap": 0.487,
+      "c_ap": 0.54,
+      "rank_flips": true
+    },
+    "HIA_Hou": {
+      "pos": 0.87,
+      "q_auc": 0.783,
+      "c_auc": 0.977,
+      "q_ap": 0.94,
+      "c_ap": 0.997,
+      "rank_flips": false
+    }
+  },
+  "finding": "one of four ranks flips: CYP2D6_Substrate. Under AUROC the quantum arm is +0.006 ahead of classical; under AUPRC it is -0.053 behind.",
+  "interpretation": "the +0.006 AUROC is far inside fold noise (that endpoint's MDE is ~0.035), while the -0.053 AUPRC exceeds it. So the AUROC framing was TOO GENEROUS to quantum on this endpoint: it read as a tie and is actually a loss.",
+  "direction": "the record is STRENGTHENED, not weakened -- the alternative metric makes quantum look worse, not better, on the one endpoint where the choice matters.",
+  "caveat": "this test used a logistic/SVC stand-in for the battery's tuned LightGBM, so the absolute numbers differ from the committed artifact. What is robust is the DIRECTION of the metric effect: AUPRC penalises a model that scores the minority class badly, and the quantum arm does."
+}

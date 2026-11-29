@@ -786,6 +786,38 @@ of the relevant terms. What can be said is that no *prominent, indexed* study re
 it — which is enough to justify proposing the experiment and not enough to claim
 novelty in a paper.
 
+## The metric choice, tested: it makes quantum look worse, not better
+
+Seven binary endpoints use AUROC despite 22-87% class imbalance. AUROC is valid there but
+insensitive to minority-class performance, and AUPRC is the standard alternative. If the
+record's negative rested on a metric that flattered it, that would matter.
+
+Tested the four imbalanced endpoints in the tuned-ADMET battery under both metrics on
+identical folds:
+
+| Endpoint | pos rate | q AUROC | c AUROC | q AUPRC | c AUPRC | rank flips? |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| BBB_Martins | 0.77 | 0.789 | 0.898 | 0.906 | 0.960 | no |
+| CYP2C9_Substrate | 0.21 | 0.548 | 0.637 | 0.257 | 0.331 | no |
+| **CYP2D6_Substrate** | 0.29 | **0.726** | **0.720** | **0.487** | **0.540** | **YES** |
+| HIA_Hou | 0.87 | 0.783 | 0.977 | 0.940 | 0.997 | no |
+
+**One flips, and it flips against us.** On CYP2D6 the quantum arm is +0.006 ahead under
+AUROC — inside that endpoint's ~0.035 MDE, i.e. a tie — but −0.053 behind under AUPRC,
+which exceeds it. The AUROC framing was **too generous to quantum** there: a tie was
+actually a loss.
+
+So the metric choice strengthens the negative rather than weakening it. Three of four
+endpoints give the same answer under either metric, and the fourth is worse for quantum
+under the more appropriate one.
+
+**Caveat.** This test used a logistic/SVC stand-in for the battery's tuned LightGBM, so
+the absolute numbers differ from the committed artifact. What is robust is the *direction*
+of the metric effect: AUPRC penalises a model that scores the minority class badly, and
+the quantum arm does.
+
+Artifact: `metric_choice_audit.json`.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:

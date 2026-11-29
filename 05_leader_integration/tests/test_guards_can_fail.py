@@ -1993,3 +1993,33 @@ def test_endpoint_redundancy_is_disclosed():
     assert "36% redundancy" in flat, "the record no longer states the redundancy"
     assert "does not change the family-wise error argument" in flat, (
         "the record no longer explains why this does not affect the FWER claim")
+
+
+def test_metric_choice_does_not_flatter_the_negative():
+    # Seven binary endpoints use AUROC despite 22-87% class imbalance. AUROC is valid
+    # but insensitive to the minority class, and AUPRC is the standard alternative. If
+    # the negative rested on a metric that flattered it, that would matter -- so it was
+    # tested on the four imbalanced endpoints in the tuned-ADMET battery.
+    #
+    # One of four rank comparisons flips: CYP2D6_Substrate, where quantum is +0.006
+    # ahead under AUROC (inside its MDE, i.e. a tie) but -0.053 behind under AUPRC. The
+    # alternative metric makes quantum look WORSE, so the record is strengthened.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "metric_choice_audit.json").read_text(encoding="utf-8"))
+    r = a["results"]
+    flips = [k for k, v in r.items() if v["rank_flips"]]
+    assert flips == ["CYP2D6_Substrate"], f"the flip set changed: {flips}"
+
+    c = r["CYP2D6_Substrate"]
+    assert c["q_auc"] > c["c_auc"], "the AUROC direction on CYP2D6 changed"
+    assert c["q_ap"] < c["c_ap"], (
+        "the AUPRC direction on CYP2D6 changed -- the record's conclusion depends on it")
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    import re as _re8
+    flat = _re8.sub(r"\s+", " ", rec)
+    assert "it flips against us" in flat, (
+        "the record no longer states which way the metric flip went")
+    assert "too generous to quantum" in flat, (
+        "the record no longer states that AUROC flattered the quantum arm")
