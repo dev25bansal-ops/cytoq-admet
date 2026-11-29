@@ -824,3 +824,44 @@ def test_reported_statistic_is_a_mean_not_a_best_cell():
     assert "2611.32942" in rec, "the manufacturing-routes citation left the record"
     assert f"{best - mean:+.4f}".replace("+", "+") in rec or "0.0780" in rec, \
         "the record no longer states the measured selection-inflation gap"
+
+
+def test_predicted_effect_clears_the_selection_confound():
+    # arXiv:2611.32942 measures two routes that manufacture an advantage, and
+    # 2608.15718 found its one significant gain was fully explained by the number of
+    # configurations searched. We measured the same route on our own data: best cell
+    # +0.1311 against mean +0.0530, an inflation of +0.078.
+    #
+    # The deck originally predicted +0.05 to +0.10, whose LOWER HALF sat inside that
+    # +0.078 confound -- meaning a result at +0.06 could have been real or could have
+    # been selection, and the proposal could not distinguish them. A prediction that
+    # cannot be distinguished from a manufactured result is not falsifiable. This
+    # guard keeps the floor above the confound.
+    import json as _json
+    import re as _re
+    deck = DECK.read_text(encoding="utf-8")
+    audit = _json.loads((REPO / "05_leader_integration" /
+                         "seed_selection_audit.json").read_text(encoding="utf-8"))
+    confound = audit["selection_inflation_if_best_reported"]
+
+    m = _re.search(r"\*\*\+([\d.]+)\s+to\s+\+([\d.]+)\s+AUROC", deck)
+    assert m, "the deck no longer states a predicted AUROC range"
+    lo, hi = float(m.group(1)), float(m.group(2))
+    assert lo > confound, (
+        f"deck predicts from +{lo}, but the measured selection confound is "
+        f"+{confound:.4f}; the lower half of the prediction is indistinguishable "
+        f"from a manufactured result")
+    assert hi > lo, "predicted range is inverted"
+
+    script = SCRIPT.read_text(encoding="utf-8")
+    # the spoken form must agree with the deck (nine to fifteen = 0.09 to 0.15)
+    # the spoken form writes numbers as words ("nine to fifteen"); accept either
+    words = {9: "nine", 15: "fifteen", 5: "five", 10: "ten", 3: "three", 8: "eight"}
+    lo_i, hi_i = int(round(lo * 100)), int(round(hi * 100))
+    spoken_ok = (f"{lo_i} to {hi_i}" in script
+                 or (words.get(lo_i) and f"{words[lo_i]} to {words.get(hi_i, '')}" in script))
+    assert spoken_ok, (
+        f"speaker script does not say '{lo_i} to {hi_i}' (or its words) while the "
+        f"deck predicts +{lo} to +{hi}")
+    assert "selection inflation" in script, (
+        "the script no longer explains why the floor is where it is")

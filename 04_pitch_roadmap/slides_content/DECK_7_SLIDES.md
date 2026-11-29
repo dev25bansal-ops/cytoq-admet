@@ -62,12 +62,11 @@ exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electron
 C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
 fingerprint cannot recover it.
 
-**This is a narrow, testable claim.** A barrier-quality electronic descriptor adds
-signal exactly where a 2D model is blind — small, novel, labile series — and nothing
-where the fingerprint saturates. It carries a size: **+0.05 to +0.10 AUROC
-on the 9 of 14 endpoints with headroom over the 0.032 noise floor, ≈0.00 on the
-other 5.** That second half is what makes it falsifiable rather than promotional.
-Slide 7 says how.
+**This is a narrow, testable claim.** A barrier-quality descriptor adds signal where
+a 2D model is blind, and nothing where the fingerprint saturates. Size: **+0.09 to
++0.15 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 on the other 5.** The floor
+clears the **+0.078** we measured for selection inflation, so the prediction cannot
+be met by searching harder (arXiv:2611.32942). Slide 7 says how we would know.
 
 ### The five controls every claim must pass
 All five are implemented and in use across `preflight_gate.py`,
@@ -292,10 +291,11 @@ Two things follow, and both are load-bearing rather than defensive:
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical families AUC moves by **0.046**, and on **9 of 14** endpoints it
    exceeds the noise floor. It had that room and still produced nothing across 1097 cells.
-2. **The proposal becomes more plausible.** The +0.03 to +0.08 predicted effect sits
-   *above* the measured minimum detectable effect (0.014–0.032), so the proposed
-   experiment would be detectable at comparable scale. We are not asking for a gain
-   on top of a model that is already at the state of the art.
+2. **The proposal is falsifiable in the strict sense.** The predicted **+0.09 to
+   +0.15** clears both the minimum detectable effect (0.014–0.032) *and* the +0.078
+   selection confound (arXiv:2611.32942), so a result in that band cannot be explained
+   by tuning harder or reporting a lucky cell. Our earlier +0.03 to +0.08 draft sat
+   half inside that confound and was not falsifiable.
 
 - **CYP450 FTQC Resource Scaling:** Blunt et al. (2022), sparse qubitization for CYP450 Compound I `CAS(63,58)`.
 - **Trapped-Ion CYP450 SQD:** Maekawa et al. (2026), CYP450 `CAS(8e,6o)` on trapped-ion hardware.
