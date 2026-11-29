@@ -67,27 +67,28 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <p>Three independent 2025–2026 papers report the same <strong>0.03–0.06 gap</strong> across fine-tuned, topology-aligned and projected-kernel architectures that share no method, and where quantum does win it is against the <strong>wrong baseline</strong>: contrastive pretraining beats a same-loss classical network in 3 of 4 benchmarks (+0.137 max) but beats <strong>LightGBM in 0 of 4</strong>.</p>
 <p>The map is also classically reproducible. Re-uploading expectation values are trigonometric polynomials ([arXiv:2610.00841](https://arxiv.org/abs/2610.00841)), so a 181-term Fourier basis should span them: it <strong>matches</strong> <code>PQK12</code> on one target (0.688 vs 0.701) and <strong>beats</strong> it on the other (0.709 vs 0.597). Full classical learners go further still — <strong>LightGBM 0.754 and 0.899</strong> against the circuit&#x27;s 0.701 and 0.597. Detail: <code>LITERATURE_POSITION.md</code>.</p></section>
 <section class="slide"><h2>2 — The Proposed Path to Advantage (Criterion 1)</h2><h3>What we propose</h3>
-<p><strong>We propose to predict metabolic liability from correlated electronic structure rather than from 2D topology.</strong> CYP450 oxidation runs through <strong>Compound I</strong> (<code>[Fe(IV)=O]•+</code>), whose near-degenerate doublet/quartet states need <code>CAS(63,58)</code> for exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electronic — C–H bond strengths, Fukui indices, spin delocalisation.</p>
-<p><strong>A correction to our own framing.</strong> We had written that re-weighting a fingerprint &quot;cannot recover it&quot;. Too strong: a Morgan fingerprint alone reaches <strong>0.585 / 0.615 / 0.737 AUROC</strong> on CYP2C9 / 3A4 / 2D6 substrates. 2D carries real reactive signal, so the honest premise is <strong>2D is insufficient, not blind</strong> — and whether the remaining headroom is readable electronically is what the proposal would settle, not assume.</p>
-<p><strong>Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 elsewhere.</strong> A <em>threshold, not a forecast</em> — the <strong>+0.078</strong> selection confound plus margin, not an effect observed. Everything measured sits below it, ours included.</p>
+<p><strong>We propose to predict metabolic liability from correlated electronic structure rather than from 2D topology.</strong> CYP450 oxidation runs through <strong>Compound I</strong> (<code>[Fe(IV)=O]•+</code>), whose near-degenerate spin states need <code>CAS(63,58)</code> (Blunt et al., 2022). Substrate reactivity is therefore electronic — bond strengths, Fukui indices, spin delocalisation.</p>
+<p><strong>A correction to our own framing.</strong> We had written that re-weighting a fingerprint &quot;cannot recover it&quot;. Too strong: a Morgan fingerprint alone reaches <strong>0.585 / 0.615 / 0.737 AUROC</strong> on CYP2C9 / 3A4 / 2D6 substrates — <strong>2D is insufficient, not blind.</strong></p>
+<p><strong>What that leaves untested.</strong> We did test real electronic descriptors — PySCF MP2, 324 molecules — and they lost by ρ −0.11 to −0.45. But that n cannot resolve a <strong>+0.02</strong> gain. The proposal rests on a small-effect hypothesis <strong>never tested at adequate power</strong>, not on a demonstrated gap — and that is the experiment we propose.</p>
+<p><strong>Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom</strong> — the <strong>+0.078</strong> selection confound plus margin, a <em>threshold not a forecast</em>; all measured values sit below it.</p>
 <h3>The five controls every claim must pass</h3>
-<p>All five are implemented; the set killed six of our own results.</p>
+<p>They killed six of our own results.</p>
 <table>
 <thead><tr>
 <th>#</th>
 <th>Control</th>
-<th>Caught in our work</th>
+<th>Caught</th>
 </tr></thead><tbody>
 <tr><td>1</td><td>One shared target transform</td><td>+0.136 → +0.017</td></tr>
 <tr><td>2</td><td>Repeated scaffold k-fold</td><td>+0.029 → +0.017</td></tr>
-<tr><td>3</td><td>Per-endpoint coverage, no zero-fill</td><td>+0.0074 → −0.0027</td></tr>
+<tr><td>3</td><td>Coverage, no zero-fill</td><td>+0.0074 → −0.0027</td></tr>
 <tr><td>4</td><td>Matched-width random control</td><td>QRC +0.117 → withdrawn</td></tr>
-<tr><td>5</td><td>Learnability gate before comparing</td><td>15/15 → artifact</td></tr>
+<tr><td>5</td><td>Learnability gate</td><td>15/15 → artifact</td></tr>
 </tbody></table>
-<p><strong>A sixth check, added after it caught three false readings:</strong> tune the quantum side as hard as the classical. Batteries used a fixed config (α=0.35, depth 3), never swept; sweeping 75 gains <strong>+0.036</strong> and <strong>+0.170</strong>, each fold picking differently. Tuned, it reaches 0.58–0.87 on six real ADMET endpoints and loses <strong>all six</strong>.</p>
+<p><strong>A sixth check, added after it caught three false readings:</strong> tune the quantum side as hard as the classical. Batteries used one fixed config (α=0.35, depth 3), never swept; sweeping 75 gains <strong>+0.036</strong> and <strong>+0.170</strong>, each fold picking differently. Tuned, it reaches 0.58–0.87 on six ADMET endpoints and loses all six.</p>
 <h3>What this negative does <em>not</em> cover</h3>
-<p>It covers a handful of qubits, so it says <strong>nothing about fault-tolerant Compound I</strong> (regimes on Slide 7), and its one electronic-structure null excludes only a <em>large</em> coupling.</p>
-<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors across 39 batteries and 1097 cells — effort, not independent evidence: corrections are within-battery (<code>NEGATIVE_RECORD.md</code>). <strong>One bounded positive:</strong> equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on a saturated third — a control for the gate, not an ADMET result (Slide 7).</p></section>
+<p>A handful of qubits, so <strong>nothing about fault-tolerant Compound I</strong> (Slide 7); and its one electronic-structure null excludes only a <em>large</em> coupling.</p>
+<p><strong>Measured basis:</strong> 315 pre-registered cells, zero survivors across 39 batteries and 1097 cells — effort, not independent evidence (corrections are within-battery). <strong>One bounded positive:</strong> equally tuned, a 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on a saturated third — a control for the gate, not an ADMET result (Slide 7).</p></section>
 <section class="slide"><h2>3 — CytoQ-ADMET Technical Architecture &amp; Reproducible Pipeline</h2><h3>Dual-Environment Engineering Contract (<code>SHARED_CONTRACT.md</code>)</h3>
 <ul><li><strong>Env A (Classical Data &amp; Anchor):</strong> Python 3.11 (<code>PyTDC 1.1.15</code>, <code>numpy&lt;2.0</code>, <code>rdkit</code>, <code>lightgbm</code>, <code>scikit-learn</code>) exports deduplicated <code>molecules_master.csv</code>, official 5-seed TDC scaffold splits, <code>classical_features.npz</code> (<code>2048</code> Morgan + <code>200</code> RDKit), and <code>classical_baselines.json</code>.</li><li><strong>Env B (Quantum &amp; Multi-Task Engine):</strong> Python 3.11 (<code>qiskit&gt;=2.0</code>, <code>qiskit-addon-sqd 0.14.1</code>, <code>pyscf</code>, <code>bloqade-analog 0.16.9</code>, <code>qbraid</code>, <code>torch</code>, <code>shap</code>, <code>numpy&gt;=2.1</code>).</li></ul>
 <h3>Three Complementary Feature Channels + Coupled Multi-Task Head</h3>

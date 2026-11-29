@@ -616,6 +616,39 @@ elsewhere in the record, arriving from a direction we had not checked.
 
 Artifact: `split_leakage_audit.json`.
 
+## What the proposal now rests on, after the premise correction
+
+Correcting the premise (3a) removed the old justification: "2D is blind, therefore
+electronics must help". That chain is gone. What replaced it must be stated precisely,
+because the obvious replacement is also wrong.
+
+**The tempting replacement, and why it fails.** "2D reaches only 0.59–0.74 on CYP
+substrates, the remaining headroom is large, therefore electronic descriptors could
+take it." That inference is not supported by our own evidence. We tested genuine
+electronic descriptors — real PySCF MP2 correlation energy, 324 molecules, 25 folds —
+and they lost to the 2D anchor by ρ deltas of −0.11 to −0.45.
+
+**But that test cannot see a small electronic effect.** 324 molecules with a 25-fold
+paired design resolves differences in the 0.1–0.4 range, which is where the measured
+deltas sit. An electronic block that improved ρ by 0.02 would be invisible to it. So:
+
+| question | what our evidence supports |
+| --- | --- |
+| Do electronic descriptors *replace* 2D? | **No** — measured, large deltas, 25 folds |
+| Do electronic descriptors *add ~0.02* on top? | **Untested** — 324 molecules cannot resolve it |
+| Is the remaining headroom electronic rather than better-2D? | **Unknown** |
+
+**So the proposal rests on an untested small-effect hypothesis, not on a demonstrated
+gap in 2D.** That is a weaker foundation than the deck implied before this round, and a
+stronger one than "a fingerprint cannot recover it" — because a small additive effect
+is exactly what a larger electronic-descriptor study could confirm or refute, and that
+is a funded experiment rather than an assumption.
+
+The falsification bar of +0.09 is consistent with this: it is above the selection
+confound and above what these 324 molecules could resolve, so a study clearing it would
+be informative. But it should be said plainly that **we have never run a test capable of
+detecting the effect the proposal hopes for.**
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:

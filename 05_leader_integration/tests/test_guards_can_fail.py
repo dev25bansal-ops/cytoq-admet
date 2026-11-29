@@ -859,7 +859,8 @@ def test_predicted_effect_clears_the_selection_confound():
     assert "threshold, not a forecast" in deck or "bar, not a promise" in deck, (
         "the deck no longer distinguishes a falsification bar from a forecast")
     assert ("Everything measured here sits below it" in deck
-            or "Everything measured sits below it" in deck), (
+            or "Everything measured sits below it" in deck
+            or "all measured values sit below it" in deck), (
         "the deck no longer admits that no measured effect reaches its own bar")
 
     script = SCRIPT.read_text(encoding="utf-8")
@@ -1261,3 +1262,23 @@ def test_2d_blindness_premise_is_not_overstated():
         "slide 2 still claims a fingerprint cannot recover reactivity")
     assert "0.585" in deck, (
         "slide 2 no longer shows the measured fingerprint AUC that corrects the claim")
+
+
+def test_proposal_states_its_own_untested_assumption():
+    # Correcting the 2D-blindness premise removed the proposal's original justification
+    # ("2D is blind, so electronics must help"). The tempting replacement -- "2D only
+    # reaches 0.59-0.74, so electronics could take the rest" -- is NOT supported: we
+    # tested real MP2 descriptors on 324 molecules and they LOST by -0.11 to -0.45 rho.
+    # But 324 molecules cannot resolve a +0.02 additive gain either.
+    #
+    # So the honest position is that the proposal rests on an untested SMALL-EFFECT
+    # hypothesis, and a record that hides that is doing what it criticises elsewhere.
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "What the proposal now rests on" in rec, (
+        "the record no longer states what the proposal rests on after the premise fix")
+    assert "cannot see a small electronic effect" in rec, (
+        "the record no longer admits the 324-molecule test lacks power for small gains")
+    assert "we have never run a test capable of" in rec, (
+        "the record no longer admits the hope has never been tested at adequate power")
+    assert "Untested" in rec, (
+        "the record no longer marks the additive-effect question as untested")
