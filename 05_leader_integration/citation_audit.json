@@ -1,7 +1,7 @@
 {
   "audited": "2026-11-29 (round 2: added the five negative-results-methodology citations)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 35,
+  "n_ids": 37,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -39,7 +39,9 @@
     "2611.02895": "Zero-shot time-series foundation models against the Khepri v1.5 baselines for 96-hour carbon-intensity forecasts in nine Nordic bidding zones: a preregistered comparison",
     "2507.21404": "Data Leakage and Redundancy in the LIT-PCBA Benchmark",
     "2605.10722": "On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints",
-    "2509.20630": "MLIP Arena: Advancing Fairness and Transparency in Machine Learning Interatomic Potentials via an Open, Accessible Benchmark Platform"
+    "2509.20630": "MLIP Arena: Advancing Fairness and Transparency in Machine Learning Interatomic Potentials via an Open, Accessible Benchmark Platform",
+    "2611.19049": "Machine-learned active spaces enable quantum calculations of spin-state energetics of transition-metal complexes on quantum hardware",
+    "2010.07116": "Learning on-top: regressing the on-top pair density for real-space visualization of electron correlation"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

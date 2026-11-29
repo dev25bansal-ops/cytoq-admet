@@ -242,11 +242,11 @@ behave differently, and does the positive travel?
 
 | Step | Result |
 | --- | --- |
-| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798** held out |
-| Compute real HF+MP2 on the top 373 | correlation hardness is a **saturation** effect, not a heteroatom effect |
+| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798** |
+| Real HF+MP2 on the top 373 | correlation hardness is a **saturation** effect, not heteroatom |
 | C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across three bases |
-| Does that disagreement reach the ADMET prediction? | **Not detectable — ρ = 0.03 at n = 40, where the floor is \|r\| ≥ 0.43** |
-| Does the synthetic QRC win transfer to real ADMET? | **No — 10/45 folds, 0/15 on DILI, its largest-headroom endpoint** |
+| Does that disagreement reach the ADMET prediction? | **Not detectable — ρ = 0.03 at n = 40, floor \|r\| ≥ 0.43** |
+| Does the synthetic QRC win transfer to real ADMET? | **No — 10/45 folds, 0/15 on DILI** |
 
 ### What this settles — and what it does not
 
@@ -257,20 +257,19 @@ out a large coupling, not any coupling.
 
 ### The shot budget, stated honestly
 
-Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**
-on 225 determinants; the **CUDA-Q RTX 5060 run** used **3,072**, where the 488.8
-kcal/mol error was measured. The proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**,
-so 1,024 covers **0.0004 of the state vector** — a gap of **three to five orders of
-magnitude**.
+Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**;
+the **CUDA-Q RTX 5060 run** used **3,072**, where the 488.8 kcal/mol error was measured.
+The proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so 1,024 covers **0.0004 of
+the state vector** — a gap of **three to five orders of magnitude**.
 
 ### What we would do with the prize money
 
 Not re-run this. The next honest experiment is **CCSD(T)/CBS on the same molecules** —
-unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule;
-CCSD(T) two orders more). If the reference sits between UHF and B3LYP, even the exact
-answer may not change the prediction.
+unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule). If the
+reference sits between UHF and B3LYP, even the exact answer may not change the
+prediction.
 
-**The roadmap is a stop rule, not a promise.** It closed.
+**The roadmap is a stop rule, not a promise.**
 
 ---
 
@@ -300,7 +299,7 @@ Two things follow, and both are load-bearing rather than defensive:
    detectable effect (0.014–0.032) *and* the +0.078 selection confound
    (arXiv:2611.32942), so clearing it cannot come from tuning harder or a lucky cell.
    We do not forecast that it will clear: every effect measured here is below it.
-   Earlier drafts sat inside the confound and were unfalsifiable.
 
 - **CYP450 FTQC / SQD:** Blunt (2022) `CAS(63,58)`; Maekawa (2026) `CAS(8e,6o)`; Kumar (2026) 70q GQE-SQD.
+- **Nearest prior art (2611.19049, SpinAware):** predicts DMRG entropies from UHF at 0.027 MAE, SQD on IBM to 0.10 kcal/mol spin gaps. We must beat *this*, not HOMO–LUMO.
 - **QRC / shot scaling:** QuEra+Merck `2412.06758`, Benson `2603.03109`, Kanasugi `2603.22778`, Schroeder `2610.16379`.

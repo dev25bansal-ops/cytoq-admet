@@ -1343,3 +1343,23 @@ def test_real_qc_losing_to_proxy_is_recorded():
         "the record no longer states that every endpoint went the same way")
     assert "not mean-field orbitals" in rec, (
         "the record no longer distinguishes correlated from mean-field electronic structure")
+
+
+def test_literature_gap_claim_stays_hedged():
+    # Two arxiv sweeps found no published comparison of correlated vs mean-field
+    # electronic descriptors for property prediction. That is the proposal's strongest
+    # remaining claim -- and the easiest to overstate. "Not found in two sweeps" is not
+    # "does not exist": a keyword search on abstracts misses supplementary sections,
+    # different vocabulary, and pre-arxiv work. The record must keep the hedge.
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "The one thing the literature has not settled" in rec, (
+        "the record no longer states the literature gap that justifies the proposal")
+    # the phrase wraps across a line in the record, so normalise whitespace
+    import re as _re2
+    flat = _re2.sub(r"\s+", " ", rec)
+    assert "not found in two arxiv sweeps" in flat.lower(), (
+        "the record no longer hedges the absence claim -- it would be overstating")
+    assert "keyword-based on abstracts" in rec, (
+        "the record no longer explains why a keyword sweep could miss a real comparison")
+    assert "enough to justify proposing the experiment" in rec, (
+        "the record no longer bounds what the gap entitles us to claim")

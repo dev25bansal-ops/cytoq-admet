@@ -714,6 +714,44 @@ under the proposal.
 
 Artifact: `real_qc_vs_proxy_audit.json`.
 
+### The one thing the literature has not settled, and why that matters
+
+Two independent arxiv sweeps found **no published direct comparison of correlated
+electronic-structure descriptors against mean-field descriptors for molecular property
+prediction.** The closest work learns CASSCF-quality pair densities from structure
+(2010.07116) or predicts DMRG entropies and mutual information from UHF descriptors
+(2611.19049), but neither benchmarks whether correlated descriptors *improve prediction
+over mean-field ones*.
+
+**But 2611.19049 deserves more than "closest".** SpinAware predicts correlated
+active-space quantities — DMRG single-orbital entropies, orbital-pair mutual
+information — **from UHF mean-field data alone**, at 0.027 MAE, retaining 99% of DMRG
+active orbitals while cutting the pool from 40 to ~15, and then runs SQD on IBM hardware
+to reproduce spin-state gaps within 0.10 kcal/mol. That is the closest published work to
+this proposal's target, on hardware, and it is a **warning** as much as a citation: if
+correlated quantities are predictable from mean-field data to that precision, then
+"correlated structure carries information mean-field does not" is a claim that needs to
+beat a mean-field model which can already reconstruct much of it. The proposal must be
+measured against SpinAware's approach, not against a naive HOMO-LUMO baseline.
+
+So the sentence this record arrives at after thirty-one rounds —
+
+> mean-field electronic structure adds nothing over a cheap graph proxy on the only
+> 777 molecules we have real quantum chemistry for; whether **correlated** structure
+> (CASSCF, spin states, barrier quality) adds anything has not been tested here or,
+> as far as two searches can establish, anywhere published.
+
+— is not a retreat. It is a stated gap in the literature that this project is
+positioned to close, and the only claim in the submission that survives every check
+applied to it. Everything larger was removed by measurement.
+
+**The caveat that keeps this honest.** "Not found in two arxiv sweeps" is not "does not
+exist." The searches were keyword-based on abstracts; a comparison could sit in a
+supplementary section, be phrased with different vocabulary, or predate arxiv indexing
+of the relevant terms. What can be said is that no *prominent, indexed* study reports
+it — which is enough to justify proposing the experiment and not enough to claim
+novelty in a paper.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:
