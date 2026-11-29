@@ -178,6 +178,56 @@ reflects genuine task difficulty, not annotation error — which matters, becaus
 the one alternative explanation that would have let a reader dismiss the headroom
 argument without engaging with it.
 
+## 7d. The remaining 14 endpoints: 13 clean, one unexplained
+
+Finishing the sweep over the endpoints not yet checked:
+
+| Endpoint | overlap | exact | rate |
+| --- | ---: | ---: | ---: |
+| B3DB_Classification | 6,165 | 6,165 | 100.0000% |
+| CYP2C9_Veith | 12,053 | 12,053 | 100.0000% |
+| CYP2D6_Veith | 13,093 | 13,093 | 100.0000% |
+| HLM | 6,013 | 6,013 | 100.0000% |
+| RLM | 5,590 | 5,590 | 100.0000% |
+| Lipophilicity_AstraZeneca | 4,200 | 4,200 | 100.0000% |
+| Pgp_Broccatelli | 1,212 | 1,212 | 100.0000% |
+| Clearance_Microsome_AZ | 1,102 | 1,102 | 100.0000% |
+| CYP3A4_Substrate | 667 | 667 | 100.0000% |
+| CYP2D6_Substrate | 664 | 664 | 100.0000% |
+| HydrationFreeEnergy_FreeSolv | 642 | 642 | 100.0000% |
+| HIA_Hou | 578 | 578 | 100.0000% |
+| Skin_Reaction | 404 | 404 | 100.0000% |
+| **PPBR_AZ** | 1,614 | **946** | **58.61%** |
+
+### PPBR_AZ does not reproduce, and the cause is not aggregation
+
+668 committed values differ from upstream. Unlike the Solubility residuals (§7a point 4),
+these are **not** the mean of a subset of upstream rows — 0 of 25 tested. What was ruled
+out:
+
+- **Duplicate aggregation** — every mismatching key has exactly *one* upstream row.
+- **A unit transform** — committed/upstream ratios span 0.631 to 1.573, and committed is
+  sometimes higher.
+- **Key collision** — 1,614 upstream rows map to 1,614 unique keys.
+
+What actually differs is the **row count**: the committed file holds 1,797 molecules,
+upstream TDC now returns 1,614. The committed values include means of two or three values
+(`12.595`, `17.155`, `18.25667`), so aggregation did happen — over a duplicate set that
+today's snapshot no longer contains.
+
+**Most likely: the export used an earlier or different TDC snapshot with 1,797 molecules.**
+183 are absent upstream today and 668 values differ.
+
+**Severity: medium, and contained.** PPBR_AZ is one of 30 endpoints and is not an endpoint
+any headline claim rests on — the SOTA table, the transfer test, the premise audits and the
+power analysis all use other endpoints. But its labels cannot be reproduced from upstream
+today, and a reviewer who checks it will find the same 58.6%.
+
+**Not fixed, deliberately.** Re-exporting from the current snapshot would change the frozen
+dataset and invalidate every battery that touched it. That trade is the user's to make.
+
+Artifact: `label_residual_audit.json`.
+
 ## 8. What remains unverified
 
 - **Fifteen of the 30 endpoints** are now checked against upstream: eleven in §7/§7b,

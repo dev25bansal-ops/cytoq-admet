@@ -1,0 +1,36 @@
+{
+  "audited": "2026-11-29",
+  "question": "Finish label verification on all 30 endpoints.",
+  "verified_100pct": [
+    "B3DB_Classification",
+    "CYP2C9_Veith",
+    "CYP2D6_Substrate_CarbonMangels",
+    "CYP2D6_Veith",
+    "CYP3A4_Substrate_CarbonMangels",
+    "Clearance_Microsome_AZ",
+    "HIA_Hou",
+    "HLM",
+    "HydrationFreeEnergy_FreeSolv",
+    "Lipophilicity_AstraZeneca",
+    "Pgp_Broccatelli",
+    "RLM",
+    "Skin_Reaction"
+  ],
+  "failed": {
+    "endpoint": "PPBR_AZ",
+    "overlap": 1614,
+    "exact": 946,
+    "rate": 0.586121,
+    "finding": "668 of 1614 committed values do not match upstream TDC, and unlike the Solubility residuals they are NOT the mean of a subset of that molecule's upstream rows (0/25 tested)."
+  },
+  "investigated": [
+    "Not duplicate-row aggregation: every mismatching key has exactly ONE upstream row.",
+    "Not a unit transform: committed/upstream ratios range 0.631 to 1.573, committed sometimes higher.",
+    "Not key collision: 1614 upstream rows map to 1614 unique stripped keys.",
+    "Row counts differ: committed file has 1797 rows, upstream TDC returns 1614. The export used a source with 183 MORE molecules.",
+    "Committed values include means of 2-3 values (12.595, 17.155, 18.25667), so aggregation happened over some duplicate set not recoverable from today's snapshot."
+  ],
+  "most_likely_explanation": "the committed PPBR_AZ labels came from an earlier or different TDC snapshot containing 1797 molecules; 183 are absent upstream today and 668 values differ.",
+  "severity": "MEDIUM. One of 30 endpoints, and not an endpoint any headline claim rests on. But its labels cannot be reproduced from upstream today, and a reviewer checking it will find the same 58.6%.",
+  "action_taken": "logged, not fixed. Re-exporting would change the frozen dataset and invalidate every battery that used it; that is the user's decision, not mine."
+}

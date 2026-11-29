@@ -1565,3 +1565,26 @@ def test_each_record_row_matches_its_artifact():
         assert art in spec, f"NEGATIVE_RECORD cites {art}, which is not in the spec list"
         assert total == spec[art], (
             f"{art}: rows sum to {total} but the artifact holds {spec[art]}")
+
+
+def test_ppbr_residual_is_recorded_not_hidden():
+    # PPBR_AZ is the one endpoint whose labels do not reproduce: 946/1614 exact (58.6%),
+    # and unlike the Solubility residuals these are not subset means (0/25 tested). The
+    # committed file has 1797 rows where upstream now returns 1614 -- most likely a
+    # different TDC snapshot. It is not an endpoint any headline claim rests on, but a
+    # reviewer checking it will find the same number, so the record must say so.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "label_residual_audit.json").read_text(encoding="utf-8"))
+    f = a["failed"]
+    assert f["endpoint"] == "PPBR_AZ"
+    assert f["rate"] < 0.6, "the PPBR residual changed; re-check the disclosure"
+    assert len(a["verified_100pct"]) == 13, "the clean-endpoint count changed"
+
+    aud = (REPO / "05_leader_integration" / "DATA_INTEGRITY_AUDIT.md").read_text(encoding="utf-8")
+    assert "PPBR_AZ does not reproduce" in aud, (
+        "the audit no longer discloses the PPBR_AZ residual")
+    assert "Not fixed, deliberately" in aud, (
+        "the audit no longer explains why the residual was left in place")
+    assert "1,797" in aud and "1,614" in aud, (
+        "the audit no longer records the row-count discrepancy that explains it")
