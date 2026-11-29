@@ -80,17 +80,15 @@ All five are implemented and in use; the set killed six of our own results.
 | 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15 → artifact |
 
 **A sixth check, added after it caught three false readings:** tune the quantum side
-as hard as the classical side. Batteries used a fixed config (α=0.35, depth
-3), never swept; sweeping 75 configs gains **+0.036** and **+0.170**, each fold
-picking differently. Tuned, on six real ADMET endpoints it reaches 0.58–0.87 AUROC
-and still loses on **all six**.
+as hard as the classical side. Batteries used a fixed config (α=0.35, depth 3), never
+swept; sweeping 75 gains **+0.036** and **+0.170**, each fold picking differently.
+Tuned, on six real ADMET endpoints it reaches 0.58–0.87 AUROC and loses **all six**.
 
 ### Three regimes — and what this negative does *not* cover
 **NISQ now** (12q): active-space SQD motifs, not Compound I barriers. **2027**
 (50–70q): heme fragments, shot-bound. **FTQC:** `CAS(63,58)` Compound I. So this
 negative says **nothing about fault-tolerant Compound I**: it covers a handful of
-qubits, and its one electronic-structure null excludes only a *large* coupling
-(n=40 detects |r| ≥ 0.43).
+qubits, and its one electronic-structure null excludes only a *large* coupling.
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
 1097 cells. **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
@@ -234,8 +232,8 @@ positive here does not transfer to a leakage-controlled split.
 
 ### The hypothesis, and how we tested it
 
-Slide 6 closed the model-level question. Two remain: does a different *kind* of
-molecule behave differently, and does the positive result travel?
+Slide 6 closed the model question. Two remain: does a different *kind* of molecule
+behave differently, and does the positive travel?
 
 | Step | Result |
 | --- | --- |
@@ -248,52 +246,56 @@ molecule behave differently, and does the positive result travel?
 ### What this settles — and what it does not
 
 The bottleneck is **not** the quantum chemistry: a property can be accurate and still
-irrelevant. But n = 40 detects only **|r| ≥ 0.43** at 80% power, and our ρ = 0.03 sits
+irrelevant. But n = 40 detects only **|r| ≥ 0.43** at 80% power; our ρ = 0.03 sits
 below that floor — an **uninformative null, not evidence of no relationship**. It rules
 out a large coupling, not any coupling.
 
 ### The shot budget, stated honestly
 
-Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024
-shots** on the 225-determinant `CAS(8e,6o)` space; the **CUDA-Q RTX 5060 run** used
-**3,072**, where the 488.8 kcal/mol error was measured. The proposed `CAS(14e,14o)`
-space needs **10⁶–10⁸ shots**, so 1,024 covers **0.0004 of the state vector** — a gap
-of **three to five orders of magnitude**.
+Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**
+on 225 determinants; the **CUDA-Q RTX 5060 run** used **3,072**, where the 488.8
+kcal/mol error was measured. The proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**,
+so 1,024 covers **0.0004 of the state vector** — a gap of **three to five orders of
+magnitude**.
 
 ### What we would do with the prize money
 
-Not re-run this. The next honest experiment is **CCSD(T)/CBS on the same
-molecules** — unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per
-molecule; CCSD(T) two orders more). If the reference sits between UHF and B3LYP as it
-appears to, even the exact answer may not change the prediction.
+Not re-run this. The next honest experiment is **CCSD(T)/CBS on the same molecules** —
+unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule;
+CCSD(T) two orders more). If the reference sits between UHF and B3LYP, even the exact
+answer may not change the prediction.
 
-**The roadmap is a stop rule, not a promise.** We spent the effort, and it closed.
+**The roadmap is a stop rule, not a promise.** It closed.
 
 ---
 
 ### External Literature & Benchmark References
-- **TDC classical SOTA (quoted, not re-derived here):** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman. **These are external leaderboard values transcribed by hand and are not verifiable against any artifact here** — guard 3d validates only the "our best" column. Every gap below is negative, so a moved SOTA figure changes the size but not the conclusion.
+- **TDC classical SOTA (quoted, not re-derived here):** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman. **These are external leaderboard values transcribed by hand and are not verifiable against any artifact here**; guard 3d validates only the "our best" column. Every gap is negative, so a moved SOTA figure changes the size, not the conclusion.
 
 **Where our anchor stands against that SOTA — stated plainly.** We do not match it,
 and the deck should not imply otherwise:
 
-| Endpoint | Our best classical | Published SOTA | Gap |
-| --- | ---: | ---: | ---: |
-| CYP2C9 Substrate (AUPRC) | 0.381 | 0.474 | **−0.093** |
-| CYP3A4 Substrate (AUROC) | 0.655 | 0.667 | −0.012 |
-| Clearance Hepatocyte (Spearman) | 0.501 | 0.536 | −0.035 |
-| Half-Life (Spearman) | 0.526 | 0.576 | −0.050 |
+| Endpoint | Our best classical | sd over 5 seeds | Published SOTA | Gap |
+| --- | ---: | ---: | ---: | ---: |
+| CYP2C9 Substrate (AUPRC) | 0.381 | 0.045 | 0.474 | **−0.093** |
+| CYP3A4 Substrate (AUROC) | 0.655 | 0.019 | 0.667 | −0.012 |
+| Clearance Hepatocyte (Spearman) | 0.501 | 0.015 | 0.536 | −0.035 |
+| Half-Life (Spearman) | 0.526 | 0.009 | 0.576 | −0.050 |
+
+The sd column matters: on CYP2C9 our anchor ranged 0.320–0.440 across seeds, so that
+gap exceeds one seed's variance but not overwhelmingly: "below SOTA", not a precise
+distance.
 
 Two things follow, and both are load-bearing rather than defensive:
-1. **The negative result is strengthened, not weakened.** A weaker classical anchor
-   gives the quantum arm *more* room to show a gain. We measured that room: across
-   five classical families AUC moves by **0.046**, and on **9 of 14** endpoints it
-   exceeds the noise floor. It had that room and produced nothing across 1097 cells.
+1. **The negative is strengthened, not weakened.** A weaker anchor gives the quantum
+   arm *more* room. We measured it: five classical families span **0.046** AUC,
+   exceeding the noise floor on **9 of 14** endpoints. It had that room and produced
+   nothing across 1097 cells.
 2. **The proposal states a bar, not a promise.** **+0.09** clears both the minimum
    detectable effect (0.014–0.032) *and* the +0.078 selection confound
-   (arXiv:2611.32942), so clearing it cannot be explained by tuning harder or a lucky
-   cell. We do not forecast that it will clear: every effect measured here is below
-   it. Earlier drafts sat inside the confound and were unfalsifiable.
+   (arXiv:2611.32942), so clearing it cannot come from tuning harder or a lucky cell.
+   We do not forecast that it will clear: every effect measured here is below it.
+   Earlier drafts sat inside the confound and were unfalsifiable.
 
-- **CYP450 FTQC / trapped-ion SQD:** Blunt et al. (2022) `CAS(63,58)` qubitization; Maekawa et al. (2026) `CAS(8e,6o)`; Kumar et al. (2026) 70-qubit GQE-SQD.
-- **QRC and shot scaling:** QuEra + Merck (`arXiv:2412.06758`), Benson (`arXiv:2603.03109`), Kanasugi (`arXiv:2603.22778`), Schroeder (`arXiv:2610.16379`).
+- **CYP450 FTQC / SQD:** Blunt (2022) `CAS(63,58)`; Maekawa (2026) `CAS(8e,6o)`; Kumar (2026) 70q GQE-SQD.
+- **QRC / shot scaling:** QuEra+Merck `2412.06758`, Benson `2603.03109`, Kanasugi `2603.22778`, Schroeder `2610.16379`.

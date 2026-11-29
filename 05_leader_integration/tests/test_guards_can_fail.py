@@ -1079,3 +1079,39 @@ def test_negative_record_states_its_scope_in_one_place():
     deck = DECK.read_text(encoding="utf-8")
     assert "nothing about fault-tolerant Compound I" in deck, (
         "the deck no longer states that the negative excludes fault-tolerant Compound I")
+
+
+def test_sota_table_reports_seed_variance():
+    # The SOTA comparison gave bare point estimates. A reviewer would ask how stable
+    # "our best classical" is, and for CYP2C9 the answer matters: the five seeds span
+    # 0.320-0.440, so the -0.093 gap to published SOTA (0.474) is only about two
+    # standard deviations. Reporting a point estimate without that spread overstates
+    # how precisely we know the distance.
+    import json as _json
+    import re as _re
+    deck = DECK.read_text(encoding="utf-8")
+    art = _json.loads((REPO / "01_data_baselines" / "artifacts" /
+                       "classical_baselines.json").read_text(encoding="utf-8"))["tasks"]
+
+    # recompute the sd that the deck must report
+    want = {}
+    for deck_name, key in (("CYP2C9 Substrate", "CYP2C9_Substrate_CarbonMangels"),
+                           ("CYP3A4 Substrate", "CYP3A4_Substrate_CarbonMangels"),
+                           ("Clearance Hepatocyte", "Clearance_Hepatocyte_AZ"),
+                           ("Half-Life", "Half_Life_Obach")):
+        node = art[key]
+        best = max(node["models"].items(),
+                   key=lambda kv: sum(kv[1]["fractions"]["1.00"]["per_seed"][s]["test"]
+                                      for s in ("1", "2", "3", "4", "5")))
+        vals = [best[1]["fractions"]["1.00"]["per_seed"][s]["test"] for s in ("1", "2", "3", "4", "5")]
+        mean = sum(vals) / len(vals)
+        sd = (sum((v - mean) ** 2 for v in vals) / (len(vals) - 1)) ** 0.5
+        want[deck_name] = f"{sd:.3f}"
+
+    assert "sd over 5 seeds" in deck, (
+        "the SOTA table dropped its seed-variance column again")
+    for name, sd in want.items():
+        row = _re.search(r"^\|\s*" + _re.escape(name) + r".*$", deck, _re.M)
+        assert row, f"no SOTA row for {name}"
+        assert sd in row.group(0), (
+            f"{name}: deck does not report the seed sd {sd}. Row: {row.group(0)[:90]}")
