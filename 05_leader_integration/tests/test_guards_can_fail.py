@@ -1620,3 +1620,29 @@ def test_ppbr_containment_is_measured_not_asserted():
         survivors = [k for k, v in node.items()
                      if v.get("mean", 0) > 0 and v.get("p_holm", 1.0) < 0.05]
         assert not survivors, f"{f} now has a Holm survivor: {survivors[:3]}"
+
+
+def test_audit_artifacts_are_tracked_in_git():
+    # A guard that reads an untracked artifact passes locally and fails in a clone --
+    # the worst combination, because the author never sees it. Eight new audit
+    # artifacts were added across rounds 30-40; every one must be in git.
+    import subprocess as _sp
+    required = [
+        "05_leader_integration/premise_audit.json",
+        "05_leader_integration/electronic_proxy_audit.json",
+        "05_leader_integration/correlation_recoverability_audit.json",
+        "05_leader_integration/real_qc_vs_proxy_audit.json",
+        "05_leader_integration/label_residual_audit.json",
+        "05_leader_integration/split_leakage_audit.json",
+        "05_leader_integration/seed_selection_audit.json",
+        "05_leader_integration/citation_audit.json",
+        "05_leader_integration/label_verification.json",
+        "05_leader_integration/JUDGING_HANDOFF.md",
+    ]
+    for rel in required:
+        assert (REPO / rel).is_file(), f"missing artifact {rel}"
+        r = _sp.run(["git", "ls-files", "--error-unmatch", rel],
+                    cwd=REPO, capture_output=True, text=True)
+        assert r.returncode == 0, (
+            f"{rel} exists but is NOT tracked by git; guards reading it will fail "
+            f"in a fresh clone, which is how a judge runs the repo")
