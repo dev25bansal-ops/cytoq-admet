@@ -1,0 +1,43 @@
+{
+  "audited": "2026-11-29",
+  "why": "arXiv:2507.21404 names three leakage modes in molecular benchmarks: 2D-identical ligands, pervasive analog overlap, scaffold memorization. We collapse duplicate SMILES but had never measured analog overlap across the split boundary.",
+  "method": "nearest-train-neighbour Tanimoto (Morgan 2048, r=2) for every test molecule, per endpoint",
+  "results": {
+    "DILI": {
+      "train": 325,
+      "test": 96,
+      "median_nn_tanimoto": 0.28,
+      "p90": 0.486,
+      "frac_gt_0.7": 0.01,
+      "frac_gt_0.9": 0.01
+    },
+    "hERG_Karim": {
+      "train": 9294,
+      "test": 2661,
+      "median_nn_tanimoto": 0.676,
+      "p90": 0.833,
+      "frac_gt_0.7": 0.439,
+      "frac_gt_0.9": 0.04
+    },
+    "CYP3A4_Veith": {
+      "train": 8609,
+      "test": 2463,
+      "median_nn_tanimoto": 0.493,
+      "p90": 0.782,
+      "frac_gt_0.7": 0.205,
+      "frac_gt_0.9": 0.009
+    }
+  },
+  "impact_measurement": {
+    "endpoint": "hERG_Karim",
+    "model": "LogisticRegression on Morgan+RDKit",
+    "auc_analog_neighbours_sim_ge_0.7": 0.8018,
+    "n_analog": 1183,
+    "auc_novel_sim_lt_0.7": 0.6877,
+    "n_novel": 1478,
+    "auc_overall": 0.7376,
+    "interpretation": "an 11.4-point gap. The headline AUC averages over a test set that is 43.9% near-duplicates of training molecules. On genuinely novel molecules the classical anchor is materially weaker than reported."
+  },
+  "consequence": "Scaffold splitting does NOT remove analog overlap at the Bemis-Murcko level: different scaffolds can still share long common substructures. Every AUC and AUROC in this record is measured on a test set containing such molecules, so absolute performance is optimistic. The quantum-vs-classical COMPARISON is unaffected, because both arms are scored on identical molecules.",
+  "what_it_does_not_change": "the direction of every conclusion. Both arms see the same split, so a comparison is still fair. What it changes is the absolute level: our anchor is weaker on novel chemistry than the reported number suggests, which if anything gives a quantum method MORE room, not less."
+}

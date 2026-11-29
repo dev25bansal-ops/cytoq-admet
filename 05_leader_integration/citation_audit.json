@@ -1,7 +1,7 @@
 {
   "audited": "2026-11-29 (round 2: added the five negative-results-methodology citations)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 32,
+  "n_ids": 35,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -36,7 +36,10 @@
     "2611.22434": "Encoding, Decodability, and Use: A Five-Layer Framework for Benchmark Measurement Audits with Evidence from UAV Intent Recognition",
     "2610.00369": "A Shared Taste for Model-Written Text: The Generator-by-Selector Matrices of AI-AI Bias Show No Detectable Own-Model Premium",
     "2608.19168": "Learned, Then Lost: A Measured Single-Example Counterfactual in Pre-training",
-    "2611.02895": "Zero-shot time-series foundation models against the Khepri v1.5 baselines for 96-hour carbon-intensity forecasts in nine Nordic bidding zones: a preregistered comparison"
+    "2611.02895": "Zero-shot time-series foundation models against the Khepri v1.5 baselines for 96-hour carbon-intensity forecasts in nine Nordic bidding zones: a preregistered comparison",
+    "2507.21404": "Data Leakage and Redundancy in the LIT-PCBA Benchmark",
+    "2605.10722": "On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints",
+    "2509.20630": "MLIP Arena: Advancing Fairness and Transparency in Machine Learning Interatomic Potentials via an Open, Accessible Benchmark Platform"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

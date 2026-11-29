@@ -57,6 +57,12 @@ survived correction. Ten distinct quantum mechanisms were tested across 1,097 ce
 3. **Not "the synthetic QRC positive is meaningless."** It replicates (20 of 24 cells)
    and it beat a matched nonlinear control. It simply does not transfer to real
    molecular descriptors, which is where the project's conclusion lives.
+3b. **Not "these absolute accuracies hold on novel chemistry."** Scaffold splitting
+   does not remove analog overlap: on hERG_Karim 43.9% of test molecules have a
+   training neighbour above 0.7 Tanimoto, and our model scores 0.802 on those versus
+   0.688 on genuinely novel ones. Every absolute AUC here is measured on a test set
+   containing such analogs and is optimistic by that amount. The *comparisons* are
+   unaffected — both arms see identical molecules.
 4. **Not a general statement about quantum kernels.** The dequantization and
    tuning-asymmetry findings hold for the encodings tested; arXiv:2610.42029 and
    arXiv:2611.32942 reach the same conclusion on other data, which is corroboration
@@ -562,6 +568,44 @@ is in that position and states it rather than letting a reader infer otherwise.
 (The argument stands on the arithmetic above. A citation to a paper making the same
 point was removed from this section because the arxiv API became unreachable before it
 could be verified, and this record does not cite what it has not checked.)
+
+## Scaffold splitting does not remove analog overlap
+
+arXiv:2507.21404 names three leakage modes in molecular benchmarks: 2D-identical
+ligands, pervasive analog overlap, and scaffold memorization. We collapse duplicate
+SMILES, which handles the first. The second we had never measured. Nearest-train-
+neighbour Tanimoto (Morgan 2048, r=2) for every test molecule:
+
+| Endpoint | test n | median NN Tanimoto | p90 | % test with NN > 0.7 |
+| --- | ---: | ---: | ---: | ---: |
+| DILI | 96 | 0.280 | 0.486 | 1.0% |
+| CYP3A4_Veith | 2,463 | 0.493 | 0.782 | 20.5% |
+| **hERG_Karim** | 2,661 | **0.676** | 0.833 | **43.9%** |
+
+Bemis-Murcko scaffolds differ while long common substructures remain, so a scaffold
+split separates the *scaffold* but not the *chemistry*. On hERG_Karim, 43.9% of the
+test set has a training neighbour above 0.7 Tanimoto.
+
+**Does it inflate our numbers? Measured, yes:**
+
+| hERG_Karim test subset | n | AUC |
+| --- | ---: | ---: |
+| has an analog neighbour (sim >= 0.7) | 1,183 | **0.8018** |
+| genuinely novel (sim < 0.7) | 1,478 | **0.6877** |
+| all | 2,661 | 0.7376 |
+
+An 11.4-point gap. The reported 0.738 is an average over a test set that is 44%
+near-duplicates; on novel chemistry the classical anchor reaches 0.688.
+
+**What this changes and what it does not.** Every absolute AUC in this record is
+optimistic for that reason, and should be read as "on a test set containing analogs",
+not "on novel chemistry". The quantum-versus-classical *comparisons* are unaffected —
+both arms are scored on identical molecules, so a comparison stays fair. If anything
+this hands a quantum method *more* room, not less, since the honest classical level on
+novel chemistry is lower than we report. This is the same headroom argument as
+elsewhere in the record, arriving from a direction we had not checked.
+
+Artifact: `split_leakage_audit.json`.
 
 ## What would overturn this
 

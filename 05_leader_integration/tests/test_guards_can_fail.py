@@ -1177,3 +1177,32 @@ def test_null_is_bounded_by_the_minimum_detectable_effect():
         "the Q&A no longer prepares an answer to the power question")
     assert "0.03 AUC" in script, (
         "the Q&A answer no longer gives the detectable bound")
+
+
+def test_analog_overlap_is_disclosed():
+    # arXiv:2507.21404 names three molecular-benchmark leakage modes. We handled
+    # duplicate SMILES but never measured analog overlap across the split boundary.
+    # Measured: on hERG_Karim 43.9% of test molecules have a training neighbour above
+    # 0.7 Tanimoto, and the model scores 0.802 on those versus 0.688 on novel ones.
+    # Every absolute AUC in the record is therefore optimistic, and the record must
+    # say so -- while noting the comparisons stay fair because both arms see the same
+    # molecules.
+    import json as _json
+    audit = _json.loads((REPO / "05_leader_integration" /
+                         "split_leakage_audit.json").read_text(encoding="utf-8"))
+    h = audit["results"]["hERG_Karim"]
+    assert h["frac_gt_0.7"] > 0.4, (
+        "the analog-overlap finding changed; re-check the disclosure")
+    imp = audit["impact_measurement"]
+    gap = imp["auc_analog_neighbours_sim_ge_0.7"] - imp["auc_novel_sim_lt_0.7"]
+    assert gap > 0.10, f"the analog/novel AUC gap moved to {gap:.3f}; re-check"
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "Scaffold splitting does not remove analog overlap" in rec, (
+        "the record no longer discloses the analog-overlap limitation")
+    assert "43.9%" in rec or "0.439" in rec, (
+        "the record no longer quotes the measured analog fraction")
+    assert "optimistic" in rec, (
+        "the record no longer says its absolute accuracies are optimistic")
+    assert "both arms" in rec, (
+        "the record no longer notes that the comparison itself stays fair")
