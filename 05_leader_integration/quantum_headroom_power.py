@@ -212,6 +212,9 @@ def main() -> int:
             "endpoints_at_ceiling": int(at_ceiling),
             "typical_quantum_delta_detectable": bool(0.03 > mdes.mean()),
         },
+        # top level: check_doc_claims.py reads this to count the record's cells. It was
+        # hand-added to the committed artifact once and regenerating dropped it.
+        "n_endpoint_cells": len(rows),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0

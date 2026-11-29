@@ -56,6 +56,27 @@ ALPHA = 0.35
 DEPTHS = (1, 2, 3, 4, 6)
 MAX_TERMS = 3000
 
+def _preserve(path, keys):
+    """Keys in an existing artifact that this script does not generate.
+
+    Some artifacts carry hand-written correction blocks -- the retraction of an earlier
+    verdict, with the measured numbers that justify it. Those are prose, not output, so
+    the script cannot regenerate them; but rewriting the file without them would erase
+    the retraction and reinstate a conclusion the project has withdrawn. Preserving them
+    is the only correct behaviour.
+
+    Found by regen_all.py: regenerating quantum_fourier_dequantization.py and
+    quantum_dequant_vs_depth.py silently dropped their CORRECTION / INVALIDATED blocks.
+    """
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(old, dict):
+        return {}
+    return {k: old[k] for k in keys if k in old}
+
+
 
 def fourier_basis(X: np.ndarray, degree: int, cap: int = MAX_TERMS) -> np.ndarray:
     n, d = X.shape
@@ -133,12 +154,15 @@ def main() -> int:
                "the quantum map from L=1 to L=%d" % DEPTHS[-1])
     print(f"VERDICT: {verdict}")
 
-    OUT.write_text(json.dumps({
+    _keep = _preserve(OUT, ('INVALIDATED', 'verdict_corrected'))
+    payload = {
         "design": {"nq": NQ, "alpha": ALPHA, "depths": list(DEPTHS),
                    "n_cells": sum(len(v["per_depth"]) for v in out.values()),
                    "reference": "arXiv:2610.00841 + arXiv:2609.14252"},
         "targets": out, "verdict": verdict, "depth_opened_gap": opened,
-    }, indent=2), encoding="utf-8")
+    }
+    payload.update(_keep)          # hand-written INVALIDATED block survives a re-run
+    OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0
 

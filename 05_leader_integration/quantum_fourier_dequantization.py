@@ -61,6 +61,27 @@ DEPTH = 3
 DEGREE = 2 * DEPTH          # the circuit's polynomial degree in the angles
 MAX_FOURIER_TERMS = 4000    # cap for tractability
 
+def _preserve(path, keys):
+    """Keys in an existing artifact that this script does not generate.
+
+    Some artifacts carry hand-written correction blocks -- the retraction of an earlier
+    verdict, with the measured numbers that justify it. Those are prose, not output, so
+    the script cannot regenerate them; but rewriting the file without them would erase
+    the retraction and reinstate a conclusion the project has withdrawn. Preserving them
+    is the only correct behaviour.
+
+    Found by regen_all.py: regenerating quantum_fourier_dequantization.py and
+    quantum_dequant_vs_depth.py silently dropped their CORRECTION / INVALIDATED blocks.
+    """
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(old, dict):
+        return {}
+    return {k: old[k] for k in keys if k in old}
+
+
 
 def fourier_basis(X: np.ndarray, degree: int, cap: int = MAX_FOURIER_TERMS) -> np.ndarray:
     """Trigonometric basis: products of cos(k*x_q) / sin(k*x_q) with total degree <= d."""
@@ -151,13 +172,17 @@ def main() -> int:
                "PARTIAL: Fourier surrogate does not fully match on every target")
     print(f"\nVERDICT: {verdict}  ({n_deq}/{len(rows)} dequantized)")
 
-    OUT.write_text(json.dumps({
+    _keep = _preserve(OUT, ('CORRECTION', 'verdict_corrected'))
+    payload = {
         "design": {"nq": NQ, "alpha": ALPHA, "depth": DEPTH, "degree": DEGREE,
                    "n_cells": len(rows),
                    "reference": "arXiv:2610.00841"},
         "cells": results, "verdict": verdict,
         "n_dequantized": n_deq,
-    }, indent=2), encoding="utf-8")
+        "n_cells": len(rows),     # top level: what check_doc_claims.py reads
+    }
+    payload.update(_keep)          # hand-written CORRECTION block survives a re-run
+    OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0
 

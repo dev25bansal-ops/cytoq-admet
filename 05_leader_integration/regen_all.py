@@ -109,7 +109,9 @@ def run_one(script: Path, budget_left: float) -> dict:
         # taken pre-restore while the diff is taken post-restore and the two disagree --
         # which produced a spurious "DIFFERS with 0 differing keys".
         produced = tmp if tmp.is_file() else art
-        if produced.is_file():
+        # when the script honours --out, `produced` IS `tmp`; copying it onto itself
+        # raises SameFileError on Windows and killed the whole batch
+        if produced.is_file() and produced.resolve() != tmp.resolve():
             shutil.copy2(produced, tmp)
         # restore the committed artifact unconditionally
         shutil.copy2(backup, art)
