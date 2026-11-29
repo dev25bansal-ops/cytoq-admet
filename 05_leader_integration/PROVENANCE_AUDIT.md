@@ -129,6 +129,28 @@ The script now writes it, and the regenerated artifact is **byte-identical to HE
 **No other battery has this shape.** Scanning every artifact that contains a top-level
 `n_cells` against its script's source found no second case.
 
+## A static check for the erasure risk, and two more cases it found
+
+Running every battery takes hours. The retraction-erasure risk found in round 46 does
+not need that: it is visible statically. `static_writer_check.py` compares each
+artifact's top-level keys against the string literals in its script (plus anything the
+script explicitly `_preserve`s). Anything left over is hand-authored and disappears on
+re-run. It runs in about a second and covers all 42 batteries.
+
+It immediately found **two more**, both introduced by me in earlier rounds:
+
+| Artifact | Key | What it was |
+| --- | --- | --- |
+| `quantum_qrc_replication_results.json` | `n_cells_total` | the cell count `check_doc_claims.py` reads |
+| `quantum_solubility_sota_results.json` | `known_defect_fixed` | the note recording that both arms were once the same model |
+
+The second is the more uncomfortable one: it is the artifact-level record of a defect
+that nearly published a fake null, and regenerating the battery would have deleted the
+note explaining why the numbers are trustworthy.
+
+Both keys are now written by their scripts. The check reports clean across all
+artifacts and is wired into the test suite, so the class cannot come back.
+
 ## Not yet verified this way
 
 The 23 other batteries were not regenerated in this pass, mostly because they are

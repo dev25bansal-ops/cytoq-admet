@@ -185,6 +185,9 @@ def main() -> int:
                     "and a new target family" if holds else
                     "DOES NOT REPLICATE -- battery 37 was seed-specific"),
         "runtime_s": round(time.time() - t0, 1),
+        # total cells, at the top level so check_doc_claims.py can count it. It was
+        # hand-added to the committed artifact once; regenerating dropped it.
+        "n_cells_total": int(n),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0

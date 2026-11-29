@@ -309,6 +309,17 @@ def main() -> int:
         "pqk_helps": helps, "verdict": verdict,
         "n_cells_total": int(sum(len(r.get("folds", [])) * 5 for r in ok)),
         "runtime_s": round(time.time() - t0, 1),
+        # Recorded in the artifact rather than only in a git message, because it is the
+        # reason the reported numbers are trustworthy: the first run of this battery
+        # built both the "quantum" and the "matched RBF" kernels with the same call on
+        # the same array, so the two arms were one model and every fold reported a
+        # bit-identical RMSE. It read as a clean null -- the answer already expected.
+        "known_defect_fixed": (
+            "The first run built the 'PQK' and 'matched RBF' kernels with the same "
+            "rbf_kernel(ftr, ftr, ...) call on the same array, so both arms were the "
+            "same model and every fold reported a bit-identical RMSE. The quantum arm "
+            "now uses a fidelity kernel over actual statevectors and the control uses "
+            "RBF over RDM features; an assertion fails if they coincide."),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0
