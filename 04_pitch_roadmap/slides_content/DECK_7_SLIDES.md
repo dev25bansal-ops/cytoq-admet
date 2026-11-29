@@ -60,9 +60,9 @@ Detail: `LITERATURE_POSITION.md`.
 (`[Fe(IV)=O]•+`), whose near-degenerate spin states need `CAS(63,58)` (Blunt et al.,
 2022).
 
-**A correction to our own framing.** We had written that re-weighting a fingerprint
-"cannot recover it". Too strong: a Morgan fingerprint alone reaches **0.585 / 0.615 /
-0.737 AUROC** on CYP2C9 / 3A4 / 2D6 — **2D is insufficient, not blind.**
+**A correction to our framing.** We wrote that re-weighting a fingerprint "cannot
+recover it". Too strong: a Morgan fingerprint alone reaches **0.585 / 0.615 / 0.737
+AUROC** on CYP2C9 / 3A4 / 2D6 — **2D is insufficient, not blind.**
 
 **What we can rule out.** Real electronic descriptors were tested twice: PySCF MP2 on
 324 molecules lost by ρ −0.11 to −0.45; 26 genuine quantum-chemical columns on 777
@@ -73,7 +73,7 @@ mean-field orbitals do not. That is the experiment we propose.
 
 **Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom** — the
 **+0.078** selection confound plus margin, a *threshold not a forecast*; all measured
-values sit below.
+values sit below it.
 
 ### The five controls every claim must pass
 They killed six of our own results.
