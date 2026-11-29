@@ -223,7 +223,7 @@ def main() -> int:
         print("     (this is what stops a stale number surviving into the submission)")
 
     # ---------------------------------------------------------------- step 3
-    step(3, "The decisive experiment, re-run now: does the quantum win transfer?")
+    step(3, "One decisive experiment, re-run live: does the quantum win transfer?")
     print(f"  Endpoint: {ENDPOINT} (largest measured headroom of 14 endpoints)")
     print(f"  Arms: 7-qubit re-uploading reservoir vs tuned classical controls")
     print(f"  Reduced grid for demo speed: {len(ALPHAS)}x{len(DEPTHS)}x{len(CS)} = "
@@ -342,7 +342,10 @@ def main() -> int:
     print(f"  folds won by quantum: {pos}/{len(d)}, mean delta {d.mean():+.4f}")
     if d.mean() <= 0:
         print(f"  -> The quantum arm loses on real ADMET, reproduced live.")
-        print(f"     This agrees with the committed transfer test (10/45 folds, 0/15 on DILI).")
+        print(f"     Agrees with the committed transfer test (10/45 folds, 0/15 on DILI).")
+        print(f"     This measures ONE of the record's questions. The central one -- whether")
+        print(f"     correlated electronic structure adds signal 2D lacks -- has no such")
+        print(f"     demo, because we do not have data that could answer it.")
     else:
         failures.append("demo transfer result disagrees with the committed direction")
         print("  !! DISAGREES with the committed transfer test -- investigate")
@@ -357,8 +360,8 @@ def main() -> int:
         rule("=")
         return 1
     print(f"  DEMO RESULT: PASSED in {time.time() - t0:.1f}s")
-    print("  All headline figures reproduce, every document agrees with them, and")
-    print("  the project's central negative was just re-measured in front of you.")
+    print("  All headline figures reproduce, every document agrees with them, and one")
+    print("  of the record's decisive experiments was re-measured in front of you.")
     rule("=")
     return 0
 

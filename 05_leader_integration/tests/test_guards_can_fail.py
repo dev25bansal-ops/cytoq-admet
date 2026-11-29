@@ -1500,3 +1500,28 @@ def test_rendered_deck_contains_the_load_bearing_claims():
     # up later than a source touched moments before. Checking that the content arrived
     # is the property that matters; a timestamp is a proxy that can be wrong in both
     # directions.
+
+
+def test_demo_does_not_overstate_what_it_measures():
+    # The demo is the most persuasive thing a judge sees, and its wording is part of
+    # what it claims. It labelled step 3 "THE decisive experiment" and the closing line
+    # "the project's central negative was re-measured". Both overstate: step 3 tests the
+    # QRC transfer, which is one of the record's questions, while the central question
+    # -- whether correlated electronic structure adds signal 2D lacks -- has no demo at
+    # all, because we lack data that could answer it.
+    src = (REPO / "05_leader_integration" / "demo.py").read_text(encoding="utf-8")
+    assert "THE decisive experiment" not in src, (
+        "the demo again calls step 3 THE decisive experiment")
+    assert "One decisive experiment" in src, (
+        "the demo no longer qualifies which experiment step 3 is")
+    assert "the project's central negative was just re-measured" not in src, (
+        "the closing line again claims the central negative was re-measured")
+    # the closing text is split across two print() calls, so the source reads
+    # `and one") print("  of the record's ...` -- match the distinctive tail only
+    import re as _re4
+    flat_src = _re4.sub(r"\s+", " ", src)
+    assert "of the record's decisive experiments was re-measured" in flat_src, (
+        "the closing line no longer limits what was re-measured")
+    # and it must say in its own output that the central question has no demo
+    assert "has no such" in src and "answer it" in src, (
+        "the demo no longer states in its output that the central question is undemoed")
