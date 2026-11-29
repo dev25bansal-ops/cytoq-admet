@@ -236,18 +236,18 @@ positive here does not transfer to a leakage-controlled split.
 
 ### The hypothesis, and how we tested it
 
-Slide 6 closed the model question. Two remain: does a different *kind* of molecule
-behave differently, and does the positive travel?
+Slide 6 closed the model question. Two remain: does a different *kind* of molecule behave
+differently, and does the positive travel?
 
 | Step | Result |
 | --- | --- |
 | Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 predicts it at **ρ = 0.798** |
 | Real HF+MP2 on top 373 | hardness is a **saturation** effect, not heteroatom |
-| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across bases |
+| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across 3 bases |
 | Does that disagreement reach the ADMET prediction? | **Not detectable — ρ = 0.03 at n = 40, floor \|r\| ≥ 0.43** |
 | Does the synthetic QRC win transfer to real ADMET? | **No — 10/45 folds, 0/15 on DILI** |
 
-### What this settles — and what it does not
+### What this settles
 
 The bottleneck is **not** the quantum chemistry: a property can be accurate and still
 irrelevant. But n = 40 detects only **|r| ≥ 0.43** at 80% power; our ρ = 0.03 sits
@@ -256,25 +256,24 @@ out a large coupling, not any coupling.
 
 ### The shot budget, stated honestly
 
-Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**;
-the **CUDA-Q RTX 5060 run** used **3,072**, where the 488.8 kcal/mol error was measured.
-The proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so 1,024 covers **0.0004 of
-the state vector** — **three to five orders of magnitude** short.
+Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**; the
+**CUDA-Q RTX 5060 run** used **3,072**, where the 488.8 kcal/mol error was measured. The
+proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so 1,024 covers **0.0004 of the
+state vector** — **three to five orders of magnitude** short.
 
 ### Nearest prior art
 
-**SpinAware** (2611.19049) predicts DMRG entropies from UHF data at 0.027 MAE and runs SQD
-on IBM to 0.10 kcal/mol spin gaps. That is what we must beat — and, read the other way,
-the strongest argument against us.
+**SpinAware** (2611.19049) predicts DMRG entropies from UHF at 0.027 MAE, SQD on IBM to
+0.10 kcal/mol spin gaps. That is what we must beat — and read the other way, the strongest
+argument against us.
 
 ### What we would do with the prize money
 
 Not re-run this. The next honest experiment is **CCSD(T)/CBS on the same molecules** —
-unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule). If the
-reference sits between UHF and B3LYP, even the exact answer may not change the
-prediction.
+unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds, 3.3 GB per molecule). If the
+reference sits between UHF and B3LYP, even the exact answer may not change the result.
 
-**The roadmap is a stop rule.**
+**A stop rule.**
 
 ---
 
@@ -282,7 +281,9 @@ prediction.
 - **TDC classical SOTA (quoted, not re-derived here):** `CYP2C9_Substrate_CarbonMangels` MiniMol `0.474` AUPRC; `CYP3A4_Substrate_CarbonMangels` CFA `0.667` AUROC; `Clearance_Hepatocyte_AZ` CFA `0.536` Spearman; `Half_Life_Obach` CFA `0.576` Spearman. **These are external leaderboard values transcribed by hand and are not verifiable against any artifact here**; guard 3d validates only the "our best" column. Every gap is negative, so a moved SOTA figure changes the size, not the conclusion.
 
 **Where our anchor stands against that SOTA — stated plainly.** We do not match it,
-and the deck should not imply otherwise:
+and do not imply otherwise. These use the **2,477-molecule** set; on the full
+set the four gaps move by −0.042, −0.037, +0.016 and −0.057 — neither systematically
+flattering nor harsh:
 
 | Endpoint | Our best classical | sd over 5 seeds | Published SOTA | Gap |
 | --- | ---: | ---: | ---: | ---: |
@@ -298,11 +299,10 @@ distance.
 Two things follow, and both are load-bearing rather than defensive:
 1. **The negative is strengthened, not weakened.** A weaker anchor gives the quantum arm
    *more* room. We measured it: five classical families span **0.046** AUC, over the noise
-   floor on **9 of 14** endpoints. It had that room and produced nothing in 1097 cells.
-2. **The proposal states a bar, not a promise.** **+0.09** clears both the minimum
-   detectable effect (0.014–0.032) *and* the +0.078 selection confound
-   (arXiv:2611.32942), so clearing it cannot come from tuning harder or luck. We do not
-   forecast that it will clear: every effect measured here is below it.
+   floor on **9 of 14** endpoints. It had that room and produced nothing.
+2. **The proposal states a bar, not a promise.** **+0.09** clears the minimum detectable
+   effect (0.014–0.032) *and* the +0.078 selection confound (arXiv:2611.32942), so
+   clearing it cannot come from tuning harder or luck. We do not forecast that it will.
 
 - **CYP450 FTQC / SQD:** Blunt (2022) `CAS(63,58)`; Maekawa (2026) `CAS(8e,6o)`; Kumar (2026) 70q GQE-SQD.
 - **QRC / shot scaling:** QuEra+Merck `2412.06758`, Benson `2603.03109`, Kanasugi `2603.22778`, Schroeder `2610.16379`.

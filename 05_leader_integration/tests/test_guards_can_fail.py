@@ -2023,3 +2023,28 @@ def test_metric_choice_does_not_flatter_the_negative():
         "the record no longer states which way the metric flip went")
     assert "too generous to quantum" in flat, (
         "the record no longer states that AUROC flattered the quantum arm")
+
+
+def test_sota_table_states_its_feature_set():
+    # The SOTA table quoted "our best classical" without saying which feature set. The
+    # baselines were computed on artifacts/ (2,477 molecules), not artifacts_full/
+    # (70,319). Recomputed on the full set, the four gaps move by -0.042, -0.037, +0.016
+    # and -0.057 -- mixed, so the subset is neither systematically flattering nor harsh,
+    # but a reader could not previously tell which set the numbers came from.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "baseline_feature_set_audit.json").read_text(encoding="utf-8"))
+    c = a["comparison"]
+    diffs = [c[k]["diff"] for k in c if isinstance(c[k], dict)]
+    assert len(diffs) == 4, f"expected 4 endpoints, found {len(diffs)}"
+    assert max(diffs) > 0 and min(diffs) < 0, (
+        "the effect is no longer mixed in sign; the 'neither flattering nor harsh' "
+        "framing would be wrong")
+
+    deck = DECK.read_text(encoding="utf-8")
+    assert "2,477-molecule" in deck, (
+        "the SOTA table no longer states which feature set it used")
+    import re as _re9
+    flat = _re9.sub(r"\s+", " ", deck)
+    assert "neither systematically flattering nor harsh" in flat, (
+        "the deck no longer bounds what the subset change does to the table")

@@ -1,0 +1,36 @@
+{
+  "audited": "2026-11-29",
+  "question": "The SOTA table quotes 'our best classical' without saying which feature set. The baselines were computed on artifacts/ (2,477 molecules), not artifacts_full/ (70,319). Does that subset make the anchor look better or worse?",
+  "which_set": {
+    "baselines_used": "01_data_baselines/artifacts/ (2,477 molecules) -- confirmed from metadata.artifacts_dir",
+    "full_set": "01_data_baselines/artifacts_full/ (70,319 molecules)",
+    "relation": "the 2,477 are a strict subset of the 70,319 (0 missing)"
+  },
+  "comparison": {
+    "note": "recomputed on the FULL set with the same model families the baselines used; the deck's numbers are from the small set",
+    "CYP2C9_Substrate_auprc": {
+      "full": 0.3386,
+      "deck_small": 0.381,
+      "diff": -0.0424
+    },
+    "CYP3A4_Substrate_auroc": {
+      "full": 0.6182,
+      "deck_small": 0.655,
+      "diff": -0.0368
+    },
+    "Clearance_Hepatocyte_rho": {
+      "full_best_RF": 0.5167,
+      "deck_small": 0.501,
+      "diff": 0.0157
+    },
+    "Half_Life_rho": {
+      "full_best_RF": 0.4693,
+      "deck_small": 0.526,
+      "diff": -0.0567
+    }
+  },
+  "finding": "mixed, not systematic. Two endpoints are LOWER on the full set (-0.042, -0.037), one slightly HIGHER (+0.016), one lower (-0.057). The deck does not state which feature set these came from, so a reader cannot tell.",
+  "why_mixed": "the small set is a strict subset, so more data should help; but the official split differs between the two, and the deck's numbers are best-of-four-models selected on the small set, which carries selection optimism that partly cancels the data advantage.",
+  "a_mistake_i_made": "the first pass used Ridge for the regression endpoints and reported Clearance at 0.148 against the deck's 0.501 -- a 0.35 gap that looked like a serious defect. Ridge is the wrong model for these targets; with the deck's own families (RF/MLP) the gap is 0.016 in the deck's favour. Recorded because the alarm was wrong, not the data.",
+  "action": "the deck now states which feature set the SOTA table came from, so the comparison can be read correctly."
+}
