@@ -858,9 +858,11 @@ def test_predicted_effect_clears_the_selection_confound():
     # the deck must not present the bar as a forecast -- that was the defect
     assert "threshold, not a forecast" in deck or "bar, not a promise" in deck, (
         "the deck no longer distinguishes a falsification bar from a forecast")
-    assert ("Everything measured here sits below it" in deck
-            or "Everything measured sits below it" in deck
-            or "all measured values sit below it" in deck), (
+    # the phrase wraps across a line in the deck, so normalise whitespace first
+    flat = _re.sub(r"\s+", " ", deck)
+    assert ("Everything measured here sits below it" in flat
+            or "Everything measured sits below it" in flat
+            or "all measured values sit below it" in flat), (
         "the deck no longer admits that no measured effect reaches its own bar")
 
     script = SCRIPT.read_text(encoding="utf-8")
