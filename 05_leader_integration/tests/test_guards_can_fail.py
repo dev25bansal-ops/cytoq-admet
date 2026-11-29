@@ -915,3 +915,36 @@ def test_null_correlation_claims_state_their_detection_floor():
                       readme, _re.M)
     assert rrow and "0.43" in rrow.group(0), (
         "README repeats the barrier null without its detection floor")
+
+
+def test_unverified_ftqc_resource_counts_stay_marked():
+    # The Era-3 roadmap attributes 4,280 logical qubits and 3.1e10 Toffoli gates to
+    # "Blunt et al. 2022" for CYP450 Compound I. An arxiv search across ten
+    # independent P450 resource-estimate papers found NONE reporting a CAS(63,58)
+    # active space or any absolute P450 Toffoli count; the largest concrete active
+    # space found is 58 orbitals (2212.07957), which supports the orbital count but
+    # not the electron count or any gate total. The numbers may well be right -- but
+    # they cannot be checked from here, and a judge who asks for the source would
+    # find nothing.
+    #
+    # This guard does not delete the numbers. It requires that wherever they appear
+    # as a claim, the unverified status travels with them.
+    rm_md = (REPO / "04_pitch_roadmap" / "qbraid" / "resource_roadmap.md")
+    if not rm_md.is_file():
+        import pytest
+        pytest.skip("roadmap not present")
+    text = rm_md.read_text(encoding="utf-8")
+    has_counts = "31,000,000,000" in text or "3.1e+10" in text or "4,280" in text
+    if has_counts:
+        assert "PROVENANCE WARNING" in text, (
+            "the roadmap quotes FTQC gate/ qubit counts attributed to Blunt et al. "
+            "without the provenance warning; those numbers could not be verified")
+        assert "could not be verified" in text, (
+            "the provenance warning no longer states that the counts are unverified")
+
+    # and the deck must not quote the raw counts as if verified
+    deck = DECK.read_text(encoding="utf-8")
+    for num in ("31,000,000,000", "4,280 logical", "3.1e10", "1.2e11"):
+        assert num not in deck, (
+            f"deck quotes the unverified FTQC figure {num} without a source that "
+            f"can be checked")

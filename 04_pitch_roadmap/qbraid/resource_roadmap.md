@@ -17,8 +17,21 @@
 - **CAS(35e,35o) [70Q, Kumar et al. 2026]:** 992 2Q gates, 2,000,000 shots across 8 GQE-SQD batches, ~280.0 s.
 
 ## Era 3 -- Fault-Tolerant CYP450 Compound I CAS(63,58) (IQMP / FTQC)
+
+> **PROVENANCE WARNING (audited 2026-11-29).** The gate and qubit counts in this
+> section are attributed to "Blunt et al. 2022" but **could not be verified from any
+> accessible source**. An arxiv search across ten independent P450 resource-estimate
+> papers (Deka & Zak 2412.01338, Rocca 2403.03502, Caesura 2501.06165, Kanasugi
+> 2603.22778, Schroeder 2610.16379, Hennefarth 2611.19728, Koh 2611.34889, Rubin
+> 2308.12352) found **none** reporting a `CAS(63,58)` active space or an absolute
+> P450 Toffoli count. The largest concrete active space found anywhere is
+> **58 orbitals** (2212.07957), which corroborates the orbital count but not the
+> electron count or any gate total. **Treat the numbers below as unverified.** The
+> 58-orbital figure is independently supported; the rest should be re-derived or
+> cited to a source that can be checked before it is quoted in a submission.
+
 - **Target System:** CYP450 Compound I `CAS(63,58)` (116 system spin-orbitals, 1.6 mHa target).
-- **Sparse Qubitization (Blunt et al. 2022):** 4,280 logical qubits, 31,000,000,000 Toffoli gates (124,000,000,000 T-gates catalytic).
+- **Sparse Qubitization (attributed to Blunt et al. 2022, UNVERIFIED):** 4,280 logical qubits, 31,000,000,000 Toffoli gates (124,000,000,000 T-gates catalytic).
 - **THC Alternative:** 1,360 logical qubits, 11,000,000,000 Toffoli gates.
 - **Surface-Code Footprint (p=1e-4, d=21):** 5,831,784 physical qubits, ~271.25 hrs.
 - **Surface-Code Footprint (p=1e-3, d=25):** 8,265,000 physical qubits, ~322.92 hrs.
