@@ -59,36 +59,38 @@ Detail: `LITERATURE_POSITION.md`.
 rather than from 2D topology.** CYP450 oxidation runs through **Compound I**
 (`[Fe(IV)=O]•+`), whose near-degenerate doublet/quartet states need `CAS(63,58)` for
 exact treatment (Blunt et al., 2022). Substrate reactivity is therefore electronic —
-C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
-fingerprint cannot recover it.
+C–H bond strengths, Fukui indices, spin delocalisation.
 
-**This is a narrow, testable claim.** A barrier-quality descriptor adds signal where
-a 2D model is blind, nothing where the fingerprint saturates. **Falsification bar:
-+0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 elsewhere** — a
-*threshold, not a forecast*: the **+0.078** selection confound plus margin, not an
-observed effect. Everything measured sits below it, ours included.
+**A correction to our own framing.** We had written that re-weighting a fingerprint
+"cannot recover it". Too strong: a Morgan fingerprint alone reaches **0.585 / 0.615 /
+0.737 AUROC** on CYP2C9 / 3A4 / 2D6 substrates. 2D carries real reactive signal, so
+the honest premise is **2D is insufficient, not blind** — and whether the remaining
+headroom is readable electronically is what the proposal would settle, not assume.
+
+**Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00
+elsewhere.** A *threshold, not a forecast* — the **+0.078** selection confound plus
+margin, not an effect observed. Everything measured sits below it, ours included.
 
 ### The five controls every claim must pass
-All five are implemented and in use; the set killed six of our own results.
+All five are implemented; the set killed six of our own results.
 
-| # | Control | Where | Caught in our work |
-| --- | --- | --- | --- |
-| 1 | One shared target transform | `preflight_gate.py` | +0.136 → +0.017 |
-| 2 | Repeated scaffold k-fold | `repeated_scaffold_cv.py` | +0.029 → +0.017 |
-| 3 | Per-endpoint coverage, no zero-fill | `preflight_gate.py` | +0.0074 → −0.0027 |
-| 4 | Matched-width random control | `qrc_experiments/` | QRC +0.117 → withdrawn |
-| 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15 → artifact |
+| # | Control | Caught in our work |
+| --- | --- | --- |
+| 1 | One shared target transform | +0.136 → +0.017 |
+| 2 | Repeated scaffold k-fold | +0.029 → +0.017 |
+| 3 | Per-endpoint coverage, no zero-fill | +0.0074 → −0.0027 |
+| 4 | Matched-width random control | QRC +0.117 → withdrawn |
+| 5 | Learnability gate before comparing | 15/15 → artifact |
 
-**A sixth check, added after it caught three false readings:** tune the quantum side
-as hard as the classical side. Batteries used a fixed config (α=0.35, depth 3), never
-swept; sweeping 75 gains **+0.036** and **+0.170**, each fold picking differently.
-Tuned, on six real ADMET endpoints it reaches 0.58–0.87 AUROC and loses **all six**.
+**A sixth check, added after it caught three false readings:** tune the quantum side as
+hard as the classical. Batteries used a fixed config (α=0.35, depth 3), never swept;
+sweeping 75 gains **+0.036** and **+0.170**, each fold picking differently. Tuned, it
+reaches 0.58–0.87 on six real ADMET endpoints and loses **all six**.
 
-### Three regimes — and what this negative does *not* cover
-**NISQ now** (12q): active-space SQD motifs, not Compound I barriers. **2027**
-(50–70q): heme fragments, shot-bound. **FTQC:** `CAS(63,58)` Compound I. So this
-negative says **nothing about fault-tolerant Compound I**: it covers a handful of
-qubits, and its one electronic-structure null excludes only a *large* coupling.
+### What this negative does *not* cover
+It covers a handful of qubits, so it says **nothing about fault-tolerant Compound I**
+(regimes on Slide 7), and its one electronic-structure null excludes only a *large*
+coupling.
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
 1097 cells — effort, not independent evidence: corrections are within-battery

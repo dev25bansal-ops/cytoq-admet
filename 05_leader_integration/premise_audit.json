@@ -1,0 +1,14 @@
+{
+  "audited": "2026-11-29",
+  "question": "Is CYP450 substrate reactivity expressible from 2D topology? The project's framing assumed not.",
+  "method": "LogisticRegression on Morgan FP only (2048, r=2), official TDC split, class_weight=balanced",
+  "results": {
+    "CYP3A4_Substrate_CarbonMangels": 0.6148,
+    "CYP2C9_Substrate_CarbonMangels": 0.5855,
+    "CYP2D6_Substrate_CarbonMangels": 0.7368
+  },
+  "finding": "a 2D fingerprint alone predicts CYP substrate status at 0.59-0.74 AUROC. The claim that 2D 'cannot recover' reactivity is false as stated.",
+  "corrected_premise": "2D is insufficient, not blind. The headroom is large but its accessibility to ELECTRONIC descriptors is untested -- our only probe is rho=0.03 at n=40 against a 0.43 detection floor.",
+  "why_it_matters": "the proposal rested on 2D-blindness. If a fingerprint already reaches 0.74, the argument for electronic structure has to be about the REMAINING headroom, which has not been shown to be electronic.",
+  "literature": "arXiv:2601.20891 does atom-level CYP site-of-metabolism from a graph encoder with no electronic descriptors, which is consistent with 2D carrying substantial signal."
+}

@@ -1228,3 +1228,36 @@ def test_hard_endpoints_are_label_verified():
         "the audit no longer documents the hard-endpoint verification")
     assert "genuine task difficulty, not annotation error" in aud, (
         "the audit no longer states what the verification rules out")
+
+
+def test_2d_blindness_premise_is_not_overstated():
+    # The proposal originally rested on "2D topology is blind to CYP reactivity". A
+    # Morgan fingerprint alone reaches 0.585/0.615/0.737 AUROC on the CYP2C9/3A4/2D6
+    # substrate tasks -- 2D carries real reactive signal, so the premise was too
+    # strong. The defensible claim is that 2D is INSUFFICIENT, not blind, and that
+    # whether the remaining headroom is electronic remains untested.
+    #
+    # This guard exists because the premise is the one claim whose failure would
+    # remove the proposal's foundation, which makes it the claim most worth pinning.
+    import json as _json
+    audit = _json.loads((REPO / "05_leader_integration" /
+                         "premise_audit.json").read_text(encoding="utf-8"))
+    for task, auc in audit["results"].items():
+        assert 0.55 < auc < 0.80, (
+            f"{task}: fingerprint-only AUC moved to {auc:.3f}; re-check whether the "
+            f"2D-blindness correction is still needed")
+    assert "insufficient, not blind" in audit["corrected_premise"], (
+        "the premise audit no longer states the corrected framing")
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "not \"2D topology is blind to CYP reactivity\"".replace('"', '**') or \
+           "2D topology is blind to CYP reactivity" in rec, (
+        "the record no longer corrects the 2D-blindness premise")
+    assert "insufficient, not blind" in rec, (
+        "the record no longer states the corrected premise")
+
+    deck = DECK.read_text(encoding="utf-8")
+    assert "2D is insufficient, not blind" in deck, (
+        "slide 2 still claims a fingerprint cannot recover reactivity")
+    assert "0.585" in deck, (
+        "slide 2 no longer shows the measured fingerprint AUC that corrects the claim")

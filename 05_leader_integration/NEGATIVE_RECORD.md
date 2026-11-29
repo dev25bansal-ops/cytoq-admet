@@ -57,6 +57,15 @@ survived correction. Ten distinct quantum mechanisms were tested across 1,097 ce
 3. **Not "the synthetic QRC positive is meaningless."** It replicates (20 of 24 cells)
    and it beat a matched nonlinear control. It simply does not transfer to real
    molecular descriptors, which is where the project's conclusion lives.
+3a. **Not "2D topology is blind to CYP reactivity."** This project's framing said a
+   fingerprint "cannot recover" electronic reactivity. Measured this week, that is too
+   strong: a Morgan fingerprint alone reaches **0.585 / 0.615 / 0.737 AUROC** on the
+   CYP2C9 / 3A4 / 2D6 substrate tasks. 2D carries real reactive signal. The defensible
+   premise is narrower — **2D is insufficient, not blind** — and the open question is
+   whether the remaining headroom (those numbers are far from solved) is readable
+   *electronically* rather than by better 2D. Our one test of that reaches ρ = 0.03 at
+   n = 40, where the detection floor is 0.43, so we do not know either way. The
+   proposal exists to settle this, not to assume it.
 3b. **Not "these absolute accuracies hold on novel chemistry."** Scaffold splitting
    does not remove analog overlap: on hERG_Karim 43.9% of test molecules have a
    training neighbour above 0.7 Tanimoto, and our model scores 0.802 on those versus
