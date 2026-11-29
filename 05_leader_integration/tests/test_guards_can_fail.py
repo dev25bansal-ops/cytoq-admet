@@ -1763,3 +1763,29 @@ def test_reproducible_batteries_document_their_env_vars():
         "the provenance audit no longer records the undocumented env var")
     assert "byte-identical" in prov, (
         "the provenance audit no longer records that the 40-seed run reproduces exactly")
+
+
+def test_cell_counts_are_written_by_their_scripts():
+    # quantum_baseline_strength_results.json carried n_cells twice -- nested in `design`
+    # and at the top level -- but the script only wrote the nested copy. The top-level
+    # one, which check_doc_claims.py reads to count cells into the record, had been
+    # hand-added and was silently dropped on regeneration. Both values agreed, so no
+    # number was wrong; the defect was that the count was not reproducible from code.
+    import glob as _g
+    import json as _json
+    import os as _os
+    import re as _re
+    offenders = []
+    for f in sorted(_g.glob(str(REPO / "05_leader_integration" / "*_results.json"))):
+        d = _json.loads(open(f, encoding="utf-8").read())
+        if not isinstance(d, dict) or "n_cells" not in d:
+            continue
+        script = f.replace("_results.json", ".py")
+        if not _os.path.isfile(script):
+            continue
+        src = open(script, encoding="utf-8", errors="replace").read()
+        if _re.search(r'^\s*"n_cells"\s*:', src, _re.M) is None:
+            offenders.append(_os.path.basename(f))
+    assert not offenders, (
+        f"these artifacts carry a top-level n_cells that their script never writes, so "
+        f"regenerating drops it: {offenders}")

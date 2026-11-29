@@ -82,6 +82,53 @@ That is worth recording because the failure mode is quiet: a reviewer who re-ran
 script would get a different artifact, conclude the record was not reproducible, and be
 wrong. The variable is now documented in the script's docstring and here.
 
+## Mechanising the regeneration check (`regen_all.py`)
+
+The 23-battery gap above is a batch job, so it now has a harness: `regen_all.py` runs
+each `quantum_*.py`, diffs the output against the committed artifact, and classifies
+IDENTICAL / DIFFERS (naming the differing keys) / FAILED / SKIPPED_BUDGET. The committed
+artifact is copied aside and restored in a `finally` block.
+
+**The harness itself had three defects before it produced trustworthy output**, each
+found by inspecting a suspicious result rather than by reading the code:
+
+1. **False DIFFERS with 0 differing keys.** For scripts that ignore `--out` and write in
+   place, the freshly generated file *is* the artifact. The digest was taken before the
+   restore and the diff after it, so the two disagreed by construction.
+2. **16 of 42 batteries reported NO_ARTIFACT.** The script→artifact map guessed from
+   filenames, but the convention diverges often: `quantum_cliff_and_qrc_nonlinear.py`
+   writes `quantum_cliff_and_qrc_results.json`, `quantum_kernel_pursuit.py` writes
+   `quantum_kernel_results.json`. The map now reads the output path out of the script's
+   own source, which is definitive.
+3. **Killing the batch mid-write truncated an artifact.** `git status` caught it and it
+   was restored from HEAD; the harness restores in `finally`, but SIGKILL skips `finally`.
+   Worth knowing before anyone stops a long run: check `git status` afterwards.
+
+None of these are findings about the batteries. They are findings about the tool, and
+they are recorded because a harness that reports confidently and wrongly is worse than
+no harness.
+
+## A battery whose cell count was hand-added, found by the harness
+
+Running the batch found one real provenance defect before the time budget ran out.
+
+`quantum_baseline_strength_results.json` carries `n_cells` **twice**: nested inside
+`design` and at the top level. `quantum_baseline_strength.py` only ever wrote the nested
+copy. The top-level one — the field `check_doc_claims.py` reads to count cells into the
+record's 1,097 — had been **added by hand**, and regenerating the artifact silently
+dropped it.
+
+Both values were 2, so no number in the record was wrong. What was wrong is that the
+count could not be reproduced from the code, which is exactly the class of defect this
+audit exists to find (the same shape as the hand-inserted `post_hoc_diagnosis` above).
+
+The script now writes it, and the regenerated artifact is **byte-identical to HEAD**:
+
+    top-level n_cells = 2, design.n_cells = 2, robust = True, verdict unchanged
+
+**No other battery has this shape.** Scanning every artifact that contains a top-level
+`n_cells` against its script's source found no second case.
+
 ## Not yet verified this way
 
 The 23 other batteries were not regenerated in this pass, mostly because they are

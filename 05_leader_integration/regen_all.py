@@ -42,10 +42,20 @@ L = REPO / "05_leader_integration"
 OUT = L / "regen_all_results.json"
 
 
+_ART_RE = __import__("re").compile(r"""["']([a-z0-9_]+_results\.json)["']""")
+
+
 def artifact_for(script: Path) -> Path | None:
-    """The results file a battery writes, by convention."""
-    stem = script.stem  # e.g. quantum_prior_test
-    for cand in (f"{stem}_results.json", f"{stem.replace('_test', '')}_results.json"):
+    """The results file a battery writes.
+
+    Read it out of the script's own source rather than guessing from the filename: the
+    naming convention diverges often enough (quantum_cliff_and_qrc_nonlinear.py writes
+    quantum_cliff_and_qrc_results.json; quantum_kernel_pursuit.py writes
+    quantum_kernel_results.json) that a convention-based map reported 16 of 42 batteries
+    as having no artifact at all.
+    """
+    src = script.read_text(encoding="utf-8", errors="replace")
+    for cand in sorted(set(_ART_RE.findall(src))):
         p = L / cand
         if p.is_file():
             return p
@@ -94,13 +104,19 @@ def run_one(script: Path, budget_left: float) -> dict:
     except subprocess.TimeoutExpired:
         rc, elapsed, err = -9, time.time() - t0, "timed out"
     finally:
+        # For scripts that ignore --out and write in place, the freshly generated file
+        # IS `art`. Snapshot it to a side file BEFORE restoring, otherwise the digest is
+        # taken pre-restore while the diff is taken post-restore and the two disagree --
+        # which produced a spurious "DIFFERS with 0 differing keys".
         produced = tmp if tmp.is_file() else art
-        if produced.is_file() and produced != art:
-            new_digest, compare_to = digest(produced), produced
-        else:
-            new_digest, compare_to = digest(art), art
+        if produced.is_file():
+            shutil.copy2(produced, tmp)
         # restore the committed artifact unconditionally
         shutil.copy2(backup, art)
+        if tmp.is_file():
+            new_digest, compare_to = digest(tmp), tmp
+        else:
+            new_digest, compare_to = digest(art), art
 
     if rc != 0:
         return {"script": script.name, "artifact": art.name, "status": "FAILED",

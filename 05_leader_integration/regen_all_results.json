@@ -1,0 +1,208 @@
+{
+  "ran_at": "2026-11-29T16:39:51",
+  "budget_seconds": 1500.0,
+  "tally": {
+    "IDENTICAL": 4,
+    "NO_ARTIFACT": 1,
+    "DIFFERS": 1,
+    "FAILED": 1,
+    "SKIPPED_BUDGET": 35
+  },
+  "results": [
+    {
+      "script": "quantum_active_learning.py",
+      "artifact": "quantum_active_learning_results.json",
+      "status": "IDENTICAL",
+      "seconds": 127.8,
+      "differs_in": [],
+      "n_differs": 0
+    },
+    {
+      "script": "quantum_alignment_diagnosis.py",
+      "status": "NO_ARTIFACT",
+      "note": "no matching *_results.json by naming convention"
+    },
+    {
+      "script": "quantum_atom_som.py",
+      "artifact": "quantum_atom_som_results.json",
+      "status": "IDENTICAL",
+      "seconds": 95.1,
+      "differs_in": [],
+      "n_differs": 0
+    },
+    {
+      "script": "quantum_baseline_strength.py",
+      "artifact": "quantum_baseline_strength_results.json",
+      "status": "DIFFERS",
+      "seconds": 110.8,
+      "differs_in": [
+        "n_cells"
+      ],
+      "n_differs": 1
+    },
+    {
+      "script": "quantum_cliff_and_qrc_nonlinear.py",
+      "artifact": "quantum_cliff_and_qrc_results.json",
+      "status": "IDENTICAL",
+      "seconds": 744.1,
+      "differs_in": [],
+      "n_differs": 0
+    },
+    {
+      "script": "quantum_cliff_qm.py",
+      "artifact": "quantum_cliff_qm_results.json",
+      "status": "IDENTICAL",
+      "seconds": 388.3,
+      "differs_in": [],
+      "n_differs": 0
+    },
+    {
+      "script": "quantum_contrastive_metric_learning.py",
+      "artifact": "quantum_contrastive_metric_results.json",
+      "status": "FAILED",
+      "rc": -9,
+      "seconds": 33.7,
+      "stderr_tail": "timed out"
+    },
+    {
+      "script": "quantum_daft_bbb_nonlinear.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_dequant_vs_depth.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_ensemble_diversity.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_fourier_dequantization.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_geometric_difference_scan.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_graph_attention_qgat.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_hardness_scan.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_headroom_power.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_kernel_pursuit.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_lowdata_pqk.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_mi_hamiltonian_features.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_nonlinear_allin.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_nonunitary_lcu_channel.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_official_split.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_pqk_allin_real.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_pqk_nonlinear.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_prior_test.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_property_alignment.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_property_alignment_control.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_pursuit.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_pursuit2.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_qrc_fair_tuning.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_qrc_replication.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_qrc_transfer.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_representability_sweep.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_residual_boost.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_rydberg_and_mp2_nonlinear.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_selective_generation.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_selective_triage.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_solubility_sota.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_threads.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_trainable_vqc_qka.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_trig_control_v3.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_tuned_admet.py",
+      "status": "SKIPPED_BUDGET"
+    },
+    {
+      "script": "quantum_tuning_sweep.py",
+      "status": "SKIPPED_BUDGET"
+    }
+  ]
+}

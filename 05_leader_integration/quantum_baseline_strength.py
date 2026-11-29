@@ -201,6 +201,10 @@ def main() -> int:
                    "rationale": "closes the BASELINE_AUDIT.md gap: verify the "
                                 "classical arm is STRONG, not merely present"},
         "targets": out, "verdict": verdict, "robust": robust,
+        # top-level n_cells so the document-claims checker can read it without knowing
+        # the dict shape. It was hand-added to the committed artifact once and only the
+        # nested copy was written by this script; regenerating silently dropped it.
+        "n_cells": len(out),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
     return 0
