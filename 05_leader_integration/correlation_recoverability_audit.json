@@ -1,0 +1,21 @@
+{
+  "audited": "2026-11-29",
+  "question": "Does 2D structure predict a genuinely correlated quantum-chemical quantity? If yes, 'correlated structure is information 2D lacks' fails a basic test.",
+  "target": "MP2 correlation energy per electron -- a real correlated quantity from PySCF, not mean-field",
+  "data": "278 molecules present in BOTH the committed 2D feature matrix and sqd_correlation.npz (279 unique MP2 molecules, 278 alignable)",
+  "design": "Ridge(alpha=1), 5-fold CV, StandardScaler",
+  "results": {
+    "2D_Morgan_plus_RDKit": {
+      "R2": 0.6573,
+      "spearman": 0.8718
+    },
+    "RDKit_only": {
+      "R2": 0.7445,
+      "spearman": 0.9143
+    }
+  },
+  "finding": "2D structure predicts MP2 correlation energy at R2=0.74 / Spearman 0.91 using RDKit descriptors alone. Correlated electronic information is substantially recoverable from molecular topology.",
+  "why_it_matters": "The proposal's remaining claim was that CORRELATED electronic structure carries signal mean-field orbitals do not. This shows correlated structure is itself largely predictable from 2D -- so 'correlated' does not mean 'not in the graph'. Combined with round 31 (real qm_* columns added less than a cheap proxy on six endpoints), the case for electronic descriptors as a predictive route is now doubly weakened.",
+  "what_it_does_NOT_show": "Predicting correlation energy is not the same as predicting ADMET. R2=0.74 on a 278-molecule subset also leaves 26% unexplained, and the residuals could still carry ADMET-relevant signal. But the burden has shifted: any proposal claiming correlated structure adds information must explain why 2D already recovers 74% of it.",
+  "literature": "arXiv:2611.19049 (SpinAware) reports the same pattern from the other direction -- DMRG entropies predicted from UHF data at 0.027 MAE. Two independent datasets, same conclusion."
+}

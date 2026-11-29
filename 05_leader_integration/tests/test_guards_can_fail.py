@@ -1363,3 +1363,30 @@ def test_literature_gap_claim_stays_hedged():
         "the record no longer explains why a keyword sweep could miss a real comparison")
     assert "enough to justify proposing the experiment" in rec, (
         "the record no longer bounds what the gap entitles us to claim")
+
+
+def test_correlation_recoverability_is_recorded():
+    # The proposal's last claim is that correlated electronic structure carries signal
+    # 2D lacks. Tested directly: 2D predicts MP2 correlation energy per electron at
+    # R2=0.745 / Spearman 0.914 (RDKit only), on the 278 molecules in both sets.
+    # Correlation energy is exactly what mean-field theory omits, so recovering 74% of
+    # it from topology moves the burden onto any claim that correlated structure adds
+    # information.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "correlation_recoverability_audit.json").read_text(encoding="utf-8"))
+    rd = a["results"]["RDKit_only"]
+    assert rd["R2"] > 0.6, (
+        f"2D no longer predicts correlation energy well (R2={rd['R2']:.3f}); "
+        f"the argument changes")
+    assert rd["spearman"] > 0.85, "the monotone relation weakened"
+
+    import re as _re3
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "the gap may be narrower than it looks" in _re3.sub(r"\s+", " ", rec), (
+        "the record no longer qualifies the literature gap with this finding")
+    assert "recovers **74% of its variance**" in rec or "74%" in rec, (
+        "the record no longer states how much of correlation energy 2D recovers")
+    flat_rec = _re3.sub(r"\s+", " ", rec)
+    assert "moves the burden" in flat_rec, (
+        "the record no longer states what this does to the burden of proof")

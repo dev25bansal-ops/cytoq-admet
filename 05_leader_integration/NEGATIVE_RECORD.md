@@ -741,9 +741,33 @@ So the sentence this record arrives at after thirty-one rounds —
 > (CASSCF, spin states, barrier quality) adds anything has not been tested here or,
 > as far as two searches can establish, anywhere published.
 
-— is not a retreat. It is a stated gap in the literature that this project is
-positioned to close, and the only claim in the submission that survives every check
-applied to it. Everything larger was removed by measurement.
+— is not a retreat, but it is also **not safe**, and the next check shows why.
+
+**And the gap may be narrower than it looks.** If correlated structure were information
+2D lacks, 2D should not predict correlated quantities. It does. On the 278 molecules
+present in both the committed feature matrix and the MP2 set, 2D predicts **MP2
+correlation energy per electron** at:
+
+| predictor | R² | Spearman |
+| --- | ---: | ---: |
+| Morgan + RDKit | 0.657 | 0.872 |
+| **RDKit only** | **0.745** | **0.914** |
+
+Correlation energy is the archetypal correlated quantity — it is precisely what
+mean-field theory omits. Yet molecular topology recovers **74% of its variance** with
+no quantum calculation at all.
+
+That does not prove correlated descriptors cannot help ADMET: predicting correlation
+energy is not predicting toxicity, and 26% of the variance is unexplained. But it moves
+the burden decisively. Any claim that correlated structure adds information must now
+explain why 2D already recovers three quarters of it. The literature agrees from the
+other direction — SpinAware predicts DMRG entropies from UHF at 0.027 MAE.
+
+So the honest state of the proposal is: **a stated gap in the literature, on a premise
+that our own data has twice weakened.** It is worth proposing because the *specific*
+comparison has not been run. It is not worth implying that the outcome is likely.
+
+Artifact: `correlation_recoverability_audit.json`.
 
 **The caveat that keeps this honest.** "Not found in two arxiv sweeps" is not "does not
 exist." The searches were keyword-based on abstracts; a comparison could sit in a
