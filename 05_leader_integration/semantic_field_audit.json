@@ -1,0 +1,25 @@
+{
+  "audited": "2026-11-30",
+  "why": "Round 57 showed a count can be wrong in BOTH a document and its artifact, so agreement is not enough. This checks that each quoted number's STATED MEANING matches what the artifact field actually contains.",
+  "checks": {
+    "metric_labels": {
+      "result": "4 of 4 match. The artifact's metric field equals what the deck names (AUPRC for CYP2C9, AUROC for CYP3A4, Spearman for the two regression endpoints), and the computation dispatches correctly -- run_baselines.py:338 maps 'auprc' to average_precision_score, not to roc_auc_score."
+    },
+    "metric_mislabel_check": {
+      "result": "no mislabel. A spot risk was that 'auprc' might silently compute AUROC; reading compute_metric() shows it does not."
+    },
+    "sd_column_provenance": {
+      "result": "4 of 4 exact. Every quoted sd equals the sample sd (ddof=1) of the SAME five per-seed test values that produce the quoted mean, for the SAME named model."
+    },
+    "best_model_selection": {
+      "result": "4 of 4 are genuinely the argmax across all four model families at full data, not a convenient pick. CYP2C9->MLP 0.3813, CYP3A4->Ridge 0.6554, Clearance->RandomForest 0.5008, Half-Life->MLP 0.5265."
+    },
+    "units_of_the_sota_comparison": {
+      "result": "the record's 1.1464-vs-1.53 comparison is in RMSE log10 units on both sides, sourced from quantum_solubility_sota_results.json (not classical_baselines.json, which does not contain Solubility). The units agree and the source is correctly attributed."
+    },
+    "mixed_provenance_in_the_sota_table": {
+      "finding": "the table draws from TWO artifacts -- three endpoints from classical_baselines.json, and (elsewhere in the record) Solubility from quantum_solubility_sota_results.json. Both are correctly attributed where they are used; no field is labelled with the wrong source."
+    }
+  },
+  "conclusion": "every semantic label checked matches its value. 'Our best classical' really is best-of-four-families; the sd is over the same five seeds; the metric names are the metrics computed."
+}

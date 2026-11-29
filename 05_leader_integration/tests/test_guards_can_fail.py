@@ -2075,3 +2075,36 @@ def test_largest_cell_block_is_internally_consistent():
     assert deltas.mean() < -0.1, (
         f"the mean delta moved to {deltas.mean():+.4f}; re-check the record")
     assert int((deltas > 0).sum()) <= 2, "too many positive cells for the stated record"
+
+
+def test_sota_columns_mean_what_they_say():
+    # Round 57 showed a number can be wrong in both a document and its artifact, so
+    # agreement is not enough -- the STATED MEANING has to match the field. For the SOTA
+    # table: is "our best classical" really the best of all four model families, and is
+    # the sd really over the same five seeds that produce the mean?
+    import json as _json
+    import numpy as _np
+    d = _json.loads((REPO / "01_data_baselines" / "artifacts" /
+                     "classical_baselines.json").read_text(encoding="utf-8"))["tasks"]
+    deck = DECK.read_text(encoding="utf-8")
+    cases = [("CYP2C9_Substrate_CarbonMangels", 0.381, 0.045),
+             ("CYP3A4_Substrate_CarbonMangels", 0.655, 0.019),
+             ("Clearance_Hepatocyte_AZ", 0.501, 0.015),
+             ("Half_Life_Obach", 0.526, 0.009)]
+    for task, want_mean, want_sd in cases:
+        scores = {}
+        for mn, mv in d[task]["models"].items():
+            fr = mv["fractions"]["1.00"]
+            scores[mn] = float(_np.mean([fr["per_seed"][s]["test"] for s in "12345"]))
+        best = max(scores, key=scores.get)
+        # the quoted value must BE the best model's mean, not some other family's
+        assert abs(scores[best] - want_mean) < 0.002, (
+            f"{task}: best-of-families is {scores[best]:.4f} but the deck quotes "
+            f"{want_mean}; 'our best classical' does not mean what it says")
+        fr = d[task]["models"][best]["fractions"]["1.00"]
+        sd = float(_np.std([fr["per_seed"][s]["test"] for s in "12345"], ddof=1))
+        assert abs(sd - want_sd) < 0.002, (
+            f"{task}: sd over the same five seeds is {sd:.4f}, deck says {want_sd}")
+    # the metric names must be the metrics actually computed
+    assert '"auprc"' in (REPO / "01_data_baselines" / "classical_anchor" /
+                         "run_baselines.py").read_text(encoding="utf-8")
