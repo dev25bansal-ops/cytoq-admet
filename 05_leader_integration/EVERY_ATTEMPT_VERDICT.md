@@ -433,6 +433,15 @@ and did not.
    a real effect, and ship the pipeline and hardware execution as the
    engineering contribution.
 
+4. **A correction we made to ourselves, late.** This document's framing assumed that
+   electronic structure carries information 2D topology lacks. Measured since: a
+   Morgan fingerprint alone reaches **0.5855 / 0.6148 / 0.7368 AUROC** on the CYP2C9 /
+   3A4 / 2D6 substrate tasks, and **2D predicts MP2 correlation energy at R² 0.745**.
+   So 2D is insufficient, not blind. What remains open — and it is the proposal —
+   is whether *correlated, barrier-quality* electronic structure adds signal
+   mean-field orbitals do not. That has not been tested here or, as far as two arxiv
+   sweeps establish, anywhere published.
+
 ## 10. What would change the answer
 
 The encoding avenue is now closed by measurement, not by caveat. What remains:
@@ -475,10 +484,18 @@ molecules where correlated physics dominates, then testing whether that matters.
 | **Does the gap reach the ADMET prediction?** ([`gap_vs_error.py`](gap_vs_error.py)) | **ρ = +0.029, p = 0.86, n = 40** |
 | Are the SCF-failure molecules predicted worse? | **No** — p = 0.53, 0.68, 0.08; two of three point the wrong way |
 
-**Conclusion: the quantum-advantage avenue closes by measurement, not by
-exhaustion.** The quantum chemistry is not wrong and the effect is not small — a
-24 kcal/mol disagreement is 100× the ADMET signal. The property it improves simply
-does not determine the endpoint.
+**Conclusion: the quantum-advantage avenue narrows by measurement, not by
+exhaustion — but the key null is underpowered and must not be read as decisive.**
+
+An earlier version of this section said the avenue "closes by measurement". That was
+too strong, for the same reason the deck was corrected: at n = 40 with 80% power the
+smallest detectable correlation is **|r| ≥ 0.43**, and the observed ρ = 0.029 sits far
+below that floor. So this rules out a *large* coupling between barrier error and ADMET
+error. It does not rule out a coupling of 0.1 or 0.2, which would be enough to matter.
+
+The rest of the section stands: the quantum chemistry is real, and a 24 kcal/mol
+disagreement is large relative to ADMET signal. What changed is the strength of the
+inference we may draw from it at n = 40.
 
 Full record: [`HARDNESS_SEARCH.md`](HARDNESS_SEARCH.md), including the
 interpretation correction in §10 (B3LYP gives 101 kcal/mol where experiment is 93,

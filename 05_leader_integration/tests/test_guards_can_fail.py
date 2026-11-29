@@ -1646,3 +1646,36 @@ def test_audit_artifacts_are_tracked_in_git():
         assert r.returncode == 0, (
             f"{rel} exists but is NOT tracked by git; guards reading it will fail "
             f"in a fresh clone, which is how a judge runs the repo")
+
+
+def test_authoritative_verdict_doc_carries_the_corrections():
+    # EVERY_ATTEMPT_VERDICT.md is 485 lines the README calls the authoritative record,
+    # and it was the last judge-facing document never audited. It still said the
+    # quantum-advantage avenue "closes by measurement" from a rho = 0.029 null at n=40,
+    # with no detection floor -- the same overstatement corrected in the deck and the
+    # negative record in round 17 but missed here. It also predated the premise
+    # correction and presented electronic structure as the thing 2D lacks.
+    import re as _re
+    doc = (REPO / "05_leader_integration" / "EVERY_ATTEMPT_VERDICT.md").read_text(encoding="utf-8")
+    flat = _re.sub(r"\s+", " ", doc)
+
+    assert "0.43" in flat, (
+        "the verdict doc repeats the n=40 null without its detection floor")
+    assert "must not be read as decisive" in flat, (
+        "the verdict doc again presents the underpowered null as decisive")
+    # the string appears once inside the correction itself ("An earlier version said
+    # the avenue 'closes by measurement'"), which is desirable. What must not appear is
+    # a bare assertion of it outside that context.
+    occurrences = flat.count("closes by measurement")
+    assert occurrences <= 1, (
+        f"the verdict doc asserts 'closes by measurement' {occurrences} times; only "
+        f"the one inside the correction is allowed")
+    assert "An earlier version of this section said" in flat, (
+        "the correction that quotes the old claim is missing")
+
+    assert "0.5855" in flat, (
+        "the verdict doc omits the fingerprint AUC that corrects its own premise")
+    assert "insufficient, not blind" in flat, (
+        "the verdict doc still implies 2D cannot recover electronic reactivity")
+    assert "R² 0.745" in flat, (
+        "the verdict doc omits the correlation-energy recoverability finding")
