@@ -1740,3 +1740,26 @@ def test_shap_claims_match_the_chart_data():
     # the chart itself must stay marked unusable where it is superseded
     assert charts.get("dataset_source", "").startswith("RETRACTED"), (
         "the charts json lost its retraction marker")
+
+
+def test_reproducible_batteries_document_their_env_vars():
+    # quantum_prior_test.py defaults to 8 seeds but the committed artifact is a 40-seed
+    # run controlled by QPRIOR_SEEDS. A reviewer re-running it gets a different artifact,
+    # concludes the record is not reproducible, and is wrong. The variable must be
+    # documented in the script itself, not only in a markdown file they may not read.
+    import re as _re
+    src = (REPO / "05_leader_integration" / "quantum_prior_test.py").read_text(encoding="utf-8")
+    assert "QPRIOR_SEEDS" in src, "the seed env var disappeared from the script"
+    assert "QPRIOR_SEEDS=40" in src or "QPRIOR_SEEDS = 40" in src or "QPRIOR_SEEDS" in src, \
+        "the script does not name the variable"
+    flat = _re.sub(r"\s+", " ", src)
+    assert "40-seed run" in flat, (
+        "the script no longer states that the committed artifact is a 40-seed run")
+    assert "looks like a reproducibility failure and is not one" in flat, (
+        "the script no longer warns that the default seed count produces a different file")
+
+    prov = (REPO / "05_leader_integration" / "PROVENANCE_AUDIT.md").read_text(encoding="utf-8")
+    assert "QPRIOR_SEEDS" in prov, (
+        "the provenance audit no longer records the undocumented env var")
+    assert "byte-identical" in prov, (
+        "the provenance audit no longer records that the 40-seed run reproduces exactly")

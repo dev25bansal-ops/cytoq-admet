@@ -45,6 +45,15 @@ tenth documented negative.
 
 Usage:
     python 05_leader_integration/quantum_prior_test.py
+
+IMPORTANT: the committed artifact is a 40-seed run. The seed count is controlled by
+the QPRIOR_SEEDS environment variable, which defaults to 8. To reproduce the committed
+file exactly:
+
+    QPRIOR_SEEDS=40 python 05_leader_integration/quantum_prior_test.py
+
+With the default 8 seeds the script runs fine but writes a different artifact, which
+looks like a reproducibility failure and is not one.
 Writes: 05_leader_integration/quantum_prior_results.json
 """
 from __future__ import annotations

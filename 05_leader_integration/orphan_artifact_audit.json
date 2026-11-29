@@ -1,0 +1,30 @@
+{
+  "audited": "2026-11-29",
+  "question": "Every JSON artifact referenced by some document? Enumerated 71 artifacts and found 9 unreferenced by any .md.",
+  "orphans": {
+    "citation_audit.json": "authored this session; read by a guard, not by prose -- fine",
+    "doc_enumeration_audit.json": "authored this session; read by a guard -- fine",
+    "premise_audit.json": "authored this session; read by a guard -- fine",
+    "quantum_qrc_transfer_results.json": "read by a guard and cited in NEGATIVE_RECORD prose -- the scan missed it because the record names the script not the artifact",
+    "barrier_probe.json": "input to HARDNESS_SEARCH.md, which cites the numbers not the filename -- fine",
+    "sqd_ansatz_audit.json": "read by verify_headline_numbers.py -- fine",
+    "subspace_overlap.json": "supports the SQD retraction in CUDAQ_GPU_TOOLCHAIN.md -- fine",
+    "preflight_report.json": "read by preflight_gate.py -- fine",
+    "quantum_property_alignment_control.json": "REAL FINDING -- see below"
+  },
+  "finding": {
+    "artifact": "quantum_property_alignment_control.json",
+    "what": "regenerates the rank-transform control that PROVENANCE_AUDIT.md records as having been hand-inserted with no generating script, and which an independent audit flagged",
+    "contents": {
+      "raw_quantum": 0.484,
+      "raw_classical": 0.0441,
+      "rank_quantum": 0.5839,
+      "rank_classical": 0.5974,
+      "all_within_tolerance": true,
+      "conclusion_holds": true
+    },
+    "status": "the control is verified and self-documenting, but NO document references this file. The conclusion it supports ('the apparent quantum win vanishes under rank transform') is stated in the deck and checked by verify_headline_numbers.py, while the provenance proof that the control is reproducible sits in an orphan.",
+    "severity": "LOW but worth fixing: a reviewer auditing the alignment control has no path from the claim to this evidence unless they happen to list the directory."
+  },
+  "known_gap_from_PROVENANCE_AUDIT": "23 of 26 batteries were never regenerated from their own scripts; their artifacts are checked against documents but not against their script. Regeneration is a batch job, documented and not closed."
+}

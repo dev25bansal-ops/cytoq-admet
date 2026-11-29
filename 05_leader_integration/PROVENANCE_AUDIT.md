@@ -49,6 +49,39 @@ would have silently lost the rank-transform control that the deck and the
 verifier both cite — the artifact would still parse, the verifier would still
 pass its other checks, and the diagnosis would simply be gone.
 
+**The control now has its own artifact, and here are its numbers.**
+`quantum_property_alignment_control.json` regenerates the control and checks it against
+what was originally hand-inserted, within a 0.02 tolerance:
+
+| quantity | raw | after rank transform |
+| --- | ---: | ---: |
+| quantum | 0.4840 | 0.5839 |
+| classical | 0.0441 | 0.5974 |
+
+All four reproduce, `conclusion_holds: true`. So the claim the deck makes — that the
+apparent quantum win vanishes once both arms are rank-transformed — rests on a control
+that is now reproducible rather than hand-entered. (This file went unreferenced by any
+document until an orphan-artifact sweep found it; the numbers above are the link.)
+
+## Two more batteries regenerated, and one needed an undocumented env var
+
+Continuing the regeneration check on the fastest batteries:
+
+| Script | Time | Result |
+| --- | ---: | --- |
+| `quantum_prior_test.py` | 44 s | regenerates |
+| `quantum_qrc_fair_tuning.py` | 682 s | regenerates |
+
+`quantum_prior_test.py` first appeared NOT to reproduce: the fresh run wrote 8 seeds,
+while the committed artifact holds 40. The committed artifact is the 40-seed run from the
+QPAT scaling test, and the seed count is set by `QPRIOR_SEEDS`, which **no document
+mentioned**. With `QPRIOR_SEEDS=40` the output is **byte-identical** to the committed
+file.
+
+That is worth recording because the failure mode is quiet: a reviewer who re-ran the
+script would get a different artifact, conclude the record was not reproducible, and be
+wrong. The variable is now documented in the script's docstring and here.
+
 ## Not yet verified this way
 
 The 23 other batteries were not regenerated in this pass, mostly because they are
