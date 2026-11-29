@@ -167,6 +167,38 @@ for a defect: several batteries reach into sibling directories
 `02_quantum_chemistry_sqd/active_space_sqd`), and a single wrong relative path would make
 a battery unreproducible without touching any artifact or document.
 
+## Can the tests themselves fail? (checked, 7 of 7)
+
+A suite of 72 tests in which some cannot fail is worse than no suite, because it reports
+safety it does not provide. Six guards this session needed repair, and **every one was
+found by trying to make it fail, never by reading it**.
+
+Classified all 72:
+
+| kind | count |
+| --- | ---: |
+| corrupt something and assert the check fires | 21 |
+| may skip when a precondition is absent | 5 |
+| assert only a clean state | 46 |
+
+The last group is the risk: a test that says "the document contains X" passes forever if
+X is never wrong. So seven of them were mutation-probed by corrupting the exact thing
+each claims to protect:
+
+| test | corruption | result |
+| --- | --- | --- |
+| `real_qc_losing_to_proxy` | flipped every delta sign | **DETECTED** |
+| `correlation_recoverability` | R² 0.745 → 0.10 | **DETECTED** |
+| `ppbr_containment` | made a PPBR cell positive | **DETECTED** |
+| `spoken_script_premise` | reinserted the old opening line | **DETECTED** |
+| `shap_claims` | 62.6% → 92.6% | **DETECTED** |
+| `2d_blindness_premise` | restored the blind claim | **DETECTED** |
+| `literature_gap_hedged` | removed the hedge | **DETECTED** |
+
+**7 of 7.** No test in the suite is assertion-free, and the sampled clean-state tests do
+fire when their subject is corrupted. A meta-test now enforces the weakest of these
+properties so the suite cannot silently grow an assertion-free test later.
+
 ## Not yet verified this way
 
 The 23 other batteries were not regenerated in this pass, mostly because they are

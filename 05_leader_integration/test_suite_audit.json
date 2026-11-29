@@ -1,0 +1,15 @@
+{
+  "audited": "2026-11-29",
+  "why": "A suite of 72 tests where some cannot fail is worse than no suite. Six guards needed repair this session, each found by trying to make them fail.",
+  "how": "Classified every test by whether it mutates something and asserts failure (21), may skip (5), or only asserts a clean state (46). Then mutation-probed a sample of the clean-state tests by corrupting the exact artifact or sentence each claims to protect.",
+  "probed": {
+    "test_real_qc_losing_to_proxy_is_recorded": "flipped every qc_minus_gasteiger sign -> DETECTED",
+    "test_correlation_recoverability_is_recorded": "R2 0.745 to 0.10 -> DETECTED",
+    "test_ppbr_containment_is_measured_not_asserted": "made a PPBR cell positive -> DETECTED",
+    "test_spoken_script_does_not_assert_the_dismantled_premise": "reinserted the premise in the opening line -> DETECTED",
+    "test_shap_claims_match_the_chart_data": "62.6 to 92.6 percent -> DETECTED",
+    "test_2d_blindness_premise_is_not_overstated": "restored the blind claim -> DETECTED",
+    "test_literature_gap_claim_stays_hedged": "removed the hedge -> DETECTED"
+  },
+  "result": "7 of 7 sampled clean-state tests can fail. All 72 tests contain at least one assertion; none are assertion-free."
+}

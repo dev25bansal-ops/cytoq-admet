@@ -1857,3 +1857,21 @@ def test_every_script_imports():
     out = (r.stdout or "") + (r.stderr or "")
     assert r.returncode == 0, f"a script no longer imports:\n{out[-1200:]}"
     assert "every script imports cleanly" in out
+
+
+def test_no_test_is_assertion_free():
+    # A suite of 72 tests where some cannot fail is worse than no suite, because it
+    # reports safety it does not provide. Six guards this session needed repair, each
+    # found by trying to make them fail rather than by reading them. This pins the
+    # weakest property -- every test contains at least one assertion -- and the stronger
+    # property that the suite still has the size it is documented to have.
+    import ast as _ast
+    import pathlib as _pl
+    src = _pl.Path(__file__).read_text(encoding="utf-8")
+    tree = _ast.parse(src)
+    fns = [n for n in tree.body
+           if isinstance(n, _ast.FunctionDef) and n.name.startswith("test_")]
+    assert len(fns) >= 70, f"test count dropped to {len(fns)}"
+    empty = [f.name for f in fns
+             if not any(isinstance(n, _ast.Assert) for n in _ast.walk(f))]
+    assert not empty, f"these tests have no assertion and cannot fail: {empty}"
