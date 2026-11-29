@@ -833,10 +833,12 @@ def test_predicted_effect_clears_the_selection_confound():
     # +0.1311 against mean +0.0530, an inflation of +0.078.
     #
     # The deck originally predicted +0.05 to +0.10, whose LOWER HALF sat inside that
-    # +0.078 confound -- meaning a result at +0.06 could have been real or could have
-    # been selection, and the proposal could not distinguish them. A prediction that
-    # cannot be distinguished from a manufactured result is not falsifiable. This
-    # guard keeps the floor above the confound.
+    # +0.078 confound. Raising the floor to +0.09 fixed the guard -- but an audit
+    # found 0.09 is exactly 0.078 + 0.012: a number chosen to clear the test rather
+    # than a forecast, since every effect measured here (+0.053, then -0.024 on
+    # transfer) is below it. The claim is now stated as a falsification BAR, and this
+    # guard enforces both that it clears the confound and that the deck admits it is
+    # a threshold rather than an expectation.
     import json as _json
     import re as _re
     deck = DECK.read_text(encoding="utf-8")
@@ -844,24 +846,23 @@ def test_predicted_effect_clears_the_selection_confound():
                          "seed_selection_audit.json").read_text(encoding="utf-8"))
     confound = audit["selection_inflation_if_best_reported"]
 
-    m = _re.search(r"\*\*\+([\d.]+)\s+to\s+\+([\d.]+)\s+AUROC", deck)
-    assert m, "the deck no longer states a predicted AUROC range"
-    lo, hi = float(m.group(1)), float(m.group(2))
-    assert lo > confound, (
-        f"deck predicts from +{lo}, but the measured selection confound is "
-        f"+{confound:.4f}; the lower half of the prediction is indistinguishable "
-        f"from a manufactured result")
-    assert hi > lo, "predicted range is inverted"
+    m = _re.search(r"\*\*Falsification\s+bar:\s*\+([\d.]+)", deck)
+    assert m, ("the deck no longer states a falsification bar; if it went back to a "
+               "predicted range, verify the floor still clears the confound")
+    bar = float(m.group(1))
+    assert bar > confound, (
+        f"deck sets the bar at +{bar}, but the measured selection confound is "
+        f"+{confound:.4f}; a result between them cannot be distinguished from a "
+        f"manufactured one")
+
+    # the deck must not present the bar as a forecast -- that was the defect
+    assert "threshold, not a forecast" in deck or "bar, not a promise" in deck, (
+        "the deck no longer distinguishes a falsification bar from a forecast")
+    assert "Everything measured here sits below it" in deck, (
+        "the deck no longer admits that no measured effect reaches its own bar")
 
     script = SCRIPT.read_text(encoding="utf-8")
-    # the spoken form must agree with the deck (nine to fifteen = 0.09 to 0.15)
-    # the spoken form writes numbers as words ("nine to fifteen"); accept either
-    words = {9: "nine", 15: "fifteen", 5: "five", 10: "ten", 3: "three", 8: "eight"}
-    lo_i, hi_i = int(round(lo * 100)), int(round(hi * 100))
-    spoken_ok = (f"{lo_i} to {hi_i}" in script
-                 or (words.get(lo_i) and f"{words[lo_i]} to {words.get(hi_i, '')}" in script))
-    assert spoken_ok, (
-        f"speaker script does not say '{lo_i} to {hi_i}' (or its words) while the "
-        f"deck predicts +{lo} to +{hi}")
+    assert "bar, not a forecast" in script, (
+        "the spoken version no longer frames the number as a bar")
     assert "selection inflation" in script, (
-        "the script no longer explains why the floor is where it is")
+        "the script no longer explains why the bar is where it is")

@@ -63,10 +63,11 @@ C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
 fingerprint cannot recover it.
 
 **This is a narrow, testable claim.** A barrier-quality descriptor adds signal where
-a 2D model is blind, and nothing where the fingerprint saturates. Size: **+0.09 to
-+0.15 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 on the other 5.** The floor
-clears the **+0.078** we measured for selection inflation, so the prediction cannot
-be met by searching harder (arXiv:2611.32942). Slide 7 says how we would know.
+a 2D model is blind, and nothing where the fingerprint saturates. **Falsification
+bar: +0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 elsewhere.** It
+is a *threshold, not a forecast* — the **+0.078** selection confound plus margin,
+not an effect we observed. Everything measured here sits below it, including
+our own positive (+0.053) which then failed transfer.
 
 ### The five controls every claim must pass
 All five are implemented and in use across `preflight_gate.py`,
@@ -290,12 +291,12 @@ Two things follow, and both are load-bearing rather than defensive:
 1. **The negative result is strengthened, not weakened.** A weaker classical anchor
    gives the quantum arm *more* room to show a gain. We measured that room: across
    five classical families AUC moves by **0.046**, and on **9 of 14** endpoints it
-   exceeds the noise floor. It had that room and still produced nothing across 1097 cells.
-2. **The proposal is falsifiable in the strict sense.** The predicted **+0.09 to
-   +0.15** clears both the minimum detectable effect (0.014–0.032) *and* the +0.078
-   selection confound (arXiv:2611.32942), so a result in that band cannot be explained
-   by tuning harder or reporting a lucky cell. Our earlier +0.03 to +0.08 draft sat
-   half inside that confound and was not falsifiable.
+   exceeds the noise floor. It had that room and produced nothing across 1097 cells.
+2. **The proposal states a bar, not a promise.** **+0.09** clears both the minimum
+   detectable effect (0.014–0.032) *and* the +0.078 selection confound
+   (arXiv:2611.32942), so clearing it cannot be explained by tuning harder or a lucky
+   cell. We do not forecast that it will clear: every effect measured here is below
+   it. Earlier drafts sat inside the confound and were unfalsifiable.
 
 - **CYP450 FTQC Resource Scaling:** Blunt et al. (2022), sparse qubitization for CYP450 Compound I `CAS(63,58)`.
 - **Trapped-Ion CYP450 SQD:** Maekawa et al. (2026), CYP450 `CAS(8e,6o)` on trapped-ion hardware.
