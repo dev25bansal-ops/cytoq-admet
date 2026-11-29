@@ -2048,3 +2048,30 @@ def test_sota_table_states_its_feature_set():
     flat = _re9.sub(r"\s+", " ", deck)
     assert "neither systematically flattering nor harsh" in flat, (
         "the deck no longer bounds what the subset change does to the table")
+
+
+def test_largest_cell_block_is_internally_consistent():
+    # The 1,097 cells were checked at the row level, but the largest single block -- 216
+    # cells in quantum_pqk_nonlinear_results.json -- was never inspected. If those were
+    # placeholder records, a fifth of the record would be unsupported.
+    #
+    # They are real: every cell carries q_auc, best_cl_auc, delta, p_raw, p_holm. This
+    # guard pins the internal consistency (delta == q_auc - best_cl_auc) and the shape of
+    # the result, so a rewrite that broke the arithmetic or produced survivors would fail.
+    import json as _json
+    import numpy as _np
+    c = _json.loads((REPO / "05_leader_integration" /
+                     "quantum_pqk_nonlinear_results.json").read_text(encoding="utf-8"))["cells"]
+    assert len(c) == 216, f"the largest block changed size to {len(c)}"
+
+    bad = [k for k, v in c.items()
+           if abs((v["q_auc"] - v["best_cl_auc"]) - v["delta"]) > 1e-9]
+    assert not bad, f"delta no longer equals q_auc - best_cl_auc in {bad[:3]}"
+
+    survivors = [k for k, v in c.items() if v["delta"] > 0 and v["p_holm"] < 0.05]
+    assert not survivors, f"the largest block now has Holm survivors: {survivors[:3]}"
+
+    deltas = _np.array([v["delta"] for v in c.values()])
+    assert deltas.mean() < -0.1, (
+        f"the mean delta moved to {deltas.mean():+.4f}; re-check the record")
+    assert int((deltas > 0).sum()) <= 2, "too many positive cells for the stated record"

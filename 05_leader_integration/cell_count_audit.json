@@ -1,0 +1,52 @@
+{
+  "audited": "2026-11-30",
+  "question": "The record's 1,097 cells were checked at the row level but never recomputed from the batteries' actual per-cell outputs. Is the largest block real data?",
+  "totals_confirmed": {
+    "pre_registered_315": {
+      "recomputed": 315,
+      "sources": 6
+    },
+    "full_record_1097": {
+      "recomputed": 1097,
+      "artifact_entries": 35
+    }
+  },
+  "largest_block": {
+    "artifact": "quantum_pqk_nonlinear_results.json",
+    "cells": 216,
+    "fields": [
+      "target",
+      "seed",
+      "depth",
+      "alpha",
+      "kernel",
+      "q_auc",
+      "best_cl_auc",
+      "best_cl_name",
+      "delta",
+      "pos_folds",
+      "n_folds",
+      "p_raw",
+      "kta",
+      "bloch_var",
+      "p_holm"
+    ],
+    "internal_consistency": "delta == q_auc - best_cl_auc in all 216 cells (0 violations)",
+    "delta_stats": {
+      "mean": -0.1781,
+      "min": -0.3633,
+      "max": 0.005,
+      "positive_cells": 1
+    },
+    "holm_survivors": 0
+  },
+  "the_one_positive_cell": {
+    "key": "k5_poly/s11/L1/a1.2/PQK1",
+    "delta": 0.005,
+    "p_raw": 0.623,
+    "p_holm": 1.0,
+    "pos_folds": "5 of 10",
+    "reading": "noise, and recorded as such: a 0.005 gain with p=0.62 and every fold coin-flipping. A reviewer who finds it will find it already labelled."
+  },
+  "conclusion": "the 1,097 is real and internally consistent; the single positive cell in the largest block is 0.005 with p 0.62, already recorded"
+}

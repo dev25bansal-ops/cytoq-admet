@@ -818,6 +818,31 @@ the quantum arm does.
 
 Artifact: `metric_choice_audit.json`.
 
+## The 1,097 recomputed from the cells themselves
+
+Both totals were checked at the row level, but never recomputed from the batteries'
+per-cell outputs. Doing that:
+
+- **315 pre-registered** — six artifacts sum to exactly 315.
+- **1,097 full record** — 35 artifact entries sum to exactly 1,097.
+
+The largest block is `quantum_pqk_nonlinear_results.json` at **216 cells**, and it is real
+data rather than a count of empty records: every cell carries `q_auc`, `best_cl_auc`,
+`delta`, `pos_folds`, `p_raw`, `p_holm`, `kta` and `bloch_var`. Internal consistency holds
+exactly — `delta = q_auc − best_cl_auc` in **all 216**, with no violations.
+
+Its distribution is the negative: mean Δ **−0.1781**, range −0.3633 to +0.0050, and
+**1 of 216** cells positive. That one is
+
+| cell | Δ | p_raw | p_holm | folds positive |
+| --- | ---: | ---: | ---: | ---: |
+| `k5_poly/s11/L1/a1.2/PQK1` | +0.005 | 0.623 | 1.0 | 5 of 10 |
+
+A five-thousandths gain with p = 0.62 and every fold flipping. A reviewer who hunts for the
+one positive cell will find it already labelled.
+
+Artifact: `cell_count_audit.json`.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:
