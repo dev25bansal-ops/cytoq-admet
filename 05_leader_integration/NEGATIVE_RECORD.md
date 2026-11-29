@@ -678,6 +678,42 @@ should push on.
 
 Artifact: `electronic_proxy_audit.json`.
 
+### And the load-bearing assumption, tested: real QC loses to the cheap proxy
+
+Round 30 left one claim standing: *genuine correlated electronic structure must carry
+signal a cheap graph-derived proxy does not.* We hold data that tests it — 777 molecules
+with all 26 `qm_*` columns populated from real PySCF HF/STO-3G calculations (HOMO/LUMO,
+chemical hardness, electrophilicity, Mulliken charges, Fukui f0/f+/f−, soft-spot
+reactivity). Three arms, identical blocking:
+
+| Endpoint | n | 2D only | + Gasteiger | **+ real QC** | QC − Gasteiger |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Solubility_AqSolDB | 169 | 0.8914 | 0.8950 | 0.8910 | **−0.0041** |
+| LD50_Zhu | 147 | 0.7589 | 0.7644 | 0.7478 | **−0.0167** |
+| CYP2C9_Veith | 133 | 0.8224 | 0.8199 | 0.8110 | **−0.0089** |
+| CYP2D6_Veith | 128 | 0.6743 | 0.6732 | 0.6540 | **−0.0192** |
+| CYP3A4_Veith | 120 | 0.7192 | 0.7167 | 0.6983 | **−0.0183** |
+| AMES | 129 | 0.7533 | 0.7452 | 0.7371 | **−0.0081** |
+
+**Real quantum chemistry added less than the cheap proxy on all six endpoints, negative
+in every case.** At n = 120–169 none of these is individually significant, but six
+independent endpoints all pointing the same direction is itself a result.
+
+**What this establishes.** The assumption that "more genuine electronic structure means
+more signal" does not hold here. HF/STO-3G HOMO–LUMO gaps and Fukui functions — real
+quantum chemistry, computed per molecule — do not add predictive value over a Morgan
+fingerprint.
+
+**What it does not establish.** This is mean-field HF/STO-3G on 777 drug-like molecules.
+It is *not* CASSCF barriers or Compound I spin-state energetics, which is what the
+proposal is actually about. But it removes the safe inference from "electronic" to
+"useful", and it means the proposal must now rest on a specific and narrow claim:
+**correlated, barrier-quality electronic structure — not mean-field orbitals — is what
+would matter.** That distinction is untested, not assumed, and it is the only thing left
+under the proposal.
+
+Artifact: `real_qc_vs_proxy_audit.json`.
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:

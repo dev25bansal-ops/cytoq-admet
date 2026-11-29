@@ -1315,3 +1315,31 @@ def test_electronic_proxy_test_is_recorded():
         "the record no longer states the bound the test establishes")
     assert "load-bearing assumption" in rec, (
         "the record no longer names what the proposal now rests on")
+
+
+def test_real_qc_losing_to_proxy_is_recorded():
+    # Round 30 left one assumption standing: genuine correlated electronic structure
+    # must carry signal a cheap proxy does not. Tested on the 777 molecules with real
+    # PySCF descriptors (26 qm_* columns): real QC added LESS than Gasteiger on all
+    # six endpoints, negative everywhere (-0.004 to -0.019).
+    #
+    # Six endpoints all pointing one way is evidence even where individual n (120-169)
+    # is underpowered. The record must carry this, because it is the finding that most
+    # constrains what the proposal can claim.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "real_qc_vs_proxy_audit.json").read_text(encoding="utf-8"))
+    deltas = [v["qc_minus_gasteiger"] for v in a["results"].values()]
+    assert len(deltas) == 6, f"expected 6 endpoints, found {len(deltas)}"
+    assert all(d < 0 for d in deltas), (
+        "a real-QC delta turned positive; the finding changed and the record needs "
+        "revision")
+    assert max(deltas) < 0, "no endpoint now favours real QC"
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "real QC loses to the cheap proxy" in rec, (
+        "the record no longer reports this finding")
+    assert "negative\nin every case" in rec or "negative in every case" in rec, (
+        "the record no longer states that every endpoint went the same way")
+    assert "not mean-field orbitals" in rec, (
+        "the record no longer distinguishes correlated from mean-field electronic structure")

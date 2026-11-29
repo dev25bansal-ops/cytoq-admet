@@ -55,24 +55,25 @@ Detail: `LITERATURE_POSITION.md`.
 ## Slide 2 — The Proposed Path to Advantage (Criterion 1)
 
 ### What we propose
-**We propose to predict metabolic liability from correlated electronic structure
-rather than from 2D topology.** CYP450 oxidation runs through **Compound I**
+**We propose to predict metabolic liability from correlated electronic structure, not
+2D topology.** CYP450 oxidation runs through **Compound I**
 (`[Fe(IV)=O]•+`), whose near-degenerate spin states need `CAS(63,58)` (Blunt et al.,
-2022). Substrate reactivity is therefore electronic — bond strengths, Fukui indices,
-spin delocalisation.
+2022).
 
 **A correction to our own framing.** We had written that re-weighting a fingerprint
 "cannot recover it". Too strong: a Morgan fingerprint alone reaches **0.585 / 0.615 /
-0.737 AUROC** on CYP2C9 / 3A4 / 2D6 substrates — **2D is insufficient, not blind.**
+0.737 AUROC** on CYP2C9 / 3A4 / 2D6 — **2D is insufficient, not blind.**
 
-**What that leaves untested.** We did test real electronic descriptors — PySCF MP2, 324
-molecules — and they lost by ρ −0.11 to −0.45. But that n cannot resolve a **+0.02**
-gain. The proposal rests on a small-effect hypothesis **never tested at adequate power**,
-not on a demonstrated gap — and that is the experiment we propose.
+**What we can rule out.** Real electronic descriptors were tested twice: PySCF MP2 on
+324 molecules lost by ρ −0.11 to −0.45; 26 genuine quantum-chemical columns on 777
+molecules added **less than a cheap Gasteiger proxy on all six endpoints** (−0.004 to
+−0.019). Mean-field electronic structure does not help. Untested, and narrower: whether
+**correlated, barrier-quality** structure — CASSCF, spin states — carries signal
+mean-field orbitals do not. That is the experiment we propose.
 
 **Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom** — the
 **+0.078** selection confound plus margin, a *threshold not a forecast*; all measured
-values sit below it.
+values sit below.
 
 ### The five controls every claim must pass
 They killed six of our own results.
