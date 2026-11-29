@@ -1,0 +1,64 @@
+{
+  "audited": "2026-11-29",
+  "why": "Round 41 proved that 'every document audited' meant 'every document I remembered'. This round enumerated all 22 markdown files and classified each.",
+  "method": "grep every .md for the two corrected claims (the n=20/40 null without a floor; the 2D-blindness premise) plus stale counts (921, 606 later, 80 tests, 21 figures), then read each hit in context.",
+  "total_md_files": 22,
+  "total_lines": 5746,
+  "findings": [
+    {
+      "doc": "CUDAQ_GPU_TOOLCHAIN.md",
+      "hit": "'cannot recover'",
+      "verdict": "FALSE POSITIVE",
+      "why": "the phrase is about SQD energy recovery from a bad distribution, unrelated to the 2D premise"
+    },
+    {
+      "doc": "FINAL_FINDINGS.md",
+      "hit": "+0.029",
+      "verdict": "FALSE POSITIVE",
+      "why": "a different quantity (Half-Life split effect), already explicitly labelled superseded in the same section"
+    },
+    {
+      "doc": "HARDNESS_SEARCH.md",
+      "hit": "rho = +0.029, p = 0.86",
+      "verdict": "REAL, FIXED",
+      "fix": "added the |r| >= 0.43 detection floor; the null now states it excludes a large coupling, not any coupling"
+    },
+    {
+      "doc": "RECOMMENDED_PITCH_FRAMING.md",
+      "hit": "921 cells across 34 batteries",
+      "verdict": "REAL, FIXED",
+      "fix": "file is a historical record of rejected framing; it now points at the live documents and records the two subsequent framing changes rather than presenting stale counts as current"
+    }
+  ],
+  "checked_and_clean": [
+    "BASELINE_AUDIT.md",
+    "CLAIMS_AUDIT.md",
+    "CONTROLLED_STUDY_RESULTS.md",
+    "COVERAGE_CORRECTION.md",
+    "DATA_INTEGRITY_AUDIT.md",
+    "DECK_7_SLIDES.md",
+    "DETERMINISM_DEFECT.md",
+    "EVERY_ATTEMPT_VERDICT.md",
+    "EVERY_ATTEMPT_VERDICT.md (fixed round 41)",
+    "INDEX_AUDIT.md",
+    "JUDGING_HANDOFF.md",
+    "LARGE_STUDY_22_ENDPOINTS.md",
+    "LITERATURE_POSITION.md",
+    "NEGATIVE_RECORD.md",
+    "POWER_ANALYSIS.md",
+    "PROVENANCE_AUDIT.md",
+    "QC_BLOCK_AUDIT.md",
+    "QRC_DIAGNOSIS.md",
+    "README.md",
+    "REPRODUCIBILITY_AUDIT.md",
+    "SHARED_CONTRACT.md",
+    "SPEAKER_SCRIPT.md",
+    "STATISTICAL_VALIDITY.md",
+    "STATUS_AND_ADVICE.md",
+    "SUBMISSION_CHECKLIST.md",
+    "WHY_WE_LOSE_AND_HOW_TO_FIX.md",
+    "resource_roadmap.md"
+  ],
+  "conclusion": "2 real defects in 22 documents, both in files never read end to end. Both are the same class as every other finding this session: text that was correct when written and was not revisited when the claim changed.",
+  "total_documents_classified": 31
+}

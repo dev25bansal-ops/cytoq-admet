@@ -10,11 +10,18 @@
 > neural head (`classical_qw_mtl` gets +0.089 of the +0.106), and its own opening
 > constraint records that against the tuned baseline the QC/SQD gain is −0.004.
 >
-> **Current framing:** `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` and
-> `EVERY_ATTEMPT_VERDICT.md`. The submission proposes correlated electronic
-> structure as the path to advantage and reports 921 measured cells across 34
-> batteries (315 pre-registered plus 606 later, each with its own correction)
-> with zero survivors — it does **not** claim any of the numbers below.
+> **Current framing:** `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md`,
+> `EVERY_ATTEMPT_VERDICT.md` and `JUDGING_HANDOFF.md`. See those for the live wording;
+> this file is history and its numbers are frozen at the date it was written.
+>
+> **Since this was written the framing changed twice more**, and both changes are
+> recorded in `NEGATIVE_RECORD.md`:
+> 1. The claim that a fingerprint "cannot recover" electronic reactivity was measured
+>    false — Morgan alone reaches 0.5855 / 0.6148 / 0.7368 AUROC on the CYP2C9 / 3A4 /
+>    2D6 substrate tasks, and 2D predicts MP2 correlation energy at R² 0.745. 2D is
+>    insufficient, not blind.
+> 2. The proposal narrowed accordingly: what remains untested is whether *correlated,
+>    barrier-quality* electronic structure adds signal mean-field orbitals do not.
 >
 > Kept only as a record of the framing we considered and rejected.
 

@@ -156,6 +156,12 @@ Spearman between the two, within endpoint (so endpoint difficulty cancels):
 | **pooled** | **40** | **+0.029** | **0.86** |
 
 **ρ = +0.029, p = 0.86.** The sign flips between endpoints and the pooled estimate
+
+**How to read this null (added later).** At n = 40 with 80% power the smallest
+detectable correlation is **|r| >= 0.43**, and 0.029 sits far below that floor. So this
+rules out a *large* coupling between barrier error and ADMET error; it does not rule out
+a coupling of 0.1 or 0.2, which would be enough to matter. Read it as "no large effect at
+this sample size", not as "no effect".
 is indistinguishable from zero. Molecules where mean-field and correlated theory
 disagree by 25 kcal/mol are predicted **no worse** than molecules where they agree.
 

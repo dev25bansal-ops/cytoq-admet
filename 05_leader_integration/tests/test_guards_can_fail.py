@@ -1679,3 +1679,29 @@ def test_authoritative_verdict_doc_carries_the_corrections():
         "the verdict doc still implies 2D cannot recover electronic reactivity")
     assert "R² 0.745" in flat, (
         "the verdict doc omits the correlation-energy recoverability finding")
+
+
+def test_every_markdown_doc_has_been_classified():
+    # Round 41 showed that "every document audited" meant "every document I remembered".
+    # This guard makes the claim mechanical: the enumeration audit lists every .md file
+    # in the repo and says what happened to it. Adding a new document without
+    # classifying it fails here, so the set can never silently grow past the audit.
+    import json as _json
+    audit = _json.loads((REPO / "05_leader_integration" /
+                         "doc_enumeration_audit.json").read_text(encoding="utf-8"))
+    known = set()
+    for f in audit["findings"]:
+        known.add(f["doc"])
+    known |= set(audit["checked_and_clean"])
+
+    on_disk = set()
+    for p in REPO.rglob("*.md"):
+        s = str(p)
+        if ".venv" in s or "node_modules" in s:
+            continue
+        on_disk.add(p.name)
+
+    unclassified = sorted(n for n in on_disk if n not in known)
+    assert not unclassified, (
+        f"these markdown files exist but were never audited or classified: "
+        f"{unclassified}")
