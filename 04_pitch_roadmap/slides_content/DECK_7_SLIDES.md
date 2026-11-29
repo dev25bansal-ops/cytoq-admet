@@ -91,7 +91,8 @@ negative says **nothing about fault-tolerant Compound I**: it covers a handful o
 qubits, and its one electronic-structure null excludes only a *large* coupling.
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
-1097 cells. **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
+1097 cells — effort, not independent evidence: corrections are within-battery
+(`NEGATIVE_RECORD.md`). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
 classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on
 a saturated third — a control for the gate, not an ADMET result (Slide 7).
 

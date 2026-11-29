@@ -517,6 +517,41 @@ exactly the kind 2611.32942 describes. The record reports the mean and states th
 seed or cell was selected; `seed_selection_audit.json` now records that as a
 measured commitment rather than an implicit one.
 
+## The one statistical criticism this record cannot answer
+
+Every correction here is applied **within** a battery: Holm across the cells of one
+experiment, or a sign test over its folds. None is applied **across** the 39 batteries,
+and they are not independent — most reuse the same 30 TDC endpoints and the same
+70,319-molecule pool.
+
+That matters because the record's headline is an absence of positives. With 39
+batteries each tested at alpha = 0.05, the family-wise error rate across them is
+
+    1 - (1 - 0.05)^39 = 0.865
+
+so if no real effect existed anywhere, we would still expect roughly **1.95 batteries
+to show a nominally significant positive** by chance alone. Per-battery Holm does not
+control that, and neither does counting 1,097 cells: the cells within a battery share
+molecules, splits and features, so they are not 1,097 independent draws either.
+
+**What this does to the conclusion.** Less than one might fear, for a specific reason:
+the headline is that *nothing* survived, and a high family-wise error rate inflates the
+chance of a false **positive**, not a false negative. If anything this criticism makes
+the absence *easier* to obtain, so it weakens the claim "we looked hard and found
+nothing is there" far less than it would weaken a positive claim. It does mean the
+1,097 figure should be read as a measure of *effort*, not of statistical evidence —
+and the deck says "1097 cells" without that qualification.
+
+**What would fix it.** A pre-registered holdout that no battery has touched: split the
+30 endpoints into a search set (used for all 39 batteries) and a confirmation set used
+once, at the end. Without that split, any result here is *retrospective* — measured on
+data that earlier batteries already looked at — rather than *confirmatory*. This project
+is in that position and states it rather than letting a reader infer otherwise.
+
+(The argument stands on the arithmetic above. A citation to a paper making the same
+point was removed from this section because the arxiv API became unreachable before it
+could be verified, and this record does not cite what it has not checked.)
+
 ## What would overturn this
 
 Stated so the negative is falsifiable rather than rhetorical:

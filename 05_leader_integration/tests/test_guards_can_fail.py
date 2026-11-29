@@ -1115,3 +1115,32 @@ def test_sota_table_reports_seed_variance():
         assert row, f"no SOTA row for {name}"
         assert sd in row.group(0), (
             f"{name}: deck does not report the seed sd {sd}. Row: {row.group(0)[:90]}")
+
+
+def test_cross_battery_error_rate_is_disclosed():
+    # Every correction in the record is WITHIN a battery. None is across the 39, and
+    # they reuse the same endpoints and molecule pool. 2611.28759 makes exactly this
+    # point after discovering its own official test endpoints had been used before,
+    # which made its comparisons retrospective rather than confirmatory.
+    #
+    # The arithmetic: 39 batteries at alpha=0.05 gives a family-wise error rate of
+    # 1-(0.95^39) = 0.865, so ~1.95 batteries would show a nominally significant
+    # positive by chance if no effect existed anywhere. Per-battery Holm does not
+    # control that. The record must say so rather than let a reader assume the
+    # 1,097-cell count is 1,097 independent tests.
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    n_batteries = 39
+    fwer = 1 - 0.95 ** n_batteries
+    assert "The one statistical criticism this record cannot answer" in rec, (
+        "the record no longer discloses the cross-battery selection problem")
+    assert f"{fwer:.3f}" in rec or "0.865" in rec, (
+        f"the record no longer states the family-wise error rate ({fwer:.3f})")
+    assert "1.95" in rec, (
+        "the record no longer states the expected number of chance positives "
+        f"({n_batteries * 0.05:.2f})")
+    assert "within-battery" in rec or "within** a battery" in rec, (
+        "the record no longer states that corrections are within-battery only")
+    # and the deck must not present the cell count as independent evidence
+    deck = DECK.read_text(encoding="utf-8")
+    assert "effort, not independent evidence" in deck, (
+        "the deck quotes 1097 cells without qualifying what the number is")
