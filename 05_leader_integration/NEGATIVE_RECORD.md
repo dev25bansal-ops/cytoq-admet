@@ -28,7 +28,7 @@ four sections and could not be read as one object.
 | Failed alternative named | 39 batteries, each named with its script and artifact |
 | Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
-| Pre-specified test | 315 pre-registered cells; 48 guards, each proved able to fail |
+| Pre-specified test | 315 pre-registered cells; 82 guards. 21 corrupt something and assert the check fires; 7 of the 46 clean-state tests were mutation-probed and all 7 fired |
 | Explicit boundary | below |
 
 **A caveat on "30 endpoints".** The 30 are not independent datasets. Eleven pairs share

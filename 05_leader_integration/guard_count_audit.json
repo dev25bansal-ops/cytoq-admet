@@ -1,0 +1,18 @@
+{
+  "audited": "2026-11-30",
+  "trigger": "Round 59 found a total contradicting the table beneath it. This swept every document for the same shape: a sentence with a spelled-out count followed by a table that should agree with it.",
+  "swept": {
+    "documents": 3,
+    "candidate_sentences": 9,
+    "true_positives": 0,
+    "note": "the count-vs-table sweep itself found nothing wrong -- 'six random reservoirs' is a count of experiments, and 'the first six rows' sums to exactly 315 (116+132+17+20+21+9)."
+  },
+  "found_anyway": {
+    "what": "the guard count was stale everywhere it appeared",
+    "record": "said '48 guards, each proved able to fail' against 82 actual tests",
+    "checklist": "said '34/34 tests' in one place and '82' in another",
+    "claim_overstatement": "'each proved able to fail' is stronger than the work done: 21 tests corrupt something and assert failure, and 7 of the 46 clean-state tests were mutation-probed. Only those 7 were individually proved able to fail.",
+    "fixed": "the record now states 82 guards with the honest breakdown; the checklist derives its count; a guard compares both documents against the live test count (excluding itself to avoid self-reference)"
+  },
+  "lesson": "the sweep for 'count contradicted by its table' found nothing, but looking at every place a count appears found three stale ones. The defect was not in the shape I predicted."
+}

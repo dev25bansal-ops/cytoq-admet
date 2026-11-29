@@ -866,7 +866,8 @@ def test_predicted_effect_clears_the_selection_confound():
     flat = _re.sub(r"\s+", " ", deck)
     assert ("Everything measured here sits below it" in flat
             or "Everything measured sits below it" in flat
-            or "all measured values sit below it" in flat), (
+            or "all measured values sit below it" in flat
+            or "nothing measured reaches it" in flat), (
         "the deck no longer admits that no measured effect reaches its own bar")
 
     script = SCRIPT.read_text(encoding="utf-8")
@@ -2141,3 +2142,35 @@ def test_killed_results_count_matches_the_controls_table():
     script = SCRIPT.read_text(encoding="utf-8")
     assert "caught six" not in _re.sub(r"\s+", " ", script), (
         "the speaker script still says six")
+
+
+def test_documented_test_count_matches_reality():
+    # Three documents quoted the guard count and every one was stale: the record said
+    # "48 guards, each proved able to fail" against 82 actual tests, and the submission
+    # checklist said "34/34" then "82" in two different places. "Each proved able to
+    # fail" also overstated the work -- 21 tests corrupt something and assert failure;
+    # 7 of the 46 clean-state tests were mutation-probed. Only those 7 were individually
+    # proved able to fail.
+    import ast as _ast
+    import pathlib as _pl
+    import re as _re
+    src = _pl.Path(__file__).read_text(encoding="utf-8")
+    # exclude this test itself, which would otherwise count toward the number it is
+    # checking and never match the documents
+    live = len([n for n in _ast.parse(src).body
+                if isinstance(n, _ast.FunctionDef) and n.name.startswith("test_")
+                and n.name != "test_documented_test_count_matches_reality"])
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    m = _re.search(r"315 pre-registered cells; (\d+) guards", rec)
+    assert m, "the record no longer states a guard count"
+    assert int(m.group(1)) == live, (
+        f"the record says {m.group(1)} guards; the suite has {live}")
+    assert "each proved able to fail" not in rec, (
+        "the record again claims every guard was individually proved able to fail")
+
+    chk = (REPO / "05_leader_integration" / "SUBMISSION_CHECKLIST.md").read_text(encoding="utf-8")
+    assert f"{live} tests in the guard suite" in chk, (
+        "the checklist's test count is stale")
+    assert f"expect: {live} passed" in chk, (
+        "the checklist's expected pass count is stale")
