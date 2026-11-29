@@ -102,9 +102,54 @@ def run(script: str) -> tuple[int, str]:
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
+REQUIRED = {
+    "classical feature matrix": FEATS,
+    "DILI split": SPLITS / f"task_{ENDPOINT}_seed1.csv",
+    "headline verifier": L / "verify_headline_numbers.py",
+    "claim checker": L / "check_doc_claims.py",
+}
+
+
+def preflight() -> bool:
+    """Check the demo's inputs before printing anything a judge might mistake for a run.
+
+    A missing artifact produced a raw FileNotFoundError traceback mid-demo. On stage
+    that reads as "the project is broken", when the real cause is a partial clone or
+    a file not yet downloaded -- and steps 1 and 2 would have passed, making it look
+    like the quantum measurement itself crashed. Fail clearly and early instead.
+    """
+    missing = [(name, path) for name, path in REQUIRED.items() if not path.is_file()]
+    if not missing:
+        return True
+    print()
+    rule("!")
+    print("  DEMO CANNOT RUN -- required inputs are missing")
+    rule("!")
+    for name, path in missing:
+        try:
+            shown = path.relative_to(REPO)
+        except ValueError:
+            shown = path
+        print(f"    - {name:28s} {shown}")
+    print()
+    print("  These are data and verifier files that ship with the repository.")
+    print("  If you cloned shallowly or copied only part of the tree, re-clone in full:")
+    print()
+    print("      git clone <repository-url>")
+    print("      cd qbraid_hackathon")
+    print("      01_data_baselines/.venv/Scripts/python.exe "
+          "05_leader_integration/demo.py")
+    print()
+    print("  Nothing has been measured or reported. This is not a result.")
+    print()
+    return False
+
+
 def main() -> int:
     t0 = time.time()
     failures: list[str] = []
+    if not preflight():
+        return 2
 
     print()
     rule("#")

@@ -988,3 +988,42 @@ def test_every_cited_arxiv_id_is_in_the_audit():
     assert audit["all_resolve"] is True
     assert "NOT independently confirmed" in audit["p450_active_space"]["electron_count_63"], \
         "the audit no longer records that the CAS electron count is unverified"
+
+
+def test_demo_preflight_catches_missing_inputs():
+    # A judge running the demo live is the highest-stakes moment of the submission and
+    # the least tested code path. Removing the feature matrix produced a raw
+    # FileNotFoundError traceback halfway through -- after steps 1 and 2 had already
+    # printed, so it looked like the quantum measurement itself had crashed. A partial
+    # clone or an interrupted download is a realistic cause on someone else's machine.
+    src = (REPO / "05_leader_integration" / "demo.py").read_text(encoding="utf-8")
+    assert "def preflight()" in src, "the demo lost its input preflight"
+    assert "DEMO CANNOT RUN" in src, "the preflight no longer announces itself"
+    assert "Nothing has been measured or reported" in src, (
+        "the preflight no longer makes clear that a missing file is not a result")
+    # the required set must actually include the data and verifier inputs
+    for needed in ("classical feature matrix", "headline verifier", "claim checker"):
+        assert needed in src, f"preflight no longer checks for the {needed}"
+
+
+def test_demo_reports_failure_rather_than_passing_on_corrupt_data():
+    # A demo that always prints PASSED proves nothing. Corrupting the record's total
+    # must make it exit non-zero and name the failure.
+    import re as _re
+    rec = REPO / "05_leader_integration" / "NEGATIVE_RECORD.md"
+    backup = rec.read_text(encoding="utf-8")
+    m = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", backup)
+    assert m, "no Total row to corrupt"
+    try:
+        rec.write_text(backup.replace(m.group(0), "**Total** | **7**", 1), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-u",
+                            str(REPO / "05_leader_integration" / "demo.py")],
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=300)
+        out = (r.stdout or "") + (r.stderr or "")
+        assert r.returncode != 0, "the demo passed with a corrupted record"
+        assert "DEMO RESULT: FAILED" in out, "the demo did not announce failure"
+        assert "contradicts" in out or "did not reproduce" in out, (
+            "the demo failed without naming what was wrong")
+    finally:
+        rec.write_text(backup, encoding="utf-8")
