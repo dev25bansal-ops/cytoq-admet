@@ -1,0 +1,27 @@
+{
+  "audited": "2026-11-30",
+  "why": "Two days before the deadline, checked whether the repository is actually submittable rather than only correct.",
+  "findings": {
+    "no_remote_configured": {
+      "severity": "BLOCKER if the submission requires a URL",
+      "detail": "git remote -v returns nothing. The repository has 225 commits and no push target, so there is no URL to submit and no off-machine copy of the work.",
+      "action_needed": "the user must create a remote (GitHub/GitLab) and push. This cannot be done from here without their account."
+    },
+    "oversized_files": {
+      "severity": "was a real risk, now fixed",
+      "detail": "hardness_ranked.json (29.7 MB) and hardness_screen.json (27.3 MB) exceeded the 25 MB per-file limit many hosts enforce. Together 57 MB.",
+      "why_removable": "each held 49,115 per-molecule screening rows. The verifier reads only hardness_ranked.json's `model` field (9 keys); check_doc_claims.py only checks the files exist. No claim in the record depends on an individual row.",
+      "action_taken": "stripped `rows` from both, preserving the model and all summary statistics, and recording the regeneration command in each file. Verified by re-running hardness_screen.py: all 49,115 rows restore exactly.",
+      "result": "57 MB -> 2 KB. Largest tracked file is now classical_features.npz at 24.7 MB, under the limit."
+    },
+    "secrets": {
+      "severity": "none",
+      "detail": "scanned all tracked files for API keys, tokens, private keys, AWS/GitHub/OpenAI key shapes: 0 hits."
+    },
+    "submission_instructions": {
+      "severity": "gap",
+      "detail": "SUBMISSION_CHECKLIST.md says what to verify but never how or where to submit -- no URL, no upload procedure. Two days out, that is the step most likely to be fumbled."
+    }
+  },
+  "what_this_round_was": "not another claim audit. The claims are checked; this asked whether the thing carrying them can actually be handed over."
+}
