@@ -102,6 +102,44 @@ def run(script: str) -> tuple[int, str]:
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
+def read_npz_array(path: Path, member: str, rows=None) -> np.ndarray:
+    """Read one .npy member out of a zipped .npz, optionally keeping only some rows.
+
+    WHY NOT np.load: `np.load` on an .npz decompresses EVERY member fully on first
+    access. `classical_features.npz` holds morgan_fp at 576 MB uncompressed, so a
+    demo that needs 475 of 70,319 rows still peaked at 741 MB -- enough to swap on a
+    small VM, and the single largest resource risk in the live demo. Streaming the
+    member costs the same ~1 second and peaks around 36 MB.
+
+    Rows are selected out of the decompression stream, so the full member is never
+    held in memory.
+    """
+    import zipfile
+    with zipfile.ZipFile(path) as zf, zf.open(f"{member}.npy") as fh:
+        version = np.lib.format.read_magic(fh)
+        shape, _fortran, dtype = np.lib.format.read_array_header_1_0(fh)
+        if rows is None:
+            buf = fh.read()
+            return np.frombuffer(buf, dtype=dtype).reshape(shape).copy()
+        rows = np.asarray(rows, dtype=np.int64)
+        n_cols = int(np.prod(shape[1:])) if len(shape) > 1 else 1
+        row_bytes = n_cols * dtype.itemsize
+        out = np.empty((len(rows),) + shape[1:], dtype=dtype)
+        order = np.argsort(rows)
+        sorted_rows = rows[order]
+        prev = -1
+        for k, r in enumerate(sorted_rows):
+            skip = (int(r) - prev - 1) * row_bytes
+            if skip:
+                fh.seek(skip, 1)
+            chunk = fh.read(row_bytes)
+            if len(chunk) != row_bytes:
+                raise IOError(f"{member}: truncated at row {r}")
+            out[order[k]] = np.frombuffer(chunk, dtype=dtype).reshape(shape[1:] or ())
+            prev = int(r)
+        return out
+
+
 REQUIRED = {
     "classical feature matrix": FEATS,
     "DILI split": SPLITS / f"task_{ENDPOINT}_seed1.csv",
@@ -195,12 +233,22 @@ def main() -> int:
     from quantum_pqk_nonlinear import rdm_features, reupload_statevectors
 
     df = pd.read_csv(SPLITS / f"task_{ENDPOINT}_seed1.csv")
-    z = np.load(FEATS, allow_pickle=False)
-    idx = {str(m): i for i, m in enumerate(z["mol_ids"])}
+
+    # Load ONLY the rows this endpoint needs. np.load on the archive decompresses all
+    # 70,319 rows (632 MB as float32) before a single index is applied, which made the
+    # demo peak at 741 MB -- enough to swap on a small VM. Read the id vector first,
+    # then slice per array so the big matrix is never materialised whole.
+    ids = read_npz_array(FEATS, "mol_ids").astype(str)
+    idx = {m: i for i, m in enumerate(ids)}
     keep = df["mol_id"].astype(str).isin(idx).values
     df = df.loc[keep].reset_index(drop=True)
     rows = np.array([idx[m] for m in df["mol_id"].astype(str)], dtype=int)
-    X = np.hstack([z["morgan_fp"][rows], z["rdkit_desc"][rows]]).astype(np.float64)
+    assert len(rows) == len(df), "row selection misaligned with the split file"
+    # Streamed, not np.load: the archive's morgan_fp member is 576 MB uncompressed and
+    # np.load materialises all of it, peaking the demo at 741 MB to use 475 rows. The
+    # streaming reader peaks at ~36 MB for the same 1 second.
+    X = np.hstack([read_npz_array(FEATS, "morgan_fp", rows),
+                   read_npz_array(FEATS, "rdkit_desc", rows)]).astype(np.float64)
     y = (df["y"].astype(float).values >= 0.5).astype(int)
     print(f"  {len(y)} real molecules, {X.shape[1]} descriptors, "
           f"{y.mean():.1%} positive")

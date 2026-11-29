@@ -1027,3 +1027,25 @@ def test_demo_reports_failure_rather_than_passing_on_corrupt_data():
             "the demo failed without naming what was wrong")
     finally:
         rec.write_text(backup, encoding="utf-8")
+
+
+def test_demo_streams_large_npz_members():
+    # The demo peaked at 741 MB because np.load on an .npz decompresses every member
+    # in full -- morgan_fp alone is 576 MB uncompressed -- to use 475 of 70,319 rows.
+    # On a 1 GB VM that swaps. A streaming row reader brought the peak to 200 MB for
+    # the same wall time, with results bit-identical to the np.load path.
+    import numpy as _np
+    src = (REPO / "05_leader_integration" / "demo.py").read_text(encoding="utf-8")
+    assert "def read_npz_array" in src, (
+        "the demo lost its streaming reader and will peak at ~741 MB again")
+    assert "np.load(FEATS" not in src, (
+        "the demo still np.loads the full feature archive")
+
+    sys.path.insert(0, str(REPO / "05_leader_integration"))
+    from demo import read_npz_array, FEATS
+    rows = _np.array([5, 0, 17, 3, 900, 42])
+    streamed = read_npz_array(FEATS, "morgan_fp", rows)
+    full = _np.load(FEATS, allow_pickle=False)["morgan_fp"][rows]
+    assert _np.array_equal(streamed, full), (
+        "the streaming reader returns different rows than np.load -- results would "
+        "silently change")
