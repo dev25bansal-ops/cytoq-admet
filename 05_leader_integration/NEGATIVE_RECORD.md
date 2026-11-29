@@ -495,7 +495,7 @@ standard this record already implements:
 **What this means for the submission.** The project's contribution is not only the
 negative. It is that the acceptance gate it ships is now the *published consensus*
 of the field, implemented rather than described, and validated in both directions —
-six of our own results died in it, and one legitimate positive passed it and then
+five of our own results died in it, one per control, and one legitimate positive passed it and then
 had its transfer limit measured. A judge asking "how would you know if a claim were
 real?" is asking the question these six papers say the field has not been answering.
 

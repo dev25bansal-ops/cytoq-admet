@@ -59,7 +59,7 @@ Detail: `LITERATURE_POSITION.md`.
 (`[Fe(IV)=O]•+`), whose near-degenerate spin states need `CAS(63,58)` (Blunt et al.,
 2022).
 
-**A correction to our framing.** We wrote that a fingerprint "cannot recover it". Too
+**A correction to our framing.** We wrote a fingerprint "cannot recover it". Too
 strong: Morgan alone reaches **0.5855 / 0.6148 / 0.7368 AUROC** on CYP2C9 / 3A4 / 2D6 —
 **2D is insufficient, not blind.**
 
@@ -71,11 +71,11 @@ than a cheap Gasteiger proxy on all six** (−0.004 to −0.019). And
 asks a narrower question: does barrier-quality structure add what topology cannot?
 
 **Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom** — the
-**+0.078** selection confound plus margin, a *threshold not a forecast*; all measured
-values sit below it.
+**+0.078** selection confound plus margin, a *threshold not a forecast*; nothing measured
+reaches it.
 
 ### The five controls every claim must pass
-Killed six of our own results.
+Killed five of our own results, one per row.
 
 | # | Control | Caught |
 | --- | --- | --- |
@@ -85,17 +85,17 @@ Killed six of our own results.
 | 4 | Matched-width random control | QRC +0.117 → withdrawn |
 | 5 | Learnability gate | 15/15 → artifact |
 
-**A sixth check, added after it caught three false readings:** tune the quantum side as
-hard as the classical. Batteries used one fixed config (α=0.35, depth 3), never swept;
-sweeping 75 gains **+0.036** and **+0.170**, each fold picking differently. Tuned, it
-reaches 0.58–0.87 on six ADMET endpoints and loses all six.
+**A sixth check: tune the quantum arm as hard as the classical.** Batteries used one
+fixed config (α=0.35, depth 3), never swept; sweeping 75 gains **+0.036** and **+0.170**,
+each fold picking differently. Tuned, it reaches 0.58–0.87 on six ADMET endpoints and
+loses all six — changing the gap's size, not its existence.
 
-### What this negative does *not* cover
-A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); and its
-one electronic-structure null excludes only a *large* coupling.
+### What this does *not* cover
+A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); its one
+electronic-structure null excludes only a *large* coupling.
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
-1113 cells — effort, not independent evidence (corrections are within-battery). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
+1113 cells — effort, not independent evidence (within-battery corrections). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
 classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on
 a saturated third — a control for the gate, not an ADMET result (Slide 7).
 

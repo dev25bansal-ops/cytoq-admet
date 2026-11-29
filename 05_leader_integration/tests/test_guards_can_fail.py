@@ -2108,3 +2108,36 @@ def test_sota_columns_mean_what_they_say():
     # the metric names must be the metrics actually computed
     assert '"auprc"' in (REPO / "01_data_baselines" / "classical_anchor" /
                          "run_baselines.py").read_text(encoding="utf-8")
+
+
+def test_killed_results_count_matches_the_controls_table():
+    # Four documents claimed the five controls "killed six of our own results", and the
+    # deck added that a sixth check "caught three false readings". Neither number
+    # survived checking: the controls table lists exactly five catches, one per control,
+    # and the "three false readings" figure appears nowhere outside that sentence.
+    #
+    # The five ARE documented -- 0.136 in CONTROLLED_STUDY_RESULTS, 0.029 in
+    # EVERY_ATTEMPT_VERDICT, 0.0074 in COVERAGE_CORRECTION, 0.117 in
+    # fair_comparison_independent.json, 15/15 in EVERY_ATTEMPT_VERDICT.
+    import re as _re
+    deck = DECK.read_text(encoding="utf-8")
+    flat = _re.sub(r"\s+", " ", deck)
+
+    assert "Killed five of our own results" in flat, (
+        "the deck no longer states the correct count")
+    assert "six of our own" not in flat, (
+        "the deck again claims six caught results against a five-row table")
+    assert "three false readings" not in flat, (
+        "an unsupported 'three false readings' figure reappeared")
+
+    # every other document must agree
+    for name in ("README.md",):
+        t = (REPO / name).read_text(encoding="utf-8")
+        assert "killed six" not in _re.sub(r"\s+", " ", t), (
+            f"{name} still claims six")
+    for name in ("NEGATIVE_RECORD.md", "WHY_WE_LOSE_AND_HOW_TO_FIX.md"):
+        t = (REPO / "05_leader_integration" / name).read_text(encoding="utf-8")
+        assert "killed six" not in _re.sub(r"\s+", " ", t), f"{name} still claims six"
+    script = SCRIPT.read_text(encoding="utf-8")
+    assert "caught six" not in _re.sub(r"\s+", " ", script), (
+        "the speaker script still says six")

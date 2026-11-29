@@ -109,7 +109,7 @@ refutation; the winners open with a claim and then bound it.
 > team that ships the gate proving when a claim is real.**
 
 Concretely: the proposal is Compound I electronic structure; the proof that we are serious
-is nine tested-and-refuted alternatives plus five controls that killed six of our own
+is nine tested-and-refuted alternatives plus five controls that each killed one of our
 results; the roadmap is priced against arXiv:2611.34889's break-even analysis.
 
 ---

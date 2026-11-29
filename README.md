@@ -19,7 +19,7 @@
 > are the pre-registered signs from the original correction; the rest carry
 > their own per-battery corrections. After fixing a feature-coverage defect, no
 > quantum-derived feature block shows a gain that survives matched controls. The
-> controls have killed six of our own candidate results — that is what makes the
+> controls killed five of our own candidate results, one each — that is what makes the
 > proposal worth believing.
 
 ### What the project ships

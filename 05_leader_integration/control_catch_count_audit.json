@@ -1,0 +1,20 @@
+{
+  "audited": "2026-11-30",
+  "claim": "the five controls 'killed six of our own results' -- stated in four documents",
+  "checks": {
+    "controls_table_rows": 5,
+    "sixth_check_claimed_catches": "\"caught three false readings\"",
+    "arithmetic_if_both_true": "5 + 3 = 8, against a stated 6",
+    "is_three_supported": "NO. The phrase appears only in that one deck sentence; no document or artifact records three tuning-caught readings. quantum_tuning_sweep_results.json covers 2 targets, not 3.",
+    "are_the_five_real": "YES. Every table entry traces to a document or artifact: 0.136 in CONTROLLED_STUDY_RESULTS.md, 0.029 in EVERY_ATTEMPT_VERDICT.md, 0.0074 in COVERAGE_CORRECTION.md, QRC 0.117 in fair_comparison_independent.json, 15/15 in EVERY_ATTEMPT_VERDICT.md."
+  },
+  "verdict": "the five are real and documented one per control; the sixth is real as a CHECK but its 'three false readings' catch count is unsupported. The stated total of six matched neither (5 catches, or 8 if three were real).",
+  "fixed": {
+    "deck": "'Killed five of our own results, one per row.' The sixth check is now described as changing the gap's SIZE, not its existence -- which is what the artifact supports.",
+    "record": "'five of our own results died in it, one per control'",
+    "why_we_lose": "'five controls that each killed one of our'",
+    "readme": "'controls killed five of our own candidate results, one each'",
+    "speaker_script": "'five controls that each caught one of our own false results'"
+  },
+  "why_it_matters": "this is the claim that argues the gate is worth shipping. Overstating it by one is small in absolute terms but it is the number a judge is most likely to check against the table sitting directly below it."
+}
