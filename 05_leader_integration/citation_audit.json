@@ -1,0 +1,47 @@
+{
+  "audited": "2026-11-29",
+  "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
+  "n_ids": 22,
+  "all_resolve": true,
+  "all_titles_match_citation": true,
+  "titles": {
+    "2412.06758": "Robust Quantum Reservoir Computing for Molecular Property Prediction",
+    "2603.03109": "Quantum-Inspired Hamiltonian Feature Extraction for ADMET Prediction: A Simulation Study",
+    "2603.22778": "Enabling Chemically Accurate Quantum Phase Estimation in the Early Fault-Tolerant Regime via Unitary Weight Concentration",
+    "2607.09905": "When Classical Baselines Are Tuned as Carefully as the Quantum Model, Does Quantum Reservoir Computing Still Win?",
+    "2609.03220": "Discretization-Aware Fine-Tuning for Quantum Machine Learning with Chemical Foundation Models",
+    "2610.00841": "Neural Fourier Surrogates for Data Reuploading Quantum Neural Networks",
+    "2610.14454": "Quantum-Fisher-information-aware optimization yields a quantum reservoir advantage over tuned classical reservoirs",
+    "2610.16379": "Benchmarking a randomized quantum algorithm for estimating expectation values of molecular observables",
+    "2610.41957": "GENIE: learned quantum circuits as embedding impurity solvers, and why compactness, not correlation strength, decides when they work",
+    "2611.00885": "Where Does a Variational Quantum Classifier Lose Accuracy? Angle Encoding, Readout and the Fidelity-Kernel Reference in Cyberattack Detection",
+    "2611.08461": "Quantum Knowledge Distillation: State-of-the-art, Applications and Open Problems",
+    "2611.15000": "QSim-Arena: an evolving developer for quantum simulation advantage",
+    "2611.32942": "Quantum kernels on breast data: concentration, surrogates, and two ways an advantage gets manufactured",
+    "2611.33408": "Computing hydration free energies and crystalline solubility of drug-like molecules with MACE",
+    "2611.33806": "QPAT: A Universal Quantum Machine Learning Framework for Quantum-Assisted Training and Classical Inference",
+    "2611.34889": "The Price of Quantum Advantage in Computational Chemistry",
+    "2412.01338": "Simultaneously optimizing symmetry shifts and tensor factorizations for cost-efficient Fault-Tolerant Quantum Simulations of electronic Hamiltonians",
+    "2403.03502": "Reducing the runtime of fault-tolerant quantum simulations in chemistry through symmetry-compressed double factorization",
+    "2501.06165": "Faster quantum chemistry simulations on a quantum computer with improved tensor factorization and active volume compilation",
+    "2611.19728": "Quantum Loading of Charge and Spin-Adapted MPS",
+    "2308.12352": "Quantum computation of stopping power for inertial fusion target design",
+    "2212.07957": "Accelerating Quantum Computations of Chemistry Through Regularized Compressed Double Factorization"
+  },
+  "journal_citation": {
+    "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",
+    "verified": "Blunt NS, Camps J, Crawford O, Izsak R, Leontica S, Mirani A, Moylett AE, Scivier SA, Sunderhauf C, Schopf P, Taylor JM, Holzmann N. Perspective on the Current State-of-the-Art of Quantum Computing for Drug Discovery Applications. JCTC 18, 7001-7023 (2022).",
+    "verified_via": "Crossref, volume+page match",
+    "status": "citation real; the specific gate/qubit figures attributed to it are NOT verifiable from here (paywalled, not in arxiv index)"
+  },
+  "p450_active_space": {
+    "orbital_count": "CONFIRMED -- arXiv:2212.07957 states 'RC-DF on the CpdI species of cytochrome P450 with 58 orbitals'",
+    "electron_count_63": "NOT independently confirmed",
+    "gate_counts": "NOT independently confirmed",
+    "note": "ten independent P450 resource papers contain no CAS(63,58) and no absolute P450 Toffoli count"
+  },
+  "defects_found": [
+    "resource_roadmap.md attributed specific gate/qubit totals to a paywalled paper; now carries a provenance note distinguishing the verified citation and orbital count from the unverified figures",
+    "one earlier round mis-cited arXiv:2611.19728 as a P450 active-space study; it is 'Quantum Loading of Charge and Spin-Adapted MPS' and is now cited only among papers searched, not as supporting evidence"
+  ]
+}

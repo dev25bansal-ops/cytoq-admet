@@ -18,20 +18,31 @@
 
 ## Era 3 -- Fault-Tolerant CYP450 Compound I CAS(63,58) (IQMP / FTQC)
 
-> **PROVENANCE WARNING (audited 2026-11-29).** The gate and qubit counts in this
-> section are attributed to "Blunt et al. 2022" but **could not be verified from any
-> accessible source**. An arxiv search across ten independent P450 resource-estimate
-> papers (Deka & Zak 2412.01338, Rocca 2403.03502, Caesura 2501.06165, Kanasugi
-> 2603.22778, Schroeder 2610.16379, Hennefarth 2611.19728, Koh 2611.34889, Rubin
-> 2308.12352) found **none** reporting a `CAS(63,58)` active space or an absolute
-> P450 Toffoli count. The largest concrete active space found anywhere is
-> **58 orbitals** (2212.07957), which corroborates the orbital count but not the
-> electron count or any gate total. **Treat the numbers below as unverified.** The
-> 58-orbital figure is independently supported; the rest should be re-derived or
-> cited to a source that can be checked before it is quoted in a submission.
+> **PROVENANCE (audited 2026-11-29, updated).** The citation **is real and correct**:
+> Blunt, Camps, Crawford, Izsák, Leontica, Mirani, Moylett, Scivier, Sünderhauf,
+> Schopf, Taylor & Holzmann, *"Perspective on the Current State-of-the-Art of Quantum
+> Computing for Drug Discovery Applications,"* **J. Chem. Theory Comput. 18, 7001-7023
+> (2022)** — verified by volume and page against Crossref. It is a drug-discovery
+> perspective, i.e. exactly the right kind of source for a P450 benchmark.
+>
+> What remains **unverified** is whether the specific numbers below appear in it. The
+> full text is paywalled (pubs.acs.org returns 403) and the paper is not in arxiv's
+> abstract index, so they could not be checked. An arxiv search across ten independent
+> P450 resource-estimate papers (Deka & Zak 2412.01338, Rocca 2403.03502, Caesura
+> 2501.06165, Kanasugi 2603.22778, Schroeder 2610.16379, Hennefarth 2611.19728, Koh
+> 2611.34889, Rubin 2308.12352) found none reporting a `CAS(63,58)` or an absolute P450
+> Toffoli count. The **orbital count is confirmed** by Lee et al., *"Accelerating
+> Quantum Computations of Chemistry Through Regularized Compressed Double
+> Factorization"* (**arXiv:2212.07957**), which states: *"We demonstrate the
+> scalability of our approach by performing RC-DF on the CpdI species of cytochrome
+> P450 with 58 orbitals."* That is 58 orbitals for CpdI specifically -- the electron
+> count (63) and every gate total remain unsupported by any source found.
+>
+> **Before quoting any gate or qubit figure below in a submission, open the JCTC paper
+> and confirm it.** The orbital count is independently supported; these totals are not.
 
 - **Target System:** CYP450 Compound I `CAS(63,58)` (116 system spin-orbitals, 1.6 mHa target).
-- **Sparse Qubitization (attributed to Blunt et al. 2022, UNVERIFIED):** 4,280 logical qubits, 31,000,000,000 Toffoli gates (124,000,000,000 T-gates catalytic).
+- **Sparse Qubitization (Blunt et al. 2022 — citation verified, figures not):** 4,280 logical qubits, 31,000,000,000 Toffoli gates (124,000,000,000 T-gates catalytic).
 - **THC Alternative:** 1,360 logical qubits, 11,000,000,000 Toffoli gates.
 - **Surface-Code Footprint (p=1e-4, d=21):** 5,831,784 physical qubits, ~271.25 hrs.
 - **Surface-Code Footprint (p=1e-3, d=25):** 8,265,000 physical qubits, ~322.92 hrs.
