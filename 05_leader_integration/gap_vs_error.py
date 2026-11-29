@@ -63,7 +63,7 @@ import export_tdc  # noqa: E402
 from preflight_gate import signed_log  # noqa: E402
 
 SPLITS = REPO / "01_data_baselines" / "artifacts_full"
-BARRIER = REPO / "05_leader_integration" / "barrier_probe.json"
+BARRIER = REPO / "05_leader_integration" / "barrier_endpoints.json"
 OUT = REPO / "05_leader_integration" / "gap_vs_error.json"
 
 N_FOLDS = 5
@@ -104,6 +104,7 @@ def main() -> int:
     RDLogger.DisableLog("rdApp.*")
 
     results = {}
+    _pool_gap, _pool_err = [], []
     for task, cfg in export_tdc.TASKS.items():
         src = next(iter(sorted(SPLITS.glob(f"task_{task}_seed*.csv"))), None)
         if src is None:
@@ -151,6 +152,8 @@ def main() -> int:
         errs = errs / np.maximum(counts, 1)
 
         rho, p = spearmanr(gap, errs)
+        _pool_gap.append(gap)
+        _pool_err.append(errs)
         results[task] = {
             "n_molecules": int(len(y)),
             "n_repeats": N_REPEATS,
@@ -167,7 +170,20 @@ def main() -> int:
 
     if not results:
         print("no endpoint had enough molecules with measured gaps")
-    out = {"n_gap_molecules": len(gap_by_smiles), "endpoints": results}
+    # `_pooled` is what the deck, NEGATIVE_RECORD and verify_headline_numbers.py all
+    # read, but it had been ADDED BY HAND to the committed artifact -- regenerating
+    # silently dropped it, leaving the headline rho/n/p with no producer. It is computed
+    # here so the artifact and its number have a single source.
+    _pooled = None
+    if _pool_gap:
+        import numpy as _np2
+        pg = _np2.concatenate(_pool_gap)
+        pe = _np2.concatenate(_pool_err)
+        if len(pg) > 2:
+            _rho, _p = spearmanr(pg, pe)
+            _pooled = {"n": int(len(pg)), "rho": float(_rho), "p": float(_p)}
+    out = {"n_gap_molecules": len(gap_by_smiles), "endpoints": results,
+           "_pooled": _pooled}
     OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"\nwrote {OUT}")
     return 0
