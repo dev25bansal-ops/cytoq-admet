@@ -31,6 +31,7 @@ Writes: 05_leader_integration/hardness_ranked.json
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -48,7 +49,27 @@ SPLIT_SEED = 0
 
 def main() -> int:
     rows = json.loads(CONFIRM.read_text(encoding="utf-8"))
-    screen_rows = json.loads(SCREEN.read_text(encoding="utf-8"))["rows"]
+    # The 49,115 per-molecule rows live in a compressed .npz rather than the .json:
+    # as JSON they were 26 MB, over the 25 MB host limit, and a first attempt to fix
+    # that by stripping them broke this script with KeyError: 'rows'. The npz keeps the
+    # same data at 2.3 MB and needs no regeneration.
+    _screen = json.loads(SCREEN.read_text(encoding="utf-8"))
+    if "rows" in _screen:
+        screen_rows = _screen["rows"]
+    else:
+        zp = SCREEN.with_name("hardness_screen_rows.npz")
+        if zp.is_file():
+            z = np.load(zp, allow_pickle=False)
+            n = len(z["smiles"])
+            screen_rows = [{c: (str(z[c][i]) if z[c].dtype.kind == "U"
+                                else float(z[c][i]))
+                            for c in z.files} for i in range(n)]
+        else:
+            print("no rows and no npz; regenerating the screen", flush=True)
+            import subprocess as _sp
+            _sp.run([sys.executable, str(Path(__file__).with_name("hardness_screen.py"))],
+                    cwd=str(Path(__file__).resolve().parents[1]), check=True)
+            screen_rows = json.loads(SCREEN.read_text(encoding="utf-8"))["rows"]
     by_smiles = {r["smiles"]: r for r in screen_rows}
 
     y = np.array([r["mp2_corr_per_e"] for r in rows])
@@ -76,11 +97,28 @@ def main() -> int:
         print(f"    {f:14s} {c:+.5f}")
 
     # apply to every screened molecule
-    Xa = np.array([[r.get(f, np.nan) for f in FEATURES] for r in screen_rows], dtype=float)
+    # operate on arrays, not a 49k-element list of dicts -- the dict rebuild was the
+    # slowest part of this script by far and is unnecessary now that the rows are npz.
+    _zp = SCREEN.with_name("hardness_screen_rows.npz")
+    if _zp.is_file():
+        _z = np.load(_zp, allow_pickle=False)
+        Xa = np.column_stack([_z[f].astype(float) for f in FEATURES])
+        _cols = {c: _z[c] for c in _z.files}
+    else:
+        Xa = np.array([[r.get(f, np.nan) for f in FEATURES] for r in screen_rows], dtype=float)
+        _cols = None
     Xa = np.nan_to_num(Xa, nan=0.0)
     score = coef[0] + ((Xa - mu) / sd) @ coef[1:]
     order = np.argsort(score)
-    ranked = [dict(screen_rows[i], hardness_mp2_pred=float(score[i])) for i in order]
+    if _cols is not None:
+        # write the ranked table as npz next to the json summary
+        out_rows = {c: v[order] for c, v in _cols.items()}
+        out_rows["hardness_mp2_pred"] = score[order]
+        np.savez_compressed(OUT.with_name("hardness_ranked_rows.npz"), **out_rows)
+        ranked_count = len(score)
+        ranked = None
+    else:
+        ranked = [dict(screen_rows[i], hardness_mp2_pred=float(score[i])) for i in order]
 
     OUT.write_text(json.dumps({
         "model": {
@@ -94,7 +132,9 @@ def main() -> int:
             "test_n": int(len(test_i)),
             "split_seed": SPLIT_SEED,
         },
-        "rows": ranked,
+        "rows_moved_to": ("hardness_ranked_rows.npz" if ranked is None
+                          else None),
+        "n_ranked": (ranked_count if ranked is None else len(ranked)),
     }, indent=1), encoding="utf-8")
     print(f"ranked {len(ranked)} molecules -> {OUT.name}")
     return 0

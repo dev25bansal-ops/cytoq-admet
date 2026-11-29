@@ -31,9 +31,10 @@
     "test_n": 187,
     "split_seed": 0
   },
-  "rows_removed": {
-    "count": 49115,
-    "why": "49,115 per-molecule screening rows, fully regenerable by re-running hardness_screen.py. Kept only as a summary because the file was 26-28 MB and no claim in the record depends on an individual row -- the deck and HARDNESS_SEARCH.md quote the fitted model and aggregate statistics, which are preserved here.",
-    "regenerate_with": "python 05_leader_integration/hardness_screen.py"
-  }
+  "rows_moved_to": {
+    "file": "hardness_ranked_rows.npz",
+    "n": 49115,
+    "why": "same data as npz; the json was 26-28 MB and exceeded the 25 MB host limit. npz is what classical_features.npz already uses."
+  },
+  "n_ranked": 49115
 }
