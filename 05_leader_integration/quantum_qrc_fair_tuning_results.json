@@ -250,6 +250,6 @@
   "tuning_shift": 0.06511501736111114,
   "qrc_helps": true,
   "verdict": "QRC ADVANTAGE SURVIVES EQUAL TUNING (p<0.05)",
-  "n_cells_total": 32,
+  "n_cells_total": 48,
   "runtime_s": 665.2
 }

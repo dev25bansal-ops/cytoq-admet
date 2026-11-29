@@ -17,7 +17,7 @@ ADMET prediction — proposed, gated, measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report every cheaper avenue exhausted (**1097 cells**), plus one
+> pass, and report every cheaper avenue exhausted (**1113 cells**), plus one
 > bounded positive that does not reach ADMET.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
@@ -95,7 +95,7 @@ A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); a
 one electronic-structure null excludes only a *large* coupling.
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
-1097 cells — effort, not independent evidence (corrections are within-battery). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
+1113 cells — effort, not independent evidence (corrections are within-battery). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
 classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on
 a saturated third — a control for the gate, not an ADMET result (Slide 7).
 

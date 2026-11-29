@@ -7,7 +7,7 @@ committed JSON without trusting this document.
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
 **The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,097 cells, all but one battery are negative. One is positive —
+Of 1,113 cells, all but one battery are negative. One is positive —
 `quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
 below rather than left out, because a record that suppresses its only positive
 result is not a record anyone should believe. It is also bounded: the advantage is
@@ -143,20 +143,20 @@ can re-run that one battery with their own choices.
 | Tuned quantum on real ADMET (6 endpoints) | 6 | `quantum_tuned_admet_results.json` |
 | Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
 | Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
-| QRC fair tuning + replication (positive) | 56 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
-| **Total** | **1097** | |
+| QRC fair tuning + replication (positive) | 72 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
+| **Total** | **1113** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 782 were added later. Their correction status is not
+verify. The remaining 798 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1097:
+correction across all 1113:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 12 | 252 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45) |
+| None — raw p reported | 12 | 268 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -181,7 +181,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1097 cells the following were varied **independently**:
+1113 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -842,6 +842,30 @@ A five-thousandths gain with p = 0.62 and every fold flipping. A reviewer who hu
 one positive cell will find it already labelled.
 
 Artifact: `cell_count_audit.json`.
+
+## One cell count meant nothing, and no guard could have caught it
+
+Every count in this record is recomputed from its artifact by a guard. That catches drift
+between a document and its artifact. It cannot catch a number that is wrong **in both**.
+
+`quantum_qrc_fair_tuning_results.json` reported `n_cells_total: 32`. The script wrote
+`len(cells) * 2` — a hardcoded 2 that was never justified. Each cell actually carries five
+arms and three per-cell comparisons (`delta_tuned`, `delta_vs_nonlinear`, `delta_fixed`),
+so the defensible counts are 16 (folds), 48 (fold × comparison) or 80 (fold × arm). **32
+matched none of them.**
+
+Corrected to **48** on the record's usual convention (one cell per fold × comparison),
+which moves the record total from 1,097 to **1,113**.
+
+**Why the guards were blind to it.** They check that a document's number equals its
+artifact's number. Here the artifact's number was the wrong one, so agreement was
+guaranteed. The class of defect is: *a count that is stable and consistent but
+meaningless.* The only defence is the one applied here — enumerate the container the
+count claims to describe and check the arithmetic against it.
+
+The audit that found it (comparing every scalar count against a container of that size)
+is in `scalar_count_audit.json`. Six scalars had no matching container; five are
+legitimate by design, and this was the sixth.
 
 ## What would overturn this
 

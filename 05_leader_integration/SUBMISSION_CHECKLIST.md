@@ -16,7 +16,7 @@ shown is the one to re-run.
 | 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,213 bytes, 8 pages |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
 | 4 | Repository README | `README.md` | headline matches the 1097-cell record |
-| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 39 batteries, 1097 cells |
+| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 39 batteries, 1113 cells |
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 24/24 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |

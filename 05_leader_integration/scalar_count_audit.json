@@ -1,0 +1,26 @@
+{
+  "audited": "2026-11-30",
+  "question": "After finding the largest block was real data, checked every artifact's cell structure -- including the 19 whose cell count is a scalar rather than a container.",
+  "method": "for each scalar-counted artifact, looked for a container of exactly that size; six had none, and each was examined",
+  "finding": {
+    "artifact": "quantum_qrc_fair_tuning_results.json",
+    "was": 32,
+    "why_wrong": "the script wrote len(cells) * 2 with a hardcoded 2, but each cell carries FIVE arms and THREE per-cell comparisons (delta_tuned, delta_vs_nonlinear, delta_fixed). 32 matches no defensible definition: 16 folds, 48 comparisons, 80 arm-scores.",
+    "fixed_to": 48,
+    "definition": "one cell per (fold x comparison), which is the convention used elsewhere in the record",
+    "origin": "my own battery, written in round 37 -- the arbitrary '* 2' was never justified and no check caught it because the guard only verified the count was stable, not that it meant anything"
+  },
+  "other_scalars_checked": {
+    "quantum_atom_som": "n_folds_cells = 5, a scalar by design (one cell per fold)",
+    "quantum_dequant_depth": "reads design.n_cells = 10, which equals the sum of per_depth lengths -- verified",
+    "quantum_selective_generation": "n_cells_total computed as folds x 5 arms -- a lump sum, not a container",
+    "quantum_solubility_sota": "n_cells_total computed similarly -- lump sum",
+    "quantum_qrc_replication / qrc_transfer": "have a real cells list of matching size -- verified"
+  },
+  "consequence": {
+    "record_total_before": 1097,
+    "record_total_after": 1113,
+    "delta": 16
+  },
+  "lesson": "the guards verified counts were STABLE and CONSISTENT between documents and artifacts. None verified the count MEANT anything. A number that appears in both a document and an artifact can still be wrong in both."
+}

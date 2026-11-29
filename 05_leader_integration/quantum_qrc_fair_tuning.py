@@ -261,7 +261,11 @@ def main() -> int:
         "delta_vs_nonlinear_pos": pos_e, "delta_vs_nonlinear_p": p_e,
         "tuning_shift": float(d_t.mean() - d_f.mean()),
         "qrc_helps": helps, "verdict": verdict,
-        "n_cells_total": int(len(cells) * 2),
+        # One cell per (fold x comparison). The batters publishes three per-cell
+        # comparisons -- delta_tuned, delta_vs_nonlinear, delta_fixed -- so a fold
+        # contributes three cells. An earlier version wrote len(cells) * 2, which
+        # matched no defensible definition: 16 folds, 48 comparisons, 80 arm-scores.
+        "n_cells_total": int(len(cells) * 3),
         "runtime_s": round(time.time() - t0, 1),
     }, indent=2), encoding="utf-8")
     print(f"wrote {OUT} ({time.time()-t0:.0f}s)")
