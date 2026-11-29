@@ -223,8 +223,23 @@ any headline claim rests on — the SOTA table, the transfer test, the premise a
 power analysis all use other endpoints. But its labels cannot be reproduced from upstream
 today, and a reviewer who checks it will find the same 58.6%.
 
+**"Contained" was asserted; it was then measured.** PPBR_AZ contributes 4 cells to the H1
+low-data battery and 4 to pursuit2. All 4 H1 cells are negative. Recomputing the battery
+with PPBR_AZ removed:
+
+| H1 mean delta | value |
+| --- | ---: |
+| with PPBR_AZ (as shipped) | −0.00326 |
+| without PPBR_AZ | −0.00334 |
+
+Dropping the suspect endpoint makes the negative **stronger**, not weaker, and neither
+battery has a single Holm survivor (0 of 116 and 0 of 132). So the defect cannot change
+any conclusion in either direction — the honest cells and the suspect cells point the
+same way.
+
 **Not fixed, deliberately.** Re-exporting from the current snapshot would change the frozen
-dataset and invalidate every battery that touched it. That trade is the user's to make.
+dataset and invalidate every battery that touched it, for a change that provably cannot
+move a verdict. That trade belongs to the user.
 
 Artifact: `label_residual_audit.json`.
 

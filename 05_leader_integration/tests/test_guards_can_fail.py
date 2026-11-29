@@ -1588,3 +1588,35 @@ def test_ppbr_residual_is_recorded_not_hidden():
         "the audit no longer explains why the residual was left in place")
     assert "1,797" in aud and "1,614" in aud, (
         "the audit no longer records the row-count discrepancy that explains it")
+
+
+def test_ppbr_containment_is_measured_not_asserted():
+    # It is easy to say a defect is "contained". This pins the measurement: PPBR_AZ
+    # contributes 4 negative cells to H1, and dropping them makes the battery's mean
+    # delta MORE negative. Neither pursuit battery has a Holm survivor. So the bad
+    # labels cannot move a verdict in either direction.
+    import json as _json
+    import numpy as _np
+    p1 = _json.loads((REPO / "05_leader_integration" /
+                      "quantum_pursuit_results.json").read_text(encoding="utf-8"))["H1"]["cells"]
+    ppbr = [k for k in p1 if k.startswith("PPBR_AZ@")]
+    assert len(ppbr) == 4, f"PPBR cell count changed to {len(ppbr)}"
+    assert all(p1[k]["mean"] < 0 for k in ppbr), (
+        "a PPBR cell turned positive; the containment argument needs redoing")
+
+    with_ = float(_np.mean([v["mean"] for v in p1.values()]))
+    without = float(_np.mean([v["mean"] for k, v in p1.items()
+                              if not k.startswith("PPBR_AZ@")]))
+    assert without <= with_, (
+        f"dropping PPBR now makes the negative weaker ({with_:.5f} -> {without:.5f}); "
+        f"the containment claim is no longer true")
+
+    for f, path in (("quantum_pursuit_results.json", ("H1", "cells")),
+                    ("quantum_pursuit2_results.json", ("cells",))):
+        d = _json.loads((REPO / "05_leader_integration" / f).read_text(encoding="utf-8"))
+        node = d
+        for k in path:
+            node = node[k]
+        survivors = [k for k, v in node.items()
+                     if v.get("mean", 0) > 0 and v.get("p_holm", 1.0) < 0.05]
+        assert not survivors, f"{f} now has a Holm survivor: {survivors[:3]}"
