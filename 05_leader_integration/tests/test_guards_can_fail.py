@@ -1468,3 +1468,35 @@ def test_spoken_script_does_not_assert_the_dismantled_premise():
     assert "quantum advantage" not in first.lower().replace(
         "falsification protocol for quantum advantage", ""), (
         "the opening paragraph claims quantum advantage")
+
+
+def test_rendered_deck_contains_the_load_bearing_claims():
+    # render_deck.py deliberately DROPS everything from "### External Literature &
+    # Benchmark References" onward as speaker backup. SpinAware -- the nearest prior
+    # art, and the strongest argument against the proposal -- was written below that
+    # line, so it appeared in the markdown, passed every document audit, and never
+    # reached the screen. A claim that is audited but not rendered is not in the deck.
+    import re as _re
+    md = DECK.read_text(encoding="utf-8")
+    html_p = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.html"
+    if not html_p.is_file():
+        import pytest
+        pytest.skip("deck not rendered")
+    html = html_p.read_text(encoding="utf-8")
+
+    # everything before the renderer's cutoff must survive into the HTML
+    md_body = md.split("### External Literature & Benchmark References")[0]
+    must_survive = ["SpinAware", "insufficient, not blind", "0.5855",
+                    "selection confound"]
+    for phrase in must_survive:
+        assert phrase in md_body, (
+            f"{phrase!r} is no longer above the render cutoff in the markdown")
+        assert phrase in html, (
+            f"{phrase!r} is in the markdown but NOT in the rendered deck -- the "
+            f"renderer drops everything from the references heading onward")
+
+    # NOTE: a mtime comparison was tried here and removed -- it fired on a deck whose
+    # content was correct, because writing the HTML does not guarantee its mtime ends
+    # up later than a source touched moments before. Checking that the content arrived
+    # is the property that matters; a timestamp is a proxy that can be wrong in both
+    # directions.

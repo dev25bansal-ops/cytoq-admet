@@ -68,7 +68,7 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <p>The map is also classically reproducible. Re-uploading expectation values are trigonometric polynomials ([arXiv:2610.00841](https://arxiv.org/abs/2610.00841)), so a 181-term Fourier basis should span them: it <strong>matches</strong> <code>PQK12</code> on one target (0.688 vs 0.701) and <strong>beats</strong> it on the other (0.709 vs 0.597). Full classical learners go further still — <strong>LightGBM 0.754 and 0.899</strong> against the circuit&#x27;s 0.701 and 0.597. Detail: <code>LITERATURE_POSITION.md</code>.</p></section>
 <section class="slide"><h2>2 — The Proposed Path to Advantage (Criterion 1)</h2><h3>What we propose</h3>
 <p><strong>We propose to predict metabolic liability from correlated electronic structure.</strong> CYP450 oxidation runs through <strong>Compound I</strong> (<code>[Fe(IV)=O]•+</code>), whose near-degenerate spin states need <code>CAS(63,58)</code> (Blunt et al., 2022).</p>
-<p><strong>A correction to our framing.</strong> We wrote that a fingerprint &quot;cannot recover it&quot;. Too strong: Morgan alone reaches <strong>0.585 / 0.615 / 0.737 AUROC</strong> on CYP2C9 / 3A4 / 2D6 — <strong>2D is insufficient, not blind.</strong></p>
+<p><strong>A correction to our framing.</strong> We wrote that a fingerprint &quot;cannot recover it&quot;. Too strong: Morgan alone reaches <strong>0.5855 / 0.6148 / 0.7368 AUROC</strong> on CYP2C9 / 3A4 / 2D6 — <strong>2D is insufficient, not blind.</strong></p>
 <p><strong>What we can rule out.</strong> Real electronic descriptors lost twice: PySCF MP2 on 324 molecules by ρ −0.11 to −0.45; 26 quantum-chemical columns on 777 molecules added <strong>less than a cheap Gasteiger proxy on all six</strong> (−0.004 to −0.019). And 2D predicts MP2 <strong>correlation energy</strong> — what mean-field theory omits — at <strong>R² 0.745 / ρ 0.914</strong> (n = 278). Correlated information is largely <em>in</em> the graph. So the proposal asks a narrower question: does barrier-quality structure add what topology cannot?</p>
 <p><strong>Falsification bar: +0.09 AUROC on the 9 of 14 endpoints with headroom</strong> — the <strong>+0.078</strong> selection confound plus margin, a <em>threshold not a forecast</em>; all measured values sit below it.</p>
 <h3>The five controls every claim must pass</h3>
@@ -153,17 +153,19 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <th>Step</th>
 <th>Result</th>
 </tr></thead><tbody>
-<tr><td>Screen 49,115 molecules for correlation hardness</td><td><strong>succeeded</strong> — sp3 fraction predicts it at <strong>ρ = 0.798</strong></td></tr>
-<tr><td>Real HF+MP2 on the top 373</td><td>correlation hardness is a <strong>saturation</strong> effect, not heteroatom</td></tr>
-<tr><td>C–H barriers, mean-field vs DFT, 26 molecules</td><td><strong>24 kcal/mol disagreement</strong>, stable across three bases</td></tr>
+<tr><td>Screen 49,115 molecules for correlation hardness</td><td><strong>succeeded</strong> — sp3 predicts it at <strong>ρ = 0.798</strong></td></tr>
+<tr><td>Real HF+MP2 on top 373</td><td>hardness is a <strong>saturation</strong> effect, not heteroatom</td></tr>
+<tr><td>C–H barriers, mean-field vs DFT, 26 molecules</td><td><strong>24 kcal/mol disagreement</strong>, stable across bases</td></tr>
 <tr><td>Does that disagreement reach the ADMET prediction?</td><td>**Not detectable — ρ = 0.03 at n = 40, floor \</td><td>r\</td><td>≥ 0.43**</td></tr>
 <tr><td>Does the synthetic QRC win transfer to real ADMET?</td><td><strong>No — 10/45 folds, 0/15 on DILI</strong></td></tr>
 </tbody></table>
 <h3>What this settles — and what it does not</h3>
 <p>The bottleneck is <strong>not</strong> the quantum chemistry: a property can be accurate and still irrelevant. But n = 40 detects only <strong>|r| ≥ 0.43</strong> at 80% power; our ρ = 0.03 sits below that floor — an <strong>uninformative null, not evidence of no relationship</strong>. It rules out a large coupling, not any coupling.</p>
 <h3>The shot budget, stated honestly</h3>
-<p>Two runs must not be conflated: the <strong>qBraid <code>gpu-sv</code> benchmark</strong> used <strong>1,024 shots</strong>; the <strong>CUDA-Q RTX 5060 run</strong> used <strong>3,072</strong>, where the 488.8 kcal/mol error was measured. The proposed <code>CAS(14e,14o)</code> space needs <strong>10⁶–10⁸ shots</strong>, so 1,024 covers <strong>0.0004 of the state vector</strong> — a gap of <strong>three to five orders of magnitude</strong>.</p>
+<p>Two runs must not be conflated: the <strong>qBraid <code>gpu-sv</code> benchmark</strong> used <strong>1,024 shots</strong>; the <strong>CUDA-Q RTX 5060 run</strong> used <strong>3,072</strong>, where the 488.8 kcal/mol error was measured. The proposed <code>CAS(14e,14o)</code> space needs <strong>10⁶–10⁸ shots</strong>, so 1,024 covers <strong>0.0004 of the state vector</strong> — <strong>three to five orders of magnitude</strong> short.</p>
+<h3>Nearest prior art</h3>
+<p><strong>SpinAware</strong> (2611.19049) predicts DMRG entropies from UHF data at 0.027 MAE and runs SQD on IBM to 0.10 kcal/mol spin gaps. That is what we must beat — and, read the other way, the strongest argument against us.</p>
 <h3>What we would do with the prize money</h3>
 <p>Not re-run this. The next honest experiment is <strong>CCSD(T)/CBS on the same molecules</strong> — unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule). If the reference sits between UHF and B3LYP, even the exact answer may not change the prediction.</p>
-<p><strong>The roadmap is a stop rule, not a promise.</strong></p></section>
+<p><strong>The roadmap is a stop rule.</strong></p></section>
 </body></html>

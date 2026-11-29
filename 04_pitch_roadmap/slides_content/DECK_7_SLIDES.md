@@ -60,7 +60,7 @@ Detail: `LITERATURE_POSITION.md`.
 2022).
 
 **A correction to our framing.** We wrote that a fingerprint "cannot recover it". Too
-strong: Morgan alone reaches **0.585 / 0.615 / 0.737 AUROC** on CYP2C9 / 3A4 / 2D6 —
+strong: Morgan alone reaches **0.5855 / 0.6148 / 0.7368 AUROC** on CYP2C9 / 3A4 / 2D6 —
 **2D is insufficient, not blind.**
 
 **What we can rule out.** Real electronic descriptors lost twice: PySCF MP2 on 324
@@ -241,9 +241,9 @@ behave differently, and does the positive travel?
 
 | Step | Result |
 | --- | --- |
-| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 fraction predicts it at **ρ = 0.798** |
-| Real HF+MP2 on the top 373 | correlation hardness is a **saturation** effect, not heteroatom |
-| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across three bases |
+| Screen 49,115 molecules for correlation hardness | **succeeded** — sp3 predicts it at **ρ = 0.798** |
+| Real HF+MP2 on top 373 | hardness is a **saturation** effect, not heteroatom |
+| C–H barriers, mean-field vs DFT, 26 molecules | **24 kcal/mol disagreement**, stable across bases |
 | Does that disagreement reach the ADMET prediction? | **Not detectable — ρ = 0.03 at n = 40, floor \|r\| ≥ 0.43** |
 | Does the synthetic QRC win transfer to real ADMET? | **No — 10/45 folds, 0/15 on DILI** |
 
@@ -259,7 +259,13 @@ out a large coupling, not any coupling.
 Two runs must not be conflated: the **qBraid `gpu-sv` benchmark** used **1,024 shots**;
 the **CUDA-Q RTX 5060 run** used **3,072**, where the 488.8 kcal/mol error was measured.
 The proposed `CAS(14e,14o)` space needs **10⁶–10⁸ shots**, so 1,024 covers **0.0004 of
-the state vector** — a gap of **three to five orders of magnitude**.
+the state vector** — **three to five orders of magnitude** short.
+
+### Nearest prior art
+
+**SpinAware** (2611.19049) predicts DMRG entropies from UHF data at 0.027 MAE and runs SQD
+on IBM to 0.10 kcal/mol spin gaps. That is what we must beat — and, read the other way,
+the strongest argument against us.
 
 ### What we would do with the prize money
 
@@ -268,7 +274,7 @@ unreachable here (MP2 at 6-31G\* costs 800+ CPU-seconds and 3.3 GB per molecule)
 reference sits between UHF and B3LYP, even the exact answer may not change the
 prediction.
 
-**The roadmap is a stop rule, not a promise.**
+**The roadmap is a stop rule.**
 
 ---
 
@@ -290,15 +296,13 @@ gap exceeds one seed's variance but not overwhelmingly: "below SOTA", not a prec
 distance.
 
 Two things follow, and both are load-bearing rather than defensive:
-1. **The negative is strengthened, not weakened.** A weaker anchor gives the quantum
-   arm *more* room. We measured it: five classical families span **0.046** AUC,
-   exceeding the noise floor on **9 of 14** endpoints. It had that room and produced
-   nothing across 1097 cells.
+1. **The negative is strengthened, not weakened.** A weaker anchor gives the quantum arm
+   *more* room. We measured it: five classical families span **0.046** AUC, over the noise
+   floor on **9 of 14** endpoints. It had that room and produced nothing in 1097 cells.
 2. **The proposal states a bar, not a promise.** **+0.09** clears both the minimum
    detectable effect (0.014–0.032) *and* the +0.078 selection confound
-   (arXiv:2611.32942), so clearing it cannot come from tuning harder or a lucky cell.
-   We do not forecast that it will clear: every effect measured here is below it.
+   (arXiv:2611.32942), so clearing it cannot come from tuning harder or luck. We do not
+   forecast that it will clear: every effect measured here is below it.
 
 - **CYP450 FTQC / SQD:** Blunt (2022) `CAS(63,58)`; Maekawa (2026) `CAS(8e,6o)`; Kumar (2026) 70q GQE-SQD.
-- **Nearest prior art (2611.19049, SpinAware):** predicts DMRG entropies from UHF at 0.027 MAE, SQD on IBM to 0.10 kcal/mol spin gaps. We must beat *this*, not HOMO–LUMO.
 - **QRC / shot scaling:** QuEra+Merck `2412.06758`, Benson `2603.03109`, Kanasugi `2603.22778`, Schroeder `2610.16379`.
