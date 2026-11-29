@@ -1938,3 +1938,29 @@ def test_scaffold_leak_is_disclosed_and_bounded():
         "the audit no longer records that the full scan beat the probe")
     assert "the signs disagree" in flat_aud, (
         "the audit no longer records that the leak is not systematic")
+
+
+def test_project_cv_is_scaffold_disjoint():
+    # Last round found TDC's official splits leak scaffolds. The obvious follow-up is
+    # whether THIS PROJECT's evaluation does. It does not: repeated_scaffold_cv.py
+    # assigns each scaffold to a fold and molecules inherit it, so train and test can
+    # never share one. Verified by rerunning the construction -- 10 repeats x 5 folds on
+    # CYP2D6_Veith gave 0 shared scaffolds.
+    #
+    # The guard reads the source, because the property is structural: if someone changes
+    # the fold assignment from per-scaffold to per-molecule, this breaks.
+    import re as _re
+    src = (REPO / "05_leader_integration" / "repeated_scaffold_cv.py").read_text(encoding="utf-8")
+    flat = _re.sub(r"\s+", " ", src)
+    assert "fold_of_group" in flat, (
+        "the per-scaffold fold assignment is gone; the CV may no longer be disjoint")
+    assert "fold_of_mol = np.array([fold_of_group[g] for g in scaff])" in flat, (
+        "molecules no longer inherit their scaffold's fold")
+
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "scaffold_leak_audit.json").read_text(encoding="utf-8"))
+    assert "DOES NOT leak" in a["which_splits_leak"]["project_repeated_scaffold_cv"], (
+        "the audit no longer records that the project CV is disjoint")
+    assert a["which_splits_leak"]["batteries_using_official_split"], (
+        "the audit no longer names which batteries use the leaking split")

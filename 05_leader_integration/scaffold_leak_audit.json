@@ -93,5 +93,21 @@
         "pct": 0.0025
       }
     }
+  },
+  "which_splits_leak": {
+    "official_tdc_split": "leaks (this audit's subject) -- TDC's splitter is not strictly scaffold-disjoint",
+    "project_repeated_scaffold_cv": "DOES NOT leak, verified empirically: 10 repeats x 5 folds on CYP2D6_Veith gave 0 shared scaffolds between train and test, because the fold assignment maps each SCAFFOLD to a fold and then molecules inherit it (repeated_scaffold_cv.py:171-173)",
+    "batteries_using_official_split": [
+      "quantum_official_split.py",
+      "quantum_selective_generation.py",
+      "quantum_solubility_sota.py"
+    ],
+    "batteries_using_project_cv": 21,
+    "batteries_on_synthetic_targets": 18
+  },
+  "does_it_touch_a_stated_result": {
+    "quantum_solubility_sota": "uses Solubility_AqSolDB and Lipophilicity_AstraZeneca on the official split; Solubility leaks 7.8%. The leak's measured AUC effect there is -0.0018, against an RMSE of 1.1464 and a SOTA gap of 0.384. It cannot move that claim.",
+    "quantum_selective_generation": "uses the official split; none of its three endpoints (CYP2C9_Substrate, PAMPA, Bioavailability) appear in the leak list.",
+    "conclusion": "no stated result depends on a leaking split by more than 0.002, and the 21 batteries built on the project's own scaffold CV are unaffected entirely."
   }
 }

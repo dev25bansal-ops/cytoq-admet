@@ -334,6 +334,29 @@ was not previously stated, and that is now in the record.
 
 Artifact: `scaffold_leak_audit.json`.
 
+### Which splits leak, and which do not
+
+The leak belongs to **TDC's official splits**, not to this project's evaluation. Verified
+empirically rather than read off the docstring: rerunning the project's fold construction
+on CYP2D6_Veith — 10 repeats x 5 folds — gave **0 shared scaffolds** between train and
+test. It is disjoint by construction, because `repeated_scaffold_cv.py:171-173` assigns
+each *scaffold* to a fold and molecules inherit the assignment.
+
+| split | leaks? | batteries |
+| --- | --- | ---: |
+| Project repeated scaffold CV | **no** (0 shared scaffolds in 50 folds) | 21 |
+| TDC official split | yes, 6 of 30 endpoints | 3 |
+
+**Does the leak touch any stated result?** The three batteries on the official split are
+`quantum_official_split.py`, `quantum_selective_generation.py` and
+`quantum_solubility_sota.py`. Only the last uses a leaking endpoint, Solubility, where the
+measured leak effect is **−0.0018 AUC** — against an RMSE of 1.1464 and a published-SOTA
+gap of 0.384. It cannot move that claim. `quantum_selective_generation` uses CYP2C9
+Substrate, PAMPA and Bioavailability, none of which leak.
+
+So the answer is: the leak is real, belongs to someone else's splitter, touches three
+batteries, and changes nothing by more than 0.002.
+
 ## 8. What remains unverified
 
 - **Fifteen of the 30 endpoints** are now checked against upstream: eleven in §7/§7b,
