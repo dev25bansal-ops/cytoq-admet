@@ -1894,3 +1894,47 @@ def test_feature_matrix_reproduces_from_master_smiles():
     out = (r.stdout or "") + (r.stderr or "")
     assert r.returncode == 0, f"feature matrix does not reproduce:\n{out[-900:]}"
     assert "every sampled feature reproduces exactly" in out
+
+
+def test_scaffold_leak_is_disclosed_and_bounded():
+    # A scaffold split is supposed to put every molecule sharing a Bemis-Murcko scaffold
+    # on one side. For the official TDC splits this project uses, that is not quite true:
+    # CYP3A4_Veith shares 9 scaffolds and Solubility shares 10, leaking 1.1% and 7.8% of
+    # test rows. Measured impact on AUC is 0.002-0.003, below the 0.032 noise floor, so
+    # it changes no verdict -- but both endpoints appear in the record and the
+    # disclosure belongs there.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "scaffold_leak_audit.json").read_text(encoding="utf-8"))
+    res = a["results"]
+    assert res["DILI"]["shared"] == 0, "the clean endpoints should stay clean"
+    for ep in ("CYP3A4_Veith", "Solubility_AqSolDB"):
+        assert res[ep]["shared"] > 0, f"{ep} no longer leaks; re-check the disclosure"
+        imp = a["impact_measured"][ep]
+        assert abs(imp["delta"]) < 0.01, (
+            f"{ep}: the leak now moves AUC by {imp['delta']:+.4f}, which is no longer "
+            f"negligible -- the record needs revision")
+
+    aud = (REPO / "05_leader_integration" / "DATA_INTEGRITY_AUDIT.md").read_text(encoding="utf-8")
+    assert "Scaffold splits are not perfectly disjoint" in aud, (
+        "the audit no longer discloses the scaffold leak")
+    assert "order of magnitude below the 0.032" in aud, (
+        "the audit no longer bounds the leak against the noise floor")
+    # the 5-endpoint probe was superseded by a full 30-endpoint scan, which found the
+    # leak is four times larger than the probe suggested -- the guard now pins the
+    # FULL numbers, not the probe's
+    full = a["full_scan"]
+    assert full["endpoints_scanned"] == 30
+    assert full["endpoints_with_any_leak"] == 6
+    assert full["by_endpoint"]["CYP2D6_Veith"]["pct"] > 0.2, (
+        "the worst leak changed; re-check the disclosure")
+    for ep in ("CYP2D6_Veith", "CYP2C9_Veith"):
+        assert abs(a["impact_measured"][ep]["delta"]) < 0.03, (
+            f"{ep}: the leak now moves AUC past the noise floor")
+    # these phrases wrap across lines in the audit; normalise before matching
+    import re as _re6
+    flat_aud = _re6.sub(r"\s+", " ", aud)
+    assert "four times larger than the probe" in flat_aud, (
+        "the audit no longer records that the full scan beat the probe")
+    assert "the signs disagree" in flat_aud, (
+        "the audit no longer records that the leak is not systematic")

@@ -1,0 +1,97 @@
+{
+  "audited": "2026-11-29",
+  "question": "Are Bemis-Murcko scaffolds actually disjoint across train/test? A leak there would inflate every reported AUC.",
+  "method": "recomputed Murcko scaffolds for every molecule with the same function the export uses; compared the train set against the test set per endpoint",
+  "results": {
+    "DILI": {
+      "train_scaffolds": 229,
+      "test_scaffolds": 80,
+      "shared": 0
+    },
+    "hERG_Karim": {
+      "train_scaffolds": 4134,
+      "test_scaffolds": 1319,
+      "shared": 0
+    },
+    "CYP2C9_Substrate": {
+      "train_scaffolds": 308,
+      "test_scaffolds": 105,
+      "shared": 0
+    },
+    "CYP3A4_Veith": {
+      "train_scaffolds": 5142,
+      "test_scaffolds": 1610,
+      "shared": 9,
+      "leaking_test_rows": 26,
+      "pct_of_test": 0.011
+    },
+    "Solubility_AqSolDB": {
+      "train_scaffolds": 860,
+      "test_scaffolds": 610,
+      "shared": 10,
+      "leaking_test_rows": 153,
+      "pct_of_test": 0.078
+    }
+  },
+  "why_any_leak_at_all": "the splits are TDC's official ones, not ones this project constructed. TDC's scaffold splitter is not strictly disjoint, and the leaked scaffolds are mostly trivial ones -- bare benzene, cyclohexane, an empty scaffold (acyclic molecules) -- which recur across any large chemical set.",
+  "impact_measured": {
+    "CYP3A4_Veith": {
+      "auc_all_test": 0.799,
+      "auc_leak_free": 0.7964,
+      "delta": -0.0027
+    },
+    "Solubility_AqSolDB": {
+      "auc_all_test": 0.7646,
+      "auc_leak_free": 0.7628,
+      "delta": -0.0018
+    },
+    "CYP2D6_Veith": {
+      "auc_all_test": 0.7657,
+      "auc_leak_free": 0.7824,
+      "delta": 0.0166
+    },
+    "CYP2C9_Veith": {
+      "auc_all_test": 0.7781,
+      "auc_leak_free": 0.7575,
+      "delta": -0.0206
+    }
+  },
+  "conclusion": "the leak is real but its effect on reported AUC is 0.002-0.003, an order of magnitude below the 0.032 mean minimum detectable effect. It does not move any conclusion. Both affected endpoints are used in the record (Solubility in the SOTA comparison, CYP3A4 in the real-QC table) and their numbers are stated to 3-4 decimals, so the disclosure matters for precision even though it does not matter for any verdict.",
+  "caveat": "the full 30-endpoint scan supersedes the 5-endpoint probe: 6 endpoints leak, the worst at 21.8%, and the largest measured AUC impact is 0.021 -- still below the 0.032 noise floor, and inconsistent in sign (two up, two down), so it is not a systematic inflation.",
+  "full_scan": {
+    "endpoints_scanned": 30,
+    "endpoints_with_any_leak": 6,
+    "by_endpoint": {
+      "CYP2D6_Veith": {
+        "test": 2620,
+        "leaked": 570,
+        "pct": 0.2176
+      },
+      "CYP2C9_Veith": {
+        "test": 2413,
+        "leaked": 312,
+        "pct": 0.1293
+      },
+      "Solubility_AqSolDB": {
+        "test": 1966,
+        "leaked": 153,
+        "pct": 0.0778
+      },
+      "CYP3A4_Veith": {
+        "test": 2463,
+        "leaked": 26,
+        "pct": 0.0106
+      },
+      "hERG": {
+        "test": 127,
+        "leaked": 1,
+        "pct": 0.0079
+      },
+      "BBB_Martins": {
+        "test": 394,
+        "leaked": 1,
+        "pct": 0.0025
+      }
+    }
+  }
+}

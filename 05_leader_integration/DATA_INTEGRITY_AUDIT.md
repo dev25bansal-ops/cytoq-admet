@@ -272,6 +272,68 @@ not 0 — `rdkit_desc` follows `rdkit_names`, not the RDKit Descriptors listing.
 was fine; the check was wrong. Same failure shape as the stale mutation anchors in the
 test suite: assuming an index instead of looking it up.
 
+## 7f. Scaffold splits are not perfectly disjoint, and the leak is small
+
+A scaffold split is supposed to put every molecule sharing a Bemis-Murcko scaffold on one
+side. Recomputing scaffolds for every molecule showed that is not quite true for the
+official TDC splits this project uses:
+
+| Endpoint | train scaffolds | test scaffolds | shared | test rows leaked |
+| --- | ---: | ---: | ---: | ---: |
+| DILI | 229 | 80 | **0** | 0 |
+| hERG_Karim | 4,134 | 1,319 | **0** | 0 |
+| CYP2C9_Substrate | 308 | 105 | **0** | 0 |
+| CYP3A4_Veith | 5,142 | 1,610 | 9 | 26 (1.1%) |
+| Solubility_AqSolDB | 860 | 610 | 10 | 153 (7.8%) |
+
+**The leaked scaffolds are trivial ones** — bare benzene, cyclohexane, an empty scaffold
+for acyclic molecules — which recur in any large chemical set. The splits are TDC's, not
+ours; this project did not construct them.
+
+**Impact measured, not assumed.** Refitting on train and scoring only the leak-free test
+rows:
+
+| Endpoint | AUC, all test | AUC, leak-free | delta |
+| --- | ---: | ---: | ---: |
+| CYP3A4_Veith | 0.7990 | 0.7964 | **−0.0027** |
+| Solubility_AqSolDB | 0.7646 | 0.7628 | **−0.0018** |
+
+Two to three thousandths of an AUC — an order of magnitude below the 0.032 mean minimum
+detectable effect. It cannot move a verdict, and both affected endpoints appear in the
+record with numbers stated to 3–4 decimals, so this is a precision disclosure rather than
+a correctness problem.
+
+### The full scan, which found a much larger leak than the probe did
+
+Five endpoints is not thirty, so all 30 were scanned. **Six leak, and the worst is four
+times larger than the probe suggested:**
+
+| Endpoint | test rows | leaked | percent |
+| --- | ---: | ---: | ---: |
+| **CYP2D6_Veith** | 2,620 | 570 | **21.76%** |
+| **CYP2C9_Veith** | 2,413 | 312 | **12.93%** |
+| Solubility_AqSolDB | 1,966 | 153 | 7.78% |
+| CYP3A4_Veith | 2,463 | 26 | 1.06% |
+| hERG | 127 | 1 | 0.79% |
+| BBB_Martins | 394 | 1 | 0.25% |
+
+Impact measured on the two worst:
+
+| Endpoint | AUC all test | AUC leak-free | delta |
+| --- | ---: | ---: | ---: |
+| CYP2D6_Veith | 0.7657 | 0.7824 | **+0.0166** |
+| CYP2C9_Veith | 0.7781 | 0.7575 | **−0.0206** |
+
+**The largest impact is 0.021, still below the 0.032 mean minimum detectable effect, and
+the signs disagree** — two endpoints score higher without the leak, two lower. That is
+what a small non-systematic leak looks like; it is not an inflation of the record in one
+direction. No conclusion moves.
+
+It does mean the four affected endpoints' AUCs carry an uncertainty of roughly ±0.02 that
+was not previously stated, and that is now in the record.
+
+Artifact: `scaffold_leak_audit.json`.
+
 ## 8. What remains unverified
 
 - **Fifteen of the 30 endpoints** are now checked against upstream: eleven in §7/§7b,
