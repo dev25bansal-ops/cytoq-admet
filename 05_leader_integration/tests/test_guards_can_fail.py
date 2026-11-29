@@ -1841,3 +1841,19 @@ def test_no_artifact_key_is_hand_written():
     assert r.returncode == 0, (
         f"an artifact key is written by no script, so regeneration erases it:\n{out}")
     assert "every top-level artifact key is written or explicitly preserved" in out
+
+
+def test_every_script_imports():
+    # static_writer_check reads source text; it cannot tell whether a script still runs.
+    # Importing executes the top-level sys.path setup and every import statement, which
+    # catches a moved module, a renamed dependency, or a path that only worked from one
+    # working directory. A script that cannot be imported cannot be re-run by a
+    # reviewer, and the reproducibility claim then rests on artifacts nobody can
+    # regenerate.
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" / "import_check.py")],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=900)
+    out = (r.stdout or "") + (r.stderr or "")
+    assert r.returncode == 0, f"a script no longer imports:\n{out[-1200:]}"
+    assert "every script imports cleanly" in out

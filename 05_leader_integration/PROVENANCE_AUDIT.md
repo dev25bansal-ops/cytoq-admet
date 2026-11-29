@@ -151,6 +151,22 @@ note explaining why the numbers are trustworthy.
 Both keys are now written by their scripts. The check reports clean across all
 artifacts and is wired into the test suite, so the class cannot come back.
 
+## Do the scripts still run? (static import check)
+
+`static_writer_check.py` reads source text; it cannot tell whether a script still *runs*.
+`import_check.py` imports every script, which executes the top-level `sys.path` setup and
+every import statement — enough to catch a moved module, a renamed dependency, or a path
+that only worked from one working directory.
+
+Result: **73 of 75 import cleanly.** The two skipped are `demo.py` and `regen_all.py`, both
+of which call `main()` at import time and would run a full battery.
+
+That is a clean result, and worth recording precisely because it was a plausible place
+for a defect: several batteries reach into sibling directories
+(`04_pitch_roadmap/qbraid_runner`, `03_quantum_reservoir_mtl`,
+`02_quantum_chemistry_sqd/active_space_sqd`), and a single wrong relative path would make
+a battery unreproducible without touching any artifact or document.
+
 ## Not yet verified this way
 
 The 23 other batteries were not regenerated in this pass, mostly because they are
