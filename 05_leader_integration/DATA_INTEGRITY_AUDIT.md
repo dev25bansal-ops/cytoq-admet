@@ -243,6 +243,35 @@ move a verdict. That trade belongs to the user.
 
 Artifact: `label_residual_audit.json`.
 
+## 7e. Feature reproduction at 125x the original coverage
+
+§2 checked 6 molecules for Morgan bits and 15 for the 200 descriptors. Every number in
+the project flows from that matrix, so the check is now a script
+(`verify_feature_reproduction.py`) and part of the test suite at a larger sample:
+
+| sample | quantity | result |
+| ---: | --- | --- |
+| 150 molecules | Morgan bits | **0 / 307,200 differ** |
+| 150 molecules | MolWt | **0 / 150 differ** |
+| 150 molecules | unparseable SMILES | 0 |
+
+That is 125x the original Morgan coverage, and it runs in about 15 seconds.
+
+**It was 16x slower until the same defect the demo had was fixed.** `z["morgan_fp"][:20]`
+takes ~7 s because `np.load` decompresses the whole 576 MB member on first access. The
+script now streams only the sampled rows, so 150 molecules cost 12 s where 60 cost 195 s.
+
+**And it runs under both environments.** Env A computed the matrix with RDKit 2024.09.6;
+Env B has 2026.09.2. Morgan fingerprints reproduce bit-for-bit under both, which is the
+check that would catch a fingerprint-definition change between them — the same class of
+difference §3 documents for `NumHAcceptors`.
+
+**A wrong result on the way there, worth recording.** The first attempt compared
+`rdkit_desc[:, 0]` against MolWt and reported 25 of 25 mismatches. `MolWt` is at column 6,
+not 0 — `rdkit_desc` follows `rdkit_names`, not the RDKit Descriptors listing. The matrix
+was fine; the check was wrong. Same failure shape as the stale mutation anchors in the
+test suite: assuming an index instead of looking it up.
+
 ## 8. What remains unverified
 
 - **Fifteen of the 30 endpoints** are now checked against upstream: eleven in §7/§7b,

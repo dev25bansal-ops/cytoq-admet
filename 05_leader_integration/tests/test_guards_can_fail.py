@@ -1875,3 +1875,22 @@ def test_no_test_is_assertion_free():
     empty = [f.name for f in fns
              if not any(isinstance(n, _ast.Assert) for n in _ast.walk(f))]
     assert not empty, f"these tests have no assertion and cannot fail: {empty}"
+
+
+def test_feature_matrix_reproduces_from_master_smiles():
+    # Every number in the project flows from classical_features.npz: 1,097 cells, the
+    # demo, every battery. DATA_INTEGRITY_AUDIT.md verified reproduction on 15
+    # molecules; this checks 150, bit-for-bit, against the master SMILES -- 307,200 bits,
+    # 125x the original coverage, in about 15 s after the streaming fix.
+    #
+    # It runs under whichever interpreter the suite uses. That matters: Env A computes
+    # the matrix with RDKit 2024.09.6 and Env B has 2026.09.2, and this is the check
+    # that would catch a fingerprint definition change between them.
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" /
+                            "verify_feature_reproduction.py"), "--n", "150"],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=900)
+    out = (r.stdout or "") + (r.stderr or "")
+    assert r.returncode == 0, f"feature matrix does not reproduce:\n{out[-900:]}"
+    assert "every sampled feature reproduces exactly" in out
