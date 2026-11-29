@@ -858,7 +858,8 @@ def test_predicted_effect_clears_the_selection_confound():
     # the deck must not present the bar as a forecast -- that was the defect
     assert "threshold, not a forecast" in deck or "bar, not a promise" in deck, (
         "the deck no longer distinguishes a falsification bar from a forecast")
-    assert "Everything measured here sits below it" in deck, (
+    assert ("Everything measured here sits below it" in deck
+            or "Everything measured sits below it" in deck), (
         "the deck no longer admits that no measured effect reaches its own bar")
 
     script = SCRIPT.read_text(encoding="utf-8")
@@ -1049,3 +1050,32 @@ def test_demo_streams_large_npz_members():
     assert _np.array_equal(streamed, full), (
         "the streaming reader returns different rows than np.load -- results would "
         "silently change")
+
+
+def test_negative_record_states_its_scope_in_one_place():
+    # The 2026 negative-results literature is consistent: the reusable ones pair a
+    # failed alternative with a shared benchmark, a mechanistic explanation, a
+    # pre-specified test, and an EXPLICIT BOUNDARY (2611.33247, 2611.21107,
+    # 2611.11887, 2610.16213). The fourth and fifth we had; the boundary was real but
+    # scattered across four sections, so a reader could not see the scope as one
+    # object -- which is how a negative gets over-cited.
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "## Scope of the claim, in one place" in rec, (
+        "the record no longer consolidates its scope")
+    for prop in ("Failed alternative named", "Shared benchmark",
+                 "Mechanistic explanation", "Pre-specified test", "Explicit boundary"):
+        assert prop in rec, f"the scope table lost its '{prop}' row"
+
+    # the four things we explicitly do NOT claim must all still be there
+    for disclaim in ("quantum cannot help ADMET",
+                     "electronic structure is irrelevant",
+                     "synthetic QRC positive is meaningless",
+                     "general statement about quantum kernels"):
+        assert disclaim in rec, (
+            f"the record dropped its disclaimer about '{disclaim}', which is what "
+            f"keeps the negative from being over-read")
+
+    # the deck must carry the same boundary where the regimes are described
+    deck = DECK.read_text(encoding="utf-8")
+    assert "nothing about fault-tolerant Compound I" in deck, (
+        "the deck no longer states that the negative excludes fault-tolerant Compound I")

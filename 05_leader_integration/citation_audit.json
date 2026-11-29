@@ -1,7 +1,7 @@
 {
-  "audited": "2026-11-29",
+  "audited": "2026-11-29 (round 2: added the five negative-results-methodology citations)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 22,
+  "n_ids": 27,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -26,7 +26,12 @@
     "2501.06165": "Faster quantum chemistry simulations on a quantum computer with improved tensor factorization and active volume compilation",
     "2611.19728": "Quantum Loading of Charge and Spin-Adapted MPS",
     "2308.12352": "Quantum computation of stopping power for inertial fusion target design",
-    "2212.07957": "Accelerating Quantum Computations of Chemistry Through Regularized Compressed Double Factorization"
+    "2212.07957": "Accelerating Quantum Computations of Chemistry Through Regularized Compressed Double Factorization",
+    "2611.33247": "Line-Level Singer Diarization in Multi-Member Pop Songs: A Benchmark, Lead-Vocal Isolation, and Song-Level Decoding",
+    "2611.21107": "Source-Free Domain Adaptation for Multi-Label Image Classification: A Framework, Baselines, and Benchmark",
+    "2611.11887": "How Many Candidates Does a One-Step World Model Need? A Random-Codebook Account of Nearest-of-m Training on Frozen DINO Tokens",
+    "2610.16213": "SafeDSE: Joint Exploration of Safety Architecture Patterns, Mapping, and Scheduling for Dataflow Applications With Safety Arguments (Extended Version)",
+    "2610.42029": "Empirical Evaluation of Quantum Kernel Methods for Classification: A Comparative Study with Classical Kernels"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

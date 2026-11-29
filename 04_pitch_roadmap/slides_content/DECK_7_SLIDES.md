@@ -63,15 +63,13 @@ C–H bond strengths, Fukui indices, spin delocalisation — and re-weighting a
 fingerprint cannot recover it.
 
 **This is a narrow, testable claim.** A barrier-quality descriptor adds signal where
-a 2D model is blind, and nothing where the fingerprint saturates. **Falsification
-bar: +0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 elsewhere.** It
-is a *threshold, not a forecast* — the **+0.078** selection confound plus margin,
-not an effect we observed. Everything measured here sits below it, including
-our own positive (+0.053) which then failed transfer.
+a 2D model is blind, nothing where the fingerprint saturates. **Falsification bar:
++0.09 AUROC on the 9 of 14 endpoints with headroom, ≈0.00 elsewhere** — a
+*threshold, not a forecast*: the **+0.078** selection confound plus margin, not an
+observed effect. Everything measured sits below it, ours included.
 
 ### The five controls every claim must pass
-All five are implemented and in use across `preflight_gate.py`,
-`repeated_scaffold_cv.py` and the pursuit code; the set killed six of our own results.
+All five are implemented and in use; the set killed six of our own results.
 
 | # | Control | Where | Caught in our work |
 | --- | --- | --- | --- |
@@ -81,22 +79,23 @@ All five are implemented and in use across `preflight_gate.py`,
 | 4 | Matched-width random control | `qrc_experiments/` | QRC +0.117 → withdrawn |
 | 5 | Learnability gate before comparing | `quantum_pursuit2.py` | 15/15 → artifact |
 
-**A sixth check, added after it caught three false readings:** the quantum side
-must be tuned as hard as the classical side. Every battery used a fixed config
-(α=0.35, depth 3), never swept; sweeping 75 configs gains **+0.036** and **+0.170**,
-every fold picking a different one. Tuned, on six real ADMET endpoints it reaches
-its best-ever 0.58–0.87 AUROC and still loses on **all six**.
+**A sixth check, added after it caught three false readings:** tune the quantum side
+as hard as the classical side. Batteries used a fixed config (α=0.35, depth
+3), never swept; sweeping 75 configs gains **+0.036** and **+0.170**, each fold
+picking differently. Tuned, on six real ADMET endpoints it reaches 0.58–0.87 AUROC
+and still loses on **all six**.
 
-### Three regimes, honestly separated
-**NISQ today** (12q, CUDA-Q): active-space SQD motifs, not Compound I barriers.
-**2027** (50–70q): heme–substrate fragments, shot count binding. **FTQC:** full
-`CAS(63,58)` Compound I.
+### Three regimes — and what this negative does *not* cover
+**NISQ now** (12q): active-space SQD motifs, not Compound I barriers. **2027**
+(50–70q): heme fragments, shot-bound. **FTQC:** `CAS(63,58)` Compound I. So this
+negative says **nothing about fault-tolerant Compound I**: it covers a handful of
+qubits, and its one electronic-structure null excludes only a *large* coupling
+(n=40 detects |r| ≥ 0.43).
 
 **Measured basis:** 315 pre-registered cells, zero survivors across 39 batteries and
-1097 cells. **One bounded positive:** both arms equally tuned, a 7-qubit reservoir
-beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on
-two) and ties on a saturated third — a positive control for the gate; Slide 7
-shows the transfer test it fails.
+1097 cells. **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
+classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on
+a saturated third — a control for the gate, not an ADMET result (Slide 7).
 
 ---
 

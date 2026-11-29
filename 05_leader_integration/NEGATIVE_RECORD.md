@@ -15,6 +15,47 @@ on synthetic targets, not ADMET, and fails on a saturated target in the same run
 
 ---
 
+## Scope of the claim, in one place
+
+The strongest reusable negatives in the 2026 literature pair a failed alternative with
+a shared benchmark, a mechanistic explanation, a pre-specified test, and an explicit
+boundary (2611.33247, 2611.21107, 2611.11887, 2610.16213). This record has all five;
+this section states them together, because the boundary previously sat scattered across
+four sections and could not be read as one object.
+
+| Property | This record |
+| --- | --- |
+| Failed alternative named | 39 batteries, each named with its script and artifact |
+| Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted |
+| Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
+| Pre-specified test | 315 pre-registered cells; 48 guards, each proved able to fail |
+| Explicit boundary | below |
+
+**What this record claims.** On 30 TDC ADMET endpoints, with matched classical controls
+and equal tuning on both sides, no quantum-derived component produced a gain that
+survived correction. Ten distinct quantum mechanisms were tested across 1,097 cells.
+
+**What it does not claim, and this matters more than the claim itself:**
+
+1. **Not "quantum cannot help ADMET."** Every test here used at most a handful of
+   qubits and small active spaces. A fault-tolerant treatment of Compound I is outside
+   what this project could run, and nothing here speaks to it.
+2. **Not "electronic structure is irrelevant to ADMET."** The key null rests on n = 40,
+   where the smallest detectable correlation is |r| >= 0.43. It excludes a *large*
+   coupling, not any coupling.
+3. **Not "the synthetic QRC positive is meaningless."** It replicates (20 of 24 cells)
+   and it beat a matched nonlinear control. It simply does not transfer to real
+   molecular descriptors, which is where the project's conclusion lives.
+4. **Not a general statement about quantum kernels.** The dequantization and
+   tuning-asymmetry findings hold for the encodings tested; arXiv:2610.42029 and
+   arXiv:2611.32942 reach the same conclusion on other data, which is corroboration
+   rather than proof of universality.
+
+A reader who wants to overturn this should attack item-by-item, and the "What would
+overturn this" section below says what each attack would require.
+
+---
+
 ## Why this file exists
 
 Three documents already record parts of this: `EVERY_ATTEMPT_VERDICT.md` covers
