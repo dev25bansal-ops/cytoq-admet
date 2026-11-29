@@ -1525,3 +1525,43 @@ def test_demo_does_not_overstate_what_it_measures():
     # and it must say in its own output that the central question has no demo
     assert "has no such" in src and "answer it" in src, (
         "the demo no longer states in its output that the central question is undemoed")
+
+
+def test_each_record_row_matches_its_artifact():
+    # The guards recomputed the record's TOTAL but never its individual rows. A row can
+    # be wrong while the total stays right (two errors cancelling), and a row is what a
+    # reader checks first.
+    #
+    # NOTE on the comparison: one artifact legitimately feeds two rows -- activity
+    # cliffs synthetic (26) and ADMET (4) both come from
+    # quantum_cliff_and_qrc_results.json, which totals 30. So rows are matched against
+    # the artifact's total only after accounting for artifact reuse; the check is that
+    # the SUM of rows sharing an artifact equals that artifact's count.
+    import json as _json
+    import re as _re
+    from collections import defaultdict
+    import sys as _sys
+    _sys.path.insert(0, str(REPO / "05_leader_integration"))
+    from check_doc_claims import FULL_RECORD_SPECS  # canonical artifact list
+
+    L = REPO / "05_leader_integration"
+    rec = (L / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    rows = _re.findall(r"^\|\s*([^|]+?)\s*\|\s*([\d,]+)\s*\|\s*`([^`]+)`\s*\|", rec, _re.M)
+    assert len(rows) >= 30, f"only {len(rows)} per-battery rows parsed"
+
+    spec: dict[str, int] = defaultdict(int)
+    for fname, path in FULL_RECORD_SPECS:
+        d = _json.loads((L / fname).read_text(encoding="utf-8"))
+        node = d
+        for k in path:
+            node = node[k]
+        spec[fname] += int(node) if isinstance(node, int) else len(node)
+
+    cited: dict[str, int] = defaultdict(int)
+    for _name, cells, art in rows:
+        cited[art] += int(cells.replace(",", ""))
+
+    for art, total in cited.items():
+        assert art in spec, f"NEGATIVE_RECORD cites {art}, which is not in the spec list"
+        assert total == spec[art], (
+            f"{art}: rows sum to {total} but the artifact holds {spec[art]}")
