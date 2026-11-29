@@ -8,7 +8,7 @@
 
 ## Slide 1 — Title & Executive Hook (`0:00 – 0:36` | 36s | 88w)
 
-Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. Promising hits fail on Cytochrome P450 metabolism, clearance, and half-life, and classical ML treats these as 2D graph matching — missing the open-shell electronic physics that governs heme catalysis. Our proposal is that advantage, if it exists, must come from that electronic structure, not from re-weighting the same fingerprint. We ship the acceptance gate any such claim must pass, validated across 1097 cells in 39 batteries with zero surviving wins.
+Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in ADMET prediction, built for Excelsior Labs. Promising hits fail on Cytochrome P450 metabolism, clearance, and half-life. The obvious hypothesis is that quantum chemistry would predict this better than 2D structure — and across 1097 cells in 39 batteries, with matched controls on both sides, nothing survived. We ship the acceptance gate any such claim must pass, and we will show you where our own premise broke under it.
 
 > *Transition:* Let me start with what we measured, and why it is credible.
 
@@ -16,7 +16,7 @@ Good morning. CytoQ-ADMET is a falsification protocol for quantum advantage in A
 
 ## Slide 2 — The Proposed Path to Advantage (`0:36 – 1:27` | 51s | 124w)
 
-Our proposal predicts metabolic liability from correlated electronic structure, not 2D topology. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that; we do not pretend otherwise. The claim carries a bar, not a forecast: nine AUROC points over the best classical anchor on the nine endpoints with headroom, and nothing on the other five. That bar sits above the eight-point gap we measured for selection inflation, so clearing it cannot come from tuning harder or a lucky cell. Every effect we measured sits below it, ours included.
+Our proposal predicts metabolic liability from correlated electronic structure. CYP450 oxidation runs through Compound I, an open-shell iron-oxo radical cation whose near-degenerate spin states need a 63-electron, 58-orbital active space. No 12-qubit machine reaches that; we do not pretend otherwise. And we should correct our own framing here: a Morgan fingerprint alone already reaches 0.5855 to 0.7368 AUROC on the CYP substrate tasks, so 2D is insufficient, not blind. The claim is a bar, not a forecast — nine AUROC points over the best classical anchor, above the eight-point gap we measured for selection inflation. Every effect we measured sits below it, ours included.
 
 The gate is five controls: one shared target transform, repeated scaffold folds, per-endpoint coverage, a matched-width random control, and a learnability check. Six of our own results died there.
 

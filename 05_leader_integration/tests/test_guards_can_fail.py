@@ -1432,3 +1432,39 @@ def test_judging_handoff_numbers_match_artifacts():
     tr = _json.loads((REPO / "05_leader_integration" /
                       "quantum_qrc_transfer_results.json").read_text(encoding="utf-8"))
     assert f"{tr['pos']}/{tr['n']}" in doc, "handoff omits the transfer fold counts"
+
+
+def test_spoken_script_does_not_assert_the_dismantled_premise():
+    # The speaker script opened with "classical ML treats these as 2D graph matching --
+    # missing the open-shell electronic physics that governs heme catalysis." That is
+    # the premise thirty-three rounds dismantled: 2D reaches 0.5855-0.7368 AUROC on CYP
+    # substrates, and predicts MP2 correlation energy at R2 0.745. Saying "missing" aloud
+    # to a judge, in the first sentence, is the worst possible version of this error.
+    #
+    # Guards covered the deck and the record but never the script, because the script is
+    # prose read aloud rather than a table of numbers.
+    script = SCRIPT.read_text(encoding="utf-8")
+    body = script.split("## Q&A Backup Notes")[0]
+    import re as _re
+    flat = _re.sub(r"\s+", " ", body).lower()
+
+    banned = [
+        "missing the open-shell electronic physics",
+        "cannot recover it",
+        "2d graph matching — missing",
+    ]
+    for phrase in banned:
+        assert phrase.lower() not in flat, (
+            f"spoken script still asserts the dismantled premise: {phrase!r}")
+
+    # and it must carry the correction in speech, not only on the slide
+    assert "insufficient, not blind" in flat, (
+        "spoken script no longer states the corrected premise")
+    assert "0.5855" in body, (
+        "spoken script does not quote the measured fingerprint AUC that corrects it")
+
+    # the opening must not promise an advantage either
+    first = body.split("\n\n")[2] if len(body.split("\n\n")) > 2 else body
+    assert "quantum advantage" not in first.lower().replace(
+        "falsification protocol for quantum advantage", ""), (
+        "the opening paragraph claims quantum advantage")
