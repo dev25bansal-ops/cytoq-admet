@@ -8,6 +8,20 @@ shown is the one to re-run.
 
 ---
 
+## Where to submit
+
+**Repository:** https://github.com/dev25bansal-ops/cytoq-admet — public, 226 commits,
+`master` is the default branch.
+
+Verified end to end on 2026-11-30:
+- anonymous API read returns 200
+- `raw.githubusercontent.com` README fetch returns 200
+- a fresh clone from that URL runs `demo.py` to PASSED in 3.5 s
+
+The largest tracked file is `classical_features.npz` at 24.7 MB, under the 25 MB per-file
+limit. Two 26–28 MB screening outputs were stripped to summaries because nothing depends
+on their per-molecule rows; each records the command that regenerates them.
+
 ## Deliverables
 
 | # | Deliverable | Path | State |
