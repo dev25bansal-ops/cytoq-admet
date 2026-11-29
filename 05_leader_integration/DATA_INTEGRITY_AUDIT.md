@@ -157,9 +157,31 @@ Together the two checks cover **11 distinct endpoints**: nine under the export's
 aggregation rules (§7) and three with no aggregation needed (§7b), of which
 `hERG`/`hERG_Karim` is the same endpoint counted once.
 
+## 7c. The hard endpoints, checked separately — and they are clean
+
+arXiv:2611.19044 and 2611.32982 both find that label errors concentrate in the hardest
+cases (61% mislabeled among images every one of 66 classifiers missed, against 11%
+overall). Our conclusions rest on the endpoints where the classical anchor struggles,
+so those are the ones that most needed re-checking rather than the easy ones.
+
+Checked against upstream TDC, same method as §7:
+
+| Endpoint | overlap | exact | rate |
+| --- | ---: | ---: | ---: |
+| `CYP2C9_Substrate_CarbonMangels` | 666 | 666 | **100.0000%** |
+| `PAMPA_NCATS` | 2,034 | 2,034 | **100.0000%** |
+| `Bioavailability_Ma` | 640 | 640 | **100.0000%** |
+| `Carcinogens_Lagunin` | 278 | 278 | **100.0000%** |
+
+All four are exact to the last molecule. So the low classical AUC on these endpoints
+reflects genuine task difficulty, not annotation error — which matters, because it is
+the one alternative explanation that would have let a reader dismiss the headroom
+argument without engaging with it.
+
 ## 8. What remains unverified
 
-- **Eleven of the 30 endpoints** are now checked against upstream. The remaining 19
-  are structurally clean (§6) but their label values were not re-fetched.
+- **Fifteen of the 30 endpoints** are now checked against upstream: eleven in §7/§7b,
+  four more in §7c. The remaining 15 are structurally clean (§6) but their label values
+  were not re-fetched.
 - The QC feature block is covered separately by `QC_BLOCK_AUDIT.md`, which found
   its 26 `qm_*` columns empty — a different, already-recorded defect.

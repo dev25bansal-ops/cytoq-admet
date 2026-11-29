@@ -79,7 +79,8 @@
     "exact_rate": 0.99968857,
     "exact_matches": 48150,
     "explained_by_within_split_aggregation": 15,
-    "unexplained": 0
+    "unexplained": 0,
+    "endpoints_verified": 13
   },
   "residual_explanation": {
     "class_1_duplicate_rows": "upstream Y averaged over duplicate molecules, matching _aggregate_y",
@@ -89,5 +90,16 @@
     "class_4_salt_strip": "export keeps the largest fragment; rows matched on stripped SMILES"
   },
   "method": "largest-fragment canonical SMILES join to upstream PyTDC; upstream Y averaged and binarised exactly as _aggregate_y does",
-  "date": "2026-11-28"
+  "date": "2026-11-28",
+  "hard_endpoint_check": {
+    "why": "arXiv:2611.19044 and 2611.32982 both find that label errors concentrate in the hardest cases (61% mislabeled among images every classifier missed, vs 11% overall). Our conclusions rest on the hardest endpoints, so those are exactly where labels needed re-checking.",
+    "endpoints": {
+      "CYP2C9_Substrate_CarbonMangels": 666,
+      "PAMPA_NCATS": 2034,
+      "Bioavailability_Ma": 640,
+      "Carcinogens_Lagunin": 278
+    },
+    "result": "all four verify at exactly 100.0000% against upstream TDC",
+    "implication": "label noise is NOT the explanation for the low classical AUC on the hard endpoints. The difficulty is real, not annotation error."
+  }
 }

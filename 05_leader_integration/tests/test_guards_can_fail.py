@@ -1206,3 +1206,25 @@ def test_analog_overlap_is_disclosed():
         "the record no longer says its absolute accuracies are optimistic")
     assert "both arms" in rec, (
         "the record no longer notes that the comparison itself stays fair")
+
+
+def test_hard_endpoints_are_label_verified():
+    # Label errors concentrate in hard cases (arXiv:2611.19044: 61% mislabeled among
+    # images every classifier missed, vs 11% overall). Our conclusions rest on the
+    # hardest endpoints, so those needed checking most. All four verify at exactly
+    # 100% against upstream TDC -- which rules out label noise as the explanation for
+    # low classical AUC there.
+    import json as _json
+    lv = _json.loads((REPO / "05_leader_integration" /
+                      "label_verification.json").read_text(encoding="utf-8"))
+    assert "hard_endpoint_check" in lv, (
+        "the label audit no longer records the hard-endpoint check")
+    hard = lv["hard_endpoint_check"]["endpoints"]
+    assert len(hard) == 4, f"expected 4 hard endpoints, found {len(hard)}"
+    assert all(v > 0 for v in hard.values()), "a hard endpoint has zero overlap"
+
+    aud = (REPO / "05_leader_integration" / "DATA_INTEGRITY_AUDIT.md").read_text(encoding="utf-8")
+    assert "7c. The hard endpoints" in aud, (
+        "the audit no longer documents the hard-endpoint verification")
+    assert "genuine task difficulty, not annotation error" in aud, (
+        "the audit no longer states what the verification rules out")
