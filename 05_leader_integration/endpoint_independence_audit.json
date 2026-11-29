@@ -1,0 +1,95 @@
+{
+  "audited": "2026-11-29",
+  "question": "Are the 30 TDC endpoints independent, or does overlap make '30 endpoints' overstate coverage?",
+  "method": "molecule-set overlap between every endpoint pair, then Spearman correlation of labels on the shared molecules",
+  "molecule_overlap": {
+    "pairs_sharing_over_70_pct": 11,
+    "highest": [
+      {
+        "pair": [
+          "CYP2C9_Substrate_CarbonMangels",
+          "CYP2D6_Substrate_CarbonMangels"
+        ],
+        "shared": 0.994,
+        "n": 660
+      },
+      {
+        "pair": [
+          "CYP2C9_Substrate_CarbonMangels",
+          "CYP3A4_Substrate_CarbonMangels"
+        ],
+        "shared": 0.992,
+        "n": 661
+      },
+      {
+        "pair": [
+          "CYP2D6_Substrate_CarbonMangels",
+          "CYP3A4_Substrate_CarbonMangels"
+        ],
+        "shared": 0.991,
+        "n": 658
+      },
+      {
+        "pair": [
+          "B3DB_Classification",
+          "BBB_Martins"
+        ],
+        "shared": 0.87,
+        "n": 1710
+      },
+      {
+        "pair": [
+          "CYP2C9_Veith",
+          "CYP2D6_Veith"
+        ],
+        "shared": 0.807,
+        "n": 9724
+      }
+    ]
+  },
+  "label_correlation": {
+    "note": "sharing molecules is not the same as being redundant -- what matters is whether the labels agree",
+    "near_duplicates_abs_rho_gt_0.6": [
+      {
+        "pair": [
+          "B3DB_Classification",
+          "BBB_Martins"
+        ],
+        "rho": 0.93
+      },
+      {
+        "pair": [
+          "hERG",
+          "hERG_Karim"
+        ],
+        "rho": 0.675
+      },
+      {
+        "pair": [
+          "B3DB_Classification",
+          "HIA_Hou"
+        ],
+        "rho": 0.655
+      },
+      {
+        "pair": [
+          "Clearance_Hepatocyte_AZ",
+          "Clearance_Microsome_AZ"
+        ],
+        "rho": 0.642
+      }
+    ],
+    "median_abs_rho_across_overlapping_pairs": 0.268
+  },
+  "effective_independence": {
+    "method": "n^2 / sum(R^2) over the full absolute-Spearman matrix, the Cheverud/Galwey effective-test count",
+    "nominal": 30,
+    "effective": 19.2,
+    "redundancy": 0.361
+  },
+  "what_it_changes": {
+    "fwer_argument": "NOTHING. The record's family-wise error calculation uses 39 BATTERIES (1-0.95^39 = 0.865), not the endpoint count.",
+    "coverage_claim": "SOMETHING. '30 endpoints' appears in the record's scope table and in EVERY_ATTEMPT_VERDICT as a measure of breadth. The honest figure is about 19 independent tasks; two pairs are near-duplicates (B3DB/BBB at rho 0.93, hERG/hERG_Karim at 0.68).",
+    "conclusion": "does not move any verdict, but a reviewer counting endpoints would reach a different number than the documents imply."
+  }
+}

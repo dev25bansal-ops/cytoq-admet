@@ -1964,3 +1964,32 @@ def test_project_cv_is_scaffold_disjoint():
         "the audit no longer records that the project CV is disjoint")
     assert a["which_splits_leak"]["batteries_using_official_split"], (
         "the audit no longer names which batteries use the leaking split")
+
+
+def test_endpoint_redundancy_is_disclosed():
+    # The record says "30 TDC endpoints" as a measure of coverage. They are not 30
+    # independent datasets: eleven pairs share more than 70% of their molecules, and two
+    # pairs are near-duplicates by label -- B3DB_Classification/BBB_Martins at rho 0.930
+    # and hERG/hERG_Karim at 0.675. The Cheverud-Galwey effective-test count is ~19.2,
+    # i.e. 36% redundancy. That does not change the family-wise error argument (which
+    # counts batteries) but it does mean "30 endpoints" overstates breadth.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "endpoint_independence_audit.json").read_text(encoding="utf-8"))
+    eff = a["effective_independence"]
+    assert eff["nominal"] == 30, "the nominal endpoint count changed"
+    assert 15 < eff["effective"] < 25, (
+        f"effective endpoint count moved to {eff['effective']}; re-check the disclosure")
+    dups = {tuple(d["pair"]): d["rho"]
+            for d in a["label_correlation"]["near_duplicates_abs_rho_gt_0.6"]}
+    assert dups[("B3DB_Classification", "BBB_Martins")] > 0.9, (
+        "the B3DB/BBB near-duplicate pair changed; re-check")
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    import re as _re7
+    flat = _re7.sub(r"\s+", " ", rec)
+    assert "19.2 independent" in flat, (
+        "the record no longer qualifies the 30-endpoint coverage claim")
+    assert "36% redundancy" in flat, "the record no longer states the redundancy"
+    assert "does not change the family-wise error argument" in flat, (
+        "the record no longer explains why this does not affect the FWER claim")

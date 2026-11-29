@@ -26,10 +26,20 @@ four sections and could not be read as one object.
 | Property | This record |
 | --- | --- |
 | Failed alternative named | 39 batteries, each named with its script and artifact |
-| Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted |
+| Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
 | Pre-specified test | 315 pre-registered cells; 48 guards, each proved able to fail |
 | Explicit boundary | below |
+
+**A caveat on "30 endpoints".** The 30 are not independent datasets. Eleven pairs share
+more than 70% of their molecules, and two pairs are near-duplicates by label:
+`B3DB_Classification`/`BBB_Martins` at ρ = 0.930 and `hERG`/`hERG_Karim` at 0.675. Using
+the Cheverud–Galwey effective-test count over the full label-correlation matrix, the 30
+nominal endpoints are worth about **19.2 independent ones** — 36% redundancy.
+
+This does not change the family-wise error argument, which counts 39 *batteries* rather
+than endpoints, and it does not move any verdict. It does mean "30 endpoints" overstates
+breadth, and the number to quote for coverage is ~19.
 
 **What this record claims.** On 30 TDC ADMET endpoints, with matched classical controls
 and equal tuning on both sides, no quantum-derived component produced a gain that
