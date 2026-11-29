@@ -1390,3 +1390,45 @@ def test_correlation_recoverability_is_recorded():
     flat_rec = _re3.sub(r"\s+", " ", rec)
     assert "moves the burden" in flat_rec, (
         "the record no longer states what this does to the burden of proof")
+
+
+def test_judging_handoff_numbers_match_artifacts():
+    # The handoff page is what the presenter reads in the room. A wrong number there is
+    # worse than no page at all, because it will be spoken aloud to a judge. Every
+    # figure quoted must be recomputable from a committed artifact.
+    import json as _json
+    import re as _re
+    doc = (REPO / "05_leader_integration" / "JUDGING_HANDOFF.md").read_text(encoding="utf-8")
+
+    premise = _json.loads((REPO / "05_leader_integration" /
+                           "premise_audit.json").read_text(encoding="utf-8"))["results"]
+    # quote at full 4dp: 0.5855 sits exactly on a rounding boundary, so 3dp is
+    # ambiguous (0.585 vs 0.586) and a judge reading the artifact could think the
+    # spoken number was wrong
+    for v in premise.values():
+        assert f"{v:.4f}" in doc, (
+            f"handoff omits the fingerprint AUC {v:.4f} at the precision the "
+            f"artifact reports")
+
+    proxy = _json.loads((REPO / "05_leader_integration" /
+                         "electronic_proxy_audit.json").read_text(encoding="utf-8"))
+    h = proxy["results"]["hERG_Karim"]
+    assert f"{h['delta']:+.4f}" in doc, "handoff omits the electronic-proxy delta"
+    assert str(h["n_test"]) in doc.replace(",", ""), "handoff omits the proxy test n"
+
+    rec_art = _json.loads((REPO / "05_leader_integration" /
+                           "correlation_recoverability_audit.json").read_text(encoding="utf-8"))
+    rd = rec_art["results"]["RDKit_only"]
+    assert f"{rd['R2']:.3f}" in doc, "handoff omits the correlation-energy R2"
+    assert f"{rd['spearman']:.3f}" in doc, "handoff omits the correlation-energy spearman"
+
+    neg = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    total = _re.search(r"\*\*Total\*\*\s*\|\s*\*\*([\d,]+)\*\*", neg).group(1)
+    # compare with separators stripped: the handoff writes "1,097", the record "1097"
+    assert total.replace(",", "") in doc.replace(",", ""), (
+        f"handoff cites a stale cell total (record says {total})")
+
+    # the transfer result quoted in section 5 must match its artifact
+    tr = _json.loads((REPO / "05_leader_integration" /
+                      "quantum_qrc_transfer_results.json").read_text(encoding="utf-8"))
+    assert f"{tr['pos']}/{tr['n']}" in doc, "handoff omits the transfer fold counts"
