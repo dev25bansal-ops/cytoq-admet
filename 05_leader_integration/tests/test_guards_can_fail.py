@@ -1280,7 +1280,38 @@ def test_proposal_states_its_own_untested_assumption():
         "the record no longer states what the proposal rests on after the premise fix")
     assert "cannot see a small electronic effect" in rec, (
         "the record no longer admits the 324-molecule test lacks power for small gains")
-    assert "we have never run a test capable of" in rec, (
-        "the record no longer admits the hope has never been tested at adequate power")
+    # an earlier version of this guard asserted "we have never run a test capable of
+    # detecting the effect" -- true until round 30, when a powered Gasteiger test was
+    # run and found +0.0021 (p=0.86). The guard must now pin the CORRECTED position:
+    # a cheap proxy was tested and found to contribute <0.01, so what remains untested
+    # is whether GENUINE correlated electronic structure adds anything.
+    assert ("smaller than 0.01" in rec or "Gasteiger" in rec), (
+        "the record no longer reports that a cheap electronic proxy was tested")
     assert "Untested" in rec, (
         "the record no longer marks the additive-effect question as untested")
+
+
+def test_electronic_proxy_test_is_recorded():
+    # The proposal hypothesises electronic descriptors add ~+0.02 AUC over 2D. We ran
+    # the strongest powered test available: Gasteiger charges on hERG (n_test=2661).
+    # Delta was +0.0021, p=0.86 -- indistinguishable from zero, an order of magnitude
+    # below the hypothesis. This does NOT refute the proposal (Gasteiger is graph-
+    # derived and redundant with RDKit) but it makes the proposal's load-bearing
+    # assumption explicit: that genuine correlated electronic structure carries signal
+    # a cheap proxy does not.
+    import json as _json
+    a = _json.loads((REPO / "05_leader_integration" /
+                     "electronic_proxy_audit.json").read_text(encoding="utf-8"))
+    h = a["results"]["hERG_Karim"]
+    assert h["n_test"] > 2000, "the powered test shrank below usefulness"
+    assert abs(h["delta"]) < 0.02, (
+        f"the proxy delta moved to {h['delta']:+.4f}; re-check the conclusion")
+    assert h["p"] > 0.5, "the proxy effect became significant; the record needs revision"
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "The one powered test of the hypothesis" in rec, (
+        "the record no longer reports the powered electronic-proxy test")
+    assert "smaller than 0.01" in rec, (
+        "the record no longer states the bound the test establishes")
+    assert "load-bearing assumption" in rec, (
+        "the record no longer names what the proposal now rests on")

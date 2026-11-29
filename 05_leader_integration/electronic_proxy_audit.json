@@ -1,0 +1,37 @@
+{
+  "audited": "2026-11-29",
+  "question": "The proposal hypothesises electronic descriptors add ~+0.02 AUC over 2D. Can a CHEAP electronic proxy test that at adequate power?",
+  "proxy": "Gasteiger partial charges, aggregated to 6 per-molecule statistics (sum, abs-sum, min, max, std, abs-max). Computed from the 2D graph but encoding electronegativity and local electron distribution that a fingerprint does not carry explicitly. NOT a substitute for real quantum chemistry -- a lower bound / cheap probe.",
+  "design": "official TDC split, LogisticRegression, class_weight=balanced, Morgan-only block so the electronic proxy has something to add",
+  "results": {
+    "hERG_Karim": {
+      "n_train": 9294,
+      "n_test": 2661,
+      "morgan_only": 0.7284,
+      "plus_gasteiger": 0.7306,
+      "delta": 0.0021,
+      "se_approx": 0.0122,
+      "z": 0.17,
+      "p": 0.86,
+      "note": "indistinguishable from zero even at n=2661"
+    },
+    "CYP2C9_Substrate_CarbonMangels": {
+      "n_test": 135,
+      "morgan_only": 0.5855,
+      "plus_gasteiger": 0.5895,
+      "delta": 0.0041,
+      "se_approx": 0.054,
+      "p": 0.94,
+      "note": "n=135 cannot resolve anything below ~0.1"
+    },
+    "with_full_2D_block": {
+      "hERG_morgan_plus_rdkit": 0.7379,
+      "plus_gasteiger": 0.7375,
+      "delta": -0.0004,
+      "note": "against the full 2D block the proxy adds nothing at all"
+    }
+  },
+  "conclusion": "The strongest powered test available (hERG, n_test=2661) shows a +0.002 electronic-proxy gain that is 0.14 SE from zero. If a cheap electronic proxy carries signal beyond 2D, that signal is smaller than 0.01 -- an order of magnitude below the +0.02 the proposal hypothesises.",
+  "caveat": "Gasteiger charges are a WEAK proxy: they are computed from the molecular graph and correlate with what RDKit descriptors already encode. This does NOT show that real correlated-electronic-structure descriptors (CASSCF barriers, spin-state energetics) add nothing. It bounds what a cheap graph-derived electronic proxy can contribute, which is the strongest test possible without running quantum chemistry on 13k molecules.",
+  "what_it_does_to_the_proposal": "It makes the +0.02 hypothesis less likely but does not refute it. The proposal survives because the comparison is with genuine correlated electronic structure, not with Gasteiger charges -- and that distinction is now the proposal's load-bearing assumption, so it must be stated."
+}

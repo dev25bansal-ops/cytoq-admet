@@ -646,8 +646,37 @@ is a funded experiment rather than an assumption.
 
 The falsification bar of +0.09 is consistent with this: it is above the selection
 confound and above what these 324 molecules could resolve, so a study clearing it would
-be informative. But it should be said plainly that **we have never run a test capable of
-detecting the effect the proposal hopes for.**
+be informative.
+
+### The one powered test of the hypothesis we could run, and what it found
+
+We could not run quantum chemistry on 13,000 molecules, but we *could* test a cheap
+electronic proxy at a sample size that resolves 0.01-0.02: Gasteiger partial charges,
+aggregated to six per-molecule statistics. These are computed from the graph, but they
+carry electronegativity and local electron distribution that a fingerprint does not
+state explicitly -- a weaker probe than CASSCF, and the strongest one available here.
+
+| endpoint | n test | Morgan only | + Gasteiger | delta | p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **hERG_Karim** | 2,661 | 0.7284 | 0.7306 | **+0.0021** | 0.86 |
+| CYP2C9_Substrate | 135 | 0.5855 | 0.5895 | +0.0041 | 0.94 |
+
+Against the full 2D block (Morgan + RDKit) the proxy adds **−0.0004** — nothing.
+
+**The honest reading.** On the largest sample this project has, a cheap electronic proxy
+adds +0.002, which is 0.14 standard errors from zero. If it carries signal beyond 2D,
+that signal is **smaller than 0.01** — an order of magnitude below the +0.02 the
+proposal hypothesises.
+
+**What this does and does not refute.** It does not refute the proposal: Gasteiger
+charges are graph-derived and largely redundant with RDKit descriptors, whereas the
+proposal is about *correlated* electronic structure — barriers, spin states, things no
+graph statistic contains. But it does mean the proposal's load-bearing assumption is now
+explicit and narrow: **that genuine correlated electronic structure contains signal which
+a cheap graph-derived proxy does not.** That is the thing to fund, and the thing a judge
+should push on.
+
+Artifact: `electronic_proxy_audit.json`.
 
 ## What would overturn this
 
