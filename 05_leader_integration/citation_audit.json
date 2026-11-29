@@ -1,7 +1,7 @@
 {
   "audited": "2026-11-29 (round 2: added the five negative-results-methodology citations)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 27,
+  "n_ids": 32,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -31,7 +31,12 @@
     "2611.21107": "Source-Free Domain Adaptation for Multi-Label Image Classification: A Framework, Baselines, and Benchmark",
     "2611.11887": "How Many Candidates Does a One-Step World Model Need? A Random-Codebook Account of Nearest-of-m Training on Frozen DINO Tokens",
     "2610.16213": "SafeDSE: Joint Exploration of Safety Architecture Patterns, Mapping, and Scheduling for Dataflow Applications With Safety Arguments (Extended Version)",
-    "2610.42029": "Empirical Evaluation of Quantum Kernel Methods for Classification: A Comparative Study with Classical Kernels"
+    "2610.42029": "Empirical Evaluation of Quantum Kernel Methods for Classification: A Comparative Study with Classical Kernels",
+    "2611.30215": "Benchmarking Geospatial Foundation Models under Calibrated Label Errors",
+    "2611.22434": "Encoding, Decodability, and Use: A Five-Layer Framework for Benchmark Measurement Audits with Evidence from UAV Intent Recognition",
+    "2610.00369": "A Shared Taste for Model-Written Text: The Generator-by-Selector Matrices of AI-AI Bias Show No Detectable Own-Model Premium",
+    "2608.19168": "Learned, Then Lost: A Measured Single-Example Counterfactual in Pre-training",
+    "2611.02895": "Zero-shot time-series foundation models against the Khepri v1.5 baselines for 96-hour carbon-intensity forecasts in nine Nordic bidding zones: a preregistered comparison"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

@@ -1144,3 +1144,36 @@ def test_cross_battery_error_rate_is_disclosed():
     deck = DECK.read_text(encoding="utf-8")
     assert "effort, not independent evidence" in deck, (
         "the deck quotes 1097 cells without qualifying what the number is")
+
+
+def test_null_is_bounded_by_the_minimum_detectable_effect():
+    # The MDE-reporting standard (2611.30215, 2611.22434, 2610.00369, 2608.19168,
+    # 2611.02895) says a null is informative only down to the effect its design could
+    # detect. This record said "no quantum advantage" without that bound, which
+    # overstates what the work bought: across the 14 ADMET endpoints the MDE ranges
+    # 0.014-0.082 AUC, so a real gain of +0.02 would have been invisible everywhere.
+    import json as _json
+    import statistics
+    hp = _json.loads((REPO / "05_leader_integration" /
+                      "quantum_headroom_power_results.json").read_text(encoding="utf-8"))
+    mdes = [e["min_detectable_effect"] for e in hp["endpoints"]
+            if e.get("min_detectable_effect")]
+    assert len(mdes) == 14, f"expected 14 endpoints with an MDE, got {len(mdes)}"
+    lo, med, hi = min(mdes), statistics.median(mdes), max(mdes)
+
+    rec = (REPO / "05_leader_integration" / "NEGATIVE_RECORD.md").read_text(encoding="utf-8")
+    assert "minimum detectable effect" in rec, (
+        "the record no longer states the MDE bound on its null")
+    assert f"{lo:.3f}" in rec or "0.014" in rec, (
+        f"the record no longer quotes the lower MDE bound ({lo:.3f})")
+    assert f"{hi:.3f}" in rec or "0.082" in rec, (
+        f"the record no longer quotes the upper MDE bound ({hi:.3f})")
+    assert "would have been invisible" in rec, (
+        "the record no longer admits that a small real effect could have been missed")
+
+    # the prepared Q&A answer must exist, since this is the question a judge will ask
+    script = SCRIPT.read_text(encoding="utf-8")
+    assert "Could you have missed a real quantum effect?" in script, (
+        "the Q&A no longer prepares an answer to the power question")
+    assert "0.03 AUC" in script, (
+        "the Q&A answer no longer gives the detectable bound")

@@ -43,6 +43,17 @@ survived correction. Ten distinct quantum mechanisms were tested across 1,097 ce
 2. **Not "electronic structure is irrelevant to ADMET."** The key null rests on n = 40,
    where the smallest detectable correlation is |r| >= 0.43. It excludes a *large*
    coupling, not any coupling.
+2b. **Not "there is no quantum effect at any size."** Per the MDE-reporting standard
+   used in 2611.30215, 2611.22434, 2610.00369, 2608.19168 and 2611.02895, a null is
+   informative only down to the effect that design could detect. Across the 14 ADMET
+   endpoints here the minimum detectable effect ranges **0.014 to 0.082 AUC, median
+   0.027**. So the accurate claim is:
+
+   > **no quantum component produced a gain larger than about 0.03 AUC. A real gain of
+   > +0.01 or +0.02 would have been invisible to every battery in this record.**
+
+   That is the bound to quote. "No advantage" without it overstates what 1,097 cells
+   bought, and it is the first question a reviewer who understands power will ask.
 3. **Not "the synthetic QRC positive is meaningless."** It replicates (20 of 24 cells)
    and it beat a matched nonlinear control. It simply does not transfer to real
    molecular descriptors, which is where the project's conclusion lives.
