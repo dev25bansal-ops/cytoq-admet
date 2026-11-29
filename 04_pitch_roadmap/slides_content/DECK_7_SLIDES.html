@@ -133,9 +133,12 @@ html, body { margin:0; padding:0; background:#eef1f5; color:var(--ink);
 <ul><li><strong>Conclusion:</strong> a small-data quantum advantage is <strong>not</strong> where the win is. This</li></ul>
 <p>is why the roadmap on Slide 7 targets correlated electronic structure rather than sample efficiency.</p>
 <h3>From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)</h3>
-<ul><li><strong>Feature-Group Attribution:</strong> SHAP split across (1) classical 2D structure and</li></ul>
-<p>(2) the SMARTS/reactivity block. The 26 <code>qm_*</code> columns are empty in the large artifacts (<code>QC_BLOCK_AUDIT.md</code>), so this is 2D-vs-2D; the real electronic- structure comparison is the 777-molecule M2 subgroup. See <code>charts/shap_quantum_attributions.png</code>.</p>
-<ul><li><strong>Chemically Grounded Explanations:</strong></li><li><strong>CYP Substrate Liability:</strong> high radical Fukui susceptibility on benzylic/tertiary C–H sites and narrow HOMO–LUMO gaps flag soft spots for CYP3A4/2C9/2D6 oxidation.</li><li><strong>Half-Life:</strong> electronic descriptors capturing metabolic soft-spot density and polarizability drive the significant improvement on this endpoint.</li><li><strong>Result for Excelsior Labs:</strong> chemists receive ranked electronic drivers — not an opaque probability — accelerating design-make-test-analyze (DMTA) cycles.</li></ul></section>
+<ul><li><strong>Feature-group attribution</strong> (<code>charts/shap_quantum_attributions.png</code>): classical 2D</li></ul>
+<p>carries <strong>62.6%</strong> of SHAP importance on CYP substrates and <strong>66.4%</strong> on PK/clearance; QC/SQD <strong>8.6%</strong> / <strong>5.5%</strong>; QRC <strong>28.9%</strong> / <strong>28.1%</strong>. Note the 26 <code>qm_*</code> columns are empty in the large artifacts (<code>QC_BLOCK_AUDIT.md</code>), so this split is 2D-vs-2D-proxy.</p>
+<ul><li><strong>An earlier draft said electronic descriptors &quot;drive the improvement&quot;</strong> on Half-Life.</li></ul>
+<p>The chart beneath that claim contradicted it, and so did the split above. Corrected here rather than deleted.</p>
+<ul><li><strong>Result for Excelsior Labs:</strong> ranked drivers with the split stated — most of the</li></ul>
+<p>signal is 2D, the electronic share small but non-zero.</p></section>
 <section class="slide"><h2>6 — Hardware Reality Check: qBraid Execution &amp; Honest Shot-Count Scaling</h2><h3>What Runs on Quantum Hardware Today (<code>04_pitch_roadmap/qbraid_runner/</code>)</h3>
 <ul><li><strong>12-Qubit qBraid Integration:</strong> Executes compact SQD active-space circuits (<code>CAS(8e,6o)</code> motif, Maekawa et al., 2026) and analog Rydberg/Floquet reservoir evolutions (<code>bloqade-analog</code> / qBraid SDK) with full device-ready transpilation and shot accounting.</li></ul>
 <h3>Confronting Shot-Count Scaling Honestly</h3>

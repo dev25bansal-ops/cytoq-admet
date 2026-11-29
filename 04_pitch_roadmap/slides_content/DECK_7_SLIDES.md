@@ -184,15 +184,15 @@ contradict the numbers below. Regenerate from the corrected splits before use.*
   than sample efficiency.
 
 ### From Black-Box Scores to Medicinal Chemistry Action (SHAP Attributions)
-- **Feature-Group Attribution:** SHAP split across (1) classical 2D structure and
-  (2) the SMARTS/reactivity block. The 26 `qm_*` columns are empty in the large
-  artifacts (`QC_BLOCK_AUDIT.md`), so this is 2D-vs-2D; the real electronic-
-  structure comparison is the 777-molecule M2 subgroup.
-  See `charts/shap_quantum_attributions.png`.
-- **Chemically Grounded Explanations:**
-  - **CYP Substrate Liability:** high radical Fukui susceptibility on benzylic/tertiary C–H sites and narrow HOMO–LUMO gaps flag soft spots for CYP3A4/2C9/2D6 oxidation.
-  - **Half-Life:** electronic descriptors capturing metabolic soft-spot density and polarizability drive the significant improvement on this endpoint.
-- **Result for Excelsior Labs:** chemists receive ranked electronic drivers — not an opaque probability — accelerating design-make-test-analyze (DMTA) cycles.
+- **Feature-group attribution** (`charts/shap_quantum_attributions.png`): classical 2D
+  carries **62.6%** of SHAP importance on CYP substrates and **66.4%** on PK/clearance;
+  QC/SQD **8.6%** / **5.5%**; QRC **28.9%** / **28.1%**. Note the 26 `qm_*` columns are
+  empty in the large artifacts (`QC_BLOCK_AUDIT.md`), so this split is 2D-vs-2D-proxy.
+- **An earlier draft said electronic descriptors "drive the improvement"** on Half-Life.
+  The chart beneath that claim contradicted it, and so did the split above. Corrected
+  here rather than deleted.
+- **Result for Excelsior Labs:** ranked drivers with the split stated — most of the
+  signal is 2D, the electronic share small but non-zero.
 
 ---
 

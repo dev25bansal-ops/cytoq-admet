@@ -785,8 +785,12 @@ def test_qc_block_column_claims_match_the_artifact():
     pop = mask.sum(axis=0)
     n_empty_qm = sum(1 for i, n in enumerate(names) if n.startswith("qm_") and pop[i] == 0)
     deck = DECK.read_text(encoding="utf-8")
-    assert "26 `qm_*` columns are empty" in deck or "26 qm_* columns" in deck, \
-        "deck no longer states the 26-empty-qm-column claim"
+    # match on substance, not markdown formatting: the deck writes the claim with
+    # backticks and a line wrap ("its 26 `qm_*` columns\nare empty")
+    import re as _re5
+    flat_deck = _re5.sub(r"\s+", " ", deck).replace("`", "")
+    assert "26 qm_* columns are empty" in flat_deck, (
+        "deck no longer states the 26-empty-qm-column claim")
     assert n_qm == 26 and n_empty_qm == 26, (
         f"artifact now has {n_qm} qm_* columns of which {n_empty_qm} are empty; "
         f"the deck's claim is stale")
@@ -1705,3 +1709,34 @@ def test_every_markdown_doc_has_been_classified():
     assert not unclassified, (
         f"these markdown files exist but were never audited or classified: "
         f"{unclassified}")
+
+
+def test_shap_claims_match_the_chart_data():
+    # Slide 5 asserted that "electronic descriptors capturing metabolic soft-spot density
+    # and polarizability drive the significant improvement" on Half-Life. The chart it
+    # cites says otherwise: classical 2D carries 62.6% of SHAP importance on CYP
+    # substrates and 66.4% on PK/clearance, while QC/SQD carries 8.6% and 5.5%. A claim
+    # contradicted by its own figure is worse than no figure.
+    import json as _json
+    charts = _json.loads((REPO / "04_pitch_roadmap" / "slides_content" / "charts" /
+                          "ablation_results_charts.json").read_text(encoding="utf-8"))
+    fg = charts["shap"]["feature_groups"]
+    cy, pk = fg["CYP_Substrates"], fg["PK_Clearance_HalfLife"]
+
+    deck = DECK.read_text(encoding="utf-8")
+    for label, value in (("CYP classical", cy["classical"]),
+                         ("CYP qc_sqd", cy["qc_sqd"]),
+                         ("PK classical", pk["classical"]),
+                         ("PK qc_sqd", pk["qc_sqd"])):
+        assert f"{value*100:.1f}%" in deck, (
+            f"slide 5 no longer states the measured {label} share ({value*100:.1f}%)")
+
+    # the refuted claim must be gone, and named as refuted
+    assert "drive the significant improvement" not in deck, (
+        "slide 5 again claims electronic descriptors drive a significant improvement")
+    assert "contradicted" in deck, (
+        "slide 5 no longer records that its own chart contradicted the earlier claim")
+
+    # the chart itself must stay marked unusable where it is superseded
+    assert charts.get("dataset_source", "").startswith("RETRACTED"), (
+        "the charts json lost its retraction marker")
