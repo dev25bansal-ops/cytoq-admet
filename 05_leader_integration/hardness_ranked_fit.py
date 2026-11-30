@@ -31,11 +31,20 @@ Writes: 05_leader_integration/hardness_ranked.json
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.stats import spearmanr
+# This script writes a committed artifact whose coefficients the deck quotes. Without
+# a BLAS thread pin the fit's last bits vary run to run, so every regeneration -- and
+# every test-suite run, since a guard executes this script -- dirties the tree with a
+# coin-flip diff. Same convention as the artifact batteries; check_doc_claims enforces
+# it for quantum_* scripts but this one is not in that list.
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import numpy as np  # noqa: E402
+from scipy.stats import spearmanr  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 L = REPO / "05_leader_integration"

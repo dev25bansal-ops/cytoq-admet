@@ -37,7 +37,7 @@ on their per-molecule rows; each records the command that regenerates them.
 | 9 | Reproducibility audit | `05_leader_integration/REPRODUCIBILITY_AUDIT.md` | all 6 checks pass from a fresh clone, re-verified 2026-11-29 |
 | 10 | Live smoke test | `05_leader_integration/smoke_test_batteries.py` | 9/9 batteries (~2 min) |
 | 11 | Workflow/roadmap | `04_pitch_roadmap/` | 3-era resource roadmap |
-| 12 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 82 tests in the guard suite |
+| 12 | Code + artifacts | 4 module dirs + `05_leader_integration/` | 84 tests in the guard suite |
 | 13 | **Live demo (~6 s)** | `05_leader_integration/demo.py` | PASSED, re-measures the negative each run |
 
 ## Final verification (run before submitting)
@@ -63,8 +63,8 @@ python 05_leader_integration/schema_audit.py --root .         # expect: 38/38
 # 5. Live code smoke test (re-runs 9 fast batteries, ~2 min)
 python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 reproduce
 
-# 6. Guard suite (82 tests; 21 corrupt and assert failure, 7 clean-state ones mutation-probed)
-02_quantum_chemistry_sqd/.venv/Scripts/python.exe -m pytest 05_leader_integration/tests -q   # expect: 82 passed
+# 6. Guard suite (84 guards + the self-count check; 21 corrupt and assert failure, 7 clean-state ones mutation-probed)
+02_quantum_chemistry_sqd/.venv/Scripts/python.exe -m pytest 05_leader_integration/tests -q   # expect: 89 passed = 84 guards + 1 self-count + 1 headline + 3 integration
 ```
 
 ## What the submission claims (and what it does not)

@@ -11,9 +11,16 @@ its own hard-coded constants (so it could never see a document drift), and the
 headline check's regex had been mangled into literal 0x08 backspace bytes by
 shell escaping (so it matched nothing and "found" a violation everywhere).
 
-A guard is only worth having if corrupting its target makes it fail. Each test
-below writes a deliberate corruption to a real repository file, runs the checker,
-asserts it fails for the right reason, and always restores the file.
+Two kinds of test live here, and they are not equally strong. Twenty-one write a
+deliberate corruption to a real repository file, run the checker, assert it
+fails for the right reason, and always restore the file -- those are proved
+able to fail. The rest are clean-state tests: they only assert that the clean
+tree passes, and a blind checker would satisfy them too. Seven of the
+clean-state tests were mutation-probed by hand (see PROVENANCE_AUDIT.md) and
+all seven fired, so they are known to be able to fail, but the others are not
+individually proved -- do not read this file as "every guard proved able to
+fail". Six tests may skip when a precondition (a dependency, a rendering
+toolchain) is absent.
 """
 from __future__ import annotations
 
@@ -2149,8 +2156,13 @@ def test_documented_test_count_matches_reality():
     # "48 guards, each proved able to fail" against 82 actual tests, and the submission
     # checklist said "34/34" then "82" in two different places. "Each proved able to
     # fail" also overstated the work -- 21 tests corrupt something and assert failure;
-    # 7 of the 46 clean-state tests were mutation-probed. Only those 7 were individually
-    # proved able to fail.
+    # 7 clean-state tests were mutation-probed. Only those 7 were individually proved
+    # able to fail.
+    #
+    # The count itself drifts whenever a guard is added -- it went 82 -> 84 on
+    # 2026-11-30 -- which is what this test exists to catch. The checklist's expected
+    # pass count is derived from pytest's own collection rather than hard-coded, because
+    # the command it documents runs the whole tests/ directory, not just this file.
     import ast as _ast
     import pathlib as _pl
     import re as _re
@@ -2172,8 +2184,21 @@ def test_documented_test_count_matches_reality():
     chk = (REPO / "05_leader_integration" / "SUBMISSION_CHECKLIST.md").read_text(encoding="utf-8")
     assert f"{live} tests in the guard suite" in chk, (
         "the checklist's test count is stale")
-    assert f"expect: {live} passed" in chk, (
-        "the checklist's expected pass count is stale")
+    # The documented command runs the whole tests/ directory, not just this file, so the
+    # expected pass count must be what pytest actually collects there. Hard-coding `live`
+    # here (the guard-file count) made the guard demand a number its own command could
+    # never print -- the drift class this suite exists to catch, inside the guard itself.
+    import subprocess as _sp
+    coll = _sp.run([sys.executable, "-m", "pytest",
+                    str(REPO / "05_leader_integration" / "tests"), "-q", "--collect-only"],
+                   capture_output=True, text=True, encoding="utf-8",
+                   errors="replace", timeout=600)
+    import re as _re2
+    mm = _re2.search(r"(\d+) tests collected", coll.stdout or "")
+    assert mm, f"pytest could not collect the suite:\n{(coll.stdout or '')[-400:]}"
+    total = int(mm.group(1))
+    assert f"expect: {total} passed" in chk, (
+        f"the checklist's expected pass count is stale; the suite collects {total}")
 
 
 def test_no_functional_absolute_paths():
@@ -2197,3 +2222,26 @@ def test_no_functional_absolute_paths():
     assert r.returncode == 0, f"functional absolute path or credential found:\n{out}"
     assert "DEFECT" not in out, out
     assert "github token         none" in out and "private key          none" in out
+
+
+def test_hardness_chain_runs_in_reasonable_time():
+    # hardness_ranked_fit.py hung past 90 s after the npz migration because the row
+    # comprehension indexed `z[c][i]` -- each access re-decompresses the whole zip
+    # member, so building 49,115 rows was O(n) full decompressions of a 2.3 MB array.
+    # Materialising the columns once took it from 600 s+ to 2 s.
+    #
+    # Time is the only symptom this defect produces: the script is correct, just
+    # unusably slow, and no output-based check would notice.
+    import time as _t
+    t0 = _t.time()
+    r = subprocess.run([sys.executable, "-u",
+                        str(REPO / "05_leader_integration" / "hardness_ranked_fit.py")],
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=240)
+    elapsed = _t.time() - t0
+    out = (r.stdout or "") + (r.stderr or "")
+    assert r.returncode == 0, f"hardness chain failed:\n{out[-600:]}"
+    assert "ranked 49115" in out, "the chain no longer ranks all 49,115 molecules"
+    assert elapsed < 60, (
+        f"hardness chain took {elapsed:.0f}s; an npz member is probably being "
+        f"re-decompressed per row")
