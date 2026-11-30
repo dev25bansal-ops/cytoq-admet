@@ -17,8 +17,8 @@ ADMET prediction — proposed, gated, measured against ten alternatives
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
 > cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report every cheaper avenue exhausted (**1138 cells**), plus one
-> bounded positive that does not reach ADMET.
+> pass, and report every cheaper avenue exhausted (**1238 cells**), plus two
+> bounded positives that do not reach ADMET.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -94,10 +94,8 @@ loses all six — changing the gap's size, not its existence.
 A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); its one
 electronic-structure null excludes only a *large* coupling.
 
-**Measured basis:** 315 pre-registered cells, zero survivors across 40 batteries and
-1138 cells — effort, not independent evidence (within-battery corrections). **One bounded positive:** equally tuned, a 7-qubit reservoir beats tuned
-classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), tying on
-a saturated third — a control for the gate, not an ADMET result (Slide 7).
+**Measured basis:** 315 pre-registered cells, zero survivors across 42 batteries and
+1238 cells — effort, not independent evidence (within-battery corrections). **Two bounded positives, both controls for the gate, neither an ADMET result (Slide 7):** an equally-tuned 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), and the quantum kernel's increment over a matched classical kernel is real (+0.043 AUC, 79/80 cells) yet still loses 0/80 to gradient boosting on ADMET.
 
 ---
 

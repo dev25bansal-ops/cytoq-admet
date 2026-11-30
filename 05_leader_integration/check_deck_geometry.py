@@ -82,11 +82,13 @@ def main() -> int:
     # markdown word count per slide is recorded alongside each measurement; if the
     # count has moved since, the height for that slide is stale and must be
     # re-measured. This is the guard against the guard drifting.
-    # Slide 2 was 419 words / 978px when measured. It is now 411 after adding the
-    # predicted effect size and trimming an equal amount of redundancy, so the
-    # stored height is still an UPPER BOUND and the slide cannot overflow. A taller
-    # edit must be re-measured in the browser pane before this table is updated.
-    WORD_AT_MEASURE = {1: 382, 2: 410, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
+    # Slide 2 was 419 words / 978px when measured. It is now 426 after the
+    # second-positive sentence (2026-11-30), re-measured in the browser pane at
+    # 1123x794: the rendered height is STILL 978px (unchanged slides match their
+    # stored heights exactly, so the basis is comparable), so the stored height
+    # remains exact for this content. A taller edit must be re-measured before
+    # this table is updated.
+    WORD_AT_MEASURE = {1: 382, 2: 426, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
     deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
     if deck_md.is_file():
         md = deck_md.read_text(encoding="utf-8")

@@ -15,7 +15,7 @@
 
 ## What we measured, and why it is credible
 
-> **1138 measured cells across 40 batteries.** Of these, 315
+> **1238 measured cells across 42 batteries.** Of these, 315
 > are the pre-registered signs from the original correction; the rest carry
 > their own per-battery corrections. After fixing a feature-coverage defect, no
 > quantum-derived feature block shows a gain that survives matched controls. The
@@ -38,12 +38,20 @@
 
 Every cell is counted into a per-battery correction, stated explicitly per battery
 in the record rather than implied family-wide. The 315-cell pre-registered core plus
-823 later cells give **1138 total** (`NEGATIVE_RECORD.md` recomputes this from the
-artifacts), across 40 batteries. **Zero survive on ADMET.** One bounded positive
-exists off it -- an equally-tuned 7-qubit reservoir beats equally-tuned classical
-reservoirs on synthetic nonlinear targets, replicates on fresh seeds, and **fails
-its transfer test on real endpoints** (10/45 folds, 0/15 on DILI). It is a positive
-control for the gate, not an ADMET result:
+923 later cells give **1238 total** (`NEGATIVE_RECORD.md` recomputes this from the
+artifacts), across 42 batteries. **Zero survive on ADMET.** Two bounded positives
+exist off it. The first: an equally-tuned 7-qubit reservoir beats equally-tuned
+classical reservoirs on synthetic nonlinear targets, replicates on fresh seeds, and
+**fails its transfer test on real endpoints** (10/45 folds, 0/15 on DILI). The
+second, found 2026-11-30: the **quantum kernel's increment over an
+identically-structured classical kernel** is real on real molecules — +0.043 AUC in
+79 of 80 cells across four ADMET endpoints, +0.081 in 20/20 on DYRK1A — and on
+DYRK1A (where the Q²SAR paper made its claim) it lifts the kernel family past
+gradient boosting (+0.011, 16/20, p=0.006) at 15% of the claimed magnitude, with the
+primary scaffold splits alone below significance (6/10, p=0.38). But the kernel-SVM
+family loses 0/80 to gradient boosting on the ADMET endpoints, so a real quantum
+increment still does not become an ADMET advantage. Both positives are controls for
+the gate, not ADMET results:
 
 | Avenue | Outcome |
 | --- | --- |
@@ -78,7 +86,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-COMPLETE counted record of all forty batteries (1138 cells, per-battery table,
+COMPLETE counted record of all forty-two batteries (1238 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 

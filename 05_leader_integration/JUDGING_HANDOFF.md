@@ -21,14 +21,15 @@ If asked for one number: **2D structure predicts MP2 correlation energy at R² 0
 
 ---
 
-## 2. The four numbers to have ready
+## 2. The five numbers to have ready
 
 | # | Number | What it is | Why a judge will ask |
 | --- | --- | --- | --- |
 | 1 | **0.5855 / 0.6148 / 0.7368** | Morgan fingerprint alone, AUC on CYP2C9/3A4/2D6 substrate | "Isn't 2D good enough already?" — Yes, partly. Say so first. |
 | 2 | **+0.0021, p = 0.86** | A cheap electronic proxy (Gasteiger) added to Morgan, on 2,661 hERG test molecules | "Could electronics add a little?" — We tested it at adequate power; it added ~nothing. |
 | 3 | **R² 0.745, ρ 0.914** | 2D predicting MP2 correlation energy, 278 molecules | The strongest thing we found, and it argues *against* our own proposal. Lead with it. |
-| 4 | **1,138 cells / 40 batteries** | The negative record | Say "effort, not independent evidence — corrections are within-battery" before anyone asks. |
+| 4 | **1,238 cells / 42 batteries** | The negative record | Say "effort, not independent evidence — corrections are within-battery" before anyone asks. |
+| 5 | **+0.043, 79/80 cells** | Quantum kernel's increment over a matched classical kernel, 4 ADMET endpoints | "Is anything quantum here real?" — This is: a reproducible increment on real molecules, yet still 0/80 against gradient boosting. |
 
 ---
 
@@ -99,7 +100,7 @@ Run it once before you walk in, on the machine you will present from.
 ## 7. The one-line close
 
 > "We set out to find quantum advantage in ADMET. We built the apparatus to test it, ran
-> 1,138 cells, found nothing that survives matched controls, and then found that the
+> 1,238 cells, found nothing that survives matched controls, and then found that the
 > premise behind the whole idea — that electronic structure carries what 2D cannot — is
 > itself largely false on the only data we could get. That is the result. The proposal is
 > the one question the data leaves open."

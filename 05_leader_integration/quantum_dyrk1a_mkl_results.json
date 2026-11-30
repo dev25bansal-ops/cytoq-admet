@@ -1,0 +1,264 @@
+{
+ "run": "2026-11-30",
+ "dataset": {
+  "source": "ChEMBL REST API, target_chembl_id=CHEMBL2292, standard_type=IC50, standard_units=nM, pulled 2026-11-30",
+  "n_molecules": 2046,
+  "n_active": 1267,
+  "label": "median pIC50 >= 6.0",
+  "cache": "dyrk1a_chembl_ic50.json"
+ },
+ "claim_being_tested": {
+  "paper": "arXiv:2607.11701 Q2SAR",
+  "gb_auc": 0.8037,
+  "mkl_auc": 0.875,
+  "delta": 0.07130000000000003
+ },
+ "design": {
+  "modes": [
+   "scaffold",
+   "stratified"
+  ],
+  "seeds": 10,
+  "folds": 5,
+  "nq": 7,
+  "cap": 1200,
+  "Cs": [
+   0.1,
+   1.0,
+   10.0
+  ],
+  "cells": 20
+ },
+ "cells": [
+  {
+   "mode": "scaffold",
+   "seed": 0,
+   "mkl_q": 0.8463458614283912,
+   "mkl_c": 0.7347637053062203,
+   "gb": 0.8480452042386976,
+   "delta_mql_minus_gb": -0.0016993428103063257,
+   "delta_mqc_minus_gb": -0.11328149893247733,
+   "delta_mql_minus_mqlc": 0.111582156122171
+  },
+  {
+   "mode": "scaffold",
+   "seed": 1,
+   "mkl_q": 0.8328660896724804,
+   "mkl_c": 0.7701814701463954,
+   "gb": 0.84182527706234,
+   "delta_mql_minus_gb": -0.008959187389859546,
+   "delta_mqc_minus_gb": -0.07164380691594449,
+   "delta_mql_minus_mqlc": 0.06268461952608495
+  },
+  {
+   "mode": "scaffold",
+   "seed": 2,
+   "mkl_q": 0.8383749235604305,
+   "mkl_c": 0.7414338818646166,
+   "gb": 0.8369250058490991,
+   "delta_mql_minus_gb": 0.001449917711331561,
+   "delta_mqc_minus_gb": -0.09549112398448245,
+   "delta_mql_minus_mqlc": 0.09694104169581401
+  },
+  {
+   "mode": "scaffold",
+   "seed": 3,
+   "mkl_q": 0.8024112724008949,
+   "mkl_c": 0.7351975877597364,
+   "gb": 0.8016435823078876,
+   "delta_mql_minus_gb": 0.0007676900930072339,
+   "delta_mqc_minus_gb": -0.06644599454815123,
+   "delta_mql_minus_mqlc": 0.06721368464115847
+  },
+  {
+   "mode": "scaffold",
+   "seed": 4,
+   "mkl_q": 0.8381975648778518,
+   "mkl_c": 0.7407444207124698,
+   "gb": 0.8412720908543806,
+   "delta_mql_minus_gb": -0.0030745259765288637,
+   "delta_mqc_minus_gb": -0.10052767014191089,
+   "delta_mql_minus_mqlc": 0.09745314416538202
+  },
+  {
+   "mode": "scaffold",
+   "seed": 5,
+   "mkl_q": 0.822297469468211,
+   "mkl_c": 0.734168630352029,
+   "gb": 0.8053229399962195,
+   "delta_mql_minus_gb": 0.01697452947199134,
+   "delta_mqc_minus_gb": -0.07115430964419067,
+   "delta_mql_minus_mqlc": 0.08812883911618201
+  },
+  {
+   "mode": "scaffold",
+   "seed": 6,
+   "mkl_q": 0.8484188173529315,
+   "mkl_c": 0.7194746372841485,
+   "gb": 0.8187418645430427,
+   "delta_mql_minus_gb": 0.029676952809888912,
+   "delta_mqc_minus_gb": -0.09926722725889417,
+   "delta_mql_minus_mqlc": 0.12894418006878308
+  },
+  {
+   "mode": "scaffold",
+   "seed": 7,
+   "mkl_q": 0.8423896897570536,
+   "mkl_c": 0.7427631835804401,
+   "gb": 0.8009127448534972,
+   "delta_mql_minus_gb": 0.04147694490355649,
+   "delta_mqc_minus_gb": -0.05814956127305717,
+   "delta_mql_minus_mqlc": 0.09962650617661366
+  },
+  {
+   "mode": "scaffold",
+   "seed": 8,
+   "mkl_q": 0.8312245201827734,
+   "mkl_c": 0.7410394311201709,
+   "gb": 0.82100042050572,
+   "delta_mql_minus_gb": 0.010224099677053244,
+   "delta_mqc_minus_gb": -0.0799609893855491,
+   "delta_mql_minus_mqlc": 0.09018508906260234
+  },
+  {
+   "mode": "scaffold",
+   "seed": 9,
+   "mkl_q": 0.8282414431428652,
+   "mkl_c": 0.7516230577558025,
+   "gb": 0.843946172079556,
+   "delta_mql_minus_gb": -0.015704728936690837,
+   "delta_mqc_minus_gb": -0.09232311432375355,
+   "delta_mql_minus_mqlc": 0.07661838538706271
+  },
+  {
+   "mode": "stratified",
+   "seed": 0,
+   "mkl_q": 0.9055780804515068,
+   "mkl_c": 0.8444555243844285,
+   "gb": 0.8934388662555246,
+   "delta_mql_minus_gb": 0.012139214195982118,
+   "delta_mqc_minus_gb": -0.04898334187109639,
+   "delta_mql_minus_mqlc": 0.061122556067078504
+  },
+  {
+   "mode": "stratified",
+   "seed": 1,
+   "mkl_q": 0.8958759602509581,
+   "mkl_c": 0.8172457424310586,
+   "gb": 0.8897483917982125,
+   "delta_mql_minus_gb": 0.006127568452745513,
+   "delta_mqc_minus_gb": -0.07250264936715382,
+   "delta_mql_minus_mqlc": 0.07863021781989935
+  },
+  {
+   "mode": "stratified",
+   "seed": 2,
+   "mkl_q": 0.8981452797131123,
+   "mkl_c": 0.8362210810362152,
+   "gb": 0.8875448018228246,
+   "delta_mql_minus_gb": 0.010600477890287818,
+   "delta_mqc_minus_gb": -0.051323720786609406,
+   "delta_mql_minus_mqlc": 0.061924198676897226
+  },
+  {
+   "mode": "stratified",
+   "seed": 3,
+   "mkl_q": 0.900471309754901,
+   "mkl_c": 0.8377514833241639,
+   "gb": 0.8872331977601595,
+   "delta_mql_minus_gb": 0.013238111994741208,
+   "delta_mqc_minus_gb": -0.04948171443599565,
+   "delta_mql_minus_mqlc": 0.06271982643073686
+  },
+  {
+   "mode": "stratified",
+   "seed": 4,
+   "mkl_q": 0.896693690684622,
+   "mkl_c": 0.8157179522947582,
+   "gb": 0.8656287606697214,
+   "delta_mql_minus_gb": 0.03106493001490056,
+   "delta_mqc_minus_gb": -0.04991080837496327,
+   "delta_mql_minus_mqlc": 0.08097573838986383
+  },
+  {
+   "mode": "stratified",
+   "seed": 5,
+   "mkl_q": 0.9121362977970074,
+   "mkl_c": 0.8347043137395957,
+   "gb": 0.8880389245588558,
+   "delta_mql_minus_gb": 0.024097373238151622,
+   "delta_mqc_minus_gb": -0.053334610819260095,
+   "delta_mql_minus_mqlc": 0.07743198405741172
+  },
+  {
+   "mode": "stratified",
+   "seed": 6,
+   "mkl_q": 0.9066261296477695,
+   "mkl_c": 0.8462263616704797,
+   "gb": 0.8869598322748736,
+   "delta_mql_minus_gb": 0.019666297372895845,
+   "delta_mqc_minus_gb": -0.04073347060439383,
+   "delta_mql_minus_mqlc": 0.06039976797728967
+  },
+  {
+   "mode": "stratified",
+   "seed": 7,
+   "mkl_q": 0.8951132942429705,
+   "mkl_c": 0.8230185690142093,
+   "gb": 0.8912371580912548,
+   "delta_mql_minus_gb": 0.003876136151715626,
+   "delta_mqc_minus_gb": -0.06821858907704555,
+   "delta_mql_minus_mqlc": 0.07209472522876118
+  },
+  {
+   "mode": "stratified",
+   "seed": 8,
+   "mkl_q": 0.8880182216215257,
+   "mkl_c": 0.8117671241505867,
+   "gb": 0.8765298558821779,
+   "delta_mql_minus_gb": 0.011488365739347684,
+   "delta_mqc_minus_gb": -0.06476273173159128,
+   "delta_mql_minus_mqlc": 0.07625109747093897
+  },
+  {
+   "mode": "stratified",
+   "seed": 9,
+   "mkl_q": 0.8928699193806647,
+   "mkl_c": 0.8167464218349159,
+   "gb": 0.8795541753401738,
+   "delta_mql_minus_gb": 0.013315744040490896,
+   "delta_mqc_minus_gb": -0.06280775350525787,
+   "delta_mql_minus_mqlc": 0.07612349754574876
+  }
+ ],
+ "n_cells": 20,
+ "R1_mklq_vs_gb": {
+  "mean_delta": 0.010837328432235106,
+  "pos": 16,
+  "n": 20,
+  "p": 0.005908966064453125
+ },
+ "R1_scaffold": {
+  "mean_delta": 0.0071132349553443205,
+  "pos": 6,
+  "n": 10,
+  "p": 0.376953125
+ },
+ "R1_pass": true,
+ "R2_mklq_vs_mklc": {
+  "mean_delta": 0.08135256278132401,
+  "pos": 20,
+  "n": 20,
+  "p": 9.5367431640625e-07
+ },
+ "R2_pass": true,
+ "R4_mklc_vs_gb": {
+  "mean_delta": -0.07051523434908889,
+  "pos": 0,
+  "n": 20,
+  "p": 1.0
+ },
+ "survives_attribution": true,
+ "verdict": "Q2SAR's claimed direction REPRODUCES on its own target and survives quantum attribution",
+ "elapsed_s": 737.0
+}

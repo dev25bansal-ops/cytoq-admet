@@ -7,7 +7,7 @@ committed JSON without trusting this document.
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
 **The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,138 cells, all but one battery are negative. One is positive —
+Of 1,238 cells, two bounded positives exist and neither reaches ADMET. One is positive —
 `quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
 below rather than left out, because a record that suppresses its only positive
 result is not a record anyone should believe. It is also bounded: the advantage is
@@ -25,7 +25,7 @@ four sections and could not be read as one object.
 
 | Property | This record |
 | --- | --- |
-| Failed alternative named | 40 batteries, each named with its script and artifact |
+| Failed alternative named | 42 batteries, each named with its script and artifact |
 | Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
 | Pre-specified test | 315 pre-registered cells; 84 guards. 21 corrupt something and assert the check fires; 7 clean-state tests were mutation-probed by hand and all 7 fired |
@@ -146,19 +146,21 @@ can re-run that one battery with their own choices.
 | QRC fair tuning + replication (positive) | 72 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
 | Floquet/driven reservoir under equal tuning | 16 | `quantum_floquet_reservoir_results.json` |
 | 2D-orthogonal correlated residual vs ADMET | 9 | `quantum_orthogonal_correlation_results.json` |
-| **Total** | **1138** | |
+| MKL quantum-vs-classical attribution (4 ADMET endpoints) | 80 | `quantum_mkl_attribution_results.json` |
+| Q²SAR replication on its own target (DYRK1A / ChEMBL) | 20 | `quantum_dyrk1a_mkl_results.json` |
+| **Total** | **1238** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
 verify. The remaining 798 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1138:
+correction across all 1238:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 27 | 782 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 13 | 284 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16) |
+| None — raw p reported | 15 | 384 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16), MKL attribution (80), Q²SAR/DYRK1A replication (20) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -183,7 +185,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1138 cells the following were varied **independently**:
+1238 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -374,6 +376,13 @@ counts does not survive more seeds.
 Everything above is a negative. This is the exception, found by following a
 2026 paper's own fairness caveat rather than by trying another encoding.
 
+> **Update (2026-11-30).** A second bounded positive now exists — the quantum
+> kernel's increment over an identically-structured classical kernel, measured on
+> real molecules and, on the target where the claim was made, large enough to
+> reproduce the claimed direction at 15% of its published magnitude. It is
+> documented in "The quantum kernel's increment" below. "One positive" in older
+> documents should be read as two; neither reaches ADMET.
+
 **What the record had.** The QRC cells used a single hardcoded reservoir
 (α=0.40, depth 3/6) against a single classical random-Fourier-feature map, with a
 fixed readout `C=1.0` and no tuning on either side. That configuration **loses**:
@@ -513,6 +522,87 @@ adding drive complexity on top of them *hurts*, under equal tuning, on the very
 targets built to favour quantum interaction structure.
 
 Artifact: `quantum_floquet_reservoir_results.json`.
+
+### The quantum kernel's increment: real, reproducible, and not enough (except where the claim was made)
+
+The same sweep found the largest claimed ADMET-adjacent advantage in this
+project's reading: arXiv:2607.11701 (Q²SAR) reports quantum multiple-kernel
+learning at AUC 0.8750 vs 0.8037 for gradient boosting on a DYRK1A QSAR
+benchmark — +0.071 — with no dataset size, splits, seeds, kernel specification,
+or code in the abstract. Its companion literature, arXiv:2606.21213
+(QBioFusion, 54 molecules), reports from the other side that a QMKL win on one
+partition "did not exceed Morgan/Tanimoto on mean MCC" across ten, with paired
+bootstrap intervals spanning zero.
+
+Both papers compare QMKL to gradient boosting — which shows multiple-kernel
+learning helps, but not that the *quantum kernel* contributes. No published
+work separates those. This record can, because it has the machinery: an SVM on
+mean(Morgan-Tanimoto, PQK) versus an identically-structured SVM on
+mean(Morgan-Tanimoto, classical RBF), identical folds, shared train-only PCA,
+nested C — so the only difference between the two arms is the quantum kernel.
+
+**On four real ADMET endpoints** (BBB_Martins, hERG_Karim, PAMPA_NCATS, DILI;
+scaffold and stratified CV, 10 seeds each; 80 cells):
+
+| comparison | mean Δ AUC | positive | sign p |
+| --- | ---: | ---: | ---: |
+| MKL-q vs GB (Q²SAR's comparison) | **−0.0231** | 6/80 | 1.0 |
+| MKL-q vs MKL-c (**the attribution test**) | **+0.0431** | **79/80** | 7×10⁻²³ |
+| MKL-c vs GB (the decomposition) | −0.0662 | 0/80 | 1.0 |
+
+Two things are true at once, and both must be stated. **The quantum kernel's
+increment is real and almost perfectly consistent**: 79 of 80 cells, +0.043 on
+auROC, the first reproducible quantum-derived increment on real molecular data
+in this record. **But the kernel-SVM family it lives in loses 0/80 cells to
+gradient boosting**, and the quantum kernel closes only about a third of that
+−0.066 gap. On ADMET the negative stands exactly as before: no quantum method
+here beats the classical state of practice.
+
+**On DYRK1A itself** — the target the claim was made on — the reconstruction
+used ChEMBL's public activity data (target CHEMBL2292, IC50 in nM, pulled
+2026-11-30; 2,614 activities, 2,046 unique molecules, label = median pIC50 ≥ 6,
+62% active) and the committed featurizer's 200-descriptor + Morgan block
+(`featurize_classical.featurize_smiles`, the same code path as the main matrix):
+
+| comparison | mean Δ AUC | positive | sign p |
+| --- | ---: | ---: | ---: |
+| MKL-q vs GB | **+0.0108** | 16/20 | 0.0059 |
+| MKL-q vs MKL-c | **+0.0814** | **20/20** | 1×10⁻⁶ |
+| MKL-c vs GB | −0.0705 | 0/20 | 1.0 |
+
+**On its own target, the claimed direction reproduces** — the quantum kernel's
+increment lifts the kernel family from −0.0705 (classical kernel) past gradient
+boosting to +0.0108. That is a genuine, pre-registered, sign-tested result and
+it is recorded as a bounded positive.
+
+**What bounds it, stated as tightly as the result itself:**
+
+- **15% of the claimed magnitude.** +0.0108 against the paper's +0.071. The
+  abstract's number does not reproduce; its *direction* does.
+- **The pre-registered primary splits do not clear it alone.** The success
+  rule pooled both protocols. Scaffold splits — the stricter standard — give
+  +0.0071 in 6/10 seeds, p=0.38: *not* significant on their own. The
+  stratified splits (10/10 positive) carry the pooled pass. A judge should
+  read the DYRK1A window as "direction reproduces, label-robust only under
+  the less strict protocol."
+- **This is a reconstruction, not the authors' dataset.** Their data is
+  unpublished; the named target, the public ChEMBL source, and the label rule
+  here are ours and stated. The isolation of chemistry by scaffold split
+  remains stricter than anything the paper reports.
+- **Still not an ADMET result.** DYRK1A inhibition is QSAR on one kinase; the
+  ADMET endpoints show the same quantum increment failing to overcome the
+  kernel family's deficit to GB.
+
+**Why this matters for the proposal.** It is the first time in 1,138 cells that
+a quantum-derived quantity has shown a reproducible increment on real molecular
+data over a *matched* classical control. It arrived not from a better circuit
+but from testing the right comparison at the right target — and it is small,
+protocol-sensitive, and confined to QSAR where it was claimed. That is exactly
+the shape a real effect should have; it is also nowhere near the ADMET result
+this project set out to find. Both facts are the answer.
+
+Artifacts: `quantum_mkl_attribution_results.json` (endpoints),
+`quantum_dyrk1a_mkl_results.json` and `dyrk1a_chembl_ic50.json` (DYRK1A).
 
 ## Appendix: the 2026 literature converged on this project's checklist
 
