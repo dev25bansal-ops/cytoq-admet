@@ -84,6 +84,7 @@ FULL_RECORD_SPECS = [
     ("quantum_mkl_attribution_results.json", ("n_cells",)),
     ("quantum_dyrk1a_mkl_results.json", ("n_cells",)),
     ("quantum_mkl_diversity_results.json", ("n_cells",)),
+    ("quantum_mkl_nested_selection_results.json", ("n_cells",)),
 ]
 
 
@@ -162,17 +163,26 @@ def main() -> int:
             # total claim. Scope words must now be adjacent to the count itself
             # (within 40 chars) to suppress it.
             window = text[max(0, m.start() - 40):m.end() + 40].lower()
-            scoped = any(w in window
+            before_window = text[max(0, m.start() - 40):m.start()].lower()
+            # Scope by the count's own artifact/task label immediately before it,
+            # not by unrelated words later in the sentence (e.g. "kernel-diversity
+            # control" was suppressing a true overall total quoted earlier).
+            scoped = any(re.search(r"(?:^|[^a-z0-9])" + re.escape(w) + r"[^.\n]{0,24}$", before_window)
                          for w in ("pursuit2", "kernel", "h1", "low-data",
                                    "representability", "all-in", "prior",
                                    "per task", "per endpoint"))
-            # "across" is ambiguous and silently suppressed a real total: the deck
-            # read "315 pre-registered cells, zero survivors across 38 batteries",
-            # where "across" scopes the BATTERY count, not the cell count. Treat it
-            # as a scope word only when "batter" does not follow it nearby.
+            # A count explicitly scoped to a correction family (e.g. Holm across
+            # 116 cells) is a battery comparison, not the record total.
+            if re.search(r"holm\s+across\s+$", before_window):
+                scoped = True
+            # "across" scopes a count only for the established per-endpoint form
+            # ("116 cells across 29 endpoints"). A following battery/row count is
+            # a separate total and must not suppress validation of the cell count.
             if "across" in window:
                 tail = window[window.index("across"):]
-                if "batter" not in tail[:24]:
+                if "endpoint" in tail[:48] and not any(
+                    w in tail[:48] for w in ("batter", "artifact-backed row", "artifact row")
+                ):
                     scoped = True
             if scoped:
                 continue
@@ -664,6 +674,7 @@ def main() -> int:
             "quantum_mkl_attribution_results.json",
             "quantum_dyrk1a_mkl_results.json",
             "quantum_mkl_diversity_results.json",
+            "quantum_mkl_nested_selection_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}

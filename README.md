@@ -15,7 +15,7 @@
 
 ## What we measured, and why it is credible
 
-**1,338 measured cells across 43 artifact-backed rows (42 distinct batteries; 1338 measured cells total).** Of these, 315 are pre-registered. No quantum component beats the classical state of practice on the ADMET endpoints. A kernel-diversity control refined the bounded-positive story: the DYRK1A quantum-kernel result survives Laplacian and polynomial-3 controls (+0.0230 AUC over the best classical kernel; 20 positive seeds of 20), while the same apparent gain on four ADMET endpoints collapses to +0.0024 (39 positive seeds of 80, p=0.63). The DYRK1A result is QSAR on one ChEMBL reconstruction, not an ADMET advantage. The separate synthetic QRC positive still fails transfer to real endpoints (10/45 folds, 0/15 on DILI).
+**1,358 measured cells across 45 artifact-backed rows (44 unique files; 1358 measured cells total).** Of these, 315 are pre-registered. No quantum component beats the classical state of practice on the tested ADMET endpoints. On DYRK1A, fixed-grid PQK exceeds the best of Laplacian, polynomial-3 and RBF by +0.0230 AUC in all 20 partition seeds. Under fully nested family and hyperparameter selection, however, the mean shrinks to +0.0031 on scaffold seeds (9/10, p=0.0107) and +0.00075 on stratified seeds (7/10, p=0.172), failing the pre-registered two-protocol significance rule. On four ADMET endpoints, the earlier +0.043-vs-RBF result dissolves into kernel diversity: Laplacian recovers 85%, leaving +0.0024 (39 positive seeds of 80, p=0.63). DYRK1A is one ChEMBL QSAR reconstruction, not an ADMET advantage. The separate synthetic QRC positive still fails transfer to real endpoints (10/45 folds, 0/15 on DILI).
 
 ### What the project ships
 
@@ -31,7 +31,7 @@
 
 ### Exhausted search for any quantum advantage
 
-Every cell is counted into a per-battery correction. The 315-cell pre-registered core plus 1,023 later cells give **1,338 total** across 43 artifact-backed rows (42 distinct batteries). No quantum component beats the classical state of practice on the ADMET endpoints. Two bounded positive results remain off that ground. First: an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets, then **fails transfer** to real endpoints (10/45 folds, 0/15 on DILI). Second: on DYRK1A QSAR, PQK beats the best of Laplacian, polynomial-3 and RBF by +0.0230 AUC in all 20 partition seeds, under both scaffold and stratified splits. On four ADMET endpoints, the earlier +0.043-vs-RBF result dissolves into kernel diversity: Laplacian recovers 85%, leaving +0.0024 (39 positive seeds of 80, p=0.63). DYRK1A is one ChEMBL reconstruction, not an ADMET result:
+Every cell is counted into a per-battery correction. The 315-cell pre-registered core plus 1,023 later cells give **1,358 total** across 45 artifact-backed rows (44 unique artifact files; two batteries have separate artifacts). No quantum component beats the classical state of practice on the ADMET endpoints. Two bounded positive results remain off that ground. First: an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets, then **fails transfer** to real endpoints (10/45 folds, 0/15 on DILI). Second: on DYRK1A QSAR, PQK beats the best of Laplacian, polynomial-3 and RBF by +0.0230 AUC in all 20 partition seeds, under fixed-grid selection. With kernel family and hyperparameters both selected inside nested training folds, scaffold mode remains small (+0.0031, 9/10 seeds, p=0.0107) and stratified mode is not significant (+0.00075, 7/10, p=0.172). On four ADMET endpoints, the earlier +0.043-vs-RBF result dissolves into kernel diversity: Laplacian recovers 85%, leaving +0.0024 (39 positive seeds of 80, p=0.63). DYRK1A is one ChEMBL reconstruction, not an ADMET result:
 
 | Avenue | Outcome |
 | --- | --- |
@@ -66,7 +66,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-COMPLETE counted record of all forty-three batteries (1338 cells, per-battery table,
+COMPLETE counted record of all forty-five artifact-backed rows (1358 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 

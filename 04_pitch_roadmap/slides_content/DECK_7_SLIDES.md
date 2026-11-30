@@ -16,9 +16,10 @@ ADMET prediction — proposed, gated, measured against ten alternatives
 
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
-> We propose that path, ship the **five-control gate** any claim must pass, and
-> report **1338 cells** plus two bounded results: synthetic QRC that fails transfer,
-> and a DYRK1A QSAR increment that survives diversity controls, not an ADMET advantage.
+> cannot express. We propose that path, ship the **five-control gate** any claim must pass, and
+> report **1358 cells** plus two bounded results: synthetic QRC that fails transfer,
+> and a DYRK1A QSAR increment that does not survive fully nested selection across
+> both protocols.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -94,8 +95,8 @@ loses all six — changing the gap's size, not its existence.
 A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); its one
 electronic-structure null excludes only a *large* coupling.
 
-**Measured basis:** 315 pre-registered cells, zero ADMET survivors across 43 batteries and
-1338 cells — effort, not independent evidence (within-battery corrections). **Two bounded results, neither an ADMET advantage:** an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets (8/8 on two); on ChEMBL DYRK1A QSAR, the quantum kernel beats the best of Laplacian/poly3/RBF by +0.023 AUC in all 20 seeds. On four ADMET endpoints, the earlier +0.043-vs-RBF increment is mostly kernel diversity: quantum minus best classical is +0.0024 (39 positive seeds of 80, p=0.63).
+**Measured basis:** 315 pre-registered cells, zero ADMET survivors across 45 artifact-backed rows and
+1358 cells — effort, not independent evidence (within-battery corrections). **Two bounded results, neither an ADMET advantage:** an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic targets (8/8 on two); on a ChEMBL DYRK1A reconstruction, fixed-grid PQK beats Laplacian/poly3/RBF by +0.023 AUC, but fully nested selection shrinks this to +0.0031 (scaffold, 9/10, p=0.011) and +0.00075 (stratified, 7/10, p=0.172). On four ADMET endpoints, the earlier +0.043-vs-RBF increment is kernel diversity: quantum minus best classical +0.0024 (39/80, p=0.63).
 
 ---
 

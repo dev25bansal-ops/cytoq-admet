@@ -27,10 +27,10 @@ on their per-molecule rows; each records the command that regenerates them.
 | # | Deliverable | Path | State |
 | --- | --- | --- | --- |
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
-| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,455 bytes, 8 pages |
+| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,553 bytes, 8 pages |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
-| 4 | Repository README | `README.md` | headline matches the 1338-cell record |
-| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 43 batteries, 1338 cells |
+| 4 | Repository README | `README.md` | headline matches the 1358-cell record |
+| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 45 artifact-backed rows, 1358 cells |
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 24/24 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
@@ -72,10 +72,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 **Claims:**
 1. A reproducible hybrid pipeline for 6 coupled ADMET endpoints, schema-validated,
    with real CUDA-Q GPU execution and qBraid simulator cross-checks.
-2. A quantified negative: 1338 measured cells across 43 artifact-backed rows / 42
-   distinct batteries, with the
-   **mechanisms measured** (sample-complexity wall; 2D graph
-   sufficiency; `24.09 kcal/mol` barrier gaps uncorrelated with ADMET at `ρ=0.03`).
+2. A quantified ADMET negative: no tested quantum method beats the classical state of practice across the measured ADMET endpoints. The separate DYRK1A QSAR reconstruction is bounded: fixed-grid PQK survives Laplacian/poly3 controls, but fully nested selection yields only +0.0031 on scaffolds (9/10, p=0.0107) and +0.00075 on stratified splits (7/10, p=0.172), failing the two-protocol significance rule.
 3. A falsifiable proposal: correlated `CAS(14e,14o)` Compound I barriers, with a
    stated predicted effect (`+0.03` to `+0.08` Spearman) and a stated low prior.
 
@@ -96,7 +93,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 
 ## Commit state at time of writing
 
-All 43 artifact-backed rows (42 distinct batteries) committed with artifacts, 1338 measured cells, 24 headline figures
+All 45 artifact-backed rows (44 unique artifact files; two batteries have separate artifacts) committed with artifacts, 1358 measured cells, 24 headline figures
 verifying, 89 tests passing (84 guards), and `demo.py` reproducing the central negative in
 about 6 seconds. Re-verify with the commands above rather than trusting this line --
 it went stale once already.
