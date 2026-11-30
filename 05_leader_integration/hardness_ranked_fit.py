@@ -60,10 +60,13 @@ def main() -> int:
         zp = SCREEN.with_name("hardness_screen_rows.npz")
         if zp.is_file():
             z = np.load(zp, allow_pickle=False)
-            n = len(z["smiles"])
-            screen_rows = [{c: (str(z[c][i]) if z[c].dtype.kind == "U"
-                                else float(z[c][i]))
-                            for c in z.files} for i in range(n)]
+            # Materialise every column ONCE. `z[c][i]` inside the row loop re-decompresses
+            # the whole array on each access, so the comprehension was O(n) full
+            # decompressions of a 2.3 MB member -- it hung past 90 s on 49,115 rows.
+            _cols = {c: z[c] for c in z.files}
+            n = len(_cols["smiles"])
+            screen_rows = [{c: (str(v[i]) if v.dtype.kind == "U" else float(v[i]))
+                            for c, v in _cols.items()} for i in range(n)]
         else:
             print("no rows and no npz; regenerating the screen", flush=True)
             import subprocess as _sp
@@ -136,7 +139,8 @@ def main() -> int:
                           else None),
         "n_ranked": (ranked_count if ranked is None else len(ranked)),
     }, indent=1), encoding="utf-8")
-    print(f"ranked {len(ranked)} molecules -> {OUT.name}")
+    print(f"ranked {ranked_count if ranked is None else len(ranked)} molecules -> "
+          f"{OUT.name}")
     return 0
 
 
