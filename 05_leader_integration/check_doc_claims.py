@@ -79,6 +79,7 @@ FULL_RECORD_SPECS = [
     ("quantum_qrc_fair_tuning_results.json", ("n_cells_total",)),
     ("quantum_qrc_replication_results.json", ("n_cells_total",)),
     ("quantum_qrc_transfer_results.json", ("n_cells_total",)),
+    ("quantum_floquet_reservoir_results.json", ("n_cells",)),
 ]
 
 
@@ -655,6 +656,7 @@ def main() -> int:
             "quantum_qrc_fair_tuning_results.json",
             "quantum_qrc_replication_results.json",
             "quantum_qrc_transfer_results.json",
+            "quantum_floquet_reservoir_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}

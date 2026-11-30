@@ -7,7 +7,7 @@ committed JSON without trusting this document.
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
 **The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,113 cells, all but one battery are negative. One is positive —
+Of 1,129 cells, all but one battery are negative. One is positive —
 `quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
 below rather than left out, because a record that suppresses its only positive
 result is not a record anyone should believe. It is also bounded: the advantage is
@@ -25,7 +25,7 @@ four sections and could not be read as one object.
 
 | Property | This record |
 | --- | --- |
-| Failed alternative named | 39 batteries, each named with its script and artifact |
+| Failed alternative named | 40 batteries, each named with its script and artifact |
 | Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
 | Pre-specified test | 315 pre-registered cells; 84 guards. 21 corrupt something and assert the check fires; 7 clean-state tests were mutation-probed by hand and all 7 fired |
@@ -144,19 +144,20 @@ can re-run that one battery with their own choices.
 | Selective generation vs label-oracle control | 45 | `quantum_selective_generation_results.json` |
 | Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
 | QRC fair tuning + replication (positive) | 72 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
-| **Total** | **1113** | |
+| Floquet/driven reservoir under equal tuning | 16 | `quantum_floquet_reservoir_results.json` |
+| **Total** | **1129** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
 verify. The remaining 798 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1113:
+correction across all 1129:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 12 | 268 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45) |
+| None — raw p reported | 13 | 284 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -181,7 +182,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1113 cells the following were varied **independently**:
+1129 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -473,6 +474,44 @@ reservoirs on targets built with the interaction order it favours, and that
 advantage is worth nothing on real molecular descriptors.** The first half is a
 real measurement and the record keeps it; the second half is why the project's
 conclusion does not change.
+
+### The newest claim in the literature, run through the same gate
+
+A sweep of the 2026 arxiv literature (2026-11-30) turned up two fresh claims that
+quantum reservoirs beat classical models on molecular tasks: arXiv:2609.11071v2
+(a coherent Floquet/discrete-time-crystal reservoir "outperforming an echo-state
+network" on inhibitor and BBB classification and spectral-gap forecasting) and
+arXiv:2412.06758v1 (QRC robustness advantages on molecular bioactivity). Neither
+abstract reports its splits, its effect sizes, its seed count, or whether the
+classical side was tuned equally — the three controls that decided every QRC
+question in this record.
+
+The Floquet class is also *strictly richer* than what the record had tested: the
+static re-uploading reservoir's generator commutes with itself between layers,
+while a periodically kicked ring with alternating-axis π/2 pulses does not
+commute at any instant. If the record's negative were an artifact of testing only
+static circuits, this is where it would break.
+
+It was tested on the same testbed, seeds and protocol as the QRC positive above:
+same two synthetic targets, n = 600, 8 seeds, 5-fold CV, and **four** arms each
+tuned over an identical 75-config nested grid (the Floquet arm's grid tunes drive
+amplitude, kick period and readout; the static arm its alpha/depth/readout; RFF
+and tanh-ELM their matched classical parameters):
+
+| comparison (pooled, 16 cells) | Δ | positive | sign-test p |
+| --- | ---: | ---: | ---: |
+| **Floquet vs better tuned classical** | **+0.0172** | 11/16 | 0.105 |
+| Floquet vs the static QRC | **−0.0297** | 5/16 | 0.96 |
+
+**The driven class does not clear the gate, and it is worse than the static
+reservoir the record already had.** The richer nonlinearity loses 11 of 16 cells
+to the static arm. The one thing the literature's newest claim had going for it —
+a more complex drive — is exactly what costs it accuracy here. That is a measured
+boundary on the QRC positive: it is not that static reservoirs happen to win;
+adding drive complexity on top of them *hurts*, under equal tuning, on the very
+targets built to favour quantum interaction structure.
+
+Artifact: `quantum_floquet_reservoir_results.json`.
 
 ## Appendix: the 2026 literature converged on this project's checklist
 

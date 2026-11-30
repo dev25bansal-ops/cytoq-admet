@@ -20,7 +20,7 @@ Step 3 is the important one. A demo that only prints stored numbers proves nothi
 labels each time it runs, so a judge who doubts the negative can watch it being
 measured.
 
-What it does NOT do: re-run the 39 batteries (several take minutes to hours) or the
+What it does NOT do: re-run the 40 batteries (several take minutes to hours) or the
 full 75-config tuning sweep (that is `quantum_qrc_transfer.py`, ~2 min). It re-runs
 a reduced but honest version: the same arms, the same nested selection, fewer
 configs, and it reports that reduction rather than hiding it.

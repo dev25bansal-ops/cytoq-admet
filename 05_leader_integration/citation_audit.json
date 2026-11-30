@@ -1,7 +1,7 @@
 {
-  "audited": "2026-11-29 (round 2: added the five negative-results-methodology citations)",
+  "audited": "2026-11-30 (round 3: added 2609.11071, the Floquet-reservoir claim resolved via the arxiv API this session; prior: round 2 added the five negative-results-methodology citations)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 37,
+  "n_ids": 38,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -41,7 +41,8 @@
     "2605.10722": "On Improving Graph Neural Networks for QSAR by Pre-training on Extended-Connectivity Fingerprints",
     "2509.20630": "MLIP Arena: Advancing Fairness and Transparency in Machine Learning Interatomic Potentials via an Open, Accessible Benchmark Platform",
     "2611.19049": "Machine-learned active spaces enable quantum calculations of spin-state energetics of transition-metal complexes on quantum hardware",
-    "2010.07116": "Learning on-top: regressing the on-top pair density for real-space visualization of electron correlation"
+    "2010.07116": "Learning on-top: regressing the on-top pair density for real-space visualization of electron correlation",
+    "2609.11071": "Coherent Floquet quantum reservoirs for molecular property prediction"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

@@ -1,0 +1,255 @@
+{
+  "design": {
+    "nq": 7,
+    "n": 600,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88
+    ],
+    "kinds": [
+      "k5_poly",
+      "trig_pair"
+    ],
+    "static_grid": {
+      "alphas": [
+        0.15,
+        0.25,
+        0.4,
+        0.6,
+        0.85
+      ],
+      "depths": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "Cs": [
+        0.3,
+        1.0,
+        3.0
+      ]
+    },
+    "floquet_grid": {
+      "amps": [
+        0.6,
+        0.9,
+        1.2,
+        1.6,
+        2.0
+      ],
+      "taus": [
+        0.5,
+        0.8,
+        1.1,
+        1.5,
+        2.0
+      ],
+      "Cs": [
+        0.3,
+        1.0,
+        3.0
+      ],
+      "kicks": 4
+    },
+    "configs_per_arm_per_cell": 75,
+    "selection": "nested -- config chosen on an inner split of the training fold, scored once on the held-out fold",
+    "decision_rule": "floquet beats the BETTER tuned classical arm, pooled sign-test p<0.05, positive in >= half the cells",
+    "literature_trigger": "arXiv:2609.11071 (Floquet reservoir, claimed echo-state win, no splits/effects/tuning disclosed); arXiv:2412.06758 (QRC bioactivity)"
+  },
+  "cells": [
+    {
+      "kind": "k5_poly",
+      "seed": 11,
+      "static_tuned": 0.7215277777777778,
+      "floquet_tuned": 0.6895833333333333,
+      "rff_tuned": 0.6646701388888888,
+      "elm_tuned": 0.6498263888888889,
+      "delta_vs_best_classical": 0.02491319444444451,
+      "delta_vs_rff": 0.02491319444444451,
+      "floquet_minus_static": -0.03194444444444444
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 22,
+      "static_tuned": 0.7300347222222221,
+      "floquet_tuned": 0.5948784722222223,
+      "rff_tuned": 0.6557291666666667,
+      "elm_tuned": 0.6634548611111111,
+      "delta_vs_best_classical": -0.06857638888888873,
+      "delta_vs_rff": -0.06085069444444435,
+      "floquet_minus_static": -0.13515624999999976
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 33,
+      "static_tuned": 0.6944444444444444,
+      "floquet_tuned": 0.6855034722222222,
+      "rff_tuned": 0.6766493055555556,
+      "elm_tuned": 0.6200520833333334,
+      "delta_vs_best_classical": 0.008854166666666607,
+      "delta_vs_rff": 0.008854166666666607,
+      "floquet_minus_static": -0.008940972222222232
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 44,
+      "static_tuned": 0.6829861111111112,
+      "floquet_tuned": 0.7256944444444444,
+      "rff_tuned": 0.6078125,
+      "elm_tuned": 0.611111111111111,
+      "delta_vs_best_classical": 0.11458333333333337,
+      "delta_vs_rff": 0.11788194444444444,
+      "floquet_minus_static": 0.04270833333333324
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 55,
+      "static_tuned": 0.7118923611111111,
+      "floquet_tuned": 0.6991319444444445,
+      "rff_tuned": 0.6581597222222222,
+      "elm_tuned": 0.6721354166666668,
+      "delta_vs_best_classical": 0.026996527777777724,
+      "delta_vs_rff": 0.0409722222222223,
+      "floquet_minus_static": -0.012760416666666607
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 66,
+      "static_tuned": 0.7415798611111111,
+      "floquet_tuned": 0.6359374999999999,
+      "rff_tuned": 0.6866319444444444,
+      "elm_tuned": 0.6283854166666667,
+      "delta_vs_best_classical": -0.050694444444444486,
+      "delta_vs_rff": -0.050694444444444486,
+      "floquet_minus_static": -0.10564236111111114
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 77,
+      "static_tuned": 0.7334201388888889,
+      "floquet_tuned": 0.6527777777777778,
+      "rff_tuned": 0.6236111111111111,
+      "elm_tuned": 0.6164930555555556,
+      "delta_vs_best_classical": 0.029166666666666674,
+      "delta_vs_rff": 0.029166666666666674,
+      "floquet_minus_static": -0.08064236111111112
+    },
+    {
+      "kind": "k5_poly",
+      "seed": 88,
+      "static_tuned": 0.724392361111111,
+      "floquet_tuned": 0.667795138888889,
+      "rff_tuned": 0.6595486111111111,
+      "elm_tuned": 0.6614583333333334,
+      "delta_vs_best_classical": 0.006336805555555602,
+      "delta_vs_rff": 0.008246527777777901,
+      "floquet_minus_static": -0.05659722222222208
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 11,
+      "static_tuned": 0.7277777777777777,
+      "floquet_tuned": 0.7691840277777777,
+      "rff_tuned": 0.6963541666666666,
+      "elm_tuned": 0.6802951388888889,
+      "delta_vs_best_classical": 0.07282986111111112,
+      "delta_vs_rff": 0.07282986111111112,
+      "floquet_minus_static": 0.04140624999999998
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 22,
+      "static_tuned": 0.7083333333333334,
+      "floquet_tuned": 0.724392361111111,
+      "rff_tuned": 0.6817708333333334,
+      "elm_tuned": 0.6645833333333333,
+      "delta_vs_best_classical": 0.04262152777777761,
+      "delta_vs_rff": 0.04262152777777761,
+      "floquet_minus_static": 0.01605902777777768
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 33,
+      "static_tuned": 0.6710069444444444,
+      "floquet_tuned": 0.6516493055555556,
+      "rff_tuned": 0.5399305555555556,
+      "elm_tuned": 0.5660590277777777,
+      "delta_vs_best_classical": 0.08559027777777783,
+      "delta_vs_rff": 0.11171874999999998,
+      "floquet_minus_static": -0.019357638888888862
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 44,
+      "static_tuned": 0.6348090277777778,
+      "floquet_tuned": 0.6840277777777778,
+      "rff_tuned": 0.6080729166666666,
+      "elm_tuned": 0.5514756944444444,
+      "delta_vs_best_classical": 0.07595486111111116,
+      "delta_vs_rff": 0.07595486111111116,
+      "floquet_minus_static": 0.04921874999999998
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 55,
+      "static_tuned": 0.6859375,
+      "floquet_tuned": 0.6108506944444445,
+      "rff_tuned": 0.6461805555555555,
+      "elm_tuned": 0.638888888888889,
+      "delta_vs_best_classical": -0.03532986111111103,
+      "delta_vs_rff": -0.03532986111111103,
+      "floquet_minus_static": -0.07508680555555547
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 66,
+      "static_tuned": 0.7177083333333334,
+      "floquet_tuned": 0.6259548611111112,
+      "rff_tuned": 0.673611111111111,
+      "elm_tuned": 0.6706597222222223,
+      "delta_vs_best_classical": -0.047656249999999845,
+      "delta_vs_rff": -0.047656249999999845,
+      "floquet_minus_static": -0.09175347222222219
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 77,
+      "static_tuned": 0.6906249999999999,
+      "floquet_tuned": 0.66015625,
+      "rff_tuned": 0.6107638888888889,
+      "elm_tuned": 0.6551215277777777,
+      "delta_vs_best_classical": 0.005034722222222343,
+      "delta_vs_rff": 0.049392361111111116,
+      "floquet_minus_static": -0.030468749999999933
+    },
+    {
+      "kind": "trig_pair",
+      "seed": 88,
+      "static_tuned": 0.6585069444444444,
+      "floquet_tuned": 0.6822048611111111,
+      "rff_tuned": 0.697048611111111,
+      "elm_tuned": 0.6469618055555555,
+      "delta_vs_best_classical": -0.014843749999999933,
+      "delta_vs_rff": -0.014843749999999933,
+      "floquet_minus_static": 0.023697916666666763
+    }
+  ],
+  "n_cells": 16,
+  "floquet_vs_best_classical": 0.017236328125000033,
+  "floquet_vs_best_classical_pos": 11,
+  "floquet_vs_best_classical_p": 0.1050567626953125,
+  "floquet_vs_static": -0.029703776041666637,
+  "floquet_vs_static_pos": 5,
+  "floquet_vs_static_p": 0.9615936279296875,
+  "cuts_through": false,
+  "verdict": "Floquet reservoir does NOT beat the better tuned classical arm under equal tuning: the richer driven nonlinearity does not move the record's negative on this testbed",
+  "elapsed_s": 181.6
+}
