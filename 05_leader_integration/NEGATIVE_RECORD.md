@@ -7,7 +7,7 @@ committed JSON without trusting this document.
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
 **The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,129 cells, all but one battery are negative. One is positive —
+Of 1,138 cells, all but one battery are negative. One is positive —
 `quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
 below rather than left out, because a record that suppresses its only positive
 result is not a record anyone should believe. It is also bounded: the advantage is
@@ -145,17 +145,18 @@ can re-run that one battery with their own choices.
 | Solubility vs published SOTA anchor | 30 | `quantum_solubility_sota_results.json` |
 | QRC fair tuning + replication (positive) | 72 | `quantum_qrc_fair_tuning_results.json`, `quantum_qrc_replication_results.json` |
 | Floquet/driven reservoir under equal tuning | 16 | `quantum_floquet_reservoir_results.json` |
-| **Total** | **1129** | |
+| 2D-orthogonal correlated residual vs ADMET | 9 | `quantum_orthogonal_correlation_results.json` |
+| **Total** | **1138** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
 verify. The remaining 798 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1129:
+correction across all 1138:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
-| Holm–Bonferroni across cells | 26 | 773 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
+| Holm–Bonferroni across cells | 27 | 782 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
 | None — raw p reported | 13 | 284 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16) |
 
@@ -182,7 +183,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1129 cells the following were varied **independently**:
+1138 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -824,6 +825,57 @@ supplementary section, be phrased with different vocabulary, or predate arxiv in
 of the relevant terms. What can be said is that no *prominent, indexed* study reports
 it — which is enough to justify proposing the experiment and not enough to claim
 novelty in a paper.
+
+### The residual, tested: the part of correlation 2D cannot recover carries nothing
+
+The record said the residuals of 2D's correlation-energy prediction "could still
+carry ADMET-relevant signal" — the last cell the proposal stood on. It was tested on
+2026-11-30. For each molecule, `r(m) = qm(m) − f_2D(m)`, where `f_2D` is a nonlinear
+model of the qm target on the committed Morgan+RDKit block, **always fitted on train
+molecules only** (inner 3-fold CV on train, all-train fit for test). The residual is
+therefore precisely the correlated electronic information the 2D state of practice
+cannot recover. Nine pre-registered cells: 3 endpoints (LD50_Zhu n=101,
+Solubility_AqSolDB n=136, AMES n=132 — the only MP2-covered endpoints that clear
+class-balance minimums), 3 qm targets, 5 seeds × 5 Bemis–Murcko scaffold folds per
+cell, four arms (2D / 2D+raw qm / 2D+residual / 2D+permuted residual), HistGradient-
+Boosting endpoint models, paired deltas, sign tests, Holm across the six headline
+cells. Bar set before running: residual delta ≥ +0.02, ≥ 70% positive folds, Holm
+p < 0.05.
+
+| cell | n | residual Δ | positive | sign p | permuted Δ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LD50_Zhu / mp2_corr_per_e | 101 | −0.0191 | 6/25 | 0.015 | −0.0075 |
+| LD50_Zhu / no_spread | 101 | +0.0113 | 10/25 | 0.424 | −0.0003 |
+| LD50_Zhu / gap | 101 | −0.0351 | 9/25 | 0.230 | −0.0180 |
+| Solubility / mp2_corr_per_e | 136 | −0.0032 | 13/25 | 1.000 | −0.0011 |
+| Solubility / no_spread | 136 | −0.0000 | 13/25 | 1.000 | −0.0085 |
+| Solubility / gap | 136 | −0.0158 | 12/25 | 1.000 | −0.0081 |
+| AMES / mp2_corr_per_e | 132 | +0.0197 | 7/25 | 0.043 | +0.0124 |
+| AMES / no_spread | 132 | −0.0018 | 7/25 | 0.043 | −0.0053 |
+| AMES / gap | 132 | −0.0252 | 5/25 | 0.004 | +0.0046 |
+
+**No cell clears the bar. Where the sign test is significant, the direction is
+negative** — LD50/mp2 (p=0.015, Holm 0.088), AMES/gap (p=0.004), AMES/no_spread
+(p=0.043). The single cell with a positive mean (AMES/mp2 +0.0197) has only 7/25
+positive folds: the mean is carried by outliers while the folds mostly go the wrong
+way, which is exactly why the pre-registered rule requires the fold-fraction and the
+sign test rather than the mean alone. The permuted control is never distinguishable
+from the real residual and is sometimes better (AMES raw arm: permuted +0.0675 vs
+residual +0.0197) — the last remaining form of the proposal's claim carries no
+measurable signal on the data that exists.
+
+**What this can and cannot establish.** Recoverability on the same 373-molecule pool:
+nonlinear 2D recovers MP2 correlation energy at R²=0.93 (linear ridge 0.94),
+no_spread 0.62 (0.72), gap 0.87 (0.81) — so there is little left to test, and on
+no_spread (the least recoverable quantity) the residual is still exactly zero.
+n=101–136 resolves |Δ| ≥ ~0.10 at 80% power: this null bounds the effect below
+~0.10, not below 0.02 — a true +0.02 would be invisible. The 373 molecules are the
+top slice of a hardness ranking (8–22 heavy atoms, sp3-rich), so the bound inherits
+that bias. And "residual of the committed 2D block" is not "residual of all classical
+computation" — a better graph model could absorb more. Within those bounds, the
+proposal's final assumption is measured, and it is false on this data.
+
+Artifact: `quantum_orthogonal_correlation_results.json`.
 
 ## The metric choice, tested: it makes quantum look worse, not better
 

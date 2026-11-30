@@ -29,8 +29,8 @@ on their per-molecule rows; each records the command that regenerates them.
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
 | 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,207 bytes, 8 pages |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
-| 4 | Repository README | `README.md` | headline matches the 1129-cell record |
-| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 40 batteries, 1129 cells |
+| 4 | Repository README | `README.md` | headline matches the 1138-cell record |
+| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 40 batteries, 1138 cells |
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 24/24 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
@@ -72,7 +72,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 **Claims:**
 1. A reproducible hybrid pipeline for 6 coupled ADMET endpoints, schema-validated,
    with real CUDA-Q GPU execution and qBraid simulator cross-checks.
-2. A quantified negative: 1129 measured cells across 40 batteries, with the
+2. A quantified negative: 1138 measured cells across 40 batteries, with the
    **mechanisms measured** (sample-complexity wall; 2D graph
    sufficiency; `24.09 kcal/mol` barrier gaps uncorrelated with ADMET at `ρ=0.03`).
 3. A falsifiable proposal: correlated `CAS(14e,14o)` Compound I barriers, with a
@@ -95,7 +95,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 
 ## Commit state at time of writing
 
-All 40 batteries committed with artifacts, 1129 measured cells, 24 headline figures
+All 40 batteries committed with artifacts, 1138 measured cells, 24 headline figures
 verifying, 89 tests passing (84 guards), and `demo.py` reproducing the central negative in
 about 6 seconds. Re-verify with the commands above rather than trusting this line --
 it went stale once already.

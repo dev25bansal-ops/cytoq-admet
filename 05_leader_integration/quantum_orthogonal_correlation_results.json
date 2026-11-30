@@ -1,0 +1,290 @@
+{
+ "run": "2026-11-30",
+ "question": "Does the part of correlated electronic structure a 2D model cannot recover (out-of-fold residual of MP2 quantities given Morgan+RDKit) carry ADMET signal?",
+ "design": {
+  "endpoints": [
+   "LD50_Zhu",
+   "Solubility_AqSolDB",
+   "AMES"
+  ],
+  "qm_targets": [
+   "mp2_corr_per_e",
+   "no_spread",
+   "homo_lumo_gap_ev"
+  ],
+  "headline_targets": [
+   "mp2_corr_per_e",
+   "no_spread"
+  ],
+  "seeds": 5,
+  "folds": 5,
+  "folds_by": "Bemis-Murcko scaffold",
+  "arms": [
+   "2D",
+   "2D+raw_qm",
+   "2D+residual",
+   "2D+permuted_residual"
+  ],
+  "success_bar": "residual mean delta >= +0.02, >= 70% positive of 25 paired folds, Holm-corrected p < 0.05",
+  "power_boundary": "n=101-136 resolves |delta| >= ~0.10 at 80% power; a null bounds the effect below ~0.10, not 0.02"
+ },
+ "recoverability": {
+  "mp2_corr_per_e": {
+   "n": 373,
+   "R2_nonlinear_HGB": 0.9286,
+   "R2_linear_ridge": 0.942
+  },
+  "no_spread": {
+   "n": 373,
+   "R2_nonlinear_HGB": 0.6203,
+   "R2_linear_ridge": 0.7161
+  },
+  "homo_lumo_gap_ev": {
+   "n": 373,
+   "R2_nonlinear_HGB": 0.8683,
+   "R2_linear_ridge": 0.8088
+  }
+ },
+ "cells": {
+  "LD50_Zhu::mp2_corr_per_e": {
+   "qm_target": "mp2_corr_per_e",
+   "task": "LD50_Zhu",
+   "n": 101,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": -0.01967829421990624,
+     "pos_folds": 10,
+     "n_folds": 25,
+     "p_raw": 0.42435622215270996
+    },
+    "residual": {
+     "mean_delta": -0.019081607619014108,
+     "pos_folds": 6,
+     "n_folds": 25,
+     "p_raw": 0.01463329792022705,
+     "p_holm": 0.0877997875213623
+    },
+    "permuted": {
+     "mean_delta": -0.007534770312403504,
+     "pos_folds": 9,
+     "n_folds": 25,
+     "p_raw": 0.2295229434967041
+    }
+   }
+  },
+  "LD50_Zhu::no_spread": {
+   "qm_target": "no_spread",
+   "task": "LD50_Zhu",
+   "n": 101,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": 0.01637395994500729,
+     "pos_folds": 11,
+     "n_folds": 25,
+     "p_raw": 0.6900379657745361
+    },
+    "residual": {
+     "mean_delta": 0.011263078547039097,
+     "pos_folds": 10,
+     "n_folds": 25,
+     "p_raw": 0.42435622215270996,
+     "p_holm": 1.0
+    },
+    "permuted": {
+     "mean_delta": -0.00031196620021396834,
+     "pos_folds": 10,
+     "n_folds": 25,
+     "p_raw": 0.42435622215270996
+    }
+   }
+  },
+  "LD50_Zhu::homo_lumo_gap_ev": {
+   "qm_target": "homo_lumo_gap_ev",
+   "task": "LD50_Zhu",
+   "n": 101,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": 0.02845619888511599,
+     "pos_folds": 11,
+     "n_folds": 25,
+     "p_raw": 0.6900379657745361
+    },
+    "residual": {
+     "mean_delta": -0.03507592283956384,
+     "pos_folds": 9,
+     "n_folds": 25,
+     "p_raw": 0.2295229434967041,
+     "p_holm": null
+    },
+    "permuted": {
+     "mean_delta": -0.01798669566152225,
+     "pos_folds": 11,
+     "n_folds": 25,
+     "p_raw": 0.6900379657745361
+    }
+   }
+  },
+  "Solubility_AqSolDB::mp2_corr_per_e": {
+   "qm_target": "mp2_corr_per_e",
+   "task": "Solubility_AqSolDB",
+   "n": 136,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": -0.004814120615283947,
+     "pos_folds": 10,
+     "n_folds": 25,
+     "p_raw": 0.42435622215270996
+    },
+    "residual": {
+     "mean_delta": -0.0031685295177459848,
+     "pos_folds": 13,
+     "n_folds": 25,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "permuted": {
+     "mean_delta": -0.001073172431693733,
+     "pos_folds": 12,
+     "n_folds": 25,
+     "p_raw": 1.0
+    }
+   }
+  },
+  "Solubility_AqSolDB::no_spread": {
+   "qm_target": "no_spread",
+   "task": "Solubility_AqSolDB",
+   "n": 136,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": -0.0032095444996283473,
+     "pos_folds": 8,
+     "n_folds": 25,
+     "p_raw": 0.10775214433670044
+    },
+    "residual": {
+     "mean_delta": -3.04439754859831e-06,
+     "pos_folds": 13,
+     "n_folds": 25,
+     "p_raw": 1.0,
+     "p_holm": 1.0
+    },
+    "permuted": {
+     "mean_delta": -0.008461767332437493,
+     "pos_folds": 8,
+     "n_folds": 25,
+     "p_raw": 0.10775214433670044
+    }
+   }
+  },
+  "Solubility_AqSolDB::homo_lumo_gap_ev": {
+   "qm_target": "homo_lumo_gap_ev",
+   "task": "Solubility_AqSolDB",
+   "n": 136,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": 0.004753372195749168,
+     "pos_folds": 11,
+     "n_folds": 25,
+     "p_raw": 0.6900379657745361
+    },
+    "residual": {
+     "mean_delta": -0.015755240099544078,
+     "pos_folds": 12,
+     "n_folds": 25,
+     "p_raw": 1.0,
+     "p_holm": null
+    },
+    "permuted": {
+     "mean_delta": -0.00814580677292268,
+     "pos_folds": 9,
+     "n_folds": 25,
+     "p_raw": 0.2295229434967041
+    }
+   }
+  },
+  "AMES::mp2_corr_per_e": {
+   "qm_target": "mp2_corr_per_e",
+   "task": "AMES",
+   "n": 132,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": 0.0674792674345918,
+     "pos_folds": 14,
+     "n_folds": 25,
+     "p_raw": 0.6900379657745361
+    },
+    "residual": {
+     "mean_delta": 0.019728167272230923,
+     "pos_folds": 7,
+     "n_folds": 25,
+     "p_raw": 0.043285250663757324,
+     "p_holm": 0.21642625331878662
+    },
+    "permuted": {
+     "mean_delta": 0.012423137880298226,
+     "pos_folds": 8,
+     "n_folds": 25,
+     "p_raw": 0.10775214433670044
+    }
+   }
+  },
+  "AMES::no_spread": {
+   "qm_target": "no_spread",
+   "task": "AMES",
+   "n": 132,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": -0.0003347138038080555,
+     "pos_folds": 4,
+     "n_folds": 25,
+     "p_raw": 0.0009105205535888672
+    },
+    "residual": {
+     "mean_delta": -0.0018428686323423093,
+     "pos_folds": 7,
+     "n_folds": 25,
+     "p_raw": 0.043285250663757324,
+     "p_holm": 0.21642625331878662
+    },
+    "permuted": {
+     "mean_delta": -0.005321838141911584,
+     "pos_folds": 4,
+     "n_folds": 25,
+     "p_raw": 0.0009105205535888672
+    }
+   }
+  },
+  "AMES::homo_lumo_gap_ev": {
+   "qm_target": "homo_lumo_gap_ev",
+   "task": "AMES",
+   "n": 132,
+   "arms": {
+    "raw_qm": {
+     "mean_delta": 0.02025720983309723,
+     "pos_folds": 10,
+     "n_folds": 25,
+     "p_raw": 0.42435622215270996
+    },
+    "residual": {
+     "mean_delta": -0.025246350786436472,
+     "pos_folds": 5,
+     "n_folds": 25,
+     "p_raw": 0.004077315330505371,
+     "p_holm": null
+    },
+    "permuted": {
+     "mean_delta": 0.004572705412362703,
+     "pos_folds": 5,
+     "n_folds": 25,
+     "p_raw": 0.004077315330505371
+    }
+   }
+  }
+ },
+ "n_cells": 9,
+ "skipped_endpoints": {},
+ "wins": [],
+ "verdict": "no headline cell clears the pre-registered bar: the 2D-orthogonal correlated residual adds no measurable ADMET signal on this data",
+ "any_win": false,
+ "elapsed_s": 2457.2
+}

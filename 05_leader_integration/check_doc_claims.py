@@ -80,6 +80,7 @@ FULL_RECORD_SPECS = [
     ("quantum_qrc_replication_results.json", ("n_cells_total",)),
     ("quantum_qrc_transfer_results.json", ("n_cells_total",)),
     ("quantum_floquet_reservoir_results.json", ("n_cells",)),
+    ("quantum_orthogonal_correlation_results.json", ("n_cells",)),
 ]
 
 

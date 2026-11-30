@@ -42,10 +42,24 @@ tasks, report the same direction with the same magnitude.
 **It also names the exception honestly.** arXiv:2609.03220 does report a positive
 — but only *after* DAFT fine-tuning, only at 10+ qubits, and against a *matched
 classical baseline trained on identical bit strings* rather than against the best
-available classical model. Our DAFT reproduction found the same thing: after
-DAFT, the 10-qubit circuit reaches 0.889, but full-feature LightGBM reaches
-0.916. The paper's positive is real *within its comparison*; it does not survive
-a comparison to the classical state of practice.
+available classical model. The abstract's numbers: with DAFT, at 10 qubits,
+0.883 vs 0.855 (p=0.026) on BBBP; without DAFT, "classical models outperform QML
+under the same input constraints". Our reproduction (15 folds, n=1,966) found the
+same structure one level deeper: after DAFT the 10-qubit VQC reaches 0.8766
+accuracy against a matched-bits classical 0.8758 — a delta of **+0.0007, an order
+of magnitude smaller than the paper's +0.028** — and full-feature LightGBM reaches
+0.8791. The paper's positive is real *within its comparison*; our matched-input
+reproduction finds it far smaller, and it does not survive a comparison to the
+classical state of practice.
+
+**Checked against the paper's own claim, 2026-11-30.** The abstract was re-read
+against our artifact specifically to confirm the comparison is apples-to-apples:
+same dataset (BBBP), same register size (10 qubits), same matched-bitstring
+classical baseline. The discrepancy is in magnitude (+0.0007 vs +0.028), not in
+direction — a gap that is itself worth stating precisely rather than hiding. It
+can come from splits (ours are 15-fold repeated scaffold CV; the abstract states
+none), data subset (ours n=1,966 of the BBB_Martins pool), seeds, or
+implementation. The main weakness of this section stands as stated below.
 
 ## What would falsify this positioning
 
