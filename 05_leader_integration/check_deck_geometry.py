@@ -82,13 +82,11 @@ def main() -> int:
     # markdown word count per slide is recorded alongside each measurement; if the
     # count has moved since, the height for that slide is stale and must be
     # re-measured. This is the guard against the guard drifting.
-    # Slide 2 was 419 words / 978px when measured. It is now 426 after the
-    # second-positive sentence (2026-11-30), re-measured in the browser pane at
-    # 1123x794: the rendered height is STILL 978px (unchanged slides match their
-    # stored heights exactly, so the basis is comparable), so the stored height
-    # remains exact for this content. A taller edit must be re-measured before
-    # this table is updated.
-    WORD_AT_MEASURE = {1: 382, 2: 426, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
+    # Slide 2 was 448 Markdown words / 978px when re-measured on 2026-11-30
+    # after the nested-selection and assay-holdout caveats were added. The browser
+    # query is [...document.querySelectorAll('section.slide')].map(e=>e.scrollHeight)
+    # at the deck's measurement viewport. The height remains below the A4 limit.
+    WORD_AT_MEASURE = {1: 382, 2: 448, 3: 308, 4: 309, 5: 288, 6: 375, 7: 689}
     deck_md = REPO / "04_pitch_roadmap" / "slides_content" / "DECK_7_SLIDES.md"
     if deck_md.is_file():
         md = deck_md.read_text(encoding="utf-8")

@@ -9,13 +9,17 @@ Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed
 **There are two bounded positives, and neither is an ADMET advantage.** The first is
 the QRC result on synthetic nonlinear targets: equally tuned, it beats classical
 reservoirs and replicates across seeds, but fails transfer to real endpoints. The
-second is a quantum-kernel increment on this ChEMBL DYRK1A QSAR reconstruction
-after RBF, Laplacian and polynomial-3 controls: +0.0230 over the best of those
-classical kernels in 20/20 cells. On four ADMET endpoints, that increment instead
-collapses to +0.0024 (39/80, p=0.63) once kernel diversity is controlled.
+second is a fixed-grid quantum-kernel increment on this ChEMBL DYRK1A QSAR
+reconstruction after RBF, Laplacian and polynomial-3 controls: +0.0230 over the
+best of those classical kernels in 20/20 cells. That signal does not survive the
+two stronger controls: fully nested family selection leaves +0.0031 on scaffold
+seeds and +0.00075 on stratified seeds, and a whole-assay holdout is positive on
+only 7 of 12 assays against the best classical MKL. On four ADMET endpoints, the
+analogous increment collapses to +0.0024 (39/80, p=0.63) once kernel diversity is
+controlled. Both positives are bounded, target-specific observations, not a claim
+of general quantum advantage.
 
-This table has 45 artifact-backed rows representing 44 unique artifact files; QRC
-fair-tuning and replication, and two other batteries, have separate outputs.
+This table has 46 artifact-backed rows representing 45 unique artifact files; the QRC fair-tuning and replication battery has two outputs.
 
 ---
 
@@ -29,7 +33,7 @@ four sections and could not be read as one object.
 
 | Property | This record |
 | --- | --- |
-| Failed alternative named | 45 artifact-backed rows, each named with its script and artifact |
+| Failed alternative named | 46 artifact-backed rows, each named with its script and artifact |
 | Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
 | Pre-specified test | 315 pre-registered cells; 84 guards. 21 corrupt something and assert the check fires; 7 clean-state tests were mutation-probed by hand and all 7 fired |
@@ -41,8 +45,8 @@ more than 70% of their molecules, and two pairs are near-duplicates by label:
 the Cheverud–Galwey effective-test count over the full label-correlation matrix, the 30
 nominal endpoints are worth about **19.2 independent ones** — 36% redundancy.
 
-This does not change the family-wise error argument, which counts 43 artifact-backed
-rows (42 distinct batteries; QRC fair tuning and replication are separate outputs)
+This does not change the family-wise error argument, which counts 46 artifact-backed
+rows (45 unique artifact files; QRC fair tuning and replication are separate outputs)
 rather than endpoints, and it does not move any verdict. It does mean "30 endpoints"
 overstates breadth, and the number to quote for coverage is ~19.
 
@@ -51,8 +55,7 @@ and equal tuning on both sides, no quantum-derived component produced a gain ove
 classical baselines that survived correction. The diversity control further narrows
 the kernel result: no quantum-specific increment remains on four ADMET endpoints,
 while the increment persists on the single DYRK1A QSAR reconstruction. The record
-table has 43 artifact-backed rows (42 distinct batteries; QRC fair-tuning and its
-replication are separate outputs), covering **1,358 cells**.
+table has 46 artifact-backed rows (45 unique artifact files), covering **1,370 cells**.
 
 **What it does not claim, and this matters more than the claim itself:**
 
@@ -159,19 +162,20 @@ can re-run that one battery with their own choices.
 | Q²SAR replication on its own target (DYRK1A / ChEMBL) | 20 | `quantum_dyrk1a_mkl_results.json` |
 | Kernel-diversity control (quantum vs Laplacian/poly3) | 100 | `quantum_mkl_diversity_results.json` |
 | DYRK1A fully nested family-selection audit (10 seeds × 2 protocols) | 20 | `quantum_mkl_nested_selection_results.json` |
-| **Total** | **1358** | |
+| DYRK1A nested LightGBM vs PQK challenge (assay holdout) | 12 | `quantum_dyrk1a_assay_holdout_results.json` |
+| **Total** | **1370** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 1,023 were added later. Their correction status is not
+verify. The remaining 1,055 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1358:
+correction across all 1370:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 27 | 782 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 17 | 504 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16), MKL attribution (80), Q²SAR/DYRK1A replication (20), kernel-diversity control (100), nested DYRK1A family-selection audit (20) |
+| None — raw p reported | 18 | 516 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16), MKL attribution (80), Q²SAR/DYRK1A replication (20), kernel-diversity control (100), nested DYRK1A family-selection audit (20), DYRK1A assay holdout (12) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -179,7 +183,7 @@ generation) are descriptive or secondary analyses; the per-atom SOM battery uses
 a scaffold split as its control instead of a multiple-comparison correction; the
 cliff-on-QM battery produced a single usable fold and is recorded as a data limit.
 
-**How the total should be read: 1,358 is the number of measured comparisons, not
+**How the total should be read: 1,370 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
 315. Both are stated so neither can be quoted as the other.
 
@@ -196,7 +200,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1358 cells the following were varied **independently**:
+1370 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -691,6 +695,44 @@ quantum-kernel advantage. The tested classical family/grid is finite; other
 kernels may do better.
 
 Artifact: `quantum_mkl_nested_selection_results.json`.
+
+### Whole-assay holdout: mixed external-assay performance, not a robust win
+
+All DYRK1A results above pool records across 282 ChEMBL assays. Assay protocol,
+construct and concentration range can carry systematic signal, so the last check
+held out one **entire assay** at a time: train only on other assays, remove every
+molecule present in the held-out assay from training, and score that assay once.
+Twelve assays met the pre-registered support rule (≥30 unique molecules and ≥10
+in each class). PQK-MKL, best classical MKL and LightGBM each selected their
+configuration on the same inner 3-fold split of the outer training set.
+
+| held-out-assay comparison | mean Δ AUC | positive assays | descriptive sign p |
+| --- | ---: | ---: | ---: |
+| PQK-MKL − best classical MKL | **+0.0159** | 7/12 | 0.39 |
+| PQK-MKL − nested LightGBM | **+0.0215** | 7/12 | 0.39 |
+
+Neither comparison clears the pre-registered 70%-positive and p<0.05 bar.
+The per-assay spread is wide: PQK gains +0.16 versus LightGBM on one assay and
+loses −0.18 on another. The assays are not independent training units either:
+27 of 216 molecules measured in more than one assay cross the active/inactive
+threshold between assays (median pIC50 spread 0.56 log units), and the 12
+held-out assays can share molecules with each other even though each is excluded
+from its own training pool. So the sign p-value is descriptive, not a population
+claim; what this adds is a **boundary**: the already-small nested DYRK1A signal
+does not become a robust external-assay signal. It remains a reconstruction on
+one kinase and one public label rule, not a Q²SAR replication or an ADMET result.
+
+Artifact: `quantum_dyrk1a_assay_holdout_results.json`.
+
+**How to read the DYRK1A evidence after these external tests.** The fixed-grid
+kernel comparison was positive against the three kernels tested, but fully nested
+family selection reduces it to +0.0031 AUC on scaffold splits and +0.00075 on
+stratified splits, failing the two-protocol significance rule. Whole-assay holdout
+is mixed (7/12 positive against both comparators; descriptive sign p=0.39) and
+assays show substantial label conflict. The defensible claim is narrow: a small
+fixed-grid PQK increment appears on this ChEMBL reconstruction, but it is not
+robust to nested selection plus assay transfer. It does not overturn the ADMET
+negative.
 
 ### The Hamiltonian-feature claim, named and tested
 

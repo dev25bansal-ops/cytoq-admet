@@ -27,10 +27,10 @@ on their per-molecule rows; each records the command that regenerates them.
 | # | Deliverable | Path | State |
 | --- | --- | --- | --- |
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
-| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,553 bytes, 8 pages |
+| 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,598 bytes, 8 pages |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
-| 4 | Repository README | `README.md` | headline matches the 1358-cell record |
-| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 45 artifact-backed rows, 1358 cells |
+| 4 | Repository README | `README.md` | headline matches the 1370-cell record |
+| 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 46 artifact-backed rows, 1370 cells |
 | 6 | Headline verifier | `05_leader_integration/verify_headline_numbers.py` | 24/24 figures |
 | 7 | Claim verifier | `05_leader_integration/verify_headline_claim.py` | ALL CHECKS PASSED |
 | 8 | Schema audit | `05_leader_integration/schema_audit.py` | 38/38 |
@@ -93,7 +93,7 @@ python 05_leader_integration/smoke_test_batteries.py         # expect: all 9 rep
 
 ## Commit state at time of writing
 
-All 45 artifact-backed rows (44 unique artifact files; two batteries have separate artifacts) committed with artifacts, 1358 measured cells, 24 headline figures
+All 46 artifact-backed rows (45 unique artifact files; QRC fair-tuning and replication are separate rows) committed with artifacts, 1370 measured cells, 24 headline figures
 verifying, 89 tests passing (84 guards), and `demo.py` reproducing the central negative in
 about 6 seconds. Re-verify with the commands above rather than trusting this line --
 it went stale once already.
