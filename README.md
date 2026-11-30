@@ -15,12 +15,7 @@
 
 ## What we measured, and why it is credible
 
-> **1238 measured cells across 42 batteries.** Of these, 315
-> are the pre-registered signs from the original correction; the rest carry
-> their own per-battery corrections. After fixing a feature-coverage defect, no
-> quantum-derived feature block shows a gain that survives matched controls. The
-> controls killed five of our own candidate results, one each — that is what makes the
-> proposal worth believing.
+**1,338 measured cells across 43 artifact-backed rows (42 distinct batteries; 1338 measured cells total).** Of these, 315 are pre-registered. No quantum component beats the classical state of practice on the ADMET endpoints. A kernel-diversity control refined the bounded-positive story: the DYRK1A quantum-kernel result survives Laplacian and polynomial-3 controls (+0.0230 AUC over the best classical kernel; 20 positive seeds of 20), while the same apparent gain on four ADMET endpoints collapses to +0.0024 (39 positive seeds of 80, p=0.63). The DYRK1A result is QSAR on one ChEMBL reconstruction, not an ADMET advantage. The separate synthetic QRC positive still fails transfer to real endpoints (10/45 folds, 0/15 on DILI).
 
 ### What the project ships
 
@@ -36,22 +31,7 @@
 
 ### Exhausted search for any quantum advantage
 
-Every cell is counted into a per-battery correction, stated explicitly per battery
-in the record rather than implied family-wide. The 315-cell pre-registered core plus
-923 later cells give **1238 total** (`NEGATIVE_RECORD.md` recomputes this from the
-artifacts), across 42 batteries. **Zero survive on ADMET.** Two bounded positives
-exist off it. The first: an equally-tuned 7-qubit reservoir beats equally-tuned
-classical reservoirs on synthetic nonlinear targets, replicates on fresh seeds, and
-**fails its transfer test on real endpoints** (10/45 folds, 0/15 on DILI). The
-second, found 2026-11-30: the **quantum kernel's increment over an
-identically-structured classical kernel** is real on real molecules — +0.043 AUC in
-79 of 80 cells across four ADMET endpoints, +0.081 in 20/20 on DYRK1A — and on
-DYRK1A (where the Q²SAR paper made its claim) it lifts the kernel family past
-gradient boosting (+0.011, 16/20, p=0.006) at 15% of the claimed magnitude, with the
-primary scaffold splits alone below significance (6/10, p=0.38). But the kernel-SVM
-family loses 0/80 to gradient boosting on the ADMET endpoints, so a real quantum
-increment still does not become an ADMET advantage. Both positives are controls for
-the gate, not ADMET results:
+Every cell is counted into a per-battery correction. The 315-cell pre-registered core plus 1,023 later cells give **1,338 total** across 43 artifact-backed rows (42 distinct batteries). No quantum component beats the classical state of practice on the ADMET endpoints. Two bounded positive results remain off that ground. First: an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets, then **fails transfer** to real endpoints (10/45 folds, 0/15 on DILI). Second: on DYRK1A QSAR, PQK beats the best of Laplacian, polynomial-3 and RBF by +0.0230 AUC in all 20 partition seeds, under both scaffold and stratified splits. On four ADMET endpoints, the earlier +0.043-vs-RBF result dissolves into kernel diversity: Laplacian recovers 85%, leaving +0.0024 (39 positive seeds of 80, p=0.63). DYRK1A is one ChEMBL reconstruction, not an ADMET result:
 
 | Avenue | Outcome |
 | --- | --- |
@@ -86,7 +66,7 @@ paper reports `0.673` and our reconstruction gives `0.552` alone / `0.684` blend
 against a classical `0.699`. Script: `05_leader_integration/quantum_mi_hamiltonian_features.py`.
 
 Authoritative record: [`05_leader_integration/EVERY_ATTEMPT_VERDICT.md`](05_leader_integration/EVERY_ATTEMPT_VERDICT.md).
-COMPLETE counted record of all forty-two batteries (1238 cells, per-battery table,
+COMPLETE counted record of all forty-three batteries (1338 cells, per-battery table,
 what was varied, and what would overturn the negative):
 [`05_leader_integration/NEGATIVE_RECORD.md`](05_leader_integration/NEGATIVE_RECORD.md).
 

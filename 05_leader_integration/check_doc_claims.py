@@ -83,6 +83,7 @@ FULL_RECORD_SPECS = [
     ("quantum_orthogonal_correlation_results.json", ("n_cells",)),
     ("quantum_mkl_attribution_results.json", ("n_cells",)),
     ("quantum_dyrk1a_mkl_results.json", ("n_cells",)),
+    ("quantum_mkl_diversity_results.json", ("n_cells",)),
 ]
 
 
@@ -662,6 +663,7 @@ def main() -> int:
             "quantum_floquet_reservoir_results.json",
             "quantum_mkl_attribution_results.json",
             "quantum_dyrk1a_mkl_results.json",
+            "quantum_mkl_diversity_results.json",
         }
         BH_FDR = {"quantum_property_alignment_results.json"}
         split = {"holm": [0, 0], "bh": [0, 0], "none": [0, 0]}

@@ -1,7 +1,7 @@
 {
-  "audited": "2026-11-30 (round 4: added 2607.11701 and 2606.21213, the QMKL claims the MKL-attribution battery confronts, both resolved via the arxiv API this session; prior: round 3 added 2609.11071)",
+  "audited": "2026-11-30 (round 5: added 2305.17707, Quantum-Classical Multiple Kernel Learning, resolved via arxiv API; this is the diversity-control prior-art citation)",
   "method": "every arxiv ID cited anywhere in the repository, resolved via the arxiv API id_list query; titles compared with how the document cites each",
-  "n_ids": 40,
+  "n_ids": 41,
   "all_resolve": true,
   "all_titles_match_citation": true,
   "titles": {
@@ -44,7 +44,8 @@
     "2010.07116": "Learning on-top: regressing the on-top pair density for real-space visualization of electron correlation",
     "2609.11071": "Coherent Floquet quantum reservoirs for molecular property prediction",
     "2607.11701": "Q²SAR: overcoming classical bottlenecks in drug discovery via quantum multiple kernel learning",
-    "2606.21213": "QBioFusion-QSAR: Morgan-Anchored Quantum Multiple Kernel Learning for Small-Data Ligand Classification"
+    "2606.21213": "QBioFusion-QSAR: Morgan-Anchored Quantum Multiple Kernel Learning for Small-Data Ligand Classification",
+    "2305.17707": "Quantum-Classical Multiple Kernel Learning"
   },
   "journal_citation": {
     "as_cited": "Blunt et al., J. Chem. Theory Comput. 18, 7001-7023 (2022)",

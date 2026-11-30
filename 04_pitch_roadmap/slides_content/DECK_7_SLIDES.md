@@ -16,9 +16,9 @@ ADMET prediction — proposed, gated, measured against ten alternatives
 
 > Quantum advantage in ADMET cannot come from re-weighting 2D fingerprints. It has
 > to come from **correlated electronic structure** — barriers and spin states a graph
-> cannot express. We propose that path, ship the **five-control gate** any claim must
-> pass, and report every cheaper avenue exhausted (**1238 cells**), plus two
-> bounded positives that do not reach ADMET.
+> We propose that path, ship the **five-control gate** any claim must pass, and
+> report **1338 cells** plus two bounded results: synthetic QRC that fails transfer,
+> and a DYRK1A QSAR increment that survives diversity controls, not an ADMET advantage.
 
 ### What we tested and refuted — so the proposal rests on measurement, not hope
 
@@ -94,8 +94,8 @@ loses all six — changing the gap's size, not its existence.
 A handful of qubits, so **nothing about fault-tolerant Compound I** (Slide 7); its one
 electronic-structure null excludes only a *large* coupling.
 
-**Measured basis:** 315 pre-registered cells, zero survivors across 42 batteries and
-1238 cells — effort, not independent evidence (within-battery corrections). **Two bounded positives, both controls for the gate, neither an ADMET result (Slide 7):** an equally-tuned 7-qubit reservoir beats tuned classical reservoirs on synthetic nonlinear targets (replicated, 8/8 on two), and the quantum kernel's increment over a matched classical kernel is real (+0.043 AUC, 79/80 cells) yet still loses 0/80 to gradient boosting on ADMET.
+**Measured basis:** 315 pre-registered cells, zero ADMET survivors across 43 batteries and
+1338 cells — effort, not independent evidence (within-battery corrections). **Two bounded results, neither an ADMET advantage:** an equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets (8/8 on two); on ChEMBL DYRK1A QSAR, the quantum kernel beats the best of Laplacian/poly3/RBF by +0.023 AUC in all 20 seeds. On four ADMET endpoints, the earlier +0.043-vs-RBF increment is mostly kernel diversity: quantum minus best classical is +0.0024 (39 positive seeds of 80, p=0.63).
 
 ---
 

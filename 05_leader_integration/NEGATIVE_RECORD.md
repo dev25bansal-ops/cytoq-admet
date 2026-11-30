@@ -1,4 +1,4 @@
-# The complete record: every quantum avenue tested
+## The complete record: every quantum avenue tested
 
 Every quantum avenue this project tested, its decision rule, its result, and the
 artifact that holds it. Written so that a reader can check any row against a
@@ -6,12 +6,16 @@ committed JSON without trusting this document.
 
 Generated 2026-11-28. Cell counts recomputed from the artifacts, not transcribed.
 
-**The filename is now slightly wrong and that is worth saying rather than hiding.**
-Of 1,238 cells, two bounded positives exist and neither reaches ADMET. One is positive —
-`quantum_qrc_fair_tuning.py` with its replication — and it is reported in full
-below rather than left out, because a record that suppresses its only positive
-result is not a record anyone should believe. It is also bounded: the advantage is
-on synthetic targets, not ADMET, and fails on a saturated target in the same run.
+**There are two bounded positives, and neither is an ADMET advantage.** The first is
+the QRC result on synthetic nonlinear targets: equally tuned, it beats classical
+reservoirs and replicates across seeds, but fails transfer to real endpoints. The
+second is a quantum-kernel increment on this ChEMBL DYRK1A QSAR reconstruction
+after RBF, Laplacian and polynomial-3 controls: +0.0230 over the best of those
+classical kernels in 20/20 cells. On four ADMET endpoints, that increment instead
+collapses to +0.0024 (39/80, p=0.63) once kernel diversity is controlled.
+
+This table has 43 artifact-backed rows representing 42 distinct batteries: the QRC
+fair-tuning battery and its replication have separate artifacts.
 
 ---
 
@@ -25,7 +29,7 @@ four sections and could not be read as one object.
 
 | Property | This record |
 | --- | --- |
-| Failed alternative named | 42 batteries, each named with its script and artifact |
+| Failed alternative named | 43 batteries, each named with its script and artifact |
 | Shared benchmark | the committed 70,319-molecule matrix and 30 TDC endpoints, every cell counted (≈**19.2 independent** — see below) |
 | Mechanistic explanation | sample-complexity wall (KTA flat to 0.00026 over depth 1-16); 2D-graph sufficiency (9 of 14 endpoints have classical headroom, none used); barrier-ADMET coupling below the detection floor |
 | Pre-specified test | 315 pre-registered cells; 84 guards. 21 corrupt something and assert the check fires; 7 clean-state tests were mutation-probed by hand and all 7 fired |
@@ -37,13 +41,18 @@ more than 70% of their molecules, and two pairs are near-duplicates by label:
 the Cheverud–Galwey effective-test count over the full label-correlation matrix, the 30
 nominal endpoints are worth about **19.2 independent ones** — 36% redundancy.
 
-This does not change the family-wise error argument, which counts 39 *batteries* rather
-than endpoints, and it does not move any verdict. It does mean "30 endpoints" overstates
-breadth, and the number to quote for coverage is ~19.
+This does not change the family-wise error argument, which counts 43 artifact-backed
+rows (42 distinct batteries; QRC fair tuning and replication are separate outputs)
+rather than endpoints, and it does not move any verdict. It does mean "30 endpoints"
+overstates breadth, and the number to quote for coverage is ~19.
 
 **What this record claims.** On 30 TDC ADMET endpoints, with matched classical controls
-and equal tuning on both sides, no quantum-derived component produced a gain that
-survived correction. Ten distinct quantum mechanisms were tested across 1,097 cells.
+and equal tuning on both sides, no quantum-derived component produced a gain over
+classical baselines that survived correction. The diversity control further narrows
+the kernel result: no quantum-specific increment remains on four ADMET endpoints,
+while the increment persists on the single DYRK1A QSAR reconstruction. The record
+table has 43 artifact-backed rows (42 distinct batteries; QRC fair-tuning and its
+replication are separate outputs), covering **1,338 cells**.
 
 **What it does not claim, and this matters more than the claim itself:**
 
@@ -148,19 +157,20 @@ can re-run that one battery with their own choices.
 | 2D-orthogonal correlated residual vs ADMET | 9 | `quantum_orthogonal_correlation_results.json` |
 | MKL quantum-vs-classical attribution (4 ADMET endpoints) | 80 | `quantum_mkl_attribution_results.json` |
 | Q²SAR replication on its own target (DYRK1A / ChEMBL) | 20 | `quantum_dyrk1a_mkl_results.json` |
-| **Total** | **1238** | |
+| Kernel-diversity control (quantum vs Laplacian/poly3) | 100 | `quantum_mkl_diversity_results.json` |
+| **Total** | **1338** | |
 
 Of these, **315** are the pre-registered signs counted into the original
 multiple-comparison correction (the first six rows) and are the number the guards
-verify. The remaining 798 were added later. Their correction status is not
+verify. The remaining 1,023 were added later. Their correction status is not
 uniform, and this table states it exactly rather than implying one family-wide
-correction across all 1238:
+correction across all 1338:
 
 | Correction | Batteries | Cells | Which |
 | --- | ---: | ---: | --- |
 | Holm–Bonferroni across cells | 27 | 782 | all pursuit, kernel, PQK, Rydberg, VQC, QRC, DAFT, non-unitary, QGAT, ensemble, contrastive, Fourier-dequant, dequant-vs-depth, baseline-strength, tuning-sweep, tuned-ADMET batteries |
 | BH-FDR | 1 | 72 | property-alignment scan |
-| None — raw p reported | 15 | 384 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16), MKL attribution (80), Q²SAR/DYRK1A replication (20) |
+| None — raw p reported | 16 | 484 | MI-Hamiltonian (9), selective triage (8), headroom/power (14), official-split (19), active learning quantifier, cliff-on-QM (1), per-atom SOM (5), `g_CQ` scan (20), selective generation (45), solubility-vs-SOTA (30), QRC fair-tuning (32), QRC replication (24), QRC transfer (45), Floquet under equal tuning (16), MKL attribution (80), Q²SAR/DYRK1A replication (20), kernel-diversity control (100) |
 
 Each uncorrected battery reports a raw p-value and labels it as raw in its
 artifact. Four of them (MI-Hamiltonian, selective triage, `g_CQ`, selective
@@ -168,7 +178,7 @@ generation) are descriptive or secondary analyses; the per-atom SOM battery uses
 a scaffold split as its control instead of a multiple-comparison correction; the
 cliff-on-QM battery produced a single usable fold and is recorded as a data limit.
 
-**How the total should be read: 921 is the number of measured comparisons, not
+**How the total should be read: 1,338 is the number of measured comparisons, not
 the number that entered one family-wide correction.** The family-wide number is
 315. Both are stated so neither can be quoted as the other.
 
@@ -185,7 +195,7 @@ subspace. It is a check of expressiveness, not a test of advantage.
 ## What was actually varied
 
 A fair objection to any negative is "you tested one configuration". Across the
-1238 cells the following were varied **independently**:
+1338 cells the following were varied **independently**:
 
 - **Encoding:** product-state RY; IQP with all-to-all ZZ; non-commuting
   data-re-uploading (RY+RZ+RZZ); analog Rydberg many-body evolution; trainable
@@ -376,12 +386,14 @@ counts does not survive more seeds.
 Everything above is a negative. This is the exception, found by following a
 2026 paper's own fairness caveat rather than by trying another encoding.
 
-> **Update (2026-11-30).** A second bounded positive now exists — the quantum
-> kernel's increment over an identically-structured classical kernel, measured on
-> real molecules and, on the target where the claim was made, large enough to
-> reproduce the claimed direction at 15% of its published magnitude. It is
-> documented in "The quantum kernel's increment" below. "One positive" in older
-> documents should be read as two; neither reaches ADMET.
+> **Update (2026-11-30, later same day).** A second bounded positive now
+> exists — and it has been through a diversity control that retracted half of
+> it. The quantum kernel's increment over an identically-structured classical
+> kernel survives on DYRK1A (+0.023 over the *best of three* classical kernels,
+> 20/20 cells) but dissolves into kernel diversity on four ADMET endpoints
+> (+0.0024, 39/80 — a coin flip once a Laplacian or polynomial kernel is
+> allowed). Documented in "The quantum kernel's increment" below. "One
+> positive" in older documents should be read as two; neither reaches ADMET.
 
 **What the record had.** The QRC cells used a single hardcoded reservoir
 (α=0.40, depth 3/6) against a single classical random-Fourier-feature map, with a
@@ -551,12 +563,13 @@ scaffold and stratified CV, 10 seeds each; 80 cells):
 | MKL-c vs GB (the decomposition) | −0.0662 | 0/80 | 1.0 |
 
 Two things are true at once, and both must be stated. **The quantum kernel's
-increment is real and almost perfectly consistent**: 79 of 80 cells, +0.043 on
-auROC, the first reproducible quantum-derived increment on real molecular data
-in this record. **But the kernel-SVM family it lives in loses 0/80 cells to
-gradient boosting**, and the quantum kernel closes only about a third of that
+increment over the RBF arm is real and almost perfectly consistent**: 79 of 80
+cells, +0.043 on AUC. **But the kernel-SVM family it lives in loses 0/80 cells
+to gradient boosting**, and the quantum kernel closes only about a third of that
 −0.066 gap. On ADMET the negative stands exactly as before: no quantum method
-here beats the classical state of practice.
+here beats the classical state of practice. *(And the +0.043 itself does not
+survive the diversity control run immediately after this section — read that
+before quoting it.)*
 
 **On DYRK1A itself** — the target the claim was made on — the reconstruction
 used ChEMBL's public activity data (target CHEMBL2292, IC50 in nM, pulled
@@ -575,34 +588,102 @@ increment lifts the kernel family from −0.0705 (classical kernel) past gradien
 boosting to +0.0108. That is a genuine, pre-registered, sign-tested result and
 it is recorded as a bounded positive.
 
+### The diversity control: retracted on ADMET, upheld on DYRK1A
+
+Before that positive was allowed to stand, it had to survive the strongest
+control we can build against it: **kernel diversity**. Morgan/Tanimoto is a
+Jaccard-type kernel; RBF is smooth and radial; PQK is a third shape — but so is
+a Laplacian kernel (L1, heavier tails) and a degree-3 polynomial kernel. If a
+*classical* kernel of a different shape recovers the same increment, the
+finding is "a differently-shaped second kernel adds ~0.04", not "a quantum
+kernel adds 0.04". (The literature predicts exactly this failure mode for our
+kind of kernel: arXiv:2305.17707 finds fixed non-parametric quantum kernels
+lose relative weight to classical kernels in MKL mixtures as feature count
+grows.)
+
+Pre-registered arms: MKL-q = mean(Tanimoto, PQK) vs MKL-rbf, MKL-lap,
+MKL-poly — same folds, same train-only PCA, same nested C, 100 cells
+(4 endpoints × 2 protocols × 10 seeds + DYRK1A × 20). The deciding number is
+**D2 = MKL-q − the BEST of the three classical kernels, per cell**.
+
+| | endpoints (80 cells) | DYRK1A (20 cells) |
+| --- | ---: | ---: |
+| D1: quantum − RBF | +0.0426 (79/80) | +0.0834 (20/20) |
+| D3: Laplacian − RBF (diversity alone) | **+0.0364 (80/80)** | +0.0412 (20/20) |
+| D3: poly3 − RBF (diversity alone) | +0.0281 (66/80) | +0.0604 (20/20) |
+| **D2: quantum − best classical** | **+0.0024 (39/80), p=0.63** | **+0.0230 (20/20), p=1×10⁻⁶** |
+
+**The two datasets now say different things, and both are recorded.**
+
+- **On the four ADMET endpoints the increment IS kernel diversity.** A
+  Laplacian kernel — classical, five lines of code — recovers 85% of it
+  (80/80 cells). Against the best classical kernel the quantum arm stands at
+  +0.0024 with a sign test indistinguishable from a coin flip. The attribution
+  battery's "+0.043 quantum increment" is hereby **retracted from the ADMET
+  side**: it should be read as "a second kernel of a different shape adds
+  ~0.04 on ADMET, quantum or not."
+- **On DYRK1A the increment SURVIVES all three classical-kernel controls.**
+  The reported +0.0230 is not PQK-minus-RBF: it is PQK minus the best of RBF,
+  Laplacian and polynomial-3, averaged over all 20 cells. It is **+0.0230 in
+  20/20 cells, p≈1×10⁻⁶**, and holds in both protocols independently (scaffold
+  10/10, stratified 10/10). D3 shows the scale of the alternatives: Laplacian
+  adds +0.0412 and poly3 +0.0604 over RBF, but PQK's D1 increment over RBF is
+  +0.0834, leaving +0.0230 beyond the strongest classical mixture. On the
+  claimed target, the quantum kernel is ahead of every tested classical kernel.
+
 **What bounds it, stated as tightly as the result itself:**
 
-- **15% of the claimed magnitude.** +0.0108 against the paper's +0.071. The
-  abstract's number does not reproduce; its *direction* does.
-- **The pre-registered primary splits do not clear it alone.** The success
-  rule pooled both protocols. Scaffold splits — the stricter standard — give
-  +0.0071 in 6/10 seeds, p=0.38: *not* significant on their own. The
-  stratified splits (10/10 positive) carry the pooled pass. A judge should
-  read the DYRK1A window as "direction reproduces, label-robust only under
-  the less strict protocol."
+- **15% of the claimed magnitude.** +0.0108 (vs GB) against the paper's +0.071.
+  The abstract's number does not reproduce; its *direction* does, and its
+  attribution survives a control the paper never ran.
+- **The pre-registered primary splits do not clear the GB comparison alone.**
+  Scaffold splits give +0.0071 vs GB in 6/10 seeds, p=0.38; the stratified
+  splits carry the pooled pass. (The D2 comparison, being kernel-vs-kernel,
+  is identical in both protocols — 10/10 and 10/10.)
 - **This is a reconstruction, not the authors' dataset.** Their data is
   unpublished; the named target, the public ChEMBL source, and the label rule
   here are ours and stated. The isolation of chemistry by scaffold split
   remains stricter than anything the paper reports.
-- **Still not an ADMET result.** DYRK1A inhibition is QSAR on one kinase; the
-  ADMET endpoints show the same quantum increment failing to overcome the
-  kernel family's deficit to GB.
+- **Still not an ADMET result.** DYRK1A inhibition is QSAR on one kinase, and
+  on the ADMET side the same increment dissolves into diversity.
 
-**Why this matters for the proposal.** It is the first time in 1,138 cells that
-a quantum-derived quantity has shown a reproducible increment on real molecular
-data over a *matched* classical control. It arrived not from a better circuit
-but from testing the right comparison at the right target — and it is small,
-protocol-sensitive, and confined to QSAR where it was claimed. That is exactly
-the shape a real effect should have; it is also nowhere near the ADMET result
-this project set out to find. Both facts are the answer.
+**Why this matters for the proposal.** On this ChEMBL DYRK1A reconstruction, the
+quantum kernel is ahead of the three classical kernels we tested — including
+Laplacian and polynomial-3 — across both scaffold and stratified splits. That is
+a bounded, target-specific result, not evidence that quantum kernels generally
+beat classical kernel families: the same diversity control retracts the increment
+on four ADMET endpoints, and gradient boosting remains stronger there. It arrived
+not from a better circuit but from testing the right comparison at the right
+target. It is also nowhere near the ADMET result this project set out to find.
+Both facts are the answer.
 
 Artifacts: `quantum_mkl_attribution_results.json` (endpoints),
-`quantum_dyrk1a_mkl_results.json` and `dyrk1a_chembl_ic50.json` (DYRK1A).
+`quantum_dyrk1a_mkl_results.json`, `dyrk1a_chembl_ic50.json`, and the
+diversity control `quantum_mkl_diversity_results.json`.
+
+### The Hamiltonian-feature claim, named and tested
+
+arXiv:2603.03109 (QHA-ADMET) reports that encoding fingerprints into a
+mutual-information-guided Hamiltonian and extracting pairwise/triadic bit
+correlations "improves ADMET models on 8/10 TDC tasks," with CYP3A4 substrate
+AUROC 0.673 called state of the art; no tuned baseline, no splits, no seeds,
+no code. The record's MI-Hamiltonian battery rebuilt exactly that mechanism
+(7-bit support chosen by train-fold mutual information, 8 pairs + 4 triples,
+5 repeats × 5 stacked-scaffold folds) and measured the increment over a tuned
+classical kernel baseline on nine endpoints:
+
+| result across 9 endpoints | value |
+| --- | ---: |
+| mean Δ AUC vs tuned classical base | **−0.0175** |
+| cells positive | **0/9** |
+| CYP3A4 substrate (the paper's headline) | −0.0156 |
+
+A Hamiltonian-only arm reaches 0.512–0.537 AUC everywhere — at chance —
+so the reported "8/10 tasks" improvement does not reproduce when the quantum
+block is added to a strong classical baseline instead of a weak one. This is
+the same weak-baseline pattern the appendix below documents.
+
+Artifact: `quantum_mi_hamiltonian_features_results.json`.
 
 ## Appendix: the 2026 literature converged on this project's checklist
 
