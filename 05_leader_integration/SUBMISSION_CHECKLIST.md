@@ -28,6 +28,8 @@ on their per-molecule rows; each records the command that regenerates them.
 | --- | --- | --- | --- |
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
 | 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,598 bytes, 8 pages |
+| 2a | Print-ready PDF | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.pdf` | 8 landscape A4 pages, text selectable |
+| 2b | Editable PowerPoint | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.pptx` | 7 slides, speaker notes embedded |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
 | 4 | Repository README | `README.md` | headline matches the 1370-cell record |
 | 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 46 artifact-backed rows, 1370 cells |
