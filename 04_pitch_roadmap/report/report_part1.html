@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CytoQ-ADMET — Project Report</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="brand"><span class="brandmark">&#9670;</span>CytoQ-ADMET</div>
+
+  <div class="spacer"></div>
+
+  <div class="kicker">Project documentation &middot; qBraid Hackathon</div>
+  <h1>CytoQ-ADMET</h1>
+  <div class="sub">A falsification-first protocol for quantum advantage in ADMET prediction &mdash; proposed, gated, and measured against ten alternatives</div>
+
+  <div class="chips">
+    <span class="chip">CUDA-Q on GPU</span>
+    <span class="chip">qBraid simulators</span>
+    <span class="chip">Open TDC ADMET benchmark</span>
+    <span class="chip">84 falsification guards</span>
+  </div>
+
+  <table class="meta">
+    <tr><td class="k">Document</td><td class="v">Project details: approach, prototype, results, validation plan and research roadmap</td></tr>
+    <tr><td class="k">Version</td><td class="v"><b>1.0</b> &middot; 02 December 2026</td></tr>
+    <tr><td class="k">Prepared for</td><td class="v">qBraid Hackathon judges &mdash; Challenge 1: improving drug discovery (Excelsior Labs)</td></tr>
+    <tr><td class="k">Repository</td><td class="v">Public GitHub repository: <span class="mono" style="background:none;color:#D7E3F5">https://github.com/dev25bansal-ops/cytoq-admet</span></td></tr>
+    <tr><td class="k">Program</td><td class="v">2026 Quantum Applications Hackathon &mdash; qBraid / NQAC / Polsky Center, University of Chicago</td></tr>
+    <tr><td class="k">Companion</td><td class="v">Presentation deck (<span class="mono" style="background:none;color:#D7E3F5">DECK_7_SLIDES.pptx</span>, 9 slides) and speaker script, in <span class="mono" style="background:none;color:#D7E3F5">04_pitch_roadmap/slides_content/</span></td></tr>
+    <tr><td class="k">Classification</td><td class="v">Public &mdash; prepared for the hackathon judges</td></tr>
+  </table>
+
+  <div class="disclaimer">Research prototype. Nothing here is a clinical safety assessment or evidence that a compound is safe or effective. All quantum results are exact classical simulation or GPU simulation; no physical QPU was used.</div>
+</section>
+
+<!-- ============================================================ TOC -->
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2 style="margin-top:0">Contents</h2>
+<div class="toc">
+  <div><span class="t">1. Summary</span><span class="p">3</span></div>
+  <div class="sub"><span class="t">What this document is, and how to read it</span><span class="p"></span></div>
+  <div><span class="t">2. Coverage of the hackathon requirements</span><span class="p">4</span></div>
+  <div><span class="t">3. Problem and objective</span><span class="p">5</span></div>
+  <div><span class="t">4. Approach and architecture</span><span class="p">6</span></div>
+  <div><span class="t">5. Why a quantum approach could offer an advantage</span><span class="p">8</span></div>
+  <div><span class="t">6. Results</span><span class="p">9</span></div>
+  <div class="sub"><span class="t">6.1 The complete negative record: 46 batteries, 1,370 cells</span><span class="p"></span></div>
+  <div class="sub"><span class="t">6.2 Every pooled effect against the falsification bar</span><span class="p"></span></div>
+  <div class="sub"><span class="t">6.3 The two bounded positives, and their boundaries</span><span class="p"></span></div>
+  <div class="sub"><span class="t">6.4 Hardware execution</span><span class="p"></span></div>
+  <div><span class="t">7. Validation plan: where an advantage could appear</span><span class="p">13</span></div>
+  <div><span class="t">8. Research roadmap</span><span class="p">14</span></div>
+  <div><span class="t">9. Scope, status and limitations</span><span class="p">15</span></div>
+  <div><span class="t">10. Reproducibility and references</span><span class="p">16</span></div>
+  <div><span class="t">Appendix A. Glossary</span><span class="p">17</span></div>
+  <div><span class="t">Appendix B. The 46 batteries: cells, correction and artifact</span><span class="p">18</span></div>
+  <div><span class="t">Appendix C. Key data points and where each one comes from</span><span class="p">20</span></div>
+</div>
+
+<div class="callout teal" style="margin-top:12mm">
+  <div class="h">How to read this document</div>
+  <b>Evaluators:</b> section 1 (summary) and section 2 (coverage of the hackathon requirements) answer the submission in two pages; sections 5 to 7 give the justification, results, validation plan and roadmap. <b>Scientists:</b> section 4 (method), section 6 (all results with numbers) and the appendices. <b>Engineers:</b> section 4.4 (architecture) and section 10 (how to run and reproduce).
+</div>
+<div class="callout">
+  <b>Basis.</b> Every number in this document is read from a result file in the public repository by an automated verifier, not transcribed by hand. The verifier <span class="mono">05_leader_integration/verify_headline_numbers.py</span> recomputes all 24 headline figures from the committed artifacts and reports <span class="pass">all 24 reproduce</span>; the claim verifier and the 84-guard suite are described in section 10. Simulated and GPU results are labelled as such throughout.
+</div>
+
+<!-- ============================================================ 1 SUMMARY -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>1. Summary</h2>
+
+<div class="tiles">
+  <div class="tile"><div class="n">1,370</div><div class="l">measured cells across 46 artifact-backed batteries (45 unique files)</div></div>
+  <div class="tile"><div class="n">0</div><div class="l">quantum components that beat the classical state of practice on the tested ADMET endpoints</div></div>
+  <div class="tile"><div class="n">+0.09</div><div class="l">pre-registered AUROC falsification bar; no measured effect reaches it</div></div>
+  <div class="tile"><div class="n">84</div><div class="l">falsification guards in the test suite; 89 tests passing</div></div>
+</div>
+
+<p>Many drug candidates fail on absorption, distribution, metabolism, excretion or toxicity (ADMET), not on efficacy, and machine-learning models on the small public ADMET datasets are highly variable. Quantum and quantum-AI hybrid methods are frequently proposed as the answer to that small-data variance. This project asks one question honestly: <b>does a quantum-derived component expose signal in ADMET data that a well-tuned classical method does not?</b></p>
+
+<p>We built the apparatus to answer it &mdash; a reproducible hybrid pipeline over the open Therapeutics Data Commons (TDC) ADMET benchmark, with matched classical controls and equal tuning on both sides &mdash; and then ran it hard. Across <b>1,370 measured cells in 46 artifact-backed batteries</b>, no quantum-derived component produced a gain over the classical state of practice that survived correction. We did not find a null by accident: we pre-registered the test, shipped the five controls any claim must pass, and report the result the controls produced.</p>
+
+<h3>Highlights of the results</h3>
+<ul>
+  <li><b>A quantified negative, not an assertion.</b> Thirty TDC ADMET endpoints (about <b>19.2 independent</b> after Cheverud&ndash;Galwey correction for shared molecules), matched 2D-graph classical anchors, repeated Bemis&ndash;Murcko scaffold CV. Every battery is counted into a per-battery correction; the pre-registered core of 315 cells yields <b>zero</b> Holm survivors.</li>
+  <li><b>The one visual that carries the argument.</b> Of the 45 artifact files, ten report a poolable effect size. Plotted against the +0.09 falsification bar, the largest effect anywhere in the record is <b>+0.083</b> (kernel diversity on DYRK1A), 0.007 short of the bar, and <b>none</b> clears it (section 6.2).</li>
+  <li><b>Two bounded positives, both off the ADMET ground.</b> An equally tuned 7-qubit quantum reservoir beats classical reservoirs on <b>synthetic</b> nonlinear targets and replicates &mdash; then fails transfer to real endpoints (10/45 folds, 0/15 on DILI). A fixed-grid quantum-kernel increment on this ChEMBL <b>DYRK1A</b> QSAR reconstruction (+0.0230 AUC, 20/20 cells) <b>does not survive fully nested selection</b>: +0.0031 on scaffold seeds and +0.00075 on stratified seeds, failing the two-protocol significance rule.</li>
+  <li><b>Independent of us.</b> Three published 2025&ndash;2026 results on different tasks and architectures report the same <b>0.03&ndash;0.06</b> gap in the same direction. Our BBBP gaps are 0.027 / 0.042 / 0.062 across three quantum architectures &mdash; the same effect size measured on different tasks by different groups.</li>
+  <li><b>Hardware, stated honestly.</b> CUDA-Q circuits ran on an RTX 5060 GPU (3,072 shots); a qBraid <span class="mono">gpu-sv</span> simulator independently cross-checked them. No qBraid physical QPU was used &mdash; the account has 0 credits and the cheapest online QPU needs about 41.</li>
+</ul>
+
+<div class="callout">
+  <div class="h">What we do not claim</div>
+  Any quantum advantage on ADMET, at any sample size, for any architecture. The SQD <span class="mono">0.0 kcal/mol</span> result (retracted as a full-support tautology). The QC/SQD descriptor gain (block audit: 26 <span class="mono">qm_*</span> columns empty at scale). The QRC gain as an ADMET result (it is synthetic; a random-width control reproduces it; it fails transfer).
+</div>
+
+<div class="callout teal">
+  <div class="h">Why this is a contribution, not a failure</div>
+  A negative that ships its own acceptance test is reusable: it is the gate Excelsior Labs can apply to any future quantum-ADMET claim. The proposal that remains &mdash; correlated electronic structure as the only avenue the data leaves open &mdash; is stated with a predicted effect (+0.03 to +0.08 Spearman) and a stated low prior, so it can be falsified the same way.
+</div>
+
+<!-- ============================================================ 2 COVERAGE -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>2. Coverage of the hackathon requirements</h2>
+
+<p>Challenge 1 (Excelsior Labs) asks for a working quantum-AI application that improves drug discovery, with measurable results and a defensible path to advantage. The table maps each requirement to what was built and the result, with the number that decides it.</p>
+
+<table class="t">
+  <thead><tr><th style="width:27%">Requirement</th><th style="width:40%">What was built</th><th style="width:33%">Result</th></tr></thead>
+  <tbody>
+    <tr><td><b>Problem 1 &mdash; ADMET property prediction</b></td><td>TDC export over 30 ADMET endpoints, 70,319 molecules; 2,048-bit Morgan + 200 RDKit descriptors; LightGBM / RF / Ridge / MLP anchors with low-data curves.</td><td>Classical anchors trail TDC SOTA by 0.012&ndash;0.093; the negative rests on the <b>controlled comparison</b>, not absolute performance.</td></tr>
+    <tr><td><b>Problem 2 &mdash; Quantum kernels &amp; hybrid QML</b></td><td>Product-state and entangling IQP kernels, depths 1&ndash;5; PQK with bandwidth scaling; trainable VQC / QKA; analogue Rydberg; non-unitary LCU / Kraus; quantum graph attention.</td><td>No architecture beats the tuned classical control at any depth or bandwidth once the learnability gate and random-angle control are applied.</td></tr>
+    <tr><td><b>Problem 3 &mdash; Quantum chemistry descriptors</b></td><td>PySCF HF/STO-3G and MP2 electronic descriptors, condensed Fukui indices, CYP450 SMARTS soft-spots; CUDA-Q <span class="mono">CAS(8e,6o)</span> SQD benchmarks.</td><td>Real MP2 correlation energy <b>&minus;0.034 to &minus;0.047</b> on ADMET; QC/SQD descriptor block is empty at scale (26 <span class="mono">qm_*</span> columns).</td></tr>
+    <tr><td><b>Problem 4 &mdash; Quantum reservoir computing</b></td><td>Rydberg, Floquet and MI-Hamiltonian reservoir encoders; fair-tuning and replication batteries; transfer to ADMET.</td><td>Synthetic QRC positive <b>replicates</b> (20/24 cells) but <b>fails transfer</b> (10/45 folds, 0/15 DILI); random-width control reproduces it.</td></tr>
+    <tr><td><b>Problem 5 &mdash; Advantage benchmarking</b></td><td>Pre-registered +0.09 AUROC falsification bar; Holm&ndash;Bonferroni and BH-FDR correction; 5-tier ablations; paired bootstrap CIs; MDE reporting; 315 pre-registered cells.</td><td><b>Zero</b> Holm survivors on ADMET. The complete negative record: 46 batteries, 1,370 cells (section 6.1).</td></tr>
+    <tr><td><b>Problem 6 &mdash; Path to advantage</b></td><td>Falsifiable proposal: correlated <span class="mono">CAS(14e,14o)</span> Compound I C&ndash;H abstraction barriers and spin-state energetics, gated by five controls; 3-era resource roadmap.</td><td>Stated predicted effect (+0.03 to +0.08 Spearman) and stated low prior; a stop rule for the next honest experiment.</td></tr>
+  </tbody>
+</table>
+
+<table class="t">
+  <thead><tr><th style="width:38%">Deliverable</th><th style="width:62%">Status</th></tr></thead>
+  <tbody>
+    <tr><td>Working hybrid pipeline (TDC &rarr; descriptors &rarr; quantum &rarr; multi-task head)</td><td>Built &mdash; 30 endpoints, 70,319 molecules, schema-validated 38/38.</td></tr>
+    <tr><td>Quantum execution</td><td>CUDA-Q on a local RTX 5060 (3,072 shots) and a qBraid <span class="mono">gpu-sv</span> cross-check &mdash; working. Physical QPU blocked (0 credits).</td></tr>
+    <tr><td>Classical vs quantum benchmark report</td><td>46 artifact-backed batteries, 1,370 cells; <span class="mono">NEGATIVE_RECORD.md</span> and <span class="mono">DECK_7_SLIDES.pptx</span>.</td></tr>
+    <tr><td>Falsification gate (the reusable deliverable)</td><td>Five controls + 84 guards + pre-registered bar; the acceptance test for any future claim.</td></tr>
+    <tr><td>Live demonstration</td><td><span class="mono">demo.py</span> re-measures the central negative in about 6 seconds (PASSED).</td></tr>
+    <tr><td>Reproducibility</td><td>Fresh clone from the public repository; <span class="mono">demo.py</span> to PASSED in 3.5 s; <span class="mono">REPRODUCIBILITY_AUDIT.md</span> all six checks pass.</td></tr>
+    <tr><td>Documentation and roadmap</td><td>This report, the 9-slide deck, the speaker script, and the 3-era resource roadmap.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>What was <i>not</i> built, stated plainly.</b> No live web application (we ship a reproducible CLI pipeline and a 6-second demo, not a hosted app). No physical-QPU result (0 credits on the qBraid account). No wet-lab validation. Chemprop, DFT descriptors and a full VQE study were not run. Nothing was submitted to the TDC leaderboard.
+</div>

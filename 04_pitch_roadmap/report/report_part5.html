@@ -1,0 +1,55 @@
+<!-- ============================================================ APPENDIX C -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>Appendix C. Key data points and where each one comes from</h2>
+
+<p>Every headline number in this report and in the presentation, with the value and the artifact it is computed from. The list is generated from the artifacts by <span class="mono">verify_headline_numbers.py</span> and re-checked each build; the mapping below is the same one the verifier uses.</p>
+
+<table class="t">
+  <thead><tr><th style="width:34%">Data point</th><th style="width:26%">Value</th><th style="width:40%">Source</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="3">Coverage and scale</td></tr>
+    <tr><td>Measured cells, artifact-backed batteries</td><td>1,370 across 46 rows</td><td><span class="mono">NEGATIVE_RECORD.md</span></td></tr>
+    <tr><td>Pre-registered core cells</td><td>315</td><td><span class="mono">quantum_pursuit*.json</span>, first six rows</td></tr>
+    <tr><td>TDC ADMET endpoints / molecules</td><td>30 / 70,319</td><td><span class="mono">01_data_baselines/</span> export</td></tr>
+    <tr><td>Effective independent endpoints (Cheverud&ndash;Galwey)</td><td>&asymp; 19.2 of 30</td><td><span class="mono">NEGATIVE_RECORD.md</span> caveat</td></tr>
+    <tr class="grp"><td colspan="3">The negative</td></tr>
+    <tr><td>Holm survivors on the pre-registered core</td><td>0</td><td><span class="mono">verify_headline_numbers.py</span></td></tr>
+    <tr><td>Largest pooled effect anywhere</td><td>+0.083 (DYRK1A kernel diversity)</td><td><span class="mono">quantum_mkl_diversity_results.json</span></td></tr>
+    <tr><td>Pooled effects at or above +0.09</td><td>0 of 10</td><td><span class="mono">verified_effects_swimmer.json</span></td></tr>
+    <tr><td>Tuned quantum wins on 6 real ADMET endpoints</td><td>0; best gain &minus;0.030</td><td><span class="mono">quantum_tuned_admet_results.json</span></td></tr>
+    <tr><td>Quantum member adds to a classical ensemble</td><td>&minus;0.010 (0/6)</td><td><span class="mono">quantum_ensemble_diversity_results.json</span></td></tr>
+    <tr><td>Official TDC split vs scaffold CV, sign flips</td><td>0 (19 endpoints)</td><td><span class="mono">quantum_official_split_results.json</span></td></tr>
+    <tr><td>Headroom exceeds noise floor</td><td>9 of 14 endpoints</td><td><span class="mono">quantum_headroom_power_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">Bounded positives and their boundaries</td></tr>
+    <tr><td>QRC vs tanh-ELM (synthetic)</td><td>+0.0649 (16/16, p=4&times;10<sup>&minus;5</sup>)</td><td><span class="mono">quantum_qrc_fair_tuning_results.json</span></td></tr>
+    <tr><td>QRC replication</td><td>+0.0348 (20/24 cells)</td><td><span class="mono">quantum_qrc_replication_results.json</span></td></tr>
+    <tr><td>QRC transfer to real endpoints</td><td>10/45 folds, 0/15 DILI</td><td><span class="mono">quantum_qrc_transfer_results.json</span></td></tr>
+    <tr><td>DYRK1A fixed-grid PQK vs controls</td><td>+0.0230 (20/20 seeds)</td><td><span class="mono">quantum_dyrk1a_mkl_results.json</span></td></tr>
+    <tr><td>DYRK1A nested selection, scaffold</td><td>+0.0031 (9/10, p=0.0107)</td><td><span class="mono">quantum_mkl_nested_selection_results.json</span></td></tr>
+    <tr><td>DYRK1A nested selection, stratified</td><td>+0.00075 (7/10, p=0.172)</td><td><span class="mono">quantum_mkl_nested_selection_results.json</span></td></tr>
+    <tr><td>DYRK1A whole-assay holdout</td><td>7/12 assays positive (p=0.39)</td><td><span class="mono">quantum_dyrk1a_assay_holdout_results.json</span></td></tr>
+    <tr><td>Kernel diversity: Laplacian recovers</td><td>85%; residual +0.0024 (39/80, p=0.63)</td><td><span class="mono">quantum_mkl_diversity_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">Chemistry and power</td></tr>
+    <tr><td>Barrier&ndash;ADMET coupling</td><td>&rho;=0.03, p=0.86, n=40</td><td><span class="mono">05_leader_integration/</span> power analysis</td></tr>
+    <tr><td>Barrier disagreement (real C&ndash;H)</td><td>24 kcal/mol over 26 molecules</td><td><span class="mono">quantum_rydberg_and_mp2_results.json</span></td></tr>
+    <tr><td>Hardness predictor, held out</td><td>&rho;=0.798 on 187 unseen molecules</td><td><span class="mono">HARDNESS_SEARCH.md</span></td></tr>
+    <tr><td>Power ceiling at n=40</td><td>detects only |&rho;| &ge; 0.43 at 80%</td><td><span class="mono">POWER_ANALYSIS.md</span></td></tr>
+    <tr class="grp"><td colspan="3">Hardware and validation</td></tr>
+    <tr><td>CUDA-Q GPU execution</td><td>3,072 shots, 3 SQD circuits</td><td><span class="mono">CUDAQ_GPU_TOOLCHAIN.md</span></td></tr>
+    <tr><td>SQD true error at 3,072 shots</td><td>488.8 kcal/mol (0.0 retracted)</td><td><span class="mono">verify_headline_numbers.py</span></td></tr>
+    <tr><td>Schema audit</td><td>38/38</td><td><span class="mono">schema_audit.py</span></td></tr>
+    <tr><td>Guard suite</td><td>89 passed (84 guards)</td><td><span class="mono">pytest 05_leader_integration/tests</span></td></tr>
+    <tr><td>Headline figures reproducing</td><td>24/24</td><td><span class="mono">verify_headline_numbers.py</span></td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>Not claimed anywhere.</b> Quantum advantage for ADMET prediction, molecular quantum sensing, VQE or DFT results, wet-lab validation, a live web application, or a matched-size (full dataset) hardware result. The two positives are bounded as stated in section 6.3.
+</div>
+
+<p class="small" style="margin-top:10mm">Repository: <span class="mono">https://github.com/dev25bansal-ops/cytoq-admet</span>. Document generated from the committed artifacts; the swimmer figure and its JSON are re-rendered by <span class="mono">make_swimmer_plot.py</span> at build time.</p>
+
+</body>
+</html>

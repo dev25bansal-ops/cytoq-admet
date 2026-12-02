@@ -1,0 +1,188 @@
+/* CytoQ-ADMET final report — print stylesheet (A4 portrait).
+   Rendered to PDF by headless Chrome; see build_report.py. */
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 16mm 16mm 16mm;
+}
+
+@page :first { margin: 0; }
+
+:root {
+  --navy: #0A2138;
+  --navy2: #122E4E;
+  --teal: #12847C;
+  --teal-lt: #E6F3F1;
+  --cream: #FBF6E9;
+  --cream-bd: #E8D9AE;
+  --mint: #35D0A5;
+  --coral: #E4572E;
+  --ink: #16203A;
+  --mute: #5B6780;
+  --rule: #CBD5E0;
+  --band: #F2F6FA;
+  --paper: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Calibri", "Carlito", sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+  background: var(--paper);
+}
+
+h1, h2, h3 {
+  font-family: "Cambria", "Caladea", serif;
+  color: var(--navy);
+  font-weight: 700;
+  margin: 0;
+}
+
+h2 {
+  font-size: 17pt;
+  border-bottom: 2.5pt solid var(--teal);
+  padding-bottom: 3pt;
+  margin: 0 0 9pt 0;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 12.2pt;
+  color: var(--teal);
+  margin: 13pt 0 5pt 0;
+  break-after: avoid;
+}
+
+p { margin: 0 0 6.5pt 0; text-align: left; }
+
+a { color: var(--teal); text-decoration: none; }
+
+code, .mono {
+  font-family: "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: 0.88em;
+  background: #EEF2F7;
+  padding: 0 2pt;
+  border-radius: 2pt;
+}
+
+b, strong { color: var(--navy); }
+
+/* ---------------------------------------------------------------- cover */
+.cover {
+  width: 210mm; height: 297mm;
+  background: var(--navy);
+  color: #fff;
+  padding: 22mm 20mm 16mm 20mm;
+  display: flex; flex-direction: column;
+  position: relative;
+  break-after: page;
+}
+.cover .brand { font-family: "Cambria", serif; font-size: 13pt; font-weight: 700; color: #fff; letter-spacing: .3pt; }
+.cover .brandmark { display: inline-block; width: 11mm; height: 11mm; border-radius: 8pt; background: var(--navy2); border: 1.2pt solid var(--mint); vertical-align: middle; margin-right: 6mm; text-align: center; line-height: 10mm; color: var(--mint); font-size: 15pt; font-weight: 700; }
+.cover .spacer { flex: 1 1 auto; }
+.cover .kicker { color: var(--mint); font-size: 9.5pt; font-weight: 700; letter-spacing: 2.2pt; text-transform: uppercase; margin-bottom: 5mm; }
+.cover h1 { color: #fff; font-size: 40pt; line-height: 1.06; margin: 0 0 6mm 0; letter-spacing: -0.5pt; }
+.cover .sub { color: #C9D6F5; font-size: 13.5pt; line-height: 1.35; max-width: 150mm; margin-bottom: 8mm; }
+.cover .chips { margin-bottom: 2mm; }
+.cover .chip { display: inline-block; border: 1pt solid #2E4C6E; background: var(--navy2); color: #D7E3F5; border-radius: 20pt; padding: 2.4pt 9pt; font-size: 8.6pt; margin: 0 3pt 3pt 0; }
+.cover table.meta { width: 100%; border-collapse: collapse; margin-top: 10mm; font-size: 9pt; }
+.cover table.meta td { border-top: .6pt solid #2A4560; padding: 3.4pt 0; vertical-align: top; color: #DCE6F3; }
+.cover table.meta td.k { width: 34mm; color: #8FA2CC; }
+.cover table.meta td.v b, .cover table.meta td.v strong { color: #fff; }
+.cover .disclaimer { color: #8FA2CC; font-size: 8.2pt; margin-top: 6mm; font-style: italic; }
+
+/* ---------------------------------------------------------------- running header */
+.rhead {
+  display: flex; justify-content: space-between;
+  font-size: 7.8pt; color: var(--mute);
+  border-bottom: .5pt solid var(--rule);
+  padding-bottom: 2pt; margin-bottom: 6pt;
+}
+
+.pagebreak { break-before: page; }
+
+/* footer page number, bottom-right of every page after the cover */
+.pageno {
+  position: fixed;
+  bottom: 7mm; right: 16mm;
+  font-size: 7.8pt; color: var(--mute);
+}
+.pageno::after { content: "Page " counter(page) " of " counter(pages); }
+
+/* ---------------------------------------------------------------- stat tiles */
+.tiles { display: flex; gap: 4mm; margin: 2mm 0 4mm 0; }
+.tile {
+  flex: 1; border: 1pt solid var(--teal); border-top: 3pt solid var(--teal);
+  border-radius: 3pt; padding: 3.2mm 3mm 2.6mm 3mm; background: #fff;
+}
+.tile .n { font-family: "Cambria", serif; font-size: 24pt; font-weight: 700; color: var(--teal); line-height: 1; }
+.tile .l { font-size: 8.4pt; color: var(--mute); margin-top: 1.6mm; line-height: 1.3; }
+
+/* ---------------------------------------------------------------- callouts */
+.callout {
+  background: var(--cream); border: .8pt solid var(--cream-bd);
+  border-left: 3pt solid var(--coral);
+  padding: 3mm 3.5mm; margin: 7pt 0; font-size: 9.2pt;
+}
+.callout.teal { background: var(--teal-lt); border-color: #B7DAD6; border-left-color: var(--teal); }
+.callout .h { font-weight: 700; color: var(--navy); }
+
+/* ---------------------------------------------------------------- tables */
+table.t {
+  width: 100%; border-collapse: collapse; margin: 4pt 0 9pt 0;
+  font-size: 8.5pt; line-height: 1.32;
+  break-inside: auto;
+}
+table.t thead { display: table-header-group; }
+table.t.keep { break-inside: avoid; }
+table.t th {
+  background: var(--navy); color: #fff; text-align: left;
+  padding: 3.2pt 4pt; font-weight: 700; font-size: 8.3pt;
+  border: .5pt solid var(--navy);
+}
+table.t td {
+  padding: 2.9pt 4pt; border: .5pt solid #DCE3ED; vertical-align: top;
+}
+table.t tbody tr:nth-child(even) td { background: var(--band); }
+table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.t td.c { text-align: center; }
+table.t tr.total td { font-weight: 700; background: #E4EDF5 !important; border-top: 1pt solid var(--navy); }
+table.t tr.grp td { background: #DCE7F1 !important; font-weight: 700; color: var(--navy); }
+.pass { color: var(--teal); font-weight: 700; }
+.fail { color: var(--coral); font-weight: 700; }
+
+/* ---------------------------------------------------------------- lists */
+ul, ol { margin: 0 0 7pt 0; padding-left: 15pt; }
+li { margin-bottom: 3.2pt; }
+ul.tight li, ol.tight li { margin-bottom: 1.8pt; }
+
+/* ---------------------------------------------------------------- figures */
+figure { margin: 6pt 0 10pt 0; break-inside: avoid; }
+figure img { width: 100%; border: .5pt solid var(--rule); border-radius: 2pt; }
+figcaption { font-size: 8.2pt; color: var(--mute); margin-top: 3pt; }
+figcaption b { color: var(--navy); }
+
+/* ---------------------------------------------------------------- TOC */
+.toc { font-size: 10pt; }
+.toc div { display: flex; border-bottom: .5pt dotted #C7D1DD; padding: 3.4pt 0; }
+.toc div .t { flex: 1; }
+.toc div .p { color: var(--mute); font-variant-numeric: tabular-nums; }
+.toc div.sub { padding-left: 10mm; font-size: 9.2pt; color: var(--mute); border-bottom: none; padding-top: 1.5pt; padding-bottom: 1.5pt; }
+.toc div.sub .p { color: #9AA6B8; }
+
+/* ---------------------------------------------------------------- glossary / misc */
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; color: var(--navy); margin-top: 5pt; font-size: 9pt; }
+dl.gloss dd { margin: 1pt 0 0 0; font-size: 8.9pt; color: #33415C; }
+
+.twocol { column-count: 2; column-gap: 8mm; }
+
+.small { font-size: 8.4pt; color: var(--mute); }
+.center { text-align: center; }
+.avoid { break-inside: avoid; }

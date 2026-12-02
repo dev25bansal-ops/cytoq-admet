@@ -1,0 +1,222 @@
+<!-- ============================================================ 7 VALIDATION PLAN -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>7. Validation plan: where an advantage could appear</h2>
+
+<p>Three falsifiable hypotheses, with thresholds fixed in advance. The first two are <b>closed</b> by the results in section 6; the third is the proposal. Each carries an explicit stop rule so the next honest experiment knows when to stop.</p>
+
+<table class="t">
+  <thead><tr><th style="width:18%">Hypothesis</th><th style="width:36%">Test</th><th style="width:18%">Success</th><th style="width:14%">Stop rule</th><th style="width:14%">Status</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>H1 &mdash; Quantum kernels &amp; hybrid QML</b></td>
+      <td>30 TDC endpoints, matched 2D classical controls, equal tuning, 5 seeds, Holm correction; 3 encodings; PQK, VQC, QGAT, LCU, contrastive.</td>
+      <td>Quantum ahead by &ge; +0.09 on &ge; 3 endpoints at 0.05.</td>
+      <td>None after all batteries: publish the negative.</td>
+      <td><span class="fail">Closed &mdash; negative</span> (0 Holm survivors)</td>
+    </tr>
+    <tr>
+      <td><b>H2 &mdash; Quantum reservoir / sensing</b></td>
+      <td>Rydberg, Floquet, MI reservoirs under equal tuning; synthetic nonlinear + real ADMET; random-width control; transfer folds.</td>
+      <td>Transfer &ge; 50% of folds, random-width control fails to reproduce.</td>
+      <td>Transfer &lt; 20% or control reproduces: keep the negative.</td>
+      <td><span class="fail">Closed &mdash; synthetic only</span> (10/45 folds)</td>
+    </tr>
+    <tr>
+      <td><b>H3 &mdash; Correlated electronic structure</b></td>
+      <td><span class="mono">CAS(14e,14o)</span> Compound I C&ndash;H abstraction barriers and spin-state energetics vs matched DFT control on a reactivity-driven endpoint (CYP substrate, hERG, DILI).</td>
+      <td>Spearman &gt; DFT by +0.03 to +0.08 at comparable cost.</td>
+      <td>No gain over DFT: drop the descriptor track.</td>
+      <td><span class="pass">Open &mdash; the proposal</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout teal">
+  <div class="h">Why H3 is the proposal and not H1 or H2</div>
+  H1 and H2 were tested and closed. H3 is the one avenue where the asymptotic argument is uncontested and where our own data leaves a gap: the barrier&ndash;ADMET coupling is below our detection floor (&rho;=0.03, p=0.86, n=40), which excludes a large coupling but not any coupling. It is stated with a predicted effect and a stated low prior, and it is gated by the same five controls. If it fails the gate, it is reported the same way.
+</div>
+
+<div class="callout">
+  <div class="h">The power ceiling, stated so the proposal cannot overclaim</div>
+  At n=40 molecules we could detect only |&rho;| &ge; 0.43 at 80% power. The measured coupling was &rho;=0.03 (p=0.86). This <i>excludes a large coupling</i>; it does not exclude a small one. H3 is designed at a sample size where the predicted +0.03 to +0.08 effect is above the detection floor, or it is not run.
+</div>
+
+<!-- ============================================================ 8 ROADMAP -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>8. Research roadmap</h2>
+
+<p>The phases, timings and gates below are a proposal for taking the work forward; they are plans, not completed work. The first era is what runs today; the second is the decisive experiment; the third is the scale path, and it is explicitly conditional on the second.</p>
+
+<table class="t">
+  <thead><tr><th style="width:12%">Era</th><th style="width:38%">Work</th><th style="width:30%">Output and gate</th><th style="width:20%">Cost / resource</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>1 &mdash; Runs today</b></td>
+      <td>Re-run the 46 batteries from a fresh clone; re-measure the negative with <span class="mono">demo.py</span>; apply the five controls to any incoming claim.</td>
+      <td>Reproducible negative + reusable acceptance test. <b>Gate:</b> verifier passes 24/24.</td>
+      <td>CPU + one RTX 5060; ~6 s demo, minutes per battery.</td>
+    </tr>
+    <tr>
+      <td><b>2 &mdash; Decisive experiment</b></td>
+      <td>Correlated <span class="mono">CAS(14e,14o)</span> Compound I barriers and spin states on a reactivity-driven endpoint, against a matched DFT control, at a sample size where the predicted effect clears the detection floor.</td>
+      <td>Barrier&ndash;ADMET coupling with a stated CI. <b>Gate:</b> H3 decided (pass or fail, both publishable).</td>
+      <td>Fault-tolerant resource estimates: hours to days per active space (Blunt et al. 2022); error-corrected hardware required.</td>
+    </tr>
+    <tr>
+      <td><b>3 &mdash; Scale</b></td>
+      <td>If H3 passes: larger active spaces, external experimental ADMET validation, and a cloud service for discovery teams with an audit trail.</td>
+      <td>Scaled service; publication. <b>Gate:</b> advantage case supported or closed.</td>
+      <td>Conditional on Era 2 passing. Not costed until it does.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Risks and mitigations</h3>
+<table class="t">
+  <thead><tr><th style="width:28%">Risk</th><th style="width:72%">Mitigation</th></tr></thead>
+  <tbody>
+    <tr><td>No advantage found</td><td>The pre-registered design makes a negative publishable and shows where to look next; this report is that outcome, shipped.</td></tr>
+    <tr><td>Hardware noise</td><td>Small circuits, batched jobs, GPU simulation; measured kernels drift toward 0 and are labelled as such.</td></tr>
+    <tr><td>Access and cost</td><td>0 credits on qBraid blocked the physical QPU; the GPU path and simulator cross-check carry every reported result.</td></tr>
+    <tr><td>Data limits</td><td>Small public datasets; the power ceiling is stated (n=40 detects only |&rho;|&ge;0.43), so small effects are not overclaimed.</td></tr>
+    <tr><td>Overclaiming a positive</td><td>Every positive carries its boundary in the same paragraph (section 6.3); the gate and the guards enforce it.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ 9 SCOPE -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>9. Scope, status and limitations</h2>
+
+<ul>
+  <li><b>No advantage is shown on ADMET.</b> Across 30 endpoints and 46 batteries, zero quantum components beat the tuned classical control after correction. Two bounded positives remain off the ADMET ground and are stated with their boundaries (section 6.3).</li>
+  <li><b>No physical QPU was used.</b> All quantum results are exact classical simulation or GPU simulation (CUDA-Q on an RTX 5060; qBraid <span class="mono">gpu-sv</span> cross-check). The account has 0 credits.</li>
+  <li><b>No live web application.</b> We ship a reproducible CLI pipeline, a 6-second demo, and the 84-guard suite &mdash; not a hosted app.</li>
+  <li><b>No wet-lab validation.</b> No experimental ADMET data are used. The DYRK1A result is one ChEMBL QSAR reconstruction, not an assay result.</li>
+  <li><b>Classical anchor trails SOTA.</b> The anchor is 0.012&ndash;0.093 below TDC SOTA; the negative rests on the <i>controlled comparison</i>, not on absolute performance, and the report says so.</li>
+  <li><b>Electronic structure is bounded.</b> Genuine HF/STO-3G covers 777 molecules and MP2 covers 324 &mdash; an order of magnitude short of what a cliff test needs. H3 is a proposal, not a result.</li>
+  <li><b>Chemprop, DFT descriptors and a full VQE study were not run.</b> Nothing was submitted to the TDC leaderboard.</li>
+  <li><b>Two environments.</b> An upstream NumPy conflict requires two Python environments (section 4.4); the committed artifacts let every result be checked without rebuilding either.</li>
+</ul>
+
+<div class="callout">
+  <b>Research prototype, not a medical device.</b> Nothing here is evidence that a compound is safe or effective. The negative is a statement about the tested methods on the tested endpoints, not about quantum computing in general.
+</div>
+
+<!-- ============================================================ 10 REPRO -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>10. Reproducibility and references</h2>
+
+<h3>Run it</h3>
+<ul class="tight">
+  <li><b>Demo (about 6 s):</b> <span class="mono">01_data_baselines/.venv/Scripts/python.exe 05_leader_integration/demo.py</span> &mdash; re-measures the central negative each run (PASSED).</li>
+  <li><b>Headline verifier:</b> <span class="mono">python 05_leader_integration/verify_headline_numbers.py</span> &mdash; all 24 reproduce.</li>
+  <li><b>Claim verifier:</b> <span class="mono">python 05_leader_integration/verify_headline_claim.py</span> &mdash; ALL CHECKS PASSED.</li>
+  <li><b>Schema audit:</b> <span class="mono">python 05_leader_integration/schema_audit.py --root .</span> &mdash; 38/38.</li>
+  <li><b>Guard suite:</b> <span class="mono">02_quantum_chemistry_sqd/.venv/Scripts/python.exe -m pytest 05_leader_integration/tests -q</span> &mdash; 89 passed (84 guards + 1 self-count + 1 headline + 3 integration).</li>
+  <li><b>Swimmer plot:</b> <span class="mono">python 05_leader_integration/make_swimmer_plot.py</span> &mdash; re-renders Figure 1 and its JSON from the artifacts.</li>
+</ul>
+
+<h3>Repository</h3>
+<p><span class="mono">https://github.com/dev25bansal-ops/cytoq-admet</span> &mdash; public, <span class="mono">master</span> is the default branch. Verified end to end: anonymous API read returns 200; a fresh clone runs <span class="mono">demo.py</span> to PASSED in 3.5 s. The largest tracked file is <span class="mono">classical_features.npz</span> at 24.7 MB, under the 25 MB per-file limit.</p>
+
+<h3>References</h3>
+<ul class="tight">
+  <li>Huang, K. et al. <i>Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development.</i> arXiv:2102.09548 (NeurIPS 2021 Datasets and Benchmarks).</li>
+  <li>Blunt, N. S. et al. <i>Perspective on the Current State-of-the-Art of Quantum Computing for Drug Discovery Applications.</i> J. Chem. Theory Comput. 2022, 18, 7001&ndash;7023. doi:10.1021/acs.jctc.2c00574.</li>
+  <li>arXiv:2609.03220 (DAFT, 2026) &mdash; frozen-backbone QML trails classical; gains only after fine-tuning at higher qubit counts. Reproduced at matched input: +0.0007 vs the paper's +0.028.</li>
+  <li>arXiv:2607.13737 (topology-aligned, 2026) &mdash; QM9 gap 0.89 vs 0.92 classical.</li>
+  <li>arXiv:2510.06563 (bond dissociation, 2025) &mdash; top quantum models match, not exceed, classical.</li>
+  <li>arXiv:2610.00841 &mdash; re-uploading expectation values are trigonometric polynomials; a 181-term Fourier basis matches the quantum map.</li>
+</ul>
+
+<!-- ============================================================ APPENDIX A -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>Appendix A. Glossary</h2>
+
+<dl class="gloss">
+  <dt>ADMET</dt><dd>Absorption, distribution, metabolism, excretion and toxicity: the property groups that decide whether a drug candidate survives development.</dd>
+  <dt>AUROC / AUPRC</dt><dd>Area under the ROC / precision-recall curve: how well a classifier ranks positives above negatives (1.0 perfect; 0.5 chance for AUROC).</dd>
+  <dt>Bemis&ndash;Murcko scaffold split</dt><dd>A data split that holds out whole molecular scaffolds, so the test set shares no ring system with training &mdash; the honest test of generalization.</dd>
+  <dt>Cheverud&ndash;Galwey effective count</dt><dd>A correction for correlated tests; turns 30 nominal endpoints into about 19.2 independent ones when pairs share more than 70% of molecules.</dd>
+  <dt>Holm&ndash;Bonferroni / BH-FDR</dt><dd>Multiple-comparison corrections controlling the family-wise error rate / false-discovery rate.</dd>
+  <dt>KTA</dt><dd>Kernel-target alignment: a measure of how well a kernel's similarity matrix matches the target; here it is flat to 0.00026 over depth 1&ndash;16, a sample-complexity wall.</dd>
+  <dt>MDE</dt><dd>Minimum detectable effect: the smallest effect a given sample size can resolve at the stated power.</dd>
+  <dt>PQK</dt><dd>Projected quantum kernel: a quantum kernel computed in a lower-dimensional projection of the state.</dd>
+  <dt>QRC</dt><dd>Quantum reservoir computing: a fixed quantum dynamics used as a feature map with a trained linear read-out.</dd>
+  <dt>QSVM</dt><dd>A support-vector machine whose kernel is computed by quantum circuits.</dd>
+  <dt>Quantum kernel</dt><dd>Similarity of two molecules measured as the overlap of their quantum states; here often the probability of reading all zeros in a pair circuit.</dd>
+  <dt>SQD</dt><dd>Sample-based quantum diagonalisation: a quantum-chemistry method that samples determinants and diagonalises in a subspace.</dd>
+  <dt>SMILES</dt><dd>Text notation for a molecule, for example CCO for ethanol.</dd>
+  <dt>TDC</dt><dd>Therapeutics Data Commons: the source of the 30 ADMET datasets, scaffold splits and metrics used here.</dd>
+  <dt>VQC</dt><dd>Variational quantum circuit: a parameterised circuit trained like a model.</dd>
+</dl>
+
+<!-- ============================================================ APPENDIX B -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>Appendix B. The 46 batteries: cells, correction and artifact</h2>
+
+<p>Every row of the complete negative record (section 6.1), with the correction family it belongs to and whether it is part of the pre-registered core. Correction is per-battery, not family-wide; the report states this rather than implying one correction over all 1,370 cells.</p>
+
+<table class="t">
+  <thead><tr><th style="width:6%">#</th><th style="width:38%">Battery</th><th class="num" style="width:8%">Cells</th><th style="width:14%">Correction</th><th style="width:8%">Core</th><th style="width:26%">Artifact</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>H1 low-data</td><td class="num">116</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_pursuit_results.json</span></td></tr>
+    <tr><td>2</td><td>H2/H3/M1/M2 pursuit</td><td class="num">132</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_pursuit2_results.json</span></td></tr>
+    <tr><td>3</td><td>Product-state kernel</td><td class="num">17</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_kernel_results.json</span></td></tr>
+    <tr><td>4</td><td>IQP representability</td><td class="num">20</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_representability_results.json</span></td></tr>
+    <tr><td>5</td><td>All-in nonlinear</td><td class="num">21</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_nonlinear_allin_results.json</span></td></tr>
+    <tr><td>6</td><td>QCBM prior</td><td class="num">9</td><td>Holm</td><td class="c">&check;</td><td><span class="mono">quantum_prior_results.json</span></td></tr>
+    <tr><td>7</td><td>PQK + bandwidth scaling</td><td class="num">216</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_pqk_nonlinear_results.json</span></td></tr>
+    <tr><td>8</td><td>PQK vs non-oracle classical</td><td class="num">24</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_pqk_allin_real_results.json</span></td></tr>
+    <tr><td>9</td><td>Analog Rydberg PQK/QRC</td><td class="num">22</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_rydberg_and_mp2_results.json</span></td></tr>
+    <tr><td>10</td><td>Trainable VQC / QKA</td><td class="num">12</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_trainable_vqc_qka_results.json</span></td></tr>
+    <tr><td>11</td><td>Trig family + beta control</td><td class="num">28</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_trig_control_results.json</span></td></tr>
+    <tr><td>12</td><td>Low-data PQK</td><td class="num">30</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_lowdata_pqk_results.json</span></td></tr>
+    <tr><td>13</td><td>Cross-fitted residual correction</td><td class="num">22</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_residual_boost_results.json</span></td></tr>
+    <tr><td>14</td><td>Activity cliffs + QRC (synthetic)</td><td class="num">26</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_cliff_and_qrc_results.json</span></td></tr>
+    <tr><td>15</td><td>Activity cliffs (ADMET)</td><td class="num">4</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_cliff_and_qrc_results.json</span></td></tr>
+    <tr><td>16</td><td>MI-Hamiltonian features</td><td class="num">9</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_mi_hamiltonian_features_results.json</span></td></tr>
+    <tr><td>17</td><td>Selective prediction / triage</td><td class="num">8</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_selective_triage_results.json</span></td></tr>
+    <tr><td>18</td><td>Quantum active learning</td><td class="num">18</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_active_learning_results.json</span></td></tr>
+    <tr><td>19</td><td>Cliff test on real QM</td><td class="num">1</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_cliff_qm_results.json</span></td></tr>
+    <tr><td>20</td><td>Per-atom site of metabolism</td><td class="num">5</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_atom_som_results.json</span></td></tr>
+    <tr><td>21</td><td>DAFT 10q BBBP &amp; nonlinear</td><td class="num">8</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_daft_bbb_results.json</span></td></tr>
+    <tr><td>22</td><td>Non-unitary LCU &amp; Kraus</td><td class="num">10</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_nonunitary_results.json</span></td></tr>
+    <tr><td>23</td><td>Classical headroom / power</td><td class="num">14</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_headroom_power_results.json</span></td></tr>
+    <tr><td>24</td><td>Official TDC split vs scaffold CV</td><td class="num">19</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_official_split_results.json</span></td></tr>
+    <tr><td>25</td><td>Edge-aware QGAT</td><td class="num">2</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_graph_attention_results.json</span></td></tr>
+    <tr><td>26</td><td>Geometric-difference scan</td><td class="num">20</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_geometric_difference_results.json</span></td></tr>
+    <tr><td>27</td><td>Ensemble fusion / diversity</td><td class="num">6</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_ensemble_diversity_results.json</span></td></tr>
+    <tr><td>28</td><td>Property-alignment scan</td><td class="num">72</td><td>BH-FDR</td><td class="c">&mdash;</td><td><span class="mono">quantum_property_alignment_results.json</span></td></tr>
+    <tr><td>29</td><td>Quantum contrastive / Bargmann</td><td class="num">8</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_contrastive_metric_results.json</span></td></tr>
+    <tr><td>30</td><td>Fourier dequantization</td><td class="num">2</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_fourier_dequant_results.json</span></td></tr>
+    <tr><td>31</td><td>Dequantization vs depth</td><td class="num">10</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_dequant_depth_results.json</span></td></tr>
+    <tr><td>32</td><td>Baseline-strength check</td><td class="num">2</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_baseline_strength_results.json</span></td></tr>
+    <tr><td>33</td><td>Quantum-side tuning sweep</td><td class="num">2</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_tuning_sweep_results.json</span></td></tr>
+    <tr><td>34</td><td>Tuned quantum on real ADMET</td><td class="num">6</td><td>Holm</td><td class="c">&mdash;</td><td><span class="mono">quantum_tuned_admet_results.json</span></td></tr>
+    <tr><td>35</td><td>Selective generation</td><td class="num">45</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_selective_generation_results.json</span></td></tr>
+    <tr><td>36</td><td>Solubility vs SOTA anchor</td><td class="num">30</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_solubility_sota_results.json</span></td></tr>
+    <tr><td>37</td><td>QRC fair tuning (positive)</td><td class="num">32</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_qrc_fair_tuning_results.json</span></td></tr>
+    <tr><td>38</td><td>QRC replication (positive)</td><td class="num">24</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_qrc_replication_results.json</span></td></tr>
+    <tr><td>39</td><td>Floquet reservoir, equal tuning</td><td class="num">16</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_floquet_reservoir_results.json</span></td></tr>
+    <tr><td>40</td><td>2D-orthogonal correlated residual</td><td class="num">9</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_orthogonal_correlation_results.json</span></td></tr>
+    <tr><td>41</td><td>MKL attribution (4 ADMET)</td><td class="num">80</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_mkl_attribution_results.json</span></td></tr>
+    <tr><td>42</td><td>Q&sup2;SAR replication (DYRK1A)</td><td class="num">20</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_dyrk1a_mkl_results.json</span></td></tr>
+    <tr><td>43</td><td>Kernel-diversity control</td><td class="num">100</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_mkl_diversity_results.json</span></td></tr>
+    <tr><td>44</td><td>DYRK1A nested family audit</td><td class="num">20</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_mkl_nested_selection_results.json</span></td></tr>
+    <tr><td>45</td><td>DYRK1A nested LightGBM vs PQK</td><td class="num">12</td><td>Raw</td><td class="c">&mdash;</td><td><span class="mono">quantum_dyrk1a_assay_holdout_results.json</span></td></tr>
+    <tr class="total"><td></td><td>Total</td><td class="num">1,370</td><td colspan="3">46 rows, 45 unique artifact files (QRC fair-tuning and replication are separate rows)</td></tr>
+  </tbody>
+</table>

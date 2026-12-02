@@ -1,0 +1,93 @@
+<!-- ============================================================ 3 PROBLEM -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>3. Problem and objective</h2>
+
+<p>Predicting ADMET properties computationally during hit identification and lead selection lets teams drop weak compounds before costly synthesis and assays. The public benchmark &mdash; the Therapeutics Data Commons ADMET group (Huang et al., arXiv:2102.09548) &mdash; offers 30 endpoints with official scaffold splits, but the sets are small and the predictions vary widely. Two claims are commonly made for quantum methods: that a quantum feature space can extract more signal from small data, and that quantum simulation of electronic structure can produce descriptors classical methods approximate poorly. Neither claim is usually tested against a <i>tuned</i> classical control on the <i>same</i> inputs.</p>
+
+<p><b>Objective.</b> Build a transparent, reproducible pipeline that <b>measures</b> the quantum contribution rather than assuming it, ship the acceptance test any future claim must pass, and state the one avenue the data leaves open with a predicted effect and a stated prior.</p>
+
+<div class="callout teal">
+  <div class="h">The question, made falsifiable</div>
+  Pre-registered criterion: a quantum-derived component counts as an advantage only if it beats the matched classical control by at least <b>+0.09 AUROC</b> (or the task-equivalent metric) and survives multiple-comparison correction. This bar is fixed before the confirmatory runs. Everything below is measured against it.
+</div>
+
+<!-- ============================================================ 4 APPROACH -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>4. Approach and architecture</h2>
+
+<h3>4.1 Pipeline</h3>
+<table class="t">
+  <thead><tr><th style="width:16%">Step</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 &mdash; Export</b></td><td>Official TDC scaffold splits over 30 ADMET endpoints (70,319 molecules), SMILES canonicalization, 5 seeds per endpoint.</td></tr>
+    <tr><td><b>2 &mdash; Descriptors</b></td><td>2,048-bit Morgan fingerprint + 200 RDKit descriptors (the classical anchor). A separate reactivity block: PySCF electronic descriptors, condensed Fukui indices, CYP450 SMARTS soft-spots, with explicit availability masks.</td></tr>
+    <tr><td><b>3 &mdash; Quantum encoders</b></td><td>Product-state and entangling IQP kernels (depths 1&ndash;5), PQK with bandwidth scaling, trainable VQC / QKA, analogue Rydberg, Floquet/MI reservoirs, non-unitary LCU/Kraus, quantum graph attention, QRC.</td></tr>
+    <tr><td><b>4 &mdash; Multi-task head</b></td><td>LightGBM-anchored PyTorch head across the six coupled ADMET tasks; 5-tier ablations; SHAP attribution; paired bootstrap CIs.</td></tr>
+    <tr><td><b>5 &mdash; Gate</b></td><td>Five controls applied to every claim: matched classical baseline, equal tuning budget, learnability gate, random-angle/width control, and multiple-comparison correction. Only survivors are reported as positive.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 Why this design</h3>
+<ul class="tight">
+  <li><b>It tests the quantum feature space directly</b>, so a null result is informative rather than ambiguous.</li>
+  <li><b>It is matched at every step.</b> The classical anchor sees the same inputs; the quantum arm gets an equal tuning budget; the split protocol is identical on both sides.</li>
+  <li><b>It is transparent.</b> Fixed encodings, no hidden training, every number traceable to a committed artifact and recomputed by a verifier.</li>
+  <li><b>It is cheap on hardware.</b> Small circuits, batched into single jobs; GPU simulation where a device is not available.</li>
+</ul>
+
+<h3>4.3 What the five controls catch</h3>
+<table class="t">
+  <thead><tr><th style="width:24%">Control</th><th style="width:38%">What it rules out</th><th style="width:38%">Example it killed</th></tr></thead>
+  <tbody>
+    <tr><td>Matched classical baseline</td><td>A quantum "win" against a weak or differently-fed classical arm.</td><td>QC/SQD &rarr; Half-Life +0.136 fell to +0.017 once the transform was matched.</td></tr>
+    <tr><td>Equal tuning budget</td><td>An untuned classical control losing to a tuned quantum arm.</td><td>Tuned quantum on 6 real ADMET endpoints wins <b>zero</b>; best gain &minus;0.030.</td></tr>
+    <tr><td>Learnability gate</td><td>A "gain" that is a floor or split artifact.</td><td>Entangling kernel +0.071 at 5 depths was a floor artifact.</td></tr>
+    <tr><td>Random-angle / width control</td><td>A gain that is the architecture, not the quantum content.</td><td>Random-width reservoir (+0.0176) matches the quantum config (+0.0162).</td></tr>
+    <tr><td>Multiple-comparison correction</td><td>Significance mined from many cells.</td><td>315 pre-registered cells: <b>zero</b> Holm survivors.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.4 Architecture of what is built</h3>
+<p>The repository is four module directories plus an integration layer. Each module owns its artifacts; the integration layer validates the shared contract, runs the orchestrator, and verifies every claim.</p>
+<table class="t">
+  <thead><tr><th style="width:30%">Folder &middot; module</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><span class="mono">01_data_baselines/</span> &mdash; <span class="mono">tdc_export</span>, <span class="mono">classical_anchor</span></td><td>Official TDC scaffold splits (5 seeds), SMILES canonicalization, Morgan + RDKit descriptors, and LightGBM / RF / Ridge / MLP baselines with low-data curves.</td></tr>
+    <tr><td><span class="mono">02_quantum_chemistry_sqd/</span> &mdash; <span class="mono">reactivity_features</span>, <span class="mono">active_space_sqd</span></td><td>ETKDGv3 conformers; PySCF electronic descriptors, condensed Fukui indices, CYP450 soft-spots with QW-MTL masks; PySCF + <span class="mono">qiskit-addon-sqd</span> BS-UHF / <span class="mono">CAS(8e,6o)</span> Fe-oxo benchmarks.</td></tr>
+    <tr><td><span class="mono">03_quantum_reservoir_mtl/</span> &mdash; <span class="mono">reservoirs</span>, <span class="mono">multitask_head</span>, <span class="mono">qrc_experiments</span></td><td>Rydberg / Floquet / MI reservoir encoders (reported as a controlled negative), and a LightGBM-anchored PyTorch QW-MTL head with ablations, SHAP, and bootstrap CIs.</td></tr>
+    <tr><td><span class="mono">04_pitch_roadmap/</span> &mdash; <span class="mono">slides_content</span>, <span class="mono">qbraid_runner</span></td><td>Deck, speaker script, chart generation, the qBraid + CUDA-Q execution harness, and the 3-era resource roadmap.</td></tr>
+    <tr><td><span class="mono">05_leader_integration/</span> &mdash; <span class="mono">schema_audit.py</span>, <span class="mono">run_cytoq_pipeline.py</span>, <span class="mono">verify_headline_claim.py</span></td><td>Contract validation, unified orchestrator, claim verification, the 84-guard suite, and the complete negative record.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>Two Python environments are required</b> by an upstream NumPy conflict (<span class="mono">PyTDC 1.1.15</span> pins <span class="mono">numpy&lt;2.0.0</span>; <span class="mono">qiskit-addon-sqd</span> and <span class="mono">qiskit-aer</span> require <span class="mono">numpy&gt;=2.1</span>). Env A (Python 3.11, NumPy&nbsp;&lt;&nbsp;2) holds <span class="mono">PyTDC</span>, <span class="mono">rdkit</span>, <span class="mono">lightgbm</span>; Env B (NumPy&nbsp;&ge;&nbsp;2.1) holds <span class="mono">pyscf</span>, <span class="mono">qiskit</span>, <span class="mono">torch</span>, <span class="mono">shap</span>, <span class="mono">qbraid</span>. Committed artifacts (39 files: molecules, splits, feature matrices, results) let every result be checked without rebuilding either environment.
+</div>
+
+<!-- ============================================================ 5 WHY QUANTUM -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>5. Why a quantum approach could offer an advantage</h2>
+
+<p>Three distinct mechanisms are commonly proposed. We tested each; the outcome of that test is stated next to the mechanism, because a proposal that does not say where it failed is not yet a proposal.</p>
+
+<h3>A &mdash; Quantum kernels and hybrid QML</h3>
+<p>An <i>n</i>-qubit system spans a Hilbert space of dimension 2<sup>n</sup>, and a quantum kernel can separate classes a classical kernel represents inefficiently <i>if</i> the encoding matches the data's structure. This is a conditional potential, and it is exactly what our benchmark tests.</p>
+<div class="callout"><b>Outcome.</b> Null on ADMET. The quantum map is dequantisable: a 181-term Fourier basis matches or beats it, and full classical learners beat it decisively (LightGBM 0.754 and 0.899 against the circuit's 0.701 and 0.597). The gap survives tuning both arms (75 quantum configs).</div>
+
+<h3>B &mdash; Quantum simulation of electronic structure</h3>
+<p>Exact treatment of strongly correlated electrons is intractable classically beyond about 30 electrons, so quantum simulation of electronic structure is the one place where the asymptotic argument is uncontested. Blunt et al. (J. Chem. Theory Comput. 2022, 18, 7001) estimate fault-tolerant phase estimation with sparse qubitization at a cost that falls inside a working day for a <span class="mono">(32e,32o)</span> active space, against about 253.7 years for textbook Trotterised phase estimation at the same size. These are projections for error-corrected hardware that does not exist yet; they say nothing about today's noisy devices or about ADMET accuracy.</p>
+<div class="callout teal"><b>Outcome.</b> This is the one avenue the data leaves open, and the proposal (section 8). It is gated, stated with a predicted effect and a low prior, and has a stop rule. We did not run it; we state what would make it decisive.</div>
+
+<h3>C &mdash; Quantum reservoir computing and sensing</h3>
+<p>A quantum reservoir maps inputs through a fixed, high-dimensional quantum dynamics and reads out a linear head; if the dynamics is nonlinear enough, it may separate targets a classical reservoir cannot. We tested this directly on synthetic nonlinear targets and on real ADMET.</p>
+<div class="callout"><b>Outcome.</b> Synthetic positive, ADMET negative. An equally tuned 7-qubit reservoir beats classical reservoirs on synthetic nonlinear targets and replicates (20/24 cells), but a random-width control reproduces the gain and it <b>fails transfer</b> to real endpoints (10/45 folds, 0/15 DILI).</div>
+
+<div class="callout">
+  <b>The pattern across A, B and C.</b> Every place a quantum component <i>looked</i> like it helped, the help was either (i) an artifact of an unmatched comparison, (ii) the architecture rather than the quantum content, or (iii) real but on a synthetic target that does not transfer. The one mechanism we could not close &mdash; correlated electronic structure &mdash; is the one the data leaves open, and it is the proposal.
+</div>

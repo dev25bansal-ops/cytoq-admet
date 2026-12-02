@@ -1,0 +1,80 @@
+{
+ "n_effects": 10,
+ "n_files_parsed": 45,
+ "n_files_plotted": 10,
+ "bar": 0.09,
+ "max": 0.0834,
+ "n_at_bar": 0,
+ "rows": [
+  {
+   "group": "Kernels",
+   "label": "Kernel diversity - D1_dyrk1a",
+   "delta": 0.0834,
+   "pos": 20,
+   "n": 20
+  },
+  {
+   "group": "Kernels",
+   "label": "MKL attribution (ADMET) - R2_mklq_vs_mklc",
+   "delta": 0.0431,
+   "pos": 79,
+   "n": 80
+  },
+  {
+   "group": "Reservoir",
+   "label": "QRC fair tuning - vs_nonlinear",
+   "delta": 0.0649,
+   "pos": 16,
+   "n": null
+  },
+  {
+   "group": "Reservoir",
+   "label": "QRC replication - mean",
+   "delta": 0.0348,
+   "pos": null,
+   "n": null
+  },
+  {
+   "group": "Reservoir",
+   "label": "Floquet reservoir - mean vs_rff",
+   "delta": 0.0233,
+   "pos": 11,
+   "n": 16
+  },
+  {
+   "group": "Reservoir",
+   "label": "QRC transfer to ADMET - mean",
+   "delta": -0.0244,
+   "pos": null,
+   "n": null
+  },
+  {
+   "group": "DYRK1A",
+   "label": "DYRK1A MKL (fixed grid) - R2_mklq_vs_mklc",
+   "delta": 0.0814,
+   "pos": 20,
+   "n": 20
+  },
+  {
+   "group": "DYRK1A",
+   "label": "DYRK1A nested family - mean delta",
+   "delta": 0.0019,
+   "pos": 16,
+   "n": 20
+  },
+  {
+   "group": "Controls",
+   "label": "Active learning - budget_20",
+   "delta": 0.0027,
+   "pos": null,
+   "n": 4
+  },
+  {
+   "group": "Controls",
+   "label": "Ensemble fusion - adds_to_3classical_ensemble",
+   "delta": -0.0102,
+   "pos": 0,
+   "n": 6
+  }
+ ]
+}

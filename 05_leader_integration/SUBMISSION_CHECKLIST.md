@@ -28,8 +28,12 @@ on their per-molecule rows; each records the command that regenerates them.
 | --- | --- | --- | --- |
 | 1 | 7-slide deck (markdown source) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.md` | 8 sections, all fit A4 |
 | 2 | Rendered deck (print-ready HTML) | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.html` | 23,598 bytes, 8 pages |
-| 2a | Print-ready PDF | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.pdf` | 8 landscape A4 pages, text selectable |
-| 2b | Editable PowerPoint | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.pptx` | 7 slides, speaker notes embedded |
+| 2a | ~~Print-ready PDF~~ | removed at the author's request; the deck ships as PPTX only | deleted |
+| 2b | Designed PowerPoint | `04_pitch_roadmap/slides_content/DECK_7_SLIDES.pptx` | 9 designed slides, speaker notes embedded, schema-validated |
+| 2c | Deck generator | `04_pitch_roadmap/slides_content/build_pptx.js` | pptxgenjs source; rebuild with `NODE_PATH=/tmp/pptxgen/node_modules node build_pptx.js` |
+| 2d | Swimmer-plot data | `04_pitch_roadmap/slides_content/charts/verified_effects_swimmer.json` | emitted from the artifacts by `05_leader_integration/make_swimmer_plot.py`; slide 6 reads it, so no number is hand-copied |
+| 2e | Written project report (PDF) | `04_pitch_roadmap/report/CytoQ_ADMET_Final_Project_Report.pdf` | 21 A4 pages, 10 sections + 3 appendices; every heading page number in the TOC verified against the rendered PDF; Figure 1 re-rendered from the artifacts at build time |
+| 2f | Report build script | `04_pitch_roadmap/report/build_report.py` | concatenates `report_part1..5.html` + `report.css`, re-runs the swimmer plot, prints to PDF with headless Chrome; `python 04_pitch_roadmap/report/build_report.py` |
 | 3 | 5-minute speaker script | `04_pitch_roadmap/slides_content/SPEAKER_SCRIPT.md` | 636 words = 4.39 min @145wpm, 4.89 @130 |
 | 4 | Repository README | `README.md` | headline matches the 1370-cell record |
 | 5 | Complete negative record | `05_leader_integration/NEGATIVE_RECORD.md` | 46 artifact-backed rows, 1370 cells |

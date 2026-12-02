@@ -1,0 +1,132 @@
+<!-- ============================================================ 6 RESULTS -->
+<div class="pagebreak"></div>
+<div class="rhead"><span>CytoQ-ADMET &middot; Project documentation</span><span>v1.0 &middot; prepared for the judges</span></div>
+
+<h2>6. Results</h2>
+
+<p>This section reports every measured result. It opens with the complete record in one table, then the single figure that carries the argument, then the two bounded positives and their boundaries, then hardware. Every number is read from a committed artifact by the verifier (section 10).</p>
+
+<h3>6.1 The complete negative record: 46 batteries, 1,370 cells</h3>
+
+<p>Each row is one quantum avenue tested, its cell count, and the artifact that holds it. The rows are grouped by family; the full table with correction status is Appendix&nbsp;B. The pre-registered core is the first six rows (315 cells); the remaining 1,055 were added later with per-battery correction stated in Appendix&nbsp;B.</p>
+
+<table class="t">
+  <thead><tr><th style="width:52%">Battery</th><th class="num" style="width:10%">Cells</th><th style="width:38%">Artifact</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="3">Pre-registered core &mdash; corrected, 315 cells, zero survivors</td></tr>
+    <tr><td>H1 low-data inductive bias</td><td class="num">116</td><td><span class="mono">quantum_pursuit_results.json</span></td></tr>
+    <tr><td>H2/H3/M1/M2 pursuit battery</td><td class="num">132</td><td><span class="mono">quantum_pursuit2_results.json</span></td></tr>
+    <tr><td>Product-state quantum kernel</td><td class="num">17</td><td><span class="mono">quantum_kernel_results.json</span></td></tr>
+    <tr><td>IQP representability sweep</td><td class="num">20</td><td><span class="mono">quantum_representability_results.json</span></td></tr>
+    <tr><td>All-in nonlinear (n to 4,800)</td><td class="num">21</td><td><span class="mono">quantum_nonlinear_allin_results.json</span></td></tr>
+    <tr><td>QCBM prior</td><td class="num">9</td><td><span class="mono">quantum_prior_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">Kernel and descriptor batteries</td></tr>
+    <tr><td>PQK + bandwidth scaling</td><td class="num">216</td><td><span class="mono">quantum_pqk_nonlinear_results.json</span></td></tr>
+    <tr><td>PQK vs non-oracle classical</td><td class="num">24</td><td><span class="mono">quantum_pqk_allin_real_results.json</span></td></tr>
+    <tr><td>Analog Rydberg PQK/QRC</td><td class="num">22</td><td><span class="mono">quantum_rydberg_and_mp2_results.json</span></td></tr>
+    <tr><td>Trainable VQC / trained-circuit PQK</td><td class="num">12</td><td><span class="mono">quantum_trainable_vqc_qka_results.json</span></td></tr>
+    <tr><td>Trig family scaling + beta control</td><td class="num">28</td><td><span class="mono">quantum_trig_control_results.json</span></td></tr>
+    <tr><td>Low-data PQK (n = 40&ndash;240)</td><td class="num">30</td><td><span class="mono">quantum_lowdata_pqk_results.json</span></td></tr>
+    <tr><td>MKL quantum-vs-classical attribution (4 ADMET endpoints)</td><td class="num">80</td><td><span class="mono">quantum_mkl_attribution_results.json</span></td></tr>
+    <tr><td>Kernel-diversity control (quantum vs Laplacian/poly3)</td><td class="num">100</td><td><span class="mono">quantum_mkl_diversity_results.json</span></td></tr>
+    <tr><td>Solubility vs published SOTA anchor</td><td class="num">30</td><td><span class="mono">quantum_solubility_sota_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">Reservoir batteries</td></tr>
+    <tr><td>Activity cliffs + QRC (synthetic)</td><td class="num">26</td><td><span class="mono">quantum_cliff_and_qrc_results.json</span></td></tr>
+    <tr><td>Activity cliffs (ADMET)</td><td class="num">4</td><td><span class="mono">quantum_cliff_and_qrc_results.json</span></td></tr>
+    <tr><td>QRC fair tuning + replication (positive)</td><td class="num">72</td><td><span class="mono">quantum_qrc_fair_tuning_results.json</span>, <span class="mono">..._replication_...</span></td></tr>
+    <tr><td>Floquet / driven reservoir under equal tuning</td><td class="num">16</td><td><span class="mono">quantum_floquet_reservoir_results.json</span></td></tr>
+    <tr><td>MI-guided Hamiltonian features</td><td class="num">9</td><td><span class="mono">quantum_mi_hamiltonian_features_results.json</span></td></tr>
+    <tr><td>Cliff test on real QM</td><td class="num">1</td><td><span class="mono">quantum_cliff_qm_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">DYRK1A QSAR reconstruction (the second bounded positive)</td></tr>
+    <tr><td>Q&sup2;SAR replication on its own target (DYRK1A / ChEMBL)</td><td class="num">20</td><td><span class="mono">quantum_dyrk1a_mkl_results.json</span></td></tr>
+    <tr><td>DYRK1A fully nested family-selection audit (10 seeds &times; 2 protocols)</td><td class="num">20</td><td><span class="mono">quantum_mkl_nested_selection_results.json</span></td></tr>
+    <tr><td>DYRK1A nested LightGBM vs PQK challenge (assay holdout)</td><td class="num">12</td><td><span class="mono">quantum_dyrk1a_assay_holdout_results.json</span></td></tr>
+    <tr class="grp"><td colspan="3">Control and audit batteries</td></tr>
+    <tr><td>Cross-fitted residual correction</td><td class="num">22</td><td><span class="mono">quantum_residual_boost_results.json</span></td></tr>
+    <tr><td>Selective prediction / triage</td><td class="num">8</td><td><span class="mono">quantum_selective_triage_results.json</span></td></tr>
+    <tr><td>Quantum active learning</td><td class="num">18</td><td><span class="mono">quantum_active_learning_results.json</span></td></tr>
+    <tr><td>Per-atom site of metabolism</td><td class="num">5</td><td><span class="mono">quantum_atom_som_results.json</span></td></tr>
+    <tr><td>Discretization-aware 10q BBBP &amp; nonlinear (DAFT)</td><td class="num">8</td><td><span class="mono">quantum_daft_bbb_results.json</span></td></tr>
+    <tr><td>Non-unitary LCU &amp; Kraus channels</td><td class="num">10</td><td><span class="mono">quantum_nonunitary_results.json</span></td></tr>
+    <tr><td>Classical headroom / power analysis</td><td class="num">14</td><td><span class="mono">quantum_headroom_power_results.json</span></td></tr>
+    <tr><td>Official TDC split vs scaffold CV</td><td class="num">19</td><td><span class="mono">quantum_official_split_results.json</span></td></tr>
+    <tr><td>Edge-aware quantum graph attention (QGAT)</td><td class="num">2</td><td><span class="mono">quantum_graph_attention_results.json</span></td></tr>
+    <tr><td>Geometric-difference scan (20 endpoints)</td><td class="num">20</td><td><span class="mono">quantum_geometric_difference_results.json</span></td></tr>
+    <tr><td>Quantum-classical ensemble fusion / diversity</td><td class="num">6</td><td><span class="mono">quantum_ensemble_diversity_results.json</span></td></tr>
+    <tr><td>Property-alignment scan (24 QM properties &times; 3 bandwidths)</td><td class="num">72</td><td><span class="mono">quantum_property_alignment_results.json</span></td></tr>
+    <tr><td>Quantum contrastive &amp; Bargmann invariants</td><td class="num">8</td><td><span class="mono">quantum_contrastive_metric_results.json</span></td></tr>
+    <tr><td>Fourier dequantization of the quantum map</td><td class="num">2</td><td><span class="mono">quantum_fourier_dequant_results.json</span></td></tr>
+    <tr><td>Dequantization vs depth (invalidated positive)</td><td class="num">10</td><td><span class="mono">quantum_dequant_depth_results.json</span></td></tr>
+    <tr><td>Baseline-strength check (tuned classical)</td><td class="num">2</td><td><span class="mono">quantum_baseline_strength_results.json</span></td></tr>
+    <tr><td>Quantum-side tuning sweep (75 configs)</td><td class="num">2</td><td><span class="mono">quantum_tuning_sweep_results.json</span></td></tr>
+    <tr><td>Tuned quantum on real ADMET (6 endpoints)</td><td class="num">6</td><td><span class="mono">quantum_tuned_admet_results.json</span></td></tr>
+    <tr><td>Selective generation vs label-oracle control</td><td class="num">45</td><td><span class="mono">quantum_selective_generation_results.json</span></td></tr>
+    <tr><td>2D-orthogonal correlated residual vs ADMET</td><td class="num">9</td><td><span class="mono">quantum_orthogonal_correlation_results.json</span></td></tr>
+    <tr class="total"><td>Total &mdash; 46 artifact-backed rows (45 unique files)</td><td class="num">1,370</td><td>recomputed from the artifacts</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>Correction is not uniform, and the table says so.</b> 27 batteries (782 cells) use Holm&ndash;Bonferroni across cells; 1 battery (72 cells) uses BH-FDR; 18 batteries (516 cells) report a raw p labelled as raw. The pre-registered core (315 cells) is the number the guards verify. Stating one family-wide correction across all 1,370 cells would overclaim; stating three per-family corrections, as Appendix&nbsp;B does, is what the record actually supports.
+</div>
+
+<h3>6.2 Every pooled effect against the falsification bar</h3>
+
+<p>Of the 45 artifact files, ten report a machine-readable pooled effect &mdash; a <span class="mono">{mean_delta, pos, n, p}</span> block, a top-level delta, or a per-cell delta array whose mean is taken. The remaining 35 report survivors or a verdict with no single effect size and cannot be placed on an axis. The figure plots the ten, one dot per battery at its largest reported arm, against the +0.09 bar. It is drawn at render time from the artifacts by <span class="mono">05_leader_integration/make_swimmer_plot.py</span>; nothing is transcribed by hand.</p>
+
+<figure>
+  <img src="../slides_content/charts/verified_effects_swimmer.png" alt="Swimmer plot of ten pooled effects against the +0.09 falsification bar">
+  <figcaption><b>Figure 1.</b> Every pooled effect the record reports. The largest is +0.083 (kernel diversity on DYRK1A), 0.007 short of the bar; <b>none</b> reaches it. Positive dots sit in the Kernels, Reservoir and DYRK1A families; the two negative dots are QRC transfer to ADMET (&minus;0.024) and ensemble fusion (&minus;0.010). Read at render time from the 45 artifacts.</figcaption>
+</figure>
+
+<table class="t">
+  <thead><tr><th style="width:40%">Battery &middot; arm</th><th class="num" style="width:12%">Effect</th><th class="num" style="width:12%">pos / n</th><th style="width:36%">Reads as</th></tr></thead>
+  <tbody>
+    <tr><td>Kernel diversity &middot; D1_dyrk1a</td><td class="num">+0.083</td><td class="num">20 / 20</td><td>Largest effect; a kernel-diversity increment, not a quantum one (multiplicative, 1/4.5 of 0.43)</td></tr>
+    <tr><td>MKL attribution (ADMET) &middot; R2_mklq_vs_mklc</td><td class="num">+0.043</td><td class="num">79 / 80</td><td>Dissolves into Laplacian diversity; leaves +0.0024 (39/80, p=0.63)</td></tr>
+    <tr><td>QRC fair tuning &middot; vs_nonlinear</td><td class="num">+0.065</td><td class="num">16 / 16</td><td>Synthetic target only; fails transfer to ADMET (10/45 folds)</td></tr>
+    <tr><td>QRC replication &middot; mean</td><td class="num">+0.035</td><td class="num">&mdash;</td><td>Replicates the synthetic positive on fresh seeds; random-width control reproduces it</td></tr>
+    <tr><td>Floquet reservoir &middot; mean vs_rff</td><td class="num">+0.023</td><td class="num">11 / 16</td><td>Does not beat the better tuned classical arm; p=0.11</td></tr>
+    <tr><td>QRC transfer to ADMET &middot; mean</td><td class="num">&minus;0.024</td><td class="num">&mdash;</td><td>Negative on real endpoints &mdash; the synthetic positive does not transfer</td></tr>
+    <tr><td>DYRK1A MKL (fixed grid) &middot; R2_mklq_vs_mklc</td><td class="num">+0.081</td><td class="num">20 / 20</td><td>Fixed-grid only; collapses to +0.002 under nested selection</td></tr>
+    <tr><td>DYRK1A nested family &middot; mean delta</td><td class="num">+0.002</td><td class="num">16 / 20</td><td>Fails the two-protocol significance rule</td></tr>
+    <tr><td>Active learning &middot; budget_20</td><td class="num">+0.003</td><td class="num">&mdash;</td><td>Inside noise</td></tr>
+    <tr><td>Ensemble fusion &middot; adds_to_3classical_ensemble</td><td class="num">&minus;0.010</td><td class="num">0 / 6</td><td>The quantum member adds nothing to a classical ensemble</td></tr>
+  </tbody>
+</table>
+
+<div class="avoid">
+<h3>6.3 The two bounded positives, and their boundaries</h3>
+
+<p>Neither positive is an ADMET advantage, and the report states the boundary next to each. A reader who takes only one thing from this subsection should take the boundary, not the effect.</p>
+
+<table class="t keep">
+  <thead><tr><th style="width:22%">Positive</th><th style="width:39%">What holds</th><th style="width:39%">Where it stops</th></tr></thead>
+  <tbody>
+    <tr><td><b>Synthetic QRC</b></td><td>An equally tuned 7-qubit reservoir beats classical reservoirs (RFF, tanh-ELM) on synthetic nonlinear targets: +0.0530 vs RFF (15/16), +0.0649 vs tanh-ELM (16/16, p=4&times;10<sup>&minus;5</sup>). Replicates on fresh seeds and a new target family (20/24 cells).</td><td><b>Fails transfer</b> to real endpoints (10/45 folds, 0/15 on DILI). A random-width control reproduces the gain (+0.0176 vs +0.0162). It is a statement about synthetic reservoirs, not about ADMET.</td></tr>
+    <tr><td><b>DYRK1A kernel increment</b></td><td>Fixed-grid PQK beats the best of RBF, Laplacian and polynomial-3 controls by <b>+0.0230</b> AUC in <b>20/20</b> partition seeds on this ChEMBL DYRK1A QSAR reconstruction.</td><td><b>Does not survive fully nested selection</b>: +0.0031 on scaffold seeds (9/10, p=0.0107) and +0.00075 on stratified seeds (7/10, p=0.172), failing the two-protocol rule. Whole-assay holdout positive on only 7/12 assays (descriptive p=0.39). One target, not an ADMET result.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <div class="h">The kernel-diversity result, stated in full</div>
+  The earlier quantum-kernel result on four ADMET endpoints (+0.043 vs RBF) does not survive a Laplacian control: Laplacian <b>recovers 85%</b> of the increment, leaving <b>+0.0024</b> (39 positive seeds of 80, p=0.63). The increment is real but it is <b>kernel diversity</b>, not quantum content. This is the clearest example of control (i) in section 5 &mdash; an effect that survives one control and dissolves under the next.
+</div>
+
+<h3>6.4 Hardware execution</h3>
+
+<table class="t">
+  <thead><tr><th style="width:34%">Path</th><th style="width:44%">Result</th><th style="width:22%">Status</th></tr></thead>
+  <tbody>
+    <tr><td><b>CUDA-Q on a local RTX 5060 (WSL2)</b></td><td>12 Floquet QRC circuits + 3 CYP450 SQD circuits; 3,072 shots, all in the target particle-number sector.</td><td>Working &mdash; the in-sector result confirms the gate set, not the chemistry.</td></tr>
+    <tr><td><b>qBraid <span class="mono">gpu-sv</span> simulator</b></td><td>Independent cross-check of the same circuits.</td><td>Working.</td></tr>
+    <tr><td><b>qBraid physical QPU</b></td><td>Not used. Account has 0 credits; cheapest online QPU needs about 41.</td><td>Blocked &mdash; no result to report.</td></tr>
+    <tr><td><b>BlueQubit <span class="mono">quantum</span></b></td><td>Available at about $0.72 per 12-qubit circuit; not used for any reported result.</td><td>Not used.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <div class="h">The SQD result, retracted</div>
+  An early SQD run reported <span class="mono">0.0 kcal/mol</span>. It is a <b>full-support tautology</b>: the metric awards 0.00 to random parameters (verified &minus;0.0000 kcal/mol on 225 determinants). At 3,072 shots the optimised ansatz error is <b>488.8 kcal/mol</b>, and uniform sampling beats the circuit (&minus;0.00 vs 488.84). The result is retracted, not reported. This is the clearest example of control (iii) in section 5.
+</div>
